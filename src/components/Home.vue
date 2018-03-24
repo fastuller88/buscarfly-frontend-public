@@ -176,8 +176,10 @@
                               style="width:100%"
                             >
                                <v-btn 
+                                  large
                                   slot="activator"
-                                  color="white"
+                                  color="gris2" 
+                                  dark
                                   block
                                   style="width:100%"
                                 >
@@ -210,9 +212,10 @@
                               style="width:100%"
                             >
                             <v-btn 
+                              large
                               class='body-1'
                               slot="activator"
-                              color="white" 
+                              color="gris2" 
                               dark
                               block
                             >
@@ -515,9 +518,9 @@
     <v-container class='pt-5 pb-5' grid-list-gl style="max-width:70%">
       <v-layout row wrap justify-center>
         <v-flex xs12 sm12 md12>
-          <p class="text-xs-center mt-4 white--text display-1">¿Por qué LomoDeBoa?</p>
+          <p class="text-xs-center mt-4 white--text display-1">¿Por qué Buscarfly?</p>
           <p class="white--text text-xs-center   blockquote">
-              Hoy en día es posible recorrer Ecuador de cabo a rabo, pero no siempre es fácil y accesible, especialmente cuando venimos de un país extranjero. Desde LomoDeBoa queremos hacer que puedas viajar por Ecuador de la manera más cómoda, fácil y rápida.
+              Hoy en día es posible recorrer Ecuador de cabo a rabo, pero no siempre es fácil y accesible, especialmente cuando venimos de un país extranjero. Desde Buscarfly queremos hacer que puedas viajar por Ecuador de la manera más cómoda, fácil y rápida.
           </p>
         </v-flex>           
       </v-layout>
@@ -589,7 +592,7 @@
         <v-flex xs12 sm12 md12>
           <p class="text-xs-center mt-4 white--text display-1 highlighted">¿Quieres tu empresa de transporte en este sitio?</p>
           <p class="white--text text-xs-center blockquote">
-              Hoy en día es posible recorrer Ecuador de cabo a rabo, pero no siempre es fácil y accesible, especialmente cuando venimos de un país extranjero. Desde LomoDeBoa queremos hacer que puedas viajar por Ecuador de la manera más cómoda, fácil y rápida.
+              Hoy en día es posible recorrer Ecuador de cabo a rabo, pero no siempre es fácil y accesible, especialmente cuando venimos de un país extranjero. Desde Buscarfly queremos hacer que puedas viajar por Ecuador de la manera más cómoda, fácil y rápida.
           </p>
         </v-flex>           
       </v-layout>
@@ -603,7 +606,7 @@
         </v-flex>     
         <v-flex xs12 sm12 md12>
           <p class="secondary--text text-xs-center headline">
-            lomodeboa@gmail.com<br/>
+            buscarfly@gmail.com<br/>
             Cuenca, Ecuador
           </p>
         </v-flex>                

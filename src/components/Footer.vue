@@ -3,7 +3,7 @@
     <v-footer class="omodeboa-footer">
       <v-layout row wrap align-center>
         <v-flex xs12>          
-          <div class="pl-3  subheading highlighted color-texto">© LomoDeBoa 2018
+          <div class="pl-3  subheading highlighted color-texto">Hecho con <v-icon color='buscar'>favorite</v-icon> en Cuenca © Buscarfly 2018
           </div>
         </v-flex>
       </v-layout>
