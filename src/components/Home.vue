@@ -176,10 +176,8 @@
                               style="width:100%"
                             >
                                <v-btn 
-                                  large
                                   slot="activator"
-                                  color="gris2" 
-                                  dark
+                                  color="white"
                                   block
                                   style="width:100%"
                                 >
@@ -212,10 +210,9 @@
                               style="width:100%"
                             >
                             <v-btn 
-                              large
                               class='body-1'
                               slot="activator"
-                              color="gris2" 
+                              color="white" 
                               dark
                               block
                             >
