@@ -6,10 +6,10 @@ var endpoint;
 
 if (process.env.NODE_ENV === 'production') {
     //endpoint = 'http://167.99.14.82:3000/lomodeboa/';
-    endpoint = 'https://buscarfly/api/';
+    endpoint = 'https://buscarfly.com/api/';
 } else {
     //endpoint = 'http://localhost:3000/lomodeboa/';
-    endpoint = 'https://buscarfly/api/';
+    endpoint = 'https://buscarfly.com/api/';
 }
 
 
