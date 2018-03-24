@@ -178,7 +178,7 @@
                                <v-btn 
                                   large
                                   slot="activator"
-                                  color="gris2" 
+                                  color="white" 
                                   dark
                                   block
                                   style="width:100%"
@@ -215,7 +215,7 @@
                               large
                               class='body-1'
                               slot="activator"
-                              color="gris2" 
+                              color="white" 
                               dark
                               block
                             >
@@ -738,7 +738,7 @@
    
 
 
-  var list_background = ['background1.jpg', 'background4.jpg','background10.jpg', 'banos2.jpg']
+  var list_background = ['background1.jpg', 'background4.jpg','background10.jpg', 'background11.jpg']
 
   export default {  
     components: {
