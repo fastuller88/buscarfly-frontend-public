@@ -5,9 +5,11 @@ import axios from 'axios'
 var endpoint;
 
 if (process.env.NODE_ENV === 'production') {
-    endpoint = 'http://167.99.14.82:3000/lomodeboa/';
+    //endpoint = 'http://167.99.14.82:3000/lomodeboa/';
+    endpoint = 'https://buscarfly/api/';
 } else {
-    endpoint = 'http://localhost:3000/lomodeboa/';
+    //endpoint = 'http://localhost:3000/lomodeboa/';
+    endpoint = 'https://buscarfly/api/';
 }
 
 
