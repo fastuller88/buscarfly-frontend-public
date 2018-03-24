@@ -1,0 +1,59 @@
+// The Vue build version to load with the `import` command
+// (runtime-only or standalone) has been set in webpack.base.conf with an alias.
+import Vue from 'vue'
+import App from './App'
+import router from './router'
+import Vuetify from 'vuetify'
+import i18n from 'voo-i18n'
+import ElementUI from 'element-ui'
+import locale from 'element-ui/lib/locale/lang/es'
+
+import '../node_modules/vuetify/dist/vuetify.min.css'
+import '../static/theme-purple/index.css'
+import 'vue-material-design-icons/styles.css'
+
+
+Vue.use(ElementUI, { locale })
+
+
+
+const translations = {
+    'en': {
+        'Horarios de Buses y Busetas': 'Locaso'
+    },
+    'fr': {
+        'Horarios de Buses y Busetas': "Horaires d'autobus et de shuffles"
+    },
+    'pirate': {
+        'Hello world': 'Land ho!'
+    }
+}
+
+Vue.use(i18n, translations)
+
+Vue.use(Vuetify, {
+  theme: {
+    primary: '#431195', 
+  	secondary: '#79589F',
+  	accent: '#6b6bbe',
+  	error: '#ff595e',
+  	info: '#408FEC',
+  	success: '#50514F',
+  	warning: '#307eb5',
+    gris:'#666666',
+    gris2:'#eaeaea',
+    buscar: '#ff595e',
+    verde: '#007D83',
+    fly: '#fd9426'
+  }
+})
+
+Vue.config.productionTip = false
+
+/* eslint-disable no-new */
+new Vue({
+  el: '#app',
+  router,
+  template: '<App/>',
+  components: { App }
+})
