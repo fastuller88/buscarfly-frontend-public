@@ -1,6 +1,11 @@
 <template>
 	<v-container grid-list-md style='max-width:88%;'>
 		<v-layout row wrap justify-space-between>
+		  	<v-flex xs12>
+		 			<span class="verde--text mr-2 headline">{{seleccionado_lugar_desde}}</span>
+		 			<v-icon color="verde" >trending_flat</v-icon>
+		 			<span class="verde--text ml-2 headline">{{seleccionado_lugar_hasta}}</span>
+		  	</v-flex>	  	
 	      <v-flex xs12>
 	        <v-card flat style='background-color:rgba(245,245,245,1)' class='pa-2 elevation-0'>
 	        	<v-layout>
@@ -12,7 +17,7 @@
 					      :fetch-suggestions="querySearch"
 					      :trigger-on-focus="false"
 					      @select="handleSelect"
-					      size='small'
+					      size='large'
 					      style="width:100%"
 					    ></el-autocomplete>					
 					</v-flex>
@@ -23,14 +28,14 @@
 					      :fetch-suggestions="querySearch"
 					      :trigger-on-focus="false"
 					      @select="handleSelect"
-					      size='small'
+
 					      style="width:100%"
 					    ></el-autocomplete>		
 					</v-flex>		
 					<v-flex xs3>
 					    <el-date-picker
 					      v-model="dateSalida"
-						  size='small'
+
 					      type="date"
 					      style='width:100%'
 					      placeholder="Pick a day"
@@ -43,7 +48,7 @@
 					<v-flex xs3>
 					    <el-date-picker
 					      v-model="dateVuelta"
-						  size='small'
+					
 					      type="date"
 					      style='width:100%'
 					      placeholder="Pick a day"
@@ -63,11 +68,11 @@
 	                    >
 	                       <v-btn 
 	                          block
-	                          small
+	                          
 	                          slot="activator"
 	                          dark
                           	  class="mt-0 mb-0 elevation-0"
-                          	  style="height:30px; border:1px solid #dcdfe6; background-color:#fff"
+                          	  style="height:40px; border:1px solid #dcdfe6; background-color:#fff"
 	                        >
 	                          <v-icon color='gris' >person</v-icon><span class='ml-2 gris--text body-2'>{{numeroPasajeros}}</span>
 	                        </v-btn> 
@@ -104,7 +109,7 @@
                           dark
 						  
                           class="mt-0 mb-0 elevation-0"
-                          style="height:30px; border:1px solid #dcdfe6; background-color:#fff"
+                          style="height:40px; border:1px solid #dcdfe6; background-color:#fff"
                         >
                           <AmanecerIcon v-bind:fill-color="isManana ? '#666666' : '#eaeaea'" v-bind:style="[styleSelectMomentoActivo]"/>
                           <SunIcon  v-bind:fill-color="isTarde ? '#666666' : '#eaeaea'" v-bind:style="[styleSelectMomentoActivo]" /> 
@@ -145,7 +150,7 @@
                      
                       </v-flex>  	                  									
 					<v-flex xs3>
-						<el-button @click="buscar" style='width:100%;' type="primary" class='body-2 pa-2' size='small' >Buscar</el-button>
+						<el-button @click="buscar" style='width:100%; height:38px' type="primary" class='body-2 pa-2'>Buscar</el-button>
 					</v-flex>									
 	          	</v-layout>
 	        </v-card>
@@ -280,7 +285,7 @@
 				    	</span>
 				   		<horarios 
 				   		:adultos="numeroPasajeros"
-				   		:horarios="horarios"></horarios>
+				   		:horarios="horariosBus"></horarios>
 				    </el-tab-pane>
 				  	<el-tab-pane label="micro">
 						<span slot="label"><v-icon size="30px" class="ml-5 mr-5" color="verde">directions_car</v-icon></span>
@@ -337,6 +342,7 @@ Vue.com
 	    		dialog: true,
 				horarios: [],
 				horariosMicroBus: [],
+				horariosBus: [],
      			resultado_lugares:[],		    		
 	    		latlon_lug_destino:null,
 	    		latlon_lug_salida:null,
@@ -406,10 +412,17 @@ Vue.com
 
 					 var vm = this
 					 this.horariosMicroBus = []
+					 this.horariosBus = []
+				     
 				     this.horarios.forEach(function(h) {
 				      	if(h.tipo === 'Microbus'){
 				      		vm.horariosMicroBus.push(h)
 				      	}
+				      	else if (h.tipo === 'Bus'){
+				      		vm.horariosBus.push(h)
+
+				      	}
+
 		
 				      });   
 

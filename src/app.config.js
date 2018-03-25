@@ -15,6 +15,8 @@ if (process.env.NODE_ENV === 'production') {
 
 export const APIENDPOINT = endpoint;
 
+export const URLWEB = 'https://buscarfly.com/';
+
 export const HTTP = axios.create({
   baseURL: APIENDPOINT
 })

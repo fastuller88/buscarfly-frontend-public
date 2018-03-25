@@ -3,12 +3,11 @@
   <section>
     <div v-bind:style="[styleSearch]" class="box-dark">
       <v-layout
-        align-center
         justify-center
         row wrap        
         class="pl-5 pr-5 pt-3"
        >
-          <v-flex xs12 sm12 lg6 md6 xl6> 
+          <v-flex xs12 sm6 lg4 md4 xl4 mt-5> 
               <v-card style="max-width:350px; background-color:white"  class="elevation-25 ml-5 pa-1 mt-5">
                 <v-form v-model="valid" ref="form" lazy-validation>
                   <v-container fluid grid-list-xs>
@@ -84,7 +83,6 @@
                                 readonly
                                 slot="activator"
                                 label="Salida"
-                    
                                 class="elevation-0"
                                 v-model="dateSalidaFormatted"
                                 append-icon="event"
@@ -102,7 +100,7 @@
                               </v-date-picker>
                             </v-menu>  
                           </v-flex>
-                         <v-flex ml-1>                              
+                         <v-flex xs6 ml-1>                              
                             <v-menu
                               lazy
                               :close-on-content-click="true"
@@ -111,13 +109,13 @@
                               offset-y
                               full-width
                               :nudge-right="40"
-
+                              max-width="290px"
+                              min-width="290px"                              
                             >
                               <v-text-field
                                 readonly
                                 slot="activator"
                                 label="Vuelta"
-               
                                 class="elevation-0"
                                 v-model="dateVueltaFormatted"
                                 append-icon="event"
@@ -147,6 +145,8 @@
                           offset-y
                           full-width
                           :nudge-right="40"
+                          max-width="290px"
+                          min-width="290px"                          
                         >
                           <v-text-field
                             readonly
@@ -202,7 +202,6 @@
                                   </v-list>
                                 </v-card>
                              </v-menu>                             
-
                           </v-flex>
                           <v-flex xs6 class="pl-1">
                             <v-menu
@@ -273,55 +272,14 @@
                 </v-form>
               </v-card>
           </v-flex>
-          <v-flex xs12 sm12 lg6 md6 xl6 hidden-sm-and-down pr-5>
-            <div class="display-1 white--text text-xs-center highlighted">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                  
+          <v-flex xs12 sm6 lg7 md8 xl8 hidden-xs-and-down mt-5 pt-5>
+            <div class="display-1 white--text text-xs-center highlighted mt-5">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                  
             <div class="title white--text mt-1 text-xs-center">La mejor forma de planificar tu viaje</div>                
-          </v-flex>              
+          </v-flex>  
+          <v-flex lg1></v-flex>            
       </v-layout>   
     </div>
-  </section>
-  <section class='sub-header' style="z-index:1">
-    <v-container class="pb-0 " grid-list-lg style="max-width:70%">
-    <v-layout row wrap class="pt-4">  
-        <v-flex xs12 lg4 md4 sm4>
-          <v-card class="elevation-0 transparent">
-            <v-card-title primary-title class="pt-0 layout justify-center">
-              <div class="text-ico-head title text-xs-center">
-                <v-icon medium class="text-ico-head">weekend</v-icon> Cómodo
-              </div>
-            </v-card-title>
-            <v-card-text class="pt-0 text-ico-head text-xs-center">
-              Planifica tu viaje desde cualquier lugar
-            </v-card-text>
-          </v-card>
-        </v-flex>                     
-        <v-flex xs12 lg4 md4 sm4>
-          <v-card class="elevation-0 transparent">
-            <v-card-title primary-title class="pt-0 layout justify-center">
-              <div class="title text-ico-head text-xs-center">
-                <v-icon medium class="text-ico-head">tag_faces</v-icon> Fácil
-              </div>
-            </v-card-title>
-            <v-card-text class="pt-0 text-ico-head text-xs-center">
-              Todos los horarios y destinos en un mismo sitio
-             </v-card-text>
-          </v-card>
-        </v-flex>
-        <v-flex xs12 lg4 md4 sm4>
-          <v-card class="elevation-0 transparent">
-            <v-card-title primary-title class="pt-0 layout justify-center">
-              <div class="title text-ico-head text-xs-center ">
-                <v-icon left medium class="text-ico-head">av_timer</v-icon> Rápido
-              </div>
-            </v-card-title>
-            <v-card-text class="pt-0 text-ico-head text-xs-center">
-              Llega a tu destino con la mejor opción para ti
-            </v-card-text>
-          </v-card>
-        </v-flex>               
-      </v-layout>
-    </v-container>          
-  </section>      
+  </section>    
   <section class="my-5 pb-2">    
     <v-container fluid grid-list-xl style="max-width:85%">
       <v-layout row wrap justify-center>    
@@ -738,7 +696,7 @@
    
 
 
-  var list_background = ['background1.jpg', 'background4.jpg','background10.jpg', 'background11.jpg']
+  var list_background = ['background4.jpg','background10.jpg','background2.jpg']
 
   export default {  
     components: {
@@ -802,10 +760,11 @@
           "color": 'white',
           "background-image": "",
           "background-repeat": "no-repeat",
-          "height":'595px', 
+          "height": '575px', 
           'z-index':'2',
           'background-size': 'cover',
           'background-position': 'center', 
+          'margin-top' : '-75px'
 
         },
         styleSelectMomentoActivo: {
@@ -846,8 +805,7 @@
         return Math.floor(Math.random() * (max - min + 1)) + min
       },
       getRandom () {
-        this.randomBackground = list_background[this.getRandomInt(0,3)]
-        console.log(`url("${this.prueba}")`)
+        this.randomBackground = list_background[this.getRandomInt(0,2)]
       },
       formatDate (date) {
         if (!date) {
@@ -881,6 +839,7 @@
       this.styleSearch["background-image"] = `url("./static/img/${this.randomBackground}")`
     },
     mounted:function () {
+      this.styleSearch["height"] = window.innerHeight + 'px';
       moment.locale(this.lenguaje);
       this.dateSalida = this.minDate = moment().format('YYYY-MM-DD');
       this.dateVuelta = moment().add(this.diasRangoInicial,"days").format('YYYY-MM-DD');

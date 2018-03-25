@@ -4,55 +4,17 @@
       <v-toolbar height="75px" style="max-width:97%; margin:auto; background-color:transparent" class="elevation-0">
         <v-toolbar-title>
           <v-layout pa-2  wrap justify-space-between>
-            <img style="height:60px" src="static/img/logo5.jpeg"></img>
-            <a class="caja-logo2" href="/"><span class="logo">Buscarfly</span></a>      
+            <img style="height:60px" :src="url+'/static/img/logo5.jpeg'"></img>
+            <a class="caja-logo2" href="/"><span class="logo primary--text">Buscarfly</span></a>      
           </v-layout>
         </v-toolbar-title>
         <v-spacer></v-spacer> 
-        <a class="body-2 primary--text" href="/infocom">Eres una empresa de transporte?</a>
-    <v-menu
-      offset-y
-      :close-on-content-click="false"
-      :nudge-width="200"
-    >
-      <v-btn fab flat slot="activator"><v-icon color=primary>flag</v-icon></v-btn>
-      <v-card>
-      <v-card-title primary-title class="subheading highlighted layout justify-center">Entrar             
-      </v-card-title>
-      </v-card>
-    </v-menu> 
-    <v-menu
-      offset-y
-      :close-on-content-click="false"
-      :nudge-width="300"
-      
-    >
-      <v-btn fab flat slot="activator"><v-icon color=primary>face</v-icon></v-btn>
-      <v-card>
-      <v-card-title primary-title class="subheading highlighted layout justify-center">Entrar             
-      </v-card-title>
-        <v-divider></v-divider>
-        <v-list>
-          <v-list-tile>
-            <v-list-tile-action>
-              <v-switch color="purple"></v-switch>
-            </v-list-tile-action>
-            <v-list-tile-title>Enable messages</v-list-tile-title>
-          </v-list-tile>
-          <v-list-tile>
-            <v-list-tile-action>
-              <v-switch  color="purple"></v-switch>
-            </v-list-tile-action>
-            <v-list-tile-title>Enable hints</v-list-tile-title>
-          </v-list-tile>
-        </v-list>
-        <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn flat @click="menu = false">Cancel</v-btn>
-          <v-btn color="primary" flat @click="menu = false">Save</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-menu>                 
+
+                <el-radio-group fill="#67C23A" text-color="#ffffff" v-model="tabPosition">
+                  <el-radio-button label="barato"><a class="body-2 primary--text" href="/infocom">Eres una empresa de transporte?</a></el-radio-button>
+                  <el-radio-button label="rapido">Idioma</el-radio-button>
+                  <el-radio-button label="hora">Login</el-radio-button>
+                </el-radio-group>                        
       </v-toolbar>
     </div>
   </div>
@@ -73,6 +35,7 @@
     letter-spacing: -.07em;
     font-weight: bold;
     font-style: normal;
+    color: white;
   }  
   .caja-logo{
     background:#431195;
@@ -94,5 +57,15 @@
 </style>
 
 <script >
+  import { URLWEB } from '../app.config';
+
+  export default {  
+    data () {   
+      return {
+        url: URLWEB
+      }
+    }
+  }
+
 
 </script>

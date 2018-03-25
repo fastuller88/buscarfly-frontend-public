@@ -44,7 +44,9 @@ Vue.use(Vuetify, {
     gris2:'#eaeaea',
     buscar: '#ff595e',
     verde: '#007D83',
-    fly: '#fd9426'
+    fly: '#fd9426',    
+    azul: '#007eff',
+    
   }
 })
 

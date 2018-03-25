@@ -13,7 +13,7 @@
 			          >		   
 				          	<v-flex xs6 class="title texto-opaco text-xs-left">
 				          		<h1 v-show="!horario.logo" class="negrita title gris--text mb-0">{{ horario.cooperativa }}</h1>
-				            	<img v-show="horario.logo" height="50px" style="max-width:190px" :src="'http://localhost:8080/static/img/logo_companies/'+horario.logo"></img>
+				            	<img v-show="horario.logo" height="50px" style="max-width:190px" :src="url+horario.logo"></img>
 				            </v-flex>			                 
 				            <v-flex xs6 class="text-xs-right">
 				            	<span class="body-1 mr-1 texto-opaco">Total</span>
@@ -153,6 +153,7 @@
   import Vue from 'vue'
   import axios from 'axios';
   import { HTTP } from '../app.config';
+  import { URLWEB } from '../app.config';
 
   
   export default {
@@ -169,6 +170,7 @@
       	rechazada : 'red lighten-4',
       	visible1: false,
       	mostrarDetalles: {"mostrar1" : false},
+      	url: URLWEB + 'static/img/logo_companies/'
       	//adultos: this.adultos
       }
     },
