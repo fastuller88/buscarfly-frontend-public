@@ -1,21 +1,58 @@
 <template>
  <div id="menu">
     <div class="head">
-      <v-toolbar height="75px" style="max-width:97%; margin:auto; background-color:transparent" class="elevation-0">
+    <v-navigation-drawer
+      fixed
+      v-model="drawer"
+      app
+      disable-resize-watcher
+    >
+      <v-list dense>
+        <v-list-tile @click="">
+          <v-list-tile-action>
+            <v-icon>home</v-icon>
+          </v-list-tile-action>
+          <v-list-tile-content>
+            <v-list-tile-title>Home</v-list-tile-title>
+          </v-list-tile-content>
+        </v-list-tile>
+        <v-list-tile @click="">
+          <v-list-tile-action>
+            <v-icon>home</v-icon>
+          </v-list-tile-action>
+          <v-list-tile-content>
+            <v-list-tile-title>Eres una empresa de transporte?</v-list-tile-title>
+          </v-list-tile-content>
+        </v-list-tile>        
+        <v-list-tile @click="">
+          <v-list-tile-action>
+            <v-icon>flag</v-icon>
+          </v-list-tile-action>
+          <v-list-tile-content>
+            <v-list-tile-title>Idioma</v-list-tile-title>
+          </v-list-tile-content>
+        </v-list-tile>
+      </v-list>
+    </v-navigation-drawer>      
+      <v-toolbar height="75px" style="max-width:100%; margin:auto; background-color:transparent" class="elevation-0">      
         <v-toolbar-title>
-          <v-layout pa-2  wrap justify-space-between>
+          <v-layout pa-2  wrap justify-space-between align-center>
+          <v-flex hidden-md-and-up class="text-xs-left mr-3">
+            <v-toolbar-side-icon  color="white" @click.stop="drawer = !drawer"></v-toolbar-side-icon>   
+          </v-flex>             
            <!--  <img style="height:60px" :src="url+'/static/img/logo5.jpeg'"></img> -->
             <a v-if="$route.path == '/'" class="caja-logo2" href="/"><span class="logo">Buscarfly</span></a>   
-            <a v-if="!($route.path == '/')" class="caja-logo2" href="/"><span class="logonegativo">Buscarfly</span></a>         
-          </v-layout>
+            <a v-if="!($route.path == '/')" class="caja-logo2" href="/"><span class="logonegativo">Buscarfly</span></a>  
+          </v-layout>          
         </v-toolbar-title>
         <v-spacer></v-spacer> 
-
-                <el-radio-group fill="#67C23A" text-color="#ffffff">
-                  <el-radio-button label="barato"><a class="body-2" href="/infocom">Eres una empresa de transporte?</a></el-radio-button>
-                  <el-radio-button label="rapido">Idioma</el-radio-button>
-                  <el-radio-button label="hora">Login</el-radio-button>
-                </el-radio-group>                        
+        <v-flex hidden-sm-and-down class="text-xs-right">
+          <el-radio-group fill="#67C23A" text-color="#ffffff">
+            <el-radio-button label="barato"><a class="body-2" href="/infocom">Eres una empresa de transporte?</a></el-radio-button>
+            <el-radio-button label="rapido">Idioma</el-radio-button>
+            <el-radio-button label="hora">Login</el-radio-button>
+          </el-radio-group>    
+        </v-flex>                
       </v-toolbar>
     </div>
   </div>
@@ -71,7 +108,8 @@
   export default {  
     data () {   
       return {
-        url: URLWEB
+        url: URLWEB,
+        drawer: false
       }
     },
     created() {

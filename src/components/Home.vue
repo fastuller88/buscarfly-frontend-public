@@ -7,8 +7,13 @@
         row wrap        
         class="pl-5 pr-5 pt-5"
        >
-          <v-flex xs12 sm6 lg4 md4 xl4 mt-5 pt-3> 
-              <v-card style="max-width:350px; background-color:white"  class="elevation-25 ml-5 pa-1 mt-5">
+          <v-flex xs12 hidden-sm-and-up style="margin-top:-10px">
+            <div class="display-1 white--text text-xs-center highlighted mt-5 pt-1 pb-0">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                  
+            <div style="margin-bottom:-95px" class="title white--text mt-1 text-xs-center highlighted pb-0">La mejor forma de planificar tu viaje</div>                
+          </v-flex> 
+
+          <v-flex xs12 sm6 lg4 md4 xl4 mt-5 pa-3 pl-4 pr-4> 
+              <v-card style="background-color:white; margin:auto"  class="ml-2 pa-1 mt-5">
                 <v-form v-model="valid" ref="form" lazy-validation>
                   <v-container fluid grid-list-xs>
                     <v-layout pa-2 row wrap justify-space-between>
@@ -276,12 +281,12 @@
             <div class="display-2 white--text text-xs-center highlighted mt-5 pt-3">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                  
             <div class="headline white--text mt-1 text-xs-center highlighted">La mejor forma de planificar tu viaje</div>                
           </v-flex>  
-          <v-flex lg1></v-flex>            
+          <v-flex xs12 lg1></v-flex>            
       </v-layout>   
     </div>
   </section>    
-  <section class='sub-header pa-4' style="z-index:1">
-    <v-container class="pb-0 " grid-list-lg style="max-width:80%;">
+  <section class='sub-header pa-4' style="z-index:1;">
+    <v-container class="pb-0 " grid-list-xl style="max-width:80%;">
     <v-layout row wrap class="pt-4" justify-center>  
         <v-flex xs12 lg4 md4 sm4>
           <v-card class="elevation-0 transparent">
@@ -683,6 +688,7 @@
     background-image : linear-gradient(#fff, #f7f7f7);
     border : 1px solid #d3d3d3;
     box-shadow: 0 -85px 50px rgba(0,0,0,0.025);   
+    width: 101%
   }
   .texto-tips{
     color:rgba(255,255,255,0.75)
@@ -691,6 +697,8 @@
     background-color:white;
     box-shadow: 0 -85px 50px rgba(0,0,0,0.025); 
     border : 1px solid #d3d3d3;
+    width: 101%
+
   }
   .texto-sub-header{
     color:rgba(121, 88, 159, 0.75);
