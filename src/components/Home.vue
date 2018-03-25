@@ -5,9 +5,9 @@
       <v-layout
         justify-center
         row wrap        
-        class="pl-5 pr-5 pt-3"
+        class="pl-5 pr-5 pt-5"
        >
-          <v-flex xs12 sm6 lg4 md4 xl4 mt-5> 
+          <v-flex xs12 sm6 lg4 md4 xl4 mt-5 pt-3> 
               <v-card style="max-width:350px; background-color:white"  class="elevation-25 ml-5 pa-1 mt-5">
                 <v-form v-model="valid" ref="form" lazy-validation>
                   <v-container fluid grid-list-xs>
@@ -273,13 +273,55 @@
               </v-card>
           </v-flex>
           <v-flex xs12 sm6 lg7 md8 xl8 hidden-xs-and-down mt-5 pt-5>
-            <div class="display-1 white--text text-xs-center highlighted mt-5">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                  
-            <div class="title white--text mt-1 text-xs-center">La mejor forma de planificar tu viaje</div>                
+            <div class="display-2 white--text text-xs-center highlighted mt-5 pt-3">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                  
+            <div class="headline white--text mt-1 text-xs-center highlighted">La mejor forma de planificar tu viaje</div>                
           </v-flex>  
           <v-flex lg1></v-flex>            
       </v-layout>   
     </div>
   </section>    
+  <section class='sub-header pa-4' style="z-index:1">
+    <v-container class="pb-0 " grid-list-lg style="max-width:80%;">
+    <v-layout row wrap class="pt-4" justify-center>  
+        <v-flex xs12 lg4 md4 sm4>
+          <v-card class="elevation-0 transparent">
+            <v-card-title primary-title class="pt-0 layout justify-center">
+              <div class="text-ico-head title text-xs-center">
+                <v-icon large class="text-ico-head">weekend</v-icon> Cómodo
+              </div>
+            </v-card-title>
+            <v-card-text class="pt-0 text-ico-head text-xs-center subheading">
+              Planifica tu viaje desde cualquier lugar
+            </v-card-text>
+          </v-card>
+        </v-flex>                     
+        <v-flex xs12 lg4 md4 sm4>
+          <v-card class="elevation-0 transparent">
+            <v-card-title primary-title class="pt-0 layout justify-center ">
+              <div class="title text-ico-head text-xs-center">
+                <v-icon large class="text-ico-head">tag_faces</v-icon> Fácil
+              </div>
+            </v-card-title>
+            <v-card-text class="pt-0 text-ico-head text-xs-center subheading">
+              Todos los horarios y destinos en un mismo sitio
+             </v-card-text>
+          </v-card>
+        </v-flex>
+        <v-flex xs12 lg4 md4 sm4>
+          <v-card class="elevation-0 transparent">
+            <v-card-title primary-title class="pt-0 layout justify-center">
+              <div class="title text-ico-head text-xs-center ">
+                <v-icon left large class="text-ico-head">av_timer</v-icon> Rápido
+              </div>
+            </v-card-title>
+            <v-card-text class="pt-0 text-ico-head text-xs-center subheading">
+              Llega a tu destino con la mejor opción para ti
+            </v-card-text>
+          </v-card>
+        </v-flex>               
+      </v-layout>
+    </v-container>          
+  </section>        
   <section class="my-5 pb-2">    
     <v-container fluid grid-list-xl style="max-width:85%">
       <v-layout row wrap justify-center>    
