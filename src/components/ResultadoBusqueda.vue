@@ -651,7 +651,7 @@ Vue.com
 		font-weight: 500;		
 	}
 	 .texto-opaco{
-	 	color:rgba(0,0,0,0.1)
+	 	color:rgba(0,0,0,0.6) ! important
 	 }	
 	 .card-resultado{
 	 	border-style: solid;

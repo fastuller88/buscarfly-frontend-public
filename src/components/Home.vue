@@ -328,7 +328,7 @@
         <v-flex xs12>
            <p class="text-xs-left mb-3 color-texto-titulos display-1 highlighted">Destinos destacados</p>
         </v-flex>
-        <v-flex xs12 lg4 xl4 sm6>
+        <v-flex xs12 lg xl3 sm6>
         <v-card flat>
           <v-card-media
             class="white--text"
@@ -343,34 +343,12 @@
           <v-card-title>
             <div>
               <span class="headline">Cuenca</span><br>
-              <span class="grey--text">Cuenca, Azuay, Ecuador</span><br>
-              <span>Patrimonio mundial de la UNESCO</span><br>
             </div>
           </v-card-title>          
         </v-card>
       </v-flex>
-      <v-flex xs12 lg4 xl4 sm6>
-        <v-card flat>
-          <v-card-media
-            class="white--text"
-            height="200px"
-            src="./static/img/quito4.jpg"
-          >
-            <v-container fill-height fluid>
-              <v-layout fill-height>
-              </v-layout>
-            </v-container>
-          </v-card-media>
-          <v-card-title>
-            <div>
-              <span class="headline">Quito</span><br>
-              <span class="grey--text">Quito, Pichincha, Ecuador</span><br>
-              <span>Mitad del mundo</span><br>
-            </div>
-          </v-card-title>          
-        </v-card>
-      </v-flex>
-      <v-flex xs12 lg4 xl4 sm6>
+
+      <v-flex xs12 lg3 xl3 sm6>
       <v-card flat>
         <v-card-media
           class="white--text"
@@ -385,70 +363,11 @@
         <v-card-title>
           <div>
             <span class="headline">Guayaquil</span><br>
-            <span class="grey--text">Guayaquil, Guayas, Ecuador</span><br>
-            <span>Perla del pacífico</span><br>
           </div>
         </v-card-title>        
       </v-card>
     </v-flex>  
-      <v-flex xs12 lg4 xl4 sm6>
-      <v-card flat>
-        <v-card-media
-          class="white--text"
-          height="200px"
-          src="./static/img/gualaquiza.jpg"
-        >
-          <v-container fill-height fluid>
-          </v-container>
-        </v-card-media>
-        <v-card-title>
-          <div>
-            <span class="headline">Gualaquiza</span><br>  
-            <span class="grey--text">Gualaquiza, Morona Santiago, Ecuador</span><br>
-            <span>Paraíso amazónico</span><br>
-          </div>
-        </v-card-title>        
-      </v-card>
-    </v-flex> 
-      <v-flex xs12 lg4 xl4 sm6>
-      <v-card flat>
-        <v-card-media
-          class="white--text"
-          height="200px"
-          src="./static/img/montanita.jpg"
-        >
-        </v-card-media>
-        <v-card-title>
-          <div>
-            <span class="headline">Montañita</span><br>
-            <span class="grey--text">Montañita, Manabí, Ecuador</span><br>
-            <span>Surf mundial</span><br>
-          </div>
-        </v-card-title>        
-      </v-card>
-    </v-flex>   
-      <v-flex xs12 lg4 xl4 sm6>
-      <v-card flat>
-        <v-card-media
-          class="white--text"
-          height="200px"
-          src="./static/img/ingapirca.jpg"
-        >
-          <v-container fill-height fluid>
-            <v-layout fill-height>
-            </v-layout>
-          </v-container>
-        </v-card-media>
-        <v-card-title>
-          <div>
-            <span class="headline">Ingapirca</span><br>
-            <span class="grey--text">Ingapirca, Cañar, Ecuador</span><br>
-            <span>Ruinas</span><br>
-          </div>
-        </v-card-title>        
-      </v-card>
-    </v-flex>     
-      <v-flex xs12 lg4 xl4 sm6>
+      <v-flex xs12 lg3 xl3 sm6>
       <v-card flat>
         <v-card-media
           class="white--text"
@@ -463,13 +382,64 @@
         <v-card-title>
           <div>
             <span class="headline">Baños</span><br>
-            <span class="grey--text">Baños, Ambato, Ecuador</span><br>
-            <span>Deportes extremos</span><br>
           </div>
         </v-card-title>        
       </v-card>
-    </v-flex>           
-        <v-flex xs12 lg4 xl4 sm6>
+    </v-flex>      
+      <v-flex xs12 lg6 xl3 sm6>
+        <v-card flat>
+          <v-card-media
+            class="white--text"
+            height="200px"
+            src="./static/img/quito4.jpg"
+          >
+            <v-container fill-height fluid>
+              <v-layout fill-height>
+              </v-layout>
+            </v-container>
+          </v-card-media>
+          <v-card-title>
+            <div>
+              <span class="headline">Quito</span><br>
+            </div>
+          </v-card-title>          
+        </v-card>
+      </v-flex>    
+      <v-flex xs12 lg6 xl3 sm6>
+      <v-card flat>
+        <v-card-media
+          class="white--text"
+          height="200px"
+          src="./static/img/montanita.jpg"
+        >
+        </v-card-media>
+        <v-card-title>
+          <div>
+            <span class="headline">Montañita</span><br>
+          </div>
+        </v-card-title>        
+      </v-card>
+    </v-flex>   
+      <v-flex xs12 lg3 xl3 sm6>
+      <v-card flat>
+        <v-card-media
+          class="white--text"
+          height="200px"
+          src="./static/img/ingapirca.jpg"
+        >
+          <v-container fill-height fluid>
+            <v-layout fill-height>
+            </v-layout>
+          </v-container>
+        </v-card-media>
+        <v-card-title>
+          <div>
+            <span class="headline">Ingapirca</span><br>
+          </div>
+        </v-card-title>        
+      </v-card>
+    </v-flex>     
+    <v-flex xs12 lg3 xl3 sm6>
       <v-card flat>
         <v-card-media
           class="white--text"
@@ -484,13 +454,11 @@
         <v-card-title>
           <div>
             <span class="headline">Otavalo</span><br>
-            <span class="grey--text">Otavalo, Pichincha, Ecuador</span><br>
-            <span>Mercado artesanal</span><br>
           </div>
         </v-card-title>        
       </v-card>
     </v-flex>    
-           <v-flex xs12 lg4 xl4 sm6>
+           <v-flex xs12 lg3 xl4 sm6>
       <v-card flat>
         <v-card-media
           class="white--text"
@@ -505,8 +473,23 @@
         <v-card-title>
           <div>
             <span class="headline">Loja</span><br>
-            <span class="grey--text">Loja, Loja, Ecuador</span><br>
-            <span>Ciudad colonial</span><br>
+          </div>
+        </v-card-title>        
+      </v-card>
+    </v-flex>     
+      <v-flex xs12 lg3 xl3 sm6>
+      <v-card flat>
+        <v-card-media
+          class="white--text"
+          height="200px"
+          src="./static/img/gualaquiza.jpg"
+        >
+          <v-container fill-height fluid>
+          </v-container>
+        </v-card-media>
+        <v-card-title>
+          <div>
+            <span class="headline">Gualaquiza</span><br>  
           </div>
         </v-card-title>        
       </v-card>
@@ -519,7 +502,7 @@
       <v-layout row wrap justify-center>
         <v-flex xs12 sm12 md12>
           <p class="text-xs-center mt-4 white--text display-1">¿Por qué Buscarfly?</p>
-          <p class="white--text text-xs-center   blockquote">
+          <p class="white--text text-xs-center blockquote">
               Hoy en día es posible recorrer Ecuador de cabo a rabo, pero no siempre es fácil y accesible, especialmente cuando venimos de un país extranjero. Desde Buscarfly queremos hacer que puedas viajar por Ecuador de la manera más cómoda, fácil y rápida.
           </p>
         </v-flex>           
@@ -738,7 +721,7 @@
    
 
 
-  var list_background = ['background4.jpg','background10.jpg','background2.jpg']
+  var list_background = ['background4.jpg','background10.jpg','background2.jpg','background12.jpg','background13.jpg']
 
   export default {  
     components: {
@@ -806,7 +789,8 @@
           'z-index':'2',
           'background-size': 'cover',
           'background-position': 'center', 
-          'margin-top' : '-75px'
+          'margin-top' : '-75px',
+          'min-height' : '655px'
 
         },
         styleSelectMomentoActivo: {
@@ -847,7 +831,7 @@
         return Math.floor(Math.random() * (max - min + 1)) + min
       },
       getRandom () {
-        this.randomBackground = list_background[this.getRandomInt(0,2)]
+        this.randomBackground = list_background[this.getRandomInt(0,4)]
       },
       formatDate (date) {
         if (!date) {
