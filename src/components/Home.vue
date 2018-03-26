@@ -638,7 +638,7 @@
   }
   .box-dark{
     background-color:rgba(0,0,0,.15);
-    margin: 0px -25px 0px -25px;
+   
   }
   .box-dark2{
     background-color:rgba(0,0,0,.4);
@@ -695,9 +695,8 @@
   .sub-header{
     background-color:white;
     box-shadow: 0 -85px 50px rgba(0,0,0,0.025); 
-    border : 1px solid #d3d3d3;
-    width: 101%
-
+    border-top: 1px solid #d3d3d3;
+    border-bottom: 1px solid #d3d3d3;
   }
   .texto-sub-header{
     color:rgba(121, 88, 159, 0.75);
