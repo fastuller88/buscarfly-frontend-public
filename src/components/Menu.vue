@@ -34,14 +34,19 @@
         </v-list-tile>
       </v-list>
     </v-navigation-drawer>      
-      <v-toolbar height="75px" style="max-width:100%; margin:auto; background-color:transparent" class="elevation-0">      
+      <v-toolbar height="75px" style="margin:auto; background-color:transparent" class="elevation-0 pr-2">      
         <v-toolbar-title>
-          <v-layout pa-2  wrap justify-space-between align-center>
-          <v-flex hidden-md-and-up class="text-xs-left mr-3">
+          <v-layout   wrap justify-space-between align-center>
+          <v-flex hidden-md-and-up class="text-xs-left">
             <v-toolbar-side-icon  color="white" @click.stop="drawer = !drawer"></v-toolbar-side-icon>   
           </v-flex>             
            <!--  <img style="height:60px" :src="url+'/static/img/logo5.jpeg'"></img> -->
-            <a v-if="$route.path == '/'" class="caja-logo2" href="/"><span class="logo">Buscarfly</span></a>   
+            <v-flex hidden-sm-and-up><a v-if="$route.path == '/'" class="caja-logo2" href="/">
+              <span class="logo-small">Buscarfly</span></a>
+            </v-flex>  
+            <v-flex hidden-xs-only class="pl-4"><a v-if="$route.path == '/'" class="caja-logo2" href="/">
+              <span class="logo">Buscarfly</span></a>
+            </v-flex>   
             <a v-if="!($route.path == '/')" class="caja-logo2" href="/"><span class="logonegativo">Buscarfly</span></a>  
           </v-layout>          
         </v-toolbar-title>
@@ -75,6 +80,14 @@
     font-style: italic;
     color: white;
   }  
+  .logo-small{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 30px;
+    letter-spacing: -.07em;
+    font-weight: bold;
+    font-style: italic;
+    color: white;
+  }    
   .logonegativo{
     font-family: 'Montserrat', sans-serif;
     font-size: 30px;

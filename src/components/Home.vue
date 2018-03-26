@@ -7,12 +7,11 @@
         row wrap        
         class="pl-5 pr-5 pt-5"
        >
-          <v-flex xs12 hidden-sm-and-up style="margin-top:-10px">
-            <div class="display-1 white--text text-xs-center highlighted mt-5 pt-1 pb-0">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                  
-            <div style="margin-bottom:-95px" class="title white--text mt-1 text-xs-center highlighted pb-0">La mejor forma de planificar tu viaje</div>                
+          <v-flex xs12 hidden-md-and-up style="margin-top:-10px; margin-bottom:-95px">
+            <div class="headline white--text text-xs-center highlighted mt-5 pt-1 pb-0">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                               
           </v-flex> 
 
-          <v-flex xs12 sm6 lg4 md4 xl4 mt-5 pa-3 pl-4 pr-4> 
+          <v-flex xs12 sm12 lg4 md4 xl4 mt-5 pa-3 pl-4 pr-4> 
               <v-card style="background-color:white; margin:auto"  class="ml-2 pa-1 mt-5">
                 <v-form v-model="valid" ref="form" lazy-validation>
                   <v-container fluid grid-list-xs>
@@ -277,7 +276,7 @@
                 </v-form>
               </v-card>
           </v-flex>
-          <v-flex xs12 sm6 lg7 md8 xl8 hidden-xs-and-down mt-5 pt-5>
+          <v-flex xs12 sm6 lg7 md8 xl8 hidden-sm-and-down mt-5 pt-5>
             <div class="display-2 white--text text-xs-center highlighted mt-5 pt-3">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                  
             <div class="headline white--text mt-1 text-xs-center highlighted">La mejor forma de planificar tu viaje</div>                
           </v-flex>  
