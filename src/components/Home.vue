@@ -1,14 +1,13 @@
 <template>
  <div id="home">
   <section>
-    <div v-bind:style="[styleSearch]" class="box-dark">
+    <div id="fondo" v-bind:style="[styleSearch]">
       <v-layout
         justify-center
         row wrap        
-        class="pl-5 pr-5 pt-5"
-       >
+        class="pt-5">
           <v-flex xs12 hidden-md-and-up style="margin-top:-10px; margin-bottom:-95px">
-            <div class="headline white--text text-xs-center highlighted mt-5 pt-1 pb-0">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                               
+            <div class="headline white--text text-xs-center highlighted mt-5 pt-1 pb-0 pl-2 pr-2">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                               
           </v-flex> 
 
           <v-flex xs12 sm12 lg4 md4 xl4 mt-5 pa-3 pl-4 pr-4> 
@@ -276,7 +275,7 @@
                 </v-form>
               </v-card>
           </v-flex>
-          <v-flex xs12 sm6 lg7 md8 xl8 hidden-sm-and-down mt-5 pt-5>
+          <v-flex xs12 sm6 lg7 md8 xl8 hidden-sm-and-down mt-5 pt-5 pl-2>
             <div class="display-2 white--text text-xs-center highlighted mt-5 pt-3">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                  
             <div class="headline white--text mt-1 text-xs-center highlighted">La mejor forma de planificar tu viaje</div>                
           </v-flex>  
@@ -337,7 +336,7 @@
           <v-card-media
             class="white--text"
             height="200px"
-            src="./static/img/cuenca2.jpg"
+            :src="ulrCiudades +'/cuenca2.jpg'"
           >
             <v-container fill-height fluid>
               <v-layout fill-height>
@@ -357,7 +356,7 @@
         <v-card-media
           class="white--text"
           height="200px"
-          src="./static/img/guayaquil2.jpg"
+          :src="ulrCiudades +'/guayaquil2.jpg'"
         >
           <v-container fill-height fluid>
             <v-layout fill-height>
@@ -376,7 +375,7 @@
         <v-card-media
           class="white--text"
           height="200px"
-          src="./static/img/banos2.jpg"
+          :src="ulrCiudades +'/banos2.jpg'"
         >
           <v-container fill-height fluid>
             <v-layout fill-height>
@@ -395,7 +394,7 @@
           <v-card-media
             class="white--text"
             height="200px"
-            src="./static/img/quito4.jpg"
+            :src="ulrCiudades +'/quito4.jpg'"
           >
             <v-container fill-height fluid>
               <v-layout fill-height>
@@ -414,7 +413,7 @@
         <v-card-media
           class="white--text"
           height="200px"
-          src="./static/img/montanita.jpg"
+          :src="ulrCiudades +'/montanita.jpg'"
         >
         </v-card-media>
         <v-card-title>
@@ -429,7 +428,7 @@
         <v-card-media
           class="white--text"
           height="200px"
-          src="./static/img/ingapirca.jpg"
+          :src="ulrCiudades +'/ingapirca.jpg'"
         >
           <v-container fill-height fluid>
             <v-layout fill-height>
@@ -448,7 +447,7 @@
         <v-card-media
           class="white--text"
           height="200px"
-          src="./static/img/otavalo.jpg"
+          :src="ulrCiudades +'/otavalo.jpg'"
         >
           <v-container fill-height fluid>
             <v-layout fill-height>
@@ -467,7 +466,7 @@
         <v-card-media
           class="white--text"
           height="200px"
-          src="./static/img/loja.jpg"
+          :src="ulrCiudades +'/loja.jpg'"
         >
           <v-container fill-height fluid>
             <v-layout fill-height>
@@ -486,7 +485,7 @@
         <v-card-media
           class="white--text"
           height="200px"
-          src="./static/img/gualaquiza.jpg"
+          :src="ulrCiudades +'/gualaquiza.jpg'"
         >
           <v-container fill-height fluid>
           </v-container>
@@ -501,20 +500,22 @@
     </v-layout>
   </v-container>         
   </section>  
-  <section class="pt-5 pb-5 section-purple-dark">
-    <v-container class='pt-5 pb-5' grid-list-gl style="max-width:70%">
-      <v-layout row wrap justify-center>
-        <v-flex xs12 sm12 md12>
-          <p class="text-xs-center mt-4 white--text display-1">¿Por qué Buscarfly?</p>
-          <p class="white--text text-xs-center blockquote">
-              Hoy en día es posible recorrer Ecuador de cabo a rabo, pero no siempre es fácil y accesible, especialmente cuando venimos de un país extranjero. Desde Buscarfly queremos hacer que puedas viajar por Ecuador de la manera más cómoda, fácil y rápida.
+  <section class="section-purple-dark">
+    <v-container grid-list-gl style="min-height:500px" fluid fill-height>
+      <v-layout row wrap align-center justify-center>
+        <v-flex xs12 sm1 md1 lg1 xl1></v-flex>
+        <v-flex xs12 sm8 md8 lg8 xl8>
+          <p class="text-xs-center mt-4 white--text display-1 highlighted">¿Por qué Buscarfly?</p>
+          <p class="white--text text-xs-center blockquote headline">
+           Hoy en día es posible recorrer Ecuador de cabo a rabo, pero no siempre es fácil y accesible. Desde Buscarfly queremos hacer que puedas viajar por Ecuador de la manera más cómoda, fácil y rápida.
           </p>
-        </v-flex>           
+        </v-flex> 
+        <v-flex xs12 sm1 md1 lg1 xl1></v-flex>
       </v-layout>
     </v-container>
   </section>        
- <section class="my-5 pb-2">    
-    <v-container fluid grid-list-xl style="max-width:85%">
+  <section class="my-5 pb-2">    
+    <v-container fluid grid-list-xl style="max-width:85%" >
       <v-layout row wrap justify-center>    
         <v-flex xs12>
            <p class="text-xs-left mb-3 color-texto-titulos display-1 highlighted">Eventos destacados</p>
@@ -524,7 +525,7 @@
           <v-card-media
             class="white--text"
             height="200px"
-            src="./static/img/diablada.jpg"
+            :src="urlFiestas+'diablada.jpg'"
           >
           </v-card-media>
           <v-card-title>
@@ -535,53 +536,24 @@
             </div>
           </v-card-title>          
         </v-card>
-      </v-flex>                     
-        <v-flex xs12 lg4 xl4 sm6>
-        <v-card flat>
-          <v-card-media
-            class="white--text"
-            height="200px"
-            src="./static/img/mama_negra.jpg"
-          >
-          </v-card-media>
-          <v-card-title>
-            <div>
-              <span class="headline">Mama negra</span><br>
-              <span class="grey--text">Latacunga</span><br>
-              <span>Fiesta tradicional del 1 al 6 de enero</span><br>
-            </div>
-          </v-card-title>          
-        </v-card>
-      </v-flex>     
-        <v-flex xs12 lg4 xl4 sm6>
-        <v-card flat>
-          <v-card-media
-            class="white--text"
-            height="200px"
-            src="./static/img/corpus.jpg"
-          >
-          </v-card-media>
-          <v-card-title>
-            <div>
-              <span class="headline">Corpus Cristi</span><br>
-              <span class="grey--text">Cuenca</span><br>
-              <span>Fiesta tradicional del 1 al 6 de enero</span><br>
-            </div>
-          </v-card-title>          
-        </v-card>
-      </v-flex>            
-    </v-layout>
-  </v-container>         
+      </v-flex>                                
+      </v-layout>
+    </v-container>         
   </section>   
-  <section class="pt-5 pb-5 color-caja-infocom">
-    <v-container class='pt-5 pb-5' grid-list-gl style="max-width:70%; min-height:600px">
-      <v-layout row wrap justify-center>
+  <section class="color-caja-infocom">
+    <v-container  grid-list-gl style="min-height:500px" fluid fill-height>
+      <v-layout row wrap align-center justify-center>
         <v-flex xs12 sm12 md12>
-          <p class="text-xs-center mt-4 white--text display-1 highlighted">¿Quieres tu empresa de transporte en este sitio?</p>
-          <p class="white--text text-xs-center blockquote">
-              Hoy en día es posible recorrer Ecuador de cabo a rabo, pero no siempre es fácil y accesible, especialmente cuando venimos de un país extranjero. Desde Buscarfly queremos hacer que puedas viajar por Ecuador de la manera más cómoda, fácil y rápida.
-          </p>
-        </v-flex>           
+          <p class="text-xs-center mt-4 white--text display-2 highlighted">¿Quieres tu empresa de transporte en este sitio?</p>
+          <p class="white--text text-xs-center blockquote headline">
+             Con Buscarfly te abres a nuevos mercados y obtienes nuevas fuentes de ingresos. 
+          </p>         
+        </v-flex>     
+        <v-flex xs12 sm12 md12 class="text-xs-center">
+          <router-link to="/infocom">
+            <v-btn large dark style="height:60px; width:300px" color="buscar">Comenzar</v-btn>   
+          </router-link>
+        </v-flex>               
       </v-layout>
     </v-container>
   </section>      
@@ -637,7 +609,7 @@
     height: 250px;
   }
   .box-dark{
-    background-color:rgba(0,0,0,.15);
+    background-color: rgba(0,0,0,0.8);
    
   }
   .box-dark2{
@@ -713,7 +685,7 @@
   }
   .ico-gray{
     color: 666666;
-  }
+  } 
 </style>
 
 <script>
@@ -727,7 +699,8 @@
    
 
 
-  var list_background = ['background4.jpg','background10.jpg','background2.jpg','background12.jpg','background13.jpg']
+  var list_background = ['background4.jpg','background10.jpg','background2.jpg',
+  'background12.jpg','background13.jpg','background14.jpg']
 
   export default {  
     components: {
@@ -779,6 +752,8 @@
         isTarde: true,
         isNoche: true,
         numeroMomentoDia:3,
+        ulrCiudades: './static/img/img_ciudades/',
+        urlFiestas: './static/img/img_fiestas/',
         rules: {
           required: (value) => !!value || 'Requerido'                     
         },
@@ -796,7 +771,7 @@
           'background-size': 'cover',
           'background-position': 'center', 
           'margin-top' : '-75px',
-          'min-height' : '655px'
+          'min-height' : '655px',
 
         },
         styleSelectMomentoActivo: {
@@ -837,7 +812,7 @@
         return Math.floor(Math.random() * (max - min + 1)) + min
       },
       getRandom () {
-        this.randomBackground = list_background[this.getRandomInt(0,4)]
+        this.randomBackground = list_background[this.getRandomInt(0,5)]
       },
       formatDate (date) {
         if (!date) {
@@ -868,7 +843,7 @@
     },   
     created () {
       this.getRandom()      
-      this.styleSearch["background-image"] = `url("./static/img/${this.randomBackground}")`
+      this.styleSearch["background-image"] = `url("./static/img/background/${this.randomBackground}")`
     },
     mounted:function () {
       this.styleSearch["height"] = window.innerHeight + 'px';
