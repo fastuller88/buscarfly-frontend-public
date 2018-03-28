@@ -325,8 +325,8 @@
       </v-layout>
     </v-container>          
   </section>        
-  <section class="my-5 pb-2">    
-    <v-container fluid grid-list-xl style="max-width:85%">
+  <section class="my-3 pb-2">    
+    <v-container fluid grid-list-xl style="max-width:95%">
       <v-layout row wrap justify-center>    
         <v-flex xs12>
            <p class="text-xs-left mb-3 color-texto-titulos display-1 highlighted">Destinos destacados</p>
@@ -514,8 +514,8 @@
       </v-layout>
     </v-container>
   </section>        
-  <section class="my-5 pb-2">    
-    <v-container fluid grid-list-xl style="max-width:85%" >
+  <section class="my-3 pb-2">    
+    <v-container fluid grid-list-xl style="max-width:95%" >
       <v-layout row wrap justify-center>    
         <v-flex xs12>
            <p class="text-xs-left mb-3 color-texto-titulos display-1 highlighted">Eventos destacados</p>
@@ -551,7 +551,7 @@
         </v-flex>     
         <v-flex xs12 sm12 md12 class="text-xs-center">
           <router-link to="/infocom">
-            <v-btn large dark style="height:60px; width:300px" color="buscar">Comenzar</v-btn>   
+            <v-btn large dark style="height:50px; width:300px" color="buscar">Comenzar</v-btn>   
           </router-link>
         </v-flex>               
       </v-layout>
@@ -700,7 +700,7 @@
 
 
   var list_background = ['background4.jpg','background10.jpg','background2.jpg',
-  'background12.jpg','background13.jpg','background14.jpg']
+  'background12.jpg','background13.jpg','background14.jpg','background15.jpg']
 
   export default {  
     components: {
@@ -812,7 +812,7 @@
         return Math.floor(Math.random() * (max - min + 1)) + min
       },
       getRandom () {
-        this.randomBackground = list_background[this.getRandomInt(0,5)]
+        this.randomBackground = list_background[this.getRandomInt(0,6)]
       },
       formatDate (date) {
         if (!date) {

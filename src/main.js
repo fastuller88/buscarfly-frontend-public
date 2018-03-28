@@ -4,13 +4,17 @@ import Vue from 'vue'
 import App from './App'
 import router from './router'
 import Vuetify from 'vuetify'
-import i18n from 'voo-i18n'
+//import i18n from 'voo-i18n'
 import ElementUI from 'element-ui'
 import locale from 'element-ui/lib/locale/lang/es'
+
+import VueI18n from 'vue-i18n'
+Vue.use(VueI18n)
 
 import '../node_modules/vuetify/dist/vuetify.min.css'
 import '../static/theme-purple/index.css'
 import 'vue-material-design-icons/styles.css'
+
 
 
 Vue.use(ElementUI, { locale })
@@ -29,7 +33,28 @@ const translations = {
     }
 }
 
-Vue.use(i18n, translations)
+const numberFormats = {
+  'en-US': {
+    currency: {
+      style: 'currency', currency: 'USD'
+    }
+  },
+  'ja-JP': {
+    currency: {
+      style: 'currency', currency: 'JPY', currencyDisplay: 'symbol'
+    }
+  }
+}
+
+
+//Vue.use(i18n, translations)
+
+const i18n = new VueI18n({
+  locale: 'es', // set locale
+  translations, // set locale messages
+  numberFormats
+})
+
 
 Vue.use(Vuetify, {
   theme: {
@@ -55,6 +80,7 @@ Vue.config.productionTip = false
 /* eslint-disable no-new */
 new Vue({
   el: '#app',
+  i18n,
   router,
   template: '<App/>',
   components: { App }

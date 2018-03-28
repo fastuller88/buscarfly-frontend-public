@@ -656,7 +656,7 @@ Vue.com
 	 .card-resultado{
 	 	border-style: solid;
 	 	border-width: 1px;
-	 	border-color: rgba(0,0,0,.2) !Important;
+	 	border-color: rgba(0,0,0,.2) ! important;
 	 	border-radius: 5px;
 	 }	 
 

@@ -17,7 +17,8 @@
 				            </v-flex>			                 
 				            <v-flex xs6 class="text-xs-right">
 				            	<span class="body-1 mr-1 texto-opaco">Total</span>
-				            	<span class="body-1 mr-2">$</span><span class="headline">{{ horario.precio * adultos}}</span>
+				            	<span class="headline">{{ $n(horario.precio * adultos, 'currency') }}</span>
+  										
 				            </v-flex>  
 				          	<v-flex xs12 class="texto-opaco text-xs-left" style="margin-bottom:-15px;">
 				            	<h1 v-show="horario.logo" class="title gris--text mb-0">{{ horario.cooperativa }}</h1>
@@ -130,19 +131,19 @@
 			</v-flex>	    	    	    	       	
 		  </v-layout>	  
 		</v-container>		
-	  	  <slot>
-	  		<v-container mt-3 fluid>       
-		  		<v-layout column>	  	  	
-              <div class="text-ico-head title text-xs-center">
-                <v-icon large>sentiment_very_dissatisfied</v-icon>
-              </div>		  			
-              <br/>
-		  	  	<p class="text--secondary text-xs-center">
-					Lo sentimos no se han econtrado Micro Buses para esta ruta
-				</p>
-				</v-layout>
-			</v-container>
-		  </slot>		
+
+		<v-container v-show="isEmpty" mt-3 fluid>       
+  		<v-layout column>	  	  	
+          <div class="text-ico-head title text-xs-center">
+            <v-icon large>sentiment_very_dissatisfied</v-icon>
+          </div>		  			
+          <br/>
+  	  	<p class="text--secondary text-xs-center">
+			Lo sentimos no se han econtrado Micro Buses para esta ruta
+		</p>
+		</v-layout>
+	</v-container>
+
 	</div>
 
 
@@ -170,7 +171,8 @@
       	rechazada : 'red lighten-4',
       	visible1: false,
       	mostrarDetalles: {"mostrar1" : false},
-      	url: URLWEB + 'static/img/logo_companies/'
+      	url: URLWEB + 'static/img/logo_companies/',
+      	isEmpty: this.horarios.length < 1
       	//adultos: this.adultos
       }
     },
@@ -193,17 +195,17 @@
 
 <style>
  .texto-opaco{
- 	color:rgba(0,0,0,.54)
+ 	color:rgba(0,0,0,.54) ! important
  }
  .ingresada{
  	background-color: red 
  }
  .card-resultado{
- 	border-style: solid;
- 	border-width: 1px;
- 	border-color: rgba(0,0,0,.2) !Important;
- 	border-radius: 5px;
- 	margin-top: 12px;
+ 	border-style: solid ! important;
+ 	border-width: 1px ! important;
+ 	border-color: rgba(0,0,0,.2) ! important;
+ 	border-radius: 5px ! important;
+ 	margin-top: 12px ! important;
  }
  .caja-hora{
  	width: 200px;

@@ -20,6 +20,7 @@
     "npm": "^5.7.1",
     "voo-i18n": "^1.0.10",
     "vue": "^2.5.13",
+    "vue-i18n": "^7.6.0",
     "vue-material-design-icons": "^1.1.0",
     "vue-router": "^3.0.1",
     "vuejs-auto-complete": "^0.6.3",
