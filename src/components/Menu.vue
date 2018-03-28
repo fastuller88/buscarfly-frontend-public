@@ -45,7 +45,7 @@
               <span class="logo-small">Buscarfly</span></a>
             </v-flex>  
             <v-flex hidden-xs-only class="pl-4"><a v-if="$route.path == '/'" class="caja-logo2" href="/">
-              <span class="logo">Buscarfly</span></a>
+              <span class="logo">Buscarfly!</span></a>
             </v-flex>   
             <a v-if="!($route.path == '/')" class="caja-logo2" href="/"><span class="logonegativo">Buscarfly</span></a>  
           </v-layout>          
