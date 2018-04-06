@@ -1,30 +1,123 @@
 <template>
   <div id="footer">
-    <v-footer class="omodeboa-footer">
-      <v-layout row wrap align-center>
-        <v-flex xs12>          
-          <div class="pl-3  subheading highlighted color-texto">Hecho con <v-icon color='buscar'>favorite</v-icon> en Cuenca © Buscarfly 2018
-          </div>
+    <v-container  grid-list-gl fluid fill-height class="footer">
+      <v-layout 
+        row 
+        wrap 
+        mx-auto
+        style="max-width:80%;"
+      >
+        <v-flex md1></v-flex>
+        
+        <v-flex xs12 sm12 md2 mb-5 pr-3>          
+           <span class="logonegativo">Buscarfly</span><br />
+           © 2018 <br/>
+           <!-- <div class="subheading highlighted color-texto">Hecho con <v-icon color='buscar'>favorite</v-icon> en Cuenca</div> -->
         </v-flex>
+        <v-flex md2 sm4 pr-3 pb-5>          
+          <span class="subheading highlighted">Empresa</span>       
+          <ul class="mt-4">            
+              <li><router-link to="/infocom">Nostros</router-link></li>
+              <li><router-link to="/infocom">Empresas Asociadas</router-link></li>   
+              <li><router-link to="/infocom">Políticias y privacidad</router-link></li>     
+          </ul>
+        </v-flex>
+
+        <v-flex md2 sm4 pr-3 pb-5>          
+          <span class="subheading highlighted">Viajeros</span>       
+          <ul class="mt-4">            
+              <li><router-link to="/infocom">Preguntas frecuentes</router-link></li>
+              <li><router-link to="/infocom">Destinos destacados</router-link></li> 
+              <li><router-link to="/infocom">Póximos eventos</router-link></li>    
+          </ul>
+        </v-flex>
+
+        <v-flex md2 sm4 pr-3 pb-5>          
+          <span class="subheading highlighted">Transportistas</span>       
+          <ul class="mt-4">            
+              <li><router-link to="/infocom">Vende tus boletos</router-link></li>
+              <li><router-link to="/infocom">Preguntas frecuentes</router-link></li>    
+          </ul>
+        </v-flex>        
+
+
+        <v-flex md2 sm4 pr-3 pb-5>          
+          <span class="subheading highlighted">Contacto</span>       
+          <ul class="mt-4">            
+              <li><router-link to="#">smtp-user@example.invalid</router-link></li>    
+              <li>
+                <facebookIco class="icon"/>
+                <instagramIco class="icon"/>
+                <twitterIco class="icon"/>
+              </li>  
+
+          </ul>        
+        </v-flex>
+
+        <v-flex md1></v-flex>                           
       </v-layout>
-    </v-footer>
+    </v-container>
   </div>
 </template>
 
 
-<style>
+<style scoped>
+  .footer{
+    background-image : linear-gradient(#fff, #fff);
+    border : 1px solid #d3d3d3;
+    box-shadow: 0 -85px 50px rgba(0,0,0,0.025);   
+    padding-top:80px;
+    padding-bottom: 40px;
+    margin: auto; 
+    max-height:100%;
+  }
+   
 
-  .lomodeboa-footer{
-    padding-top:30px;
-    background:#f0f0f0;
-    box-shadow:0 1px 1px 0 rgba(240,240,240,0.1) inset;
-    font-size:13px;
-    color:#3c2d2d;
-    -webkit-font-smoothing:antialiased;
-
+  .logonegativo{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 25px;
+    letter-spacing: -.07em;
+    font-weight: bold;
+    font-style: italic;
+    color: #431195
   }   
-  .color-texto{
-    color: #3c2d2d
+  a:hover{
+    color:#007D83 !important;
+    text-decoration: none;
+  }
+  a{
+    color: #586069 !important;
+    text-decoration: none;
   }
 
+  ul, ol{
+    padding-left: 0;
+    margin-top: 0px;
+    margin-bottom: 7px;
+  }
+  li {
+      display: list-item;
+      text-align: -webkit-match-parent;
+      padding-left: 0;
+      margin-bottom: 4px;
+      margin-top: 10px;
+      list-style: none;
+  }  
+  .highlighted {
+    font-weight: bold;
+    font-size: 100;
+  }
 </style>
+
+<script>
+  import facebookIco from "vue-material-design-icons/facebook-box.vue"  
+  import instagramIco from "vue-material-design-icons/instagram.vue" 
+  import twitterIco from "vue-material-design-icons/twitter.vue"  
+  export default {  
+    components: {
+      facebookIco,
+      instagramIco,
+      twitterIco
+    }  
+  }  
+</script>

@@ -573,22 +573,7 @@
         </v-flex>               
       </v-layout>
     </v-container>
-  </section>      
-  <section class='pt-5 pb-5 section-gray-dark'>
-    <v-container grid-list-gl>
-      <v-layout row wrap justify-center>
-        <v-flex xs12 sm12 md12>
-          <p class="text-xs-center mt-4 secondary--text headline highlighted">Contactos</p>
-        </v-flex>     
-        <v-flex xs12 sm12 md12>
-          <p class="secondary--text text-xs-center headline">
-            smtp-user@example.invalid<br/>
-            Cuenca, Ecuador
-          </p>
-        </v-flex>                
-      </v-layout>
-    </v-container>
-  </section>   
+  </section>        
  </div>
 </template>
 

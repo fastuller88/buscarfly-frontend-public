@@ -1,5 +1,5 @@
 <template>
-	<div id="infocom">
+	<div>
 	 	<section>
 	    	<div class="header">
 	    		<div class="steps-box">
@@ -123,8 +123,8 @@
 		       </v-layout>
 	    	</div>
 	   	</section>	 
-		  <section class="color-caja-infocom mb-5 pa-5" >
-		    <v-container  grid-list-gl style="max-height:700px" fluid fill-height>
+		  <section class="color-caja-infocom pa-5" >
+		    <v-container>
 		      <v-layout row wrap align-center justify-center>
 		        <v-flex xs6 sm6 md6 text-xs-center >
 		          <p class="mt-4 white--text display-2 highlighted">Empieza a crear tu cuenta</p>   
@@ -134,7 +134,6 @@
 		          </router-link>		            
 		        </v-flex>     
 		        <v-flex xs6 sm6 md6 class="text-xs-center">
-
 		          <img height="50%" width="50%" src="static/img/ilustraciones/undraw_mission_impossible_ye.svg"></img>
 		        </v-flex>               
 		      </v-layout>
