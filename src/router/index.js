@@ -29,6 +29,16 @@ const routerOptions = [
     'isvuelta/:isvuelta/fvuelta/:fecha_vuelta/adultos/:adultos/manana/:ismanana/tarde/:istarde/noche/:isnoche', 
     component: 'ResultadoBusqueda'
   },  
+  {
+    path: '/admin',
+    component: 'admin/Dashboard'
+
+  },
+  {
+    path: '/admin/routes/new',
+    component: 'admin/CreateRoute'
+
+  },
   { 
   	path: '*', 
   	component: 'NotFound' 
