@@ -21,6 +21,10 @@ const routerOptions = [
     component: 'Companies' 
   },  
   { 
+    path: '/about-us', 
+    component: 'AboutUs' 
+  },    
+  { 
     path: '/search/origen/:lugar_desde/destino/:lugar_destino/fsalida/:fecha_salida/'+
     'isvuelta/:isvuelta/fvuelta/:fecha_vuelta/adultos/:adultos/manana/:ismanana/tarde/:istarde/noche/:isnoche', 
     component: 'ResultadoBusqueda'

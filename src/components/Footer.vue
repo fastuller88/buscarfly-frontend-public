@@ -10,14 +10,14 @@
         <v-flex md1></v-flex>
         
         <v-flex xs12 sm12 md2 mb-5 pr-3>          
-           <span class="logonegativo">Buscarfly</span><br />
+           <span class="logonegativo">buscarfly</span><br />
            © 2018 <br/>
            <!-- <div class="subheading highlighted color-texto">Hecho con <v-icon color='buscar'>favorite</v-icon> en Cuenca</div> -->
         </v-flex>
         <v-flex md2 sm4 pr-3 pb-5>          
           <span class="subheading highlighted">Empresa</span>       
           <ul class="mt-4">            
-              <li><router-link to="/infocom">Nostros</router-link></li>
+              <li><router-link to="/about-us">Nostros</router-link></li>
               <li><router-link to="/infocom">Empresas Asociadas</router-link></li>   
               <li><router-link to="/infocom">Políticias y privacidad</router-link></li>     
           </ul>

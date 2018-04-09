@@ -40,10 +40,10 @@
           <v-flex hidden-md-and-up class="text-xs-left">
             <v-toolbar-side-icon  color="white" @click.stop="drawer = !drawer"></v-toolbar-side-icon>   
           </v-flex>             
-            <v-flex hidden-sm-and-up><a v-if="$route.path == '/'" class="caja-logo2" href="/">
-              <span class="logo-small">Buscarfly</span></a>
+            <v-flex hidden-sm-and-up><a v-if="$route.path == '/' || $route.path == '/about-us'" class="caja-logo2" href="/">
+              <span class="logo-small">buscarfly</span></a>
             </v-flex>  
-            <v-flex style="margin:auto" hidden-xs-only><a v-if="$route.path == '/'" class="caja-logo2" href="/">
+            <v-flex style="margin:auto" hidden-xs-only><a v-if="$route.path == '/' || $route.path == '/about-us'" class="caja-logo2" href="/">
 <!-- <svg height="35px" enable-background="new 0 0 841.9 595.3" viewBox="230 30 510 450" xmlns="http://www.w3.org/2000/svg">
 
 <path class="st0" d="M562.7,349.8l-62-56.9c0,0-11.5-7.5-1-19.5l66-62.1c0.8-0.7,4.8-4.6,6.7-12.2c2.3-9.1,0.8-19.7-4.5-31.4
@@ -57,11 +57,11 @@
   C350.1,194.9,350.6,183.3,360.1,192.1z M553.7,384.8c0,0-12.7,53.1-57.7,64.9c0,0-3.8,1.5-17.5,3.1l-119.2-0.2c-9.9,1-9.2-10-9.2-10
   v-23c0,0-0.8-8,6.4-13.7l105.7-97.4c10.5-11.7,18.2-5.7,18.2-5.7l70,66.5C550.4,369.4,557.5,375.5,553.7,384.8z" fill="white" storke="none" fill-rule="evenodd"/>  
 </svg>  -->
-              <span class="logo">Buscarfly</span>
+              <span class="logo">buscarfly</span>
             </a>
             </v-flex>   
-            <a v-if="!($route.path == '/')" class="caja-logo2" href="/">
-              <span class="logonegativo">Buscarfly</span>
+            <a v-if="!($route.path == '/' || $route.path == '/about-us')" class="caja-logo2" href="/">
+              <span class="logonegativo">buscarfly</span>
             </a>  
           </v-layout>          
         </v-toolbar-title>

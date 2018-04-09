@@ -14,7 +14,7 @@
 					       		<v-flex xs12 sm6 md6 lg6 xl6 pt-5 pr-2>
 					       			<br/>
 
-					       			<span class="display-3">Acercate a nuevos viajeros con <br/> Buscarfly</span>
+					       			<span class="display-3">Acercate a nuevos clientes vendiendo boletos de transporte con Buscarfly</span>
 											<br/>
 											<br/>
 						          <router-link to="/infocom">
@@ -40,19 +40,19 @@
 		        class="text-xs-left pt-5"
 		       >
 		       		<v-flex xs12 sm12 md4 lg4 xl4 pr-4 mb-5>
-		       			<span class="title-why">¿Por qué ser parte de Buscarfly?</span>
+		       			<span class="title-why">¿Por qué vender boletos con Buscarfly?</span>
 		       			<br/><br/>
-		       			<span class="text-why">No importa cuales sean tus destinos, Buscarfly te ayuda a buscar nuevos clientes y acercarte a viajeros del mundo entero que desean viajar contigo.</span>
+		       			<span class="text-why">Si tu empresa ofrece un servicio de transporte interurbano, Buscarfly te ayuda a encontrar nuevos clientes en el mundo y a mejorar tu servicio de ventas de forma simple y segura.</span>
 		       		</v-flex>
 		       		<v-flex xs12 sm12 md4 lg4 xl4 pr-4 mb-5>
 		       			<span class="title-why">Es flexible</span>
 		       			<br/><br/>
-		       			<span class="text-why">Con Buscarfly, estás libre de decidir la disponibilidad de los asientos, los precios, de cambiar, suprimir o añadir rutas como lo requieras.</span>		       			
+		       			<span class="text-why">Buscarfly se ajusta a tu negocio ofreciéndote un sistema muy fácil de usar para la administración de tu flota y ventas. Si ya tienes un sistema, te brindamos un servicios que facilita las ventas por internet usando la información de tu flota.</span>		       			
 		       		</v-flex>
 		       		<v-flex xs12 sm12 md4 lg4 xl4 mb-5>
-		       			<span class="title-why">Te ayudamos</span>
+		       			<span class="title-why">Cuenta con nosotros</span>
 		       			<br/><br/>
-		       			<span class="text-why">Buscarfly te puede ayudar durante todo el proceso de inscripción, y si te viene cualquier duda puedes contactarnos a traves del email <a>smtp-user@example.invalid</a>. Estaremos encantados de ayudarte en todo lo que necesites.</span>		       			       			
+		       			<span class="text-why">Cualquiera que sean tu requerimientos, Buscarfly te puede ayudar durante todo el proceso. Si te viene cualquier duda puedes contactarnos a través de <a>smtp-user@example.invalid</a> y estaremos encantados de ayudarte en todo lo que necesites.</span>		       			       			
 		       		</v-flex>		       				       		
 	       		
 		       </v-layout>
@@ -68,18 +68,19 @@
 		        class="text-xs-left"		        
 		       >       
 		       		<v-flex xs12 text-xs-left mt-5 mb-5>
-		       			<span class="title-why-h2">Cómo vender boletos en Buscarfly?</span>
+		       			<span class="title-why-h2">¿Cómo vender boletos en Buscarfly?</span>
 		       		</v-flex>
 
 		       		<v-flex xs12 sm4 md4 lg4 xl4 text-xs-left mt-5>
-		       			<img height="100%" width="100%" src="static/img/ilustraciones/undraw_hello.svg"></img>
+		       			<img height="90%" width="90%" src="static/img/ilustraciones/undraw_hello.svg"></img>
 		       		</v-flex>		
 		       		<v-flex xs1 md1 pl-5 mt-5 text-xs-center>
 		       			<span class="display-4 fly--text">1</span><br/><br/>
 		       		</v-flex>				       				       		
 		       		<v-flex xs12 md7 pl-5 mt-5>
 		       			<span class="title-why">Crea una cuenta</span><br/><br/>
-		       			<span class="text-why">Crear una cuenta en Buscarfly es gratis y fácil. Elige tu tipo de transporte, etc, etc.</span>
+		       			<span class="text-why">Crear una cuenta en Buscarfly es gratis y fácil. Registra información básica como el nombre de tu empresa, tipo de transporte, dirección, logo, etc.<br/><br/>
+		       			</span>
 		       		</v-flex>		 
 
 		       		<v-flex xs1 pl-5 mt-5 text-xs-center>
@@ -87,23 +88,23 @@
 		       		</v-flex>	
 		       		<v-flex xs7 pl-5 mt-5 pr-5>
 		       			<span class="title-why">Ingresa tus rutas</span><br/><br/>
-		       			<span class="text-why">Para que los usuarios te conozcan indica cuale son los lugares y horarios que tu empresa cubre y estos automáticamente se publicaran y estarán visibles para tus nuevos viajeros.</span>
+		       			<span class="text-why">Para que los usuarios te conozcan, indica cuales son los lugares y horarios que tu empresa cubre y estos automáticamente se publicarán y estarán visibles para tus nuevos usuarios.</span>
 		       		</v-flex>		 
 		       		<v-flex xs4 sm4 md4 lg4 xl4 text-xs-left mt-5>
-		       			<img height="100%" width="100%" src="static/img/ilustraciones/undraw_map_light.svg"></img>
+		       			<img height="90%" width="90%" src="static/img/ilustraciones/undraw_map_light.svg"></img>
 		       		</v-flex>		
 
 
 
 		       		<v-flex xs4 sm4 md4 lg4 xl4text-xs-left mt-5>
-		       			<img height="100%" width="100%" src="static/img/ilustraciones/undraw_startman.svg"></img>
+		       			<img height="90%" width="90%" src="static/img/ilustraciones/undraw_startman.svg"></img>
 		       		</v-flex>		
 		       		<v-flex xs1 pl-5 mt-5 text-xs-center>
 		       			<span class="display-4 fly--text">3</span><br/><br/>
 		       		</v-flex>				       				       		
 		       		<v-flex xs7 pl-5 mt-5>
 		       			<span class="title-why">Empieza a vender por todos lados</span><br/><br/>
-		       			<span class="text-why">Tu decides que horarios y rutas deseas vender. Tus usuarios estén donde estén podrán realizar la compra, así tu les ayudaras a organizar mejor su viaje, ellos recibirán su boleto de abordaje por correo electrónico.</span>
+		       			<span class="text-why">Tú decides que horarios y rutas deseas vender. Tus usuarios, estén donde estén, podrán realizar la compra; así, tú les ayudarás a organizar mejor su viaje. Ellos recibirán su boleto de abordaje por correo electrónico.</span>
 		       		</v-flex>		
 
 
@@ -112,17 +113,43 @@
 		       		</v-flex>	
 		       		<v-flex xs7 pl-5 mt-5 pr-5>
 		       			<span class="title-why">Recibe tu pago</span><br/><br/>
-		       			<span class="text-why">Para que los usuarios te conozcan indica cuale son los lugares y horarios que tu empresa cubre y estos automáticamente se publicaran y estarán visibles para tus nuevos viajeros.</span>
+		       			<span class="text-why">Buscarfly transferirá el valor de las ventas a una cuenta bancaria de tu empresa que hayas registrado.</span>
 		       		</v-flex>		 
 		       		<v-flex xs4 sm4 md4 lg4 xl4 text-xs-left mt-5 pb-5>
-		       			<img height="100%" width="100%" src="static/img/ilustraciones/undraw_cloud_sync.svg"></img>
+		       			<img height="90%" width="90%" src="static/img/ilustraciones/undraw_cloud_sync.svg"></img>
 		       		</v-flex>		
-
-
 
 		       </v-layout>
 	    	</div>
 	   	</section>	 
+
+
+	 	<section>
+	    	<div class="steps-box">
+			   <v-layout
+		        row
+		        wrap
+		        full-width
+		        justify-center
+		        class="text-xs-left pt-5 pb-5"
+		       >
+		       		<v-flex xs12 text-xs-center mt-5 mb-5>
+		       			<span class="title-why-h2">Seguridad de Buscarfly</span>
+		       		</v-flex>		       
+		       		<v-flex xs12 sm12 md6 lg6 xl6 pr-4 mb-5 text-xs-center pt-3>
+		       			<span class="title-why">Confianza</span><br/><br/>
+								<img height="70%" width="70%" src="static/img/ilustraciones/undraw_security.svg"></img>
+
+		       		</v-flex>
+		       		<v-flex xs12 sm12 md6 lg6 xl6 pr-4 mb-5>
+		       			<br/><br/>
+		       			<span class="text-why">Para seguridad de todos los usuarios de Buscarfly, las cuentas creadas de transportistas serán verificadas a través de contacto directo, vía teléfono o correo electrónico.</span>		       			
+		       		</v-flex>       		
+		       </v-layout>
+	    	</div>
+	   	</section>	 
+
+
 		  <section class="color-caja-infocom pa-5" >
 		    <v-container>
 		      <v-layout row wrap align-center justify-center>
@@ -173,7 +200,7 @@
 	}
 
 	.text-why{
-		font-size: 19px;
+		font-size: 18px;
 		line-height: 24px;
 		color: #484848;
 		font-weight: 300 !important;

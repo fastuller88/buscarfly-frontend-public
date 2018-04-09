@@ -290,7 +290,8 @@
           <v-card class="elevation-0 transparent">
             <v-card-title primary-title class="pt-0 layout justify-center">
               <div class="text-ico-head title text-xs-center">
-                <v-icon large class="text-ico-head">weekend</v-icon> Cómodo
+                <v-icon large class="text-ico-head">weekend</v-icon> 
+                Cómodo
               </div>
             </v-card-title>
             <v-card-text class="pt-0 text-ico-head text-xs-center subheading">
