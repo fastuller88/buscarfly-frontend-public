@@ -1,0 +1,687 @@
+<template>
+  <v-stepper v-model="e6" vertical>
+    <v-stepper-step step="1" :complete="e6 > 1" editable>
+      Nueva Ruta
+      <small>Ingrese el lugar de salida y llegada</small>
+    </v-stepper-step>
+    <v-stepper-content step="1">
+    	<v-container grid-list-md>
+    		<v-layout row wrap>
+      			<v-flex xs12 sm12 md6 lg6>
+		        	<v-select
+			          item-text="city"
+			          :items="depFilter"
+			          v-model="departure"
+			          label="Desde"
+			          placeholder="Ciudad o lugar de salida"
+			          autocomplete
+			          max-height="155"
+			          no-data-text="No hay resultados"
+			          append-icon=""
+			          dense
+			          
+			          :search-input.sync="searchDeparture"
+			          :rules="[rules.required]"
+
+			        ></v-select>
+      			</v-flex>
+
+				<v-flex xs12 sm12 md6 lg6> 
+				    <v-select
+				      item-text="city"
+				      :items="destFilter"
+				      v-model="destination"
+				      label="Hasta"
+				      placeholder="Ciudad o lugar de destino"
+				      no-data-text="No hay resultados"
+				      append-icon=""
+				      max-height="155"
+				      dense
+				      autocomplete
+
+				      :search-input.sync="searchDestination"
+				      :rules="[rules.required]"
+				    ></v-select>
+				</v-flex>
+			</v-layout>
+		</v-container>
+      
+      <v-btn color="primary" @click.native="e6 = 2">Siguiente</v-btn>
+      <!-- <v-btn flat>Cancel</v-btn> -->
+    </v-stepper-content>
+
+    <v-stepper-step step="2" :complete="e6 > 2" editable>
+    	Definición de Ruta
+    	<small>Ingrese paradas intermedias en la ruta</small>
+    </v-stepper-step>
+    
+    <v-stepper-content step="2">
+      
+      	<v-container grid-list-md>
+	    	<v-layout row wrap>
+		      	<v-flex xs12 sm12 md6 lg6>
+			      	<section class="stops-list-header">
+						<header class="header">
+							<input class="new-stop"
+							  autofocus autocomplete="off"
+							  placeholder="Ingresar nueva parada en ruta"
+							  v-model="newStop"
+							  @keyup.enter="addStop">
+						</header>
+					</section>
+				
+					<section class="stops-main" v-show="stopsList.length" v-cloak>
+					    <input class="toggle-all" type="checkbox">
+					    <ul class="stops-list">
+							<li v-for="stop in stopsList"
+							class="stop"
+							:key="stop.id"
+							>
+							<!-- :class="{ completed: stop.completed, editing: stop == editedStop }"> -->
+
+								<div class="view">
+								  <input class="toggle" type="checkbox" v-model="stop.completed">
+								  <label>{{ stop.place }}</label>
+								  <button class="destroy" @click="removeStop(stop)"></button>
+								</div>
+							<!-- <input class="edit" type="text"
+							  v-model="stop.place"
+							  v-todo-focus="stop == editedStop"
+							  @blur="doneEdit(todo)"
+							  @keyup.enter="doneEdit(todo)"
+							  @keyup.esc="cancelEdit(todo)"> -->
+							</li>
+					    </ul>
+					</section>
+				</v-flex>
+
+				<v-flex xs12 sm12 md6 lg6>
+			        <v-card flat class='section-gray-dark'>
+						<div id='map' class='map'> </div>
+					</v-card>
+				</v-flex>
+			</v-layout>
+		</v-container>
+      
+
+      <v-btn color="primary" @click.native="e6 = 3">Siguiente</v-btn>
+      <!-- <v-btn flat>Cancel</v-btn> -->
+    </v-stepper-content>
+    <v-stepper-step step="3" :complete="e6 > 3" editable>
+    	Horarios
+    	<small>Defina los horarios de salida de sus unidades de transporte</small>
+    </v-stepper-step>
+    
+    <v-stepper-content step="3">
+
+    	<v-toolbar>
+    			<v-btn
+	    		  @click.native="createNewSchedule"
+			      color="blue-grey"
+			      class="white--text"
+			    >
+			      Nuevo Registro
+			      <v-icon right dark>add</v-icon>
+			    </v-btn>
+	    		<v-btn
+	    		  :disabled="!selectedSchedules.length > 0"
+	    		  @click.native="copyScheduleRows"
+			      color="blue-grey"
+			      class="white--text"
+			    >
+			      Copiar Fila(s)
+			      <v-icon right dark>content_copy</v-icon>
+			    </v-btn>
+			<!-- <v-spacer></v-spacer>
+			<v-toolbar-title>Administrador</v-toolbar-title> -->
+		</v-toolbar>
+      
+    	<v-data-table
+	      :headers="headers"
+	      :items="items"
+	      select-all
+	      class="elevation-1 mb-3"
+	      v-model="selectedSchedules"
+	      item-key="name"
+	      :pagination.sync="pagination"
+	    >
+	    	<template slot="headers" slot-scope="props">
+				<tr>
+					<th>
+					  <v-checkbox
+					    primary
+					    hide-details
+					    @click.native="toggleAllSchedules"
+					    :input-value="props.all"
+					    :indeterminate="props.indeterminate"
+					  ></v-checkbox>
+					</th>
+					<th
+					  v-for="header in props.headers"
+					  :key="header.text"
+					  :class="['column sortable', pagination.descending ? 'desc' : 'asc', header.value === pagination.sortBy ? 'active' : '']"
+					  @click="changeSort(header.value)"
+					>
+
+						<v-icon small>arrow_upward</v-icon>
+						{{ header.text }}
+					</th>
+				</tr>
+		    </template>
+			<template slot="items" slot-scope="props">
+				<tr :active="props.selected" @click="props.selected = !props.selected">
+					<td>
+			          <v-checkbox
+			            primary
+			            hide-details
+			            :input-value="props.selected"
+			          ></v-checkbox>
+			        </td>
+					<td>{{ props.item.name }}</td>
+					<td class="text-xs-right">{{ props.item.calories }}</td>
+					<td class="text-xs-right">{{ props.item.fat }}</td>
+					<td class="text-xs-right">{{ props.item.carbs }}</td>
+					<td class="text-xs-right">{{ props.item.protein }}</td>
+					<td class="justify-center layout px-0">
+					  <v-btn icon class="mx-0" @click="editItem(props.item)">
+					    <v-icon color="teal">edit</v-icon>
+					  </v-btn>
+					  <v-btn icon class="mx-0" @click="deleteItem(props.item)">
+					    <v-icon color="pink">delete</v-icon>
+					  </v-btn>
+					</td>
+				</tr>
+			</template>
+			<!-- <template slot="no-data">
+				<v-btn color="primary" @click="initialize">Reset</v-btn>
+			</template> -->
+	    </v-data-table>
+
+
+    	<v-btn color="primary" @click.native="e6 = 4">Siguiente</v-btn>
+      <!-- <v-btn flat>Cancel</v-btn> -->
+    </v-stepper-content>
+    
+    <v-stepper-step step="4">
+    	Resumen
+    </v-stepper-step>
+    <v-stepper-content step="4">
+      <v-card color="grey lighten-1" class="mb-5" height="200px"></v-card>
+      <v-btn color="primary" @click.native="e6 = 1">Guardar</v-btn>
+      <v-btn flat>Cancelar</v-btn>
+    </v-stepper-content>
+  </v-stepper>
+</template>
+
+<script>
+
+import { HTTP } from '../../app.config';
+import { _ } from 'underscore';
+
+export default {
+	name: 'create-route',
+	data () {
+    	return {
+        	e6: 1,
+        	searchDeparture: null,
+        	depFilter: [],
+        	departure: '',
+        	searchDestination: null,
+        	destFilter: [],
+        	destination: '',
+        	rules: {
+          		required: (value) => !!value || 'Requerido'                     
+        	},
+
+        	newStop: '',
+        	stopsList: [
+        		{
+        			id: 'id1',
+        			place: 'Cajas',
+        			completed: true
+        		},
+        		{
+        			id: 'id2',
+        			place: 'Molleturo',
+        			completed: false
+        		}
+        	],
+
+        	pagination: {
+		    	sortBy: 'name'
+		    },
+
+        	selectedSchedules: [],
+
+        	headers: [
+		        {
+		          text: 'Dessert (100g serving)',
+		          align: 'left',
+		          sortable: false,
+		          value: 'name'
+		        },
+		        { text: 'Calories', value: 'calories' },
+		        { text: 'Fat (g)', value: 'fat' },
+		        { text: 'Carbs (g)', value: 'carbs' },
+		        { text: 'Protein (g)', value: 'protein' },
+		        { text: 'Actions', value: 'name', sortable: false }
+	      	],
+		    items: [],
+		    defaultItem: {
+		        name: '',
+		        calories: 0,
+		        fat: 0,
+		        carbs: 0,
+		        protein: 0
+	      	}
+
+      	}
+    },
+    watch: {
+    	searchDeparture(val) {
+        	val && this.filterDeparture(val);
+        	return '1';
+      	},
+      	searchDestination(val) {
+        	val && this.filterDestination(val);
+      	}      
+    },
+    created() {
+      this.initialize();
+    },
+    methods: {
+    	
+      	filterDeparture(place) {
+
+      		this.queryPlaces(place).then(response => {
+      			this.depFilter = _.map(response.data, (place) => {
+      				return place.lugar + ', ' + place.country;
+      			});
+
+      		})
+      		.catch(err => console.log(err));
+
+      	},   
+      	filterDestination(place) {
+        	
+        	this.queryPlaces(place).then(response => {
+      			const filter = _.filter(response.data, (place) => {
+      				console.log(this.departure);
+      				return place.lugar + ', ' + place.country != this.departure;
+      			})
+      			this.depFilter = _.map(filter, (place) => {
+      				return place.lugar + ', ' + place.country;
+      			});
+
+      		})
+      		.catch(err => console.log(err));
+      	},
+      	queryPlaces(place) {
+      		const country = 'Ecuador';
+      		return HTTP.get('places/filter/' + place + '/' + country);
+
+      	},
+
+
+      	addStop(stop) {
+
+      	},
+      	removeStop(stop) {
+
+      	},
+
+      	// table
+
+      	toggleAllSchedules() {
+      		if (this.selectedSchedules.length) this.selectedSchedules = [];
+        	else this.selectedSchedules = this.items.slice();
+
+      	},
+      	changeSort (column) {
+	        if (this.pagination.sortBy === column) {
+	          this.pagination.descending = !this.pagination.descending;
+	        } else {
+	          this.pagination.sortBy = column
+	          this.pagination.descending = false;
+	        }
+	    },
+
+      	initialize () {
+        this.items = [
+          {
+          	value: false,
+            name: 'Frozen Yogurt',
+            calories: 159,
+            fat: 6.0,
+            carbs: 24,
+            protein: 4.0
+          },
+          {
+          	value: false,
+            name: 'Ice cream sandwich',
+            calories: 237,
+            fat: 9.0,
+            carbs: 37,
+            protein: 4.3
+          },
+          {
+          	value: false,
+            name: 'Eclair',
+            calories: 262,
+            fat: 16.0,
+            carbs: 23,
+            protein: 6.0
+          },
+          {
+          	value: false,
+            name: 'Cupcake',
+            calories: 305,
+            fat: 3.7,
+            carbs: 67,
+            protein: 4.3
+          },
+          {
+          	value: false,
+            name: 'Gingerbread',
+            calories: 356,
+            fat: 16.0,
+            carbs: 49,
+            protein: 3.9
+          },
+          {
+          	value: false,
+            name: 'Jelly bean',
+            calories: 375,
+            fat: 0.0,
+            carbs: 94,
+            protein: 0.0
+          },
+          {
+          	value: false,
+            name: 'Lollipop',
+            calories: 392,
+            fat: 0.2,
+            carbs: 98,
+            protein: 0
+          },
+          {
+          	value: false,
+            name: 'Honeycomb',
+            calories: 408,
+            fat: 3.2,
+            carbs: 87,
+            protein: 6.5
+          },
+          {
+          	value: false,
+            name: 'Donut',
+            calories: 452,
+            fat: 25.0,
+            carbs: 51,
+            protein: 4.9
+          },
+          {
+          	value: false,
+            name: 'KitKat',
+            calories: 518,
+            fat: 26.0,
+            carbs: 65,
+            protein: 7
+          }
+        ]
+      	},
+      	createNewSchedule() {
+      		this.items.push(this.defaultItem);
+      	},
+      	copyScheduleRows() {
+      		console.log(this.selectedSchedules);
+      	},
+      	editItem(item) {
+
+      	},
+      	deleteItem(item) {
+
+      	},
+    }
+}
+
+</script>
+
+<style>
+	.stops-list-header {
+		background: #fff;
+		margin: 30px 0 40px 0;
+		position: relative;
+		box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2),
+		            0 25px 50px 0 rgba(0, 0, 0, 0.1);
+	}
+	.stops-list-header input::-webkit-input-placeholder {
+		font-style: italic;
+		font-weight: 300;
+		color: #e6e6e6;
+	}
+
+	.stops-list-header input::-moz-placeholder {
+		font-style: italic;
+		font-weight: 300;
+		color: #e6e6e6;
+	}
+
+	.stops-list-header input::input-placeholder {
+		font-style: italic;
+		font-weight: 300;
+		color: #e6e6e6;
+	}
+
+	.stops-list-header h1 {
+		position: absolute;
+		top: -155px;
+		width: 100%;
+		font-size: 100px;
+		font-weight: 100;
+		text-align: center;
+		color: rgba(175, 47, 47, 0.15);
+		-webkit-text-rendering: optimizeLegibility;
+		-moz-text-rendering: optimizeLegibility;
+		text-rendering: optimizeLegibility;
+	}
+
+	.new-stop {
+		position: relative;
+		margin: 0;
+		width: 100%;
+		font-size: 24px;
+		font-family: inherit;
+		font-weight: inherit;
+		line-height: 1.4em;
+		border: 0;
+		color: inherit;
+		padding: 6px;
+		border: 1px solid #999;
+		box-shadow: inset 0 -1px 5px 0 rgba(0, 0, 0, 0.2);
+		box-sizing: border-box;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	.new-stop {
+		padding: 16px 16px 16px 60px;
+		border: none;
+		background: rgba(0, 0, 0, 0.003);
+		box-shadow: inset 0 -2px 1px rgba(0,0,0,0.03);
+	}
+
+	.main {
+		position: relative;
+		z-index: 2;
+		border-top: 1px solid #e6e6e6;
+	}
+
+	label[for='toggle-all'] {
+		display: none;
+	}
+
+	.toggle-all {
+		position: absolute;
+		top: -55px;
+		left: -12px;
+		width: 60px;
+		height: 34px;
+		text-align: center;
+		border: none; /* Mobile Safari */
+	}
+
+	.toggle-all:before {
+		content: '❯';
+		font-size: 22px;
+		color: #e6e6e6;
+		padding: 10px 27px 10px 27px;
+	}
+
+	.toggle-all:checked:before {
+		color: #737373;
+	}
+
+	.stops-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.stops-list li {
+		position: relative;
+		font-size: 24px;
+		border-bottom: 1px solid #ededed;
+	}
+
+	.stops-list li:last-child {
+		border-bottom: none;
+	}
+
+/*
+	.stops-list li.editing {
+		border-bottom: none;
+		padding: 0;
+	}
+
+	.stops-list li.editing .edit {
+		display: block;
+		width: 506px;
+		padding: 12px 16px;
+		margin: 0 0 0 43px;
+	}*/
+
+	.stops-list li.editing .view {
+		display: none;
+	}
+
+	.stops-list li .toggle {
+		text-align: center;
+		width: 40px;
+		/* auto, since non-WebKit browsers doesn't support input styling */
+		height: auto;
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		margin: auto 0;
+		border: none; /* Mobile Safari */
+		-webkit-appearance: none;
+		appearance: none;
+	}
+
+	.stops-list li .toggle:after {
+		content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="-10 -18 100 135"><circle cx="50" cy="50" r="50" fill="none" stroke="#ededed" stroke-width="3"/></svg>');
+	}
+
+	.stops-list li .toggle:checked:after {
+		content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="-10 -18 100 135"><circle cx="50" cy="50" r="50" fill="none" stroke="#bddad5" stroke-width="3"/><path fill="#5dc2af" d="M72 25L42 71 27 56l-4 4 20 20 34-52z"/></svg>');
+	}
+
+	.stops-list li label {
+		word-break: break-all;
+		padding: 15px 60px 15px 15px;
+		margin-left: 45px;
+		display: block;
+		line-height: 1.2;
+		transition: color 0.4s;
+	}
+
+/*	.stops-list li.completed label {
+		color: #d9d9d9;
+		text-decoration: line-through;
+	}*/
+
+	.stops-list li .destroy {
+		display: none;
+		position: absolute;
+		top: 0;
+		right: 10px;
+		bottom: 0;
+		width: 40px;
+		height: 40px;
+		margin: auto 0;
+		font-size: 30px;
+		color: #cc9a9a;
+		margin-bottom: 11px;
+		transition: color 0.2s ease-out;
+	}
+
+	.stops-list li .destroy:hover {
+		color: #af5b5e;
+	}
+
+	.stops-list li .destroy:after {
+		content: '×';
+	}
+
+	.stops-list li:hover .destroy {
+		display: block;
+	}
+
+	.stops-list li .edit {
+		display: none;
+	}
+
+	.stops-list li.editing:last-child {
+		margin-bottom: -1px;
+	}
+
+	/*
+	Hack to remove background from Mobile Safari.
+	Can't use it globally since it destroys checkboxes in Firefox
+	*/
+	@media screen and (-webkit-min-device-pixel-ratio:0) {
+		.toggle-all,
+		.stops-list li .toggle {
+			background: none;
+		}
+
+		.stops-list li .toggle {
+			height: 40px;
+		}
+
+		.toggle-all {
+			-webkit-transform: rotate(90deg);
+			transform: rotate(90deg);
+			-webkit-appearance: none;
+			appearance: none;
+		}
+	}
+
+
+	[v-cloak] { display: none; }
+
+
+	.section-gray-dark{
+		background-color : #f8f8f8;
+		background-image : linear-gradient(#fff, #f7f7f7);
+		border : 1px solid #d3d3d3;
+		box-shadow: 0 -85px 50px rgba(0,0,0,0.025);		
+	}
+
+	#map {
+	  width: 100%;
+	  height: 230px;
+	}
+
+</style>
