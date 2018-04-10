@@ -591,6 +591,7 @@ Vue.com
 	     
 		},
 		created (){
+			window.scrollTo(0, 0);
 			L.mapbox.accessToken = 'EXAMPLE_MAPBOX_TOKEN_NOT_VALID';
 
 			this.seleccionado_lugar_desde = this.$route.params.lugar_desde

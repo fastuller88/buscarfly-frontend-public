@@ -9,7 +9,7 @@ if (process.env.NODE_ENV === 'production') {
     endpoint = 'https://buscarfly.com/api/';
 } else {
     //endpoint = 'http://localhost:3000/lomodeboa/';
-    endpoint = 'https://buscarfly.com/api/';
+    endpoint = 'http://localhost:3000/lomodeboa/';
 }
 
 

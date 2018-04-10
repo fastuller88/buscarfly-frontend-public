@@ -17,26 +17,26 @@
         <v-flex md2 sm4 pr-3 pb-5>          
           <span class="subheading highlighted">Empresa</span>       
           <ul class="mt-4">            
-              <li><router-link to="/about-us">Nostros</router-link></li>
-              <li><router-link to="/infocom">Empresas Asociadas</router-link></li>   
-              <li><router-link to="/infocom">Políticias y privacidad</router-link></li>     
+              <li><a href="/about-us">Nostros</a></li>
+              <!-- <li><router-link to="/infocom">Empresas Asociadas</router-link></li>    -->
+              <li><a href="/terms">Políticias y privacidad</a></li>   
           </ul>
         </v-flex>
 
         <v-flex md2 sm4 pr-3 pb-5>          
           <span class="subheading highlighted">Viajeros</span>       
           <ul class="mt-4">            
-              <li><router-link to="/infocom">Preguntas frecuentes</router-link></li>
-              <li><router-link to="/infocom">Destinos destacados</router-link></li> 
-              <li><router-link to="/infocom">Póximos eventos</router-link></li>    
+              <li><router-link to="#">Preguntas frecuentes</router-link></li>
+              <!-- <li><router-link to="/infocom">Destinos destacados</router-link></li>  -->
+              <!-- <li><router-link to="/infocom">Póximos eventos</router-link></li>     -->
           </ul>
         </v-flex>
 
         <v-flex md2 sm4 pr-3 pb-5>          
           <span class="subheading highlighted">Transportistas</span>       
           <ul class="mt-4">            
-              <li><router-link to="/infocom">Vende tus boletos</router-link></li>
-              <li><router-link to="/infocom">Preguntas frecuentes</router-link></li>    
+              <li><a href="/infocom">Vende tus boletos</a></li>
+              <!-- <li><router-link to="/infocom">Preguntas frecuentes</router-link></li>     -->
           </ul>
         </v-flex>        
 
@@ -64,7 +64,7 @@
 <style scoped>
   .footer{
     background-image : linear-gradient(#fff, #fff);
-    border : 1px solid #d3d3d3;
+   
     box-shadow: 0 -85px 50px rgba(0,0,0,0.025);   
     padding-top:80px;
     padding-bottom: 40px;

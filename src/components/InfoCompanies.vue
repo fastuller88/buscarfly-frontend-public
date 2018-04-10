@@ -173,8 +173,11 @@
 
   export default {  
     data () {},
+    created() {
+        //Scrolls to top when view is displayed
+        window.scrollTo(0, 0);
+    }   
    }
-
 
 </script>
 

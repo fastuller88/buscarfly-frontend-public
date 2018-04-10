@@ -25,6 +25,10 @@ const routerOptions = [
     component: 'AboutUs' 
   },    
   { 
+    path: '/terms', 
+    component: 'Terms' 
+  },    
+  { 
     path: '/search/origen/:lugar_desde/destino/:lugar_destino/fsalida/:fecha_salida/'+
     'isvuelta/:isvuelta/fvuelta/:fecha_vuelta/adultos/:adultos/manana/:ismanana/tarde/:istarde/noche/:isnoche', 
     component: 'ResultadoBusqueda'
@@ -42,15 +46,16 @@ const routerOptions = [
   { 
   	path: '*', 
   	component: 'NotFound' 
-  }
+  },  
 ]
 
 const routes = routerOptions.map(route => {
   return {
     ...route,
-    component: () => import(`@/components/${route.component}.vue`)
+    component: () => import(`@/components/${route.component}.vue`),    
   }
 })
+
 
 Vue.use(Router)
 
