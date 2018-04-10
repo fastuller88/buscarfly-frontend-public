@@ -2,9 +2,9 @@
   <v-stepper v-model="e6" vertical>
     <v-stepper-step step="1" :complete="e6 > 1" editable>
       Nueva Ruta
-      <small>Ingrese el lugar de salida y llegada</small>
+      <small>Ingrese el lugar de partida, paradas intermedias y lugar de llegada</small>
     </v-stepper-step>
-    <v-stepper-content step="1">
+    <!-- <v-stepper-content step="1">
     	<v-container grid-list-md>
     		<v-layout row wrap>
       			<v-flex xs12 sm12 md6 lg6>
@@ -47,20 +47,14 @@
 		</v-container>
       
       <v-btn color="primary" @click.native="e6 = 2">Siguiente</v-btn>
-      <!-- <v-btn flat>Cancel</v-btn> -->
-    </v-stepper-content>
+    </v-stepper-content> -->
 
-    <v-stepper-step step="2" :complete="e6 > 2" editable>
-    	Definición de Ruta
-    	<small>Ingrese paradas intermedias en la ruta</small>
-    </v-stepper-step>
-    
-    <v-stepper-content step="2">
+    <v-stepper-content step="1">
       
       	<v-container grid-list-md>
 	    	<v-layout row wrap>
 		      	<v-flex xs12 sm12 md6 lg6>
-			      	<section class="stops-list-header">
+			      	<!-- <section class="stops-list-header">
 						<header class="header">
 							<input class="new-stop"
 							  autofocus autocomplete="off"
@@ -68,7 +62,7 @@
 							  v-model="newStop"
 							  @keyup.enter="addStop">
 						</header>
-					</section>
+					</section> -->
 				
 					<section class="stops-main" v-show="stopsList.length" v-cloak>
 					    <input class="toggle-all" type="checkbox">
@@ -80,8 +74,13 @@
 							<!-- :class="{ completed: stop.completed, editing: stop == editedStop }"> -->
 
 								<div class="view">
-								  <input class="toggle" type="checkbox" v-model="stop.completed">
-								  <label>{{ stop.place }}</label>
+								  <!-- <input class="toggle" type="checkbox" v-model="stop.completed"> -->
+								  <div style="position: absolute; padding: 5px 5px 5px 3px">
+								  <v-btn flat icon color="primary lighten-2">
+								      <v-icon>directions_bus</v-icon>
+								    </v-btn>
+								  </div>
+								  <label>{{ stop.lugar }}</label>
 								  <button class="destroy" @click="removeStop(stop)"></button>
 								</div>
 							<!-- <input class="edit" type="text"
@@ -93,10 +92,31 @@
 							</li>
 					    </ul>
 					</section>
+					<section class="stops-list-header">
+						<footer class="header">
+							<v-select class="new-stop"
+								@input="addStop"
+					          :items="depFilter"
+					          item-text="label"
+					          v-model="newStop"
+					          :placeholder="stopsList.length ==0 ? 'Buscar Ciudad o lugar de partida':'Buscar Ciudad o lugar de destino'"
+					          autocomplete
+					          max-height="155"
+					          no-data-text="No hay resultados"
+					          prepend-icon="pin_drop"
+					          append-icon="search"
+					          dense
+					          :search-input.sync="searchDeparture"
+					          ref="selectplace"
+					          
+
+					        ></v-select>
+						</footer>
+					</section>
 				</v-flex>
 
 				<v-flex xs12 sm12 md6 lg6>
-			        <v-card flat class='section-gray-dark'>
+			        <v-card flat class='section-gray-dark' >
 						<div id='map' class='map'> </div>
 					</v-card>
 				</v-flex>
@@ -104,15 +124,15 @@
 		</v-container>
       
 
-      <v-btn color="primary" @click.native="e6 = 3">Siguiente</v-btn>
-      <!-- <v-btn flat>Cancel</v-btn> -->
+      <v-btn color="primary" @click.native="e6 = 2" :disabled="stopsList.length == 0">Siguiente</v-btn>
     </v-stepper-content>
-    <v-stepper-step step="3" :complete="e6 > 3" editable>
+
+    <v-stepper-step step="2" :complete="e6 > 2" :editable="stopsList.length > 0">
     	Horarios
     	<small>Defina los horarios de salida de sus unidades de transporte</small>
     </v-stepper-step>
     
-    <v-stepper-content step="3">
+    <v-stepper-content step="2">
 
     	<v-toolbar>
     			<v-btn
@@ -198,14 +218,14 @@
 	    </v-data-table>
 
 
-    	<v-btn color="primary" @click.native="e6 = 4">Siguiente</v-btn>
+    	<v-btn color="primary" @click.native="e6 = 3">Siguiente</v-btn>
       <!-- <v-btn flat>Cancel</v-btn> -->
     </v-stepper-content>
     
-    <v-stepper-step step="4">
+    <v-stepper-step step="3">
     	Resumen
     </v-stepper-step>
-    <v-stepper-content step="4">
+    <v-stepper-content step="3">
       <v-card color="grey lighten-1" class="mb-5" height="200px"></v-card>
       <v-btn color="primary" @click.native="e6 = 1">Guardar</v-btn>
       <v-btn flat>Cancelar</v-btn>
@@ -233,18 +253,18 @@ export default {
           		required: (value) => !!value || 'Requerido'                     
         	},
 
-        	newStop: '',
+        	newStop: null,
         	stopsList: [
-        		{
-        			id: 'id1',
-        			place: 'Cajas',
-        			completed: true
-        		},
-        		{
-        			id: 'id2',
-        			place: 'Molleturo',
-        			completed: false
-        		}
+        		// {
+        		// 	id: 'id1',
+        		// 	place: 'Cajas',
+        		// 	completed: true
+        		// },
+        		// {
+        		// 	id: 'id2',
+        		// 	place: 'Molleturo',
+        		// 	completed: false
+        		// }
         	],
 
         	pagination: {
@@ -280,7 +300,6 @@ export default {
     watch: {
     	searchDeparture(val) {
         	val && this.filterDeparture(val);
-        	return '1';
       	},
       	searchDestination(val) {
         	val && this.filterDestination(val);
@@ -295,7 +314,8 @@ export default {
 
       		this.queryPlaces(place).then(response => {
       			this.depFilter = _.map(response.data, (place) => {
-      				return place.lugar + ', ' + place.country;
+      				place['label'] = place.lugar + ', ' + place.country;
+      				return place;
       			});
 
       		})
@@ -321,13 +341,16 @@ export default {
       		return HTTP.get('places/filter/' + place + '/' + country);
 
       	},
-
-
       	addStop(stop) {
+      		let value = this.newStop;// && this.newStop.trim();
+			if (!value) return;
+
+			this.stopsList.push(this.newStop);
+		    this.$refs.selectplace.blur();
 
       	},
       	removeStop(stop) {
-
+      		this.stopsList.splice(this.stopsList.indexOf(stop), 1)
       	},
 
       	// table
@@ -450,7 +473,7 @@ export default {
 <style>
 	.stops-list-header {
 		background: #fff;
-		margin: 30px 0 40px 0;
+		/*margin: 30px 0 40px 0;*/
 		position: relative;
 		box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2),
 		            0 25px 50px 0 rgba(0, 0, 0, 0.1);
@@ -505,7 +528,7 @@ export default {
 	}
 
 	.new-stop {
-		padding: 16px 16px 16px 60px;
+		padding: 10px 16px 0px 16px;
 		border: none;
 		background: rgba(0, 0, 0, 0.003);
 		box-shadow: inset 0 -2px 1px rgba(0,0,0,0.03);
