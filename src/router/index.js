@@ -19,7 +19,11 @@ const routerOptions = [
   { 
     path: '/companies', 
     component: 'Companies' 
-  },  
+  },
+  { 
+    path: '/booking', 
+    component: 'Booking' 
+  },      
   { 
     path: '/about-us', 
     component: 'AboutUs' 

@@ -1,5 +1,5 @@
 <template>
-  <div id="footer">
+  <div id="footer" v-if="$route.path != '/booking'">
     <v-container  grid-list-gl fluid fill-height class="footer">
       <v-layout 
         row 
