@@ -118,7 +118,7 @@
 							    </v-card-title>		
 						        <v-card-actions>
 						<v-flex xs12 class="text-xs-right" >	
-							<v-btn disabled color="white--text primary">Comprar</v-btn>	
+							<a href="/booking"><v-btn color="white--text buscar">Comprar</v-btn></a>
 						</v-flex>										
 						        </v-card-actions>								    	    		    
 							</v-card>
@@ -215,5 +215,8 @@
  }
  .negrita{
  	font-weight: bold;
+ }
+ a{
+ 	text-decoration: none
  }
 </style>
