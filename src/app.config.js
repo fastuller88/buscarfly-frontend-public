@@ -17,6 +17,8 @@ export const APIENDPOINT = endpoint;
 
 export const URLWEB = 'https://buscarfly.com/';
 
+export const VALOR_SERVICIO = 1.20;
+
 export const HTTP = axios.create({
   baseURL: APIENDPOINT
 })

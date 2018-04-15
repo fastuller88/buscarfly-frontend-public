@@ -1,6 +1,6 @@
 <template>
 	<div class="seat">
-		<a><v-icon :color="isOcupado ? colorBussy : color" x-large  @click.stop="change">event_seat</v-icon></a>
+		<a><v-icon :color="data.isOcupado ? colorBussy : color" x-large  @click.stop="change">event_seat</v-icon></a>
 	</div>
 </template>
 
@@ -26,10 +26,14 @@
 
 <script>
 
+  import { HTTP } from '../../app.config';
+
   export default { 
   		props: {
-  			isOcupado: {default: false, type: Boolean},
-  			isCompleto: {default: false, type: Boolean}
+  			// isOcupado: {default: false, type: Boolean},
+  			isCompleto: {default: false, type: Boolean},
+  			data: {type: Object},
+  			fechaSalida: {type: String}
   			},    	
 		data () {
 			return {
@@ -38,26 +42,46 @@
 			  colorsTransition:["grey lighten-1","fly"],
 			  color: "grey lighten-1",
 			  colorBussy: "buscar",
-			  positionColor: 0
+			  positionColor: 0,
+			  idBooking: ''
 			}
 		},
 		methods: {	
+			// Funcion para cambiar el estado del asiento
 		   change (){
-		   	//ver si uncheck
 
-		   	if(this.positionColor==0 && !this.isOcupado){
+	   		const formData = {
+				  id_horario : this.data.horario,
+				  fecha_salida : this.fechaSalida, 
+				  numero_asiento  : this.data.numero,  
+				  tramo: this.data.tramo,
+				  id_booking: this.idBooking 			   			
+	   		}		   	
+		   	//ver si uncheck
+		   	if(this.positionColor==0 && !this.data.isOcupado){
 		   		if(!this.isCompleto){
 			   		this.positionColor+=1;
 			   		this.color = this.colorsTransition[this.positionColor]	
 			   		this.$emit("updateCounterSeat", true);
+	          
+			   		// Marcar tramo en la base de datos
+	          HTTP.post('virtualtransport/booking', formData)
+	          .then(response => {
+	            //console.log(response)
+
+	          })
+	          .catch(e => {
+	           	console.log(e)
+	          })  
+
 		   		}else {
 
           // this.$message.error('La fotografía tiene que estar en formato JPG o PNG, por favor elimine y agregue una nueva, de otra forma esta no será registrada');
 			        this.$notify({
 			          title: 'Oops',
-			          message: 'Parece que has superado el límite de asientos seleccionados',
+			          message: 'Parece que has superado el límite de asientos',
 			          type: 'warning',
- 						 offset: 100,
+ 						 offset: 50,
  						 position: 'top-left'
 			        });
 
@@ -67,11 +91,20 @@
 			   		this.positionColor=0;
 			   		this.color = this.colorsTransition[this.positionColor]	
 			   		this.$emit("updateCounterSeat", false);
+	          HTTP.post('virtualtransport/unbooking', formData)
+	          .then(response => {
+	            console.log(response)
+
+	          })
+	          .catch(e => {
+	           	console.log(e)
+	          }) 			   		
 		   	}		   	
 
-			}	
-
-		   
-		}		
+			}		   
+		},
+    mounted(){
+    			 this.idBooking = this.$route.params.id	
+    	}			
   }
 </script>

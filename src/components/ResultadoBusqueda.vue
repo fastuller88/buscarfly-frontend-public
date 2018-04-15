@@ -287,18 +287,21 @@
 
 				    	<!-- <span slot="label"><v-icon size="30px" class="ml-5 mr-5" color="verde">directions_bus</v-icon> -->
 				    	</span>
-				   		<horarios 
-				   		:adultos="numeroPasajeros"
-				   		:horarios="horariosBus"></horarios>
+				   		<ScheduleGroup 
+					   		:adultos="numeroPasajeros"
+					   		:horarios="horariosBus"
+					   		:fechaSalida="dateSalida"
+					   		>				   			
+				   		</ScheduleGroup>
 				    </el-tab-pane>
 				  	<el-tab-pane label="micro">
 						<span slot="label">
 							<!-- <v-icon size="30px" class="ml-5 mr-5" color="verde">directions_car</v-icon> -->
 							<v-icon size="30px" class="ml-5 mr-5" color="verde">directions_bus</v-icon>
 						</span>
-				   		<horarios 
+				   		<ScheduleGroup 
 				   		:adultos="numeroPasajeros"
-				   		:horarios="horariosMicroBus"></horarios>						
+				   		:horarios="horariosMicroBus"></ScheduleGroup>						
 				    </el-tab-pane>
 				  	<el-tab-pane label="plane" :disabled="true">
 				    	<span slot="label" class="icon ml-5 mr-5 texto-subtitulos-filtros--text material-icons">
@@ -332,7 +335,9 @@
 <script>
 	import axios from 'axios';
 	import { HTTP } from '../app.config';
-	import Horarios from './Horarios'
+	import ScheduleGroup from './schedule/ScheduleGroup'
+	// import Horarios from './Horarios'
+	import ScheduleCard from './schedule/ScheduleCard'
  	import BusIcon from "vue-material-design-icons/bus-school.vue"  	
 	import AmanecerIcon from "vue-material-design-icons/weather-sunset-up.vue"
 	import SunIcon from "vue-material-design-icons/weather-sunny.vue"
@@ -353,11 +358,13 @@ Vue.com
 
 	export default {    
 		components: {
-			'horarios': Horarios,
-			 BusIcon,
+			// 'horarios': Horarios,
+			ScheduleGroup,
+			BusIcon,
 			AmanecerIcon,
 			SunIcon,
-			NocheIcon
+			NocheIcon,
+			ScheduleCard
 			 
 		},
 		props: ["lugar_salida", "lugar_llegada"],

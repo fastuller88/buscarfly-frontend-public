@@ -10,7 +10,7 @@ const routerOptions = [
   },
   { 
   	path: '/about', 
-  	component: 'About' 
+  	component: 'we/About' 
   },
   { 
     path: '/infocom', 
@@ -21,16 +21,16 @@ const routerOptions = [
     component: 'Companies' 
   },
   { 
-    path: '/booking', 
-    component: 'Booking' 
+    path: '/booking/:id', 
+    component: 'booking/Booking' 
   },      
   { 
     path: '/about-us', 
-    component: 'AboutUs' 
+    component: 'we/AboutUs' 
   },    
   { 
     path: '/terms', 
-    component: 'Terms' 
+    component: 'we/Terms' 
   },    
   { 
     path: '/search/origen/:lugar_desde/destino/:lugar_destino/fsalida/:fecha_salida/'+

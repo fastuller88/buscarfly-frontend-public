@@ -1,9 +1,8 @@
 <template>
-	<div id="horarios" style="margin-top:-10px;">
-	  <v-container class="mt-0" fluid>       
+	<div id="horarios"> 
 		  <v-layout column>
-		    <v-flex v-for="horario in horarios" xs12 :key="horario._id">
-		      	<v-card @click.native="cambiar(horario.indice)" flat hover class="white card-resultado pa-2 pb-3">
+		    <v-flex xs12>
+		      	<v-card @click.native="isVisibleDetalles = !isVisibleDetalles" flat hover class="white card-resultado pa-2 pb-3">
 		        	<v-card-title>
 			          <v-layout 
 		                justify-center
@@ -81,11 +80,11 @@
 		            	</v-flex>	
 			         	<v-spacer></v-spacer>
 			         	<v-btn icon>
-			           		<v-icon color="primary">{{ horario.isVisibleDetalles ?  'keyboard_arrow_up' : 'keyboard_arrow_down'  }}</v-icon>
+			           		<v-icon color="primary">{{ isVisibleDetalles ?  'keyboard_arrow_up' : 'keyboard_arrow_down'  }}</v-icon>
 			         	</v-btn>						
 			        </v-card-actions>				    
 			        <v-slide-y-transition>
-			          <v-card-text v-show="horario.isVisibleDetalles" class="mt-4">
+			          <v-card-text v-show="isVisibleDetalles" class="mt-4">
 			          <v-layout
 			                justify-center
 			                align-center
@@ -118,7 +117,8 @@
 							    </v-card-title>		
 						        <v-card-actions>
 						<v-flex xs12 class="text-xs-right" >	
-							<a href="/booking"><v-btn color="white--text buscar">Comprar</v-btn></a>
+							<!-- <a href="/booking"><v-btn color="white--text buscar">Comprar</v-btn></a> -->
+							<v-btn color="white--text buscar" @click="reservar">Comprar</v-btn>
 						</v-flex>										
 						        </v-card-actions>								    	    		    
 							</v-card>
@@ -130,63 +130,66 @@
 				</v-card>				
 			</v-flex>	    	    	    	       	
 		  </v-layout>	  
-		</v-container>		
-
-		<v-container v-show="isEmpty" mt-3 fluid>       
-  		<v-layout column>	  	  	
-          <div class="text-ico-head title text-xs-center">
-            <v-icon large>sentiment_very_dissatisfied</v-icon>
-          </div>		  			
-          <br/>
-  	  	<p class="text--secondary text-xs-center">
-			Lo sentimos no se han econtrado Micro Buses para esta ruta
-		</p>
-		</v-layout>
-	</v-container>
-
 	</div>
-
-
-
 </template>
 
 <script>
   import Vue from 'vue'
   import axios from 'axios';
-  import { HTTP } from '../app.config';
-  import { URLWEB } from '../app.config';
+  import { HTTP } from '../../app.config';
+  import { URLWEB } from '../../app.config';
+  import { VALOR_SERVICIO } from '../../app.config';
 
   
   export default {
     components: {
     
     },  
-    props: ['adultos', 'horarios', 'tipo'],    	
+    props: ['adultos', 'horario', 'fechaSalida'],    	
     data () {  	
       return {
-      	usuario: localStorage.getItem('userId'),
-      	denuncias: [],
-      	ingresada: 'blue lighten-5',
-      	resuelta: 'green lighten-5',
-      	rechazada : 'red lighten-4',
-      	visible1: false,
-      	mostrarDetalles: {"mostrar1" : false},
+      	isVisibleDetalles: false,
       	url: URLWEB + 'static/img/logo_companies/',
-      	isEmpty: this.horarios.length < 1
-      	//adultos: this.adultos
       }
     },
     methods: {
-        onLoginButtonClick() {  
+		    reservar(){		    	
+		    	const formData = {
+				    id_horario: this.horario.id_horario,
+				    fecha_salida: this.fechaSalida,
+    				hora_salida: this.horario.hora_salida,
+    				hora_llegada: this.horario.hora_llegada,
+    				nombre_cooperativa: this.horario.cooperativa,				    
+				    ciudad_origen: this.horario.ciudad_origen,
+				    direccion_origen: '',
+				    pais_origen: this.horario.pais_origen,
+				    ciudad_destino: this.horario.ciudad_destino,
+				    direccion_destino: '',
+				    pais_destino: this.horario.pais_destino, 
+				    precio: this.horario.precio,  
+				    via: '',    		    		
+				    duracion: this.horario.duracion,  
+				    logo: this.horario.logo,
+				    numero_personas: this.adultos,  	
+				    valor_servicio: VALOR_SERVICIO,
+				    is_active: true   		
+		    	} 
 
-        },
-    cambiar(indice){
-    	var horarioCambiar = this.horarios[indice];
-    	horarioCambiar.isVisibleDetalles = !horarioCambiar.isVisibleDetalles
-    	Vue.set(this.horarios, indice, horarioCambiar);
-    }         
+          HTTP.post('booking', formData)
+          .then(response => {
+            // this.numeroDenuncia = response.data.codigo_denuncia;
+            const id_booking = response.data.id_booking;
+            this.$router.push('/booking/'+id_booking)
+          })
+          .catch(e => {
+           	this.cosole(e)
+          })  
+
+
+		    }        
     },
     mounted(){
+
 
     },
 
@@ -194,29 +197,29 @@
 </script>
 
 <style scoped>
- .texto-opaco{
- 	color:rgba(0,0,0,.54) ! important
- }
- .ingresada{
- 	background-color: red 
- }
- .card-resultado{
- 	border-style: solid ! important;
- 	border-width: 1px ! important;
- 	border-color: rgba(0,0,0,.2) ! important;
- 	border-radius: 5px ! important;
- 	margin-top: 12px ! important;
- }
- .caja-hora{
- 	width: 200px;
- }
- .caja-nombres-ciudad{
- 	width: 188px;
- }
- .negrita{
- 	font-weight: bold;
- }
- a{
- 	text-decoration: none
- }
+	 .texto-opaco{
+	 	color:rgba(0,0,0,.54) ! important
+	 }
+	 .ingresada{
+	 	background-color: red 
+	 }
+	 .card-resultado{
+	 	border-style: solid ! important;
+	 	border-width: 1px ! important;
+	 	border-color: rgba(0,0,0,.2) ! important;
+	 	border-radius: 5px ! important;
+	 	margin-top: 12px ! important;
+	 }
+	 .caja-hora{
+	 	width: 200px;
+	 }
+	 .caja-nombres-ciudad{
+	 	width: 188px;
+	 }
+	 .negrita{
+	 	font-weight: bold;
+	 }
+	 a{
+	 	text-decoration: none
+	 }
 </style>
