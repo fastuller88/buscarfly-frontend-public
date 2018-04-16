@@ -116,9 +116,10 @@
 				</v-flex>
 
 				<v-flex xs12 sm12 md6 lg6>
-			        <v-card flat class='section-gray-dark' >
-						<div id='map' class='map'> </div>
-					</v-card>
+					<div id='map' class='map'> </div>
+			        <!-- <v-card flat class='section-gray-dark' >
+						
+					</v-card> -->
 				</v-flex>
 			</v-layout>
 		</v-container>
@@ -162,7 +163,7 @@
 	      select-all
 	      class="elevation-1 mb-3"
 	      v-model="selectedSchedules"
-	      item-key="name"
+	      item-key="id_trayecto"
 	      :pagination.sync="pagination"
 	    >
 	    	<template slot="headers" slot-scope="props">
@@ -189,19 +190,62 @@
 				</tr>
 		    </template>
 			<template slot="items" slot-scope="props">
-				<tr :active="props.selected" @click="props.selected = !props.selected">
+				<tr :active="props.selected">
 					<td>
 			          <v-checkbox
 			            primary
 			            hide-details
 			            :input-value="props.selected"
+			            @click="props.selected = !props.selected"
 			          ></v-checkbox>
 			        </td>
-					<td>{{ props.item.name }}</td>
-					<td class="text-xs-right">{{ props.item.calories }}</td>
-					<td class="text-xs-right">{{ props.item.fat }}</td>
-					<td class="text-xs-right">{{ props.item.carbs }}</td>
-					<td class="text-xs-right">{{ props.item.protein }}</td>
+					<td class="text-xs-center">
+						<v-edit-dialog
+					      :return-value.sync="props.item.horario.hora_salida"
+					      lazy
+					    > {{ props.item.horario.hora_salida }}
+							<v-text-field
+								slot="input"
+					          label="Editar"
+					          v-model="props.item.horario.hora_salida"
+					          single-line
+					          type="time"
+					          suffix="24h"
+					        ></v-text-field>
+					    </v-edit-dialog>
+					</td>
+					<td class="text-xs-center">{{ props.item.horario.dias }}</td>
+					<td class="text-xs-center">{{ props.item.horario.tipo }}</td>
+					<td class="text-xs-center">
+						<v-edit-dialog
+					      :return-value.sync="props.item.horario.duracion"
+					      lazy
+					    > {{ props.item.horario.duracion }}
+							<v-text-field
+								slot="input"
+					          label="Editar"
+					          v-model="props.item.horario.duracion"
+					          single-line
+					          type="time"
+					        ></v-text-field>
+					    </v-edit-dialog>
+					</td>
+					<td class="text-xs-center">
+						<v-edit-dialog
+					      :return-value.sync="props.item.horario.precio"
+					      lazy
+					    > {{ props.item.horario.precio }}
+							<v-text-field
+								slot="input"
+					          label="Editar"
+					          v-model="props.item.horario.precio"
+					          single-line
+					          prefix="$"
+					        ></v-text-field>
+					    </v-edit-dialog>
+						
+					</td>
+					<td class="text-xs-center">{{ props.item.horario.isreserva }}</td>
 					<td class="justify-center layout px-0">
 					  <v-btn icon class="mx-0" @click="editItem(props.item)">
 					    <v-icon color="teal">edit</v-icon>
@@ -235,7 +279,7 @@
 
 <script>
 
-import { HTTP } from '../../app.config';
+import { HTTP, MBOX_ACC_TOKEN } from '../../app.config';
 import { _ } from 'underscore';
 
 export default {
@@ -266,6 +310,9 @@ export default {
         		// 	completed: false
         		// }
         	],
+	      	mboxMap: null,
+	      	stopsLayer: null,
+
 
         	pagination: {
 		    	sortBy: 'name'
@@ -275,16 +322,17 @@ export default {
 
         	headers: [
 		        {
-		          text: 'Dessert (100g serving)',
-		          align: 'left',
-		          sortable: false,
-		          value: 'name'
+		          text: 'Hora Salida',
+		          align: 'center',
+		          sortable: true,
+		          value: 'hora_salida'
 		        },
-		        { text: 'Calories', value: 'calories' },
-		        { text: 'Fat (g)', value: 'fat' },
-		        { text: 'Carbs (g)', value: 'carbs' },
-		        { text: 'Protein (g)', value: 'protein' },
-		        { text: 'Actions', value: 'name', sortable: false }
+		        { text: 'Días', value: 'dias' },
+		        { text: 'Tipo', value: 'tipo' },
+		        { text: 'Duración (Est.)', value: 'duracion' },
+		        { text: 'Precio', value: 'precio' },
+		        { text: 'Permite Reserva', value: 'isreserva' },
+		        { text: 'Acciones', value: '_id', sortable: false }
 	      	],
 		    items: [],
 		    defaultItem: {
@@ -306,7 +354,12 @@ export default {
       	}      
     },
     created() {
-      this.initialize();
+    	L.mapbox.accessToken = MBOX_ACC_TOKEN;
+      	this.initialize();
+    },
+    mounted() {
+    	this.mboxMap = L.mapbox.map('map', 'mapbox.streets').setView([-3.59631906530246,-80.0611484075581], 14);
+     	this.mboxMap.scrollWheelZoom.disable();
     },
     methods: {
     	
@@ -348,9 +401,89 @@ export default {
 			this.stopsList.push(this.newStop);
 		    this.$refs.selectplace.blur();
 
+		    this.updateLocationToMap(this.newStop);
+
+      	},
+      	updateLocationToMap(place) {
+      		console.log(place);
+
+      		let geojson = [];
+      		let lastPoint = null;
+      		if(this.stopsList.length > 1) {
+
+      			_.each(this.stopsList, (stop) => {
+      				let point = {
+					    type: 'Feature',
+					    geometry: {
+					      type: 'Point',
+					      coordinates: [stop.coordenates.longitud, stop.coordenates.latitud]
+					    },
+					    properties: {
+					      'marker-color': '#fd9426',
+					      'marker-size': 'small',
+					      'marker-symbol': 'bus'
+				    	}
+				    };
+				    geojson.push(point);
+				    if(lastPoint) {
+				    	let route = {
+						    type: 'Feature',
+						    geometry: {
+						    	type: 'LineString',
+						      	coordinates: [
+						      		[lastPoint.coordenates.longitud, lastPoint.coordenates.latitud],
+				      				[stop.coordenates.longitud, stop.coordenates.latitud]
+						      	]
+						    },
+						    properties: {
+						        "stroke": "#fd9426",
+						        "stroke-opacity": 1,
+						        "stroke-width": 3
+						    }             
+						}
+						geojson.push(route);
+
+				    }
+				    lastPoint = stop;
+
+      			});
+
+      			if(this.stopsLayer) this.stopsLayer.clearLayers();
+
+      			this.stopsLayer = L.mapbox.featureLayer().setGeoJSON(geojson).addTo(this.mboxMap);
+
+      			console.log(lastPoint);
+
+      			let coords = [
+      				[this.stopsList[0].coordenates.longitud, this.stopsList[0].coordenates.latitud],
+      				[lastPoint.coordenates.longitud, lastPoint.coordenates.latitud]
+  				]
+
+	      		let bounds = coords.reduce(function(bounds, coord) {
+	      			return bounds.extend(coord);
+		        }, new mapboxgl.LngLatBounds(coords[0], coords[1]));
+
+			   	this.mboxMap.fitBounds([
+			   		[ bounds._ne ], [ bounds._sw ]
+			   	]);
+	            this.mboxMap.setZoom(this.mboxMap.getZoom());
+
+      			
+				// this.stopsLayer = L.mapbox.featureLayer().setGeoJSON(geojson).addTo(this.mboxMap);
+				// const bounds = L.latLngBounds([geojson[0].geometry.coordinates]);
+				// this.mboxMap.fitBounds(bounds);
+				// console.log(bounds);
+				// this.mboxMap.flyTo({center: geojson[0].geometry.coordinates});
+      		} else {
+      			console.log(this.stopsLayer);
+
+      	
+      		}
+
       	},
       	removeStop(stop) {
-      		this.stopsList.splice(this.stopsList.indexOf(stop), 1)
+      		this.stopsList.splice(this.stopsList.indexOf(stop), 1);
+      		this.updateLocationToMap();
       	},
 
       	// table
@@ -371,86 +504,18 @@ export default {
 
       	initialize () {
         this.items = [
-          {
-          	value: false,
-            name: 'Frozen Yogurt',
-            calories: 159,
-            fat: 6.0,
-            carbs: 24,
-            protein: 4.0
-          },
-          {
-          	value: false,
-            name: 'Ice cream sandwich',
-            calories: 237,
-            fat: 9.0,
-            carbs: 37,
-            protein: 4.3
-          },
-          {
-          	value: false,
-            name: 'Eclair',
-            calories: 262,
-            fat: 16.0,
-            carbs: 23,
-            protein: 6.0
-          },
-          {
-          	value: false,
-            name: 'Cupcake',
-            calories: 305,
-            fat: 3.7,
-            carbs: 67,
-            protein: 4.3
-          },
-          {
-          	value: false,
-            name: 'Gingerbread',
-            calories: 356,
-            fat: 16.0,
-            carbs: 49,
-            protein: 3.9
-          },
-          {
-          	value: false,
-            name: 'Jelly bean',
-            calories: 375,
-            fat: 0.0,
-            carbs: 94,
-            protein: 0.0
-          },
-          {
-          	value: false,
-            name: 'Lollipop',
-            calories: 392,
-            fat: 0.2,
-            carbs: 98,
-            protein: 0
-          },
-          {
-          	value: false,
-            name: 'Honeycomb',
-            calories: 408,
-            fat: 3.2,
-            carbs: 87,
-            protein: 6.5
-          },
-          {
-          	value: false,
-            name: 'Donut',
-            calories: 452,
-            fat: 25.0,
-            carbs: 51,
-            protein: 4.9
-          },
-          {
-          	value: false,
-            name: 'KitKat',
-            calories: 518,
-            fat: 26.0,
-            carbs: 65,
-            protein: 7
-          }
+        	{
+				"id_trayecto": 1,
+				"horario": {
+					"_id": 1,
+					"hora_salida": "18:30",
+					"precio": 0,
+					"dias": "lun mar mie jue vie sab dom",
+					"tipo": "Normal",
+					"duracion": "02:30",
+					"isreserva": false
+				}
+			}
         ]
       	},
       	createNewSchedule() {

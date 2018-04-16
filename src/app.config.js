@@ -23,3 +23,4 @@ export const HTTP = axios.create({
   baseURL: APIENDPOINT
 })
 
+export const MBOX_ACC_TOKEN = 'EXAMPLE_MAPBOX_TOKEN_NOT_VALID';

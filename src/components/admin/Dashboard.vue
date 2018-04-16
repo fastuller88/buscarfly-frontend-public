@@ -94,7 +94,7 @@
   export default {
   	name: 'dashboard',
   	data () {
-  		return [];
+  		return {};
   	}
   }
 </script>
