@@ -53,74 +53,107 @@
       
       	<v-container grid-list-md>
 	    	<v-layout row wrap>
-		      	<v-flex xs12 sm12 md6 lg6>
-			      	<!-- <section class="stops-list-header">
-						<header class="header">
-							<input class="new-stop"
-							  autofocus autocomplete="off"
-							  placeholder="Ingresar nueva parada en ruta"
-							  v-model="newStop"
-							  @keyup.enter="addStop">
-						</header>
-					</section> -->
-				
-					<section class="stops-main" v-show="stopsList.length" v-cloak>
-					    <input class="toggle-all" type="checkbox">
-					    <ul class="stops-list">
-							<li v-for="stop in stopsList"
-							class="stop"
-							:key="stop.id"
-							>
-							<!-- :class="{ completed: stop.completed, editing: stop == editedStop }"> -->
+	    		
 
-								<div class="view">
-								  <!-- <input class="toggle" type="checkbox" v-model="stop.completed"> -->
-								  <div style="position: absolute; padding: 5px 5px 5px 3px">
-								  <v-btn flat icon color="primary lighten-2">
-								      <v-icon>directions_bus</v-icon>
-								    </v-btn>
-								  </div>
-								  <label>{{ stop.lugar }}</label>
-								  <button class="destroy" @click="removeStop(stop)"></button>
-								</div>
-							<!-- <input class="edit" type="text"
-							  v-model="stop.place"
-							  v-todo-focus="stop == editedStop"
-							  @blur="doneEdit(todo)"
-							  @keyup.enter="doneEdit(todo)"
-							  @keyup.esc="cancelEdit(todo)"> -->
-							</li>
-					    </ul>
-					</section>
-					<section class="stops-list-header">
-						<footer class="header">
-							<v-select class="new-stop"
-								@input="addStop"
-					          :items="depFilter"
-					          item-text="label"
-					          v-model="newStop"
-					          :placeholder="stopsList.length ==0 ? 'Buscar Ciudad o lugar de partida':'Buscar Ciudad o lugar de destino'"
-					          autocomplete
-					          max-height="155"
-					          no-data-text="No hay resultados"
-					          prepend-icon="pin_drop"
-					          append-icon="search"
-					          dense
-					          :search-input.sync="searchDeparture"
-					          ref="selectplace"
-					          
+				<v-flex xs12 sm12 md7 lg7>
+			
+					<v-layout row wrap
+						v-for="stop in stopsList"
+						:key="stop.id"
+					>
+						<v-flex xs12 sm12 md5 lg5>
+							<v-text-field
+					          label="Ubicación"
+					          prepend-icon="directions_bus"
+					          :value="stop.lugar"
+					          disabled
+					        ></v-text-field>
+					    </v-flex>
+					    <v-flex xs12 sm12 md3 lg3>
+							<v-text-field
+					          label="Duración"
+					          prepend-icon="timer"
+					          type="time"
+					          value="00:30"
+					        ></v-text-field>
+					    </v-flex>
+					    <v-flex xs12 sm12 md3 lg3>
+							<v-text-field
+					          label="Precio"
+					          prepend-icon="attach_money"
+					          suffix="USD"
+					        ></v-text-field>
+					    </v-flex>
+					    <v-flex xs12 sm12 md1 lg1 style="padding: 10px 10px">
+					    	<v-btn icon class="mx-0" @click="removeStop(stop)">
+						    	<v-icon color="pink">close</v-icon>
+						  	</v-btn>
+					    </v-flex>
+				    </v-layout>
 
-					        ></v-select>
-						</footer>
-					</section>
+			      	<v-layout row wrap>
+
+			      		<v-flex xs12 sm12 md11 lg11>
+
+				      	<!-- <section class="stops-list-header">
+							<header class="header">
+								<input class="new-stop"
+								  autofocus autocomplete="off"
+								  placeholder="Ingresar nueva parada en ruta"
+								  v-model="newStop"
+								  @keyup.enter="addStop">
+							</header>
+						</section> -->
+					
+						<!-- <section class="stops-main" v-show="stopsList.length" v-cloak>
+						    <input class="toggle-all" type="checkbox">
+						    <ul class="stops-list">
+								<li v-for="stop in stopsList"
+								class="stop"
+								:key="stop.id"
+								>
+
+									<div class="view">
+									  <div style="position: absolute; padding: 5px 5px 5px 3px">
+									  <v-btn flat icon color="primary lighten-2">
+									      <v-icon>directions_bus</v-icon>
+									    </v-btn>
+									  </div>
+									  <label>{{ stop.lugar }}</label>
+									  <button class="destroy" @click="removeStop(stop)"></button>
+									</div>
+								</li>
+						    </ul>
+						</section> -->
+							<section class="stops-list-header">
+								<footer class="header">
+									<v-select class="new-stop"
+										@input="addStop"
+							          :items="depFilter"
+							          item-text="label"
+							          v-model="newStop"
+							          :placeholder="stopsList.length ==0 ? 'Buscar Ciudad o lugar de partida':'Buscar Ciudad o lugar de destino'"
+							          autocomplete
+							          max-height="155"
+							          no-data-text="No hay resultados"
+							          prepend-icon="pin_drop"
+							          append-icon="search"
+							          dense
+							          :search-input.sync="searchDeparture"
+							          ref="selectplace"
+							          
+
+							        ></v-select>
+								</footer>
+							</section>
+						</v-flex>
+					</v-layout>
 				</v-flex>
 
-				<v-flex xs12 sm12 md6 lg6>
+				<v-flex xs12 sm12 md5 lg5>
 					<div id='map' class='map'> </div>
-			        <!-- <v-card flat class='section-gray-dark' >
-						
-					</v-card> -->
 				</v-flex>
+
 			</v-layout>
 		</v-container>
       
@@ -336,12 +369,17 @@ export default {
 	      	],
 		    items: [],
 		    defaultItem: {
-		        name: '',
-		        calories: 0,
-		        fat: 0,
-		        carbs: 0,
-		        protein: 0
-	      	}
+				"id_trayecto": 1,
+				"horario": {
+					"_id": 1,
+					"hora_salida": "18:30",
+					"precio": 0,
+					"dias": "lun mar mie jue vie sab dom",
+					"tipo": "Normal",
+					"duracion": "02:30",
+					"isreserva": false
+				}
+			}
 
       	}
     },
@@ -358,7 +396,7 @@ export default {
       	this.initialize();
     },
     mounted() {
-    	this.mboxMap = L.mapbox.map('map', 'mapbox.streets').setView([-3.59631906530246,-80.0611484075581], 14);
+    	this.mboxMap = L.mapbox.map('map', 'mapbox.streets').setView([-2.894747, -79.000668], 14);
      	this.mboxMap.scrollWheelZoom.disable();
     },
     methods: {
