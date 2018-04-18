@@ -703,7 +703,7 @@
 
 
   var list_background = ['background4.jpg','background10.jpg','background2.jpg',
-  'background12.jpg','background13.jpg','background14.jpg','background15.jpg']
+  'background12.jpg','background13.jpg','background14.jpg','background15.jpg', 'background20.jpg', 'background21.jpg']
 
   export default {  
     components: {
@@ -815,7 +815,7 @@
         return Math.floor(Math.random() * (max - min + 1)) + min
       },
       getRandom () {
-        this.randomBackground = list_background[this.getRandomInt(0,6)]
+        this.randomBackground = list_background[this.getRandomInt(0,8)]
       },
       formatDate (date) {
         if (!date) {
