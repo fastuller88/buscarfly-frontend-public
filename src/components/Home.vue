@@ -8,272 +8,9 @@
         class="pt-5">
           <v-flex xs12 hidden-md-and-up style="margin-top:-10px; margin-bottom:-95px">
             <div class="headline white--text text-xs-center highlighted mt-5 pt-1 pb-0 pl-2 pr-2">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                               
-          </v-flex> 
-
+          </v-flex>
           <v-flex xs12 sm12 lg4 md4 xl4 mt-5 pa-3 pl-4 pr-4> 
-              <v-card style="background-color:white; margin:auto"  class="ml-2 pa-1 mt-5">
-                <v-form v-model="valid" ref="form" lazy-validation>
-                  <v-container fluid grid-list-xs>
-                    <v-layout pa-2 row wrap justify-space-between>
-                      <v-flex xs12  class="mb-2">
-                        <v-btn 
-                          style='width:100px' 
-                          small 
-                          class='highlighted ml-0 mr-0' 
-                          v-bind:style="[isVuelta ? styleSelect : '']"
-                    
-                          @click="isVuelta=false"
-                          >Ida
-                        </v-btn>
-                        <v-btn 
-                          style='width:100px' 
-                          small 
-                          v-bind:style="[!isVuelta ? styleSelect : '']"
-                          class='highlighted ml-0 mr-0' 
-                          @click="isVuelta=true"
-                          >Ida y Vuelta
-                        </v-btn>
-                      </v-flex>                    
-                      <v-flex xs12 sm12 md12 lg12 class="mt-2">
-                        <v-select
-                          item-text="city"
-                          :items="lugares_desde"
-                          v-model="seleccionado_lugar_desde"
-                          label="Desde: Ciudad O Lugar"
-                          autocomplete
-                          max-height="155"
-                          no-data-text="Sin resultados"
-                          append-icon=""
-                          dense
-                          
-                          :search-input.sync="search_desde"
-                          :rules="[rules.required]"
-
-                        ></v-select>
-                      </v-flex>
-                      <v-flex xs12 sm12 md12 lg12> 
-                        <v-select
-                          item-text="city"
-                          :items="lugares_hasta"
-                          v-model="seleccionado_lugar_hasta"
-                          label="Hasta: Ciudad O Lugar"
-                          no-data-text="Sin resultados"
-                          append-icon=""
-                          max-height="155"
-                          dense
-                          autocomplete
-                   
-                          :search-input.sync="search_hasta"
-                          :rules="[rules.required]"
-                        ></v-select>
-                      </v-flex>   
-                      <v-flex xs12 sm12 md12 lg12 v-if="isVuelta"> 
-                       <v-layout row >           
-                         <v-flex xs6 pr-1>                              
-                            <v-menu
-                              lazy
-                              :close-on-content-click="true"
-                              v-model="menuDateSalida"
-                              transition="scale-transition"
-                              offset-y
-                              full-width
-                              :nudge-right="40"
-                              max-width="290px"
-                              min-width="290px"
-                              
-                            >
-                              <v-text-field
-                                readonly
-                                slot="activator"
-                                label="Salida"
-                                class="elevation-0"
-                                v-model="dateSalidaFormatted"
-                                append-icon="event"
-                              ></v-text-field>
-                              <v-date-picker 
-                                :min="minDate"
-                                v-model="dateSalida" 
-                                locale="es"
-                                @input="dateSalidaFormatted = formatDate($event)" 
-                                no-title 
-                                scrollable 
-                                actions
-
-                                >
-                              </v-date-picker>
-                            </v-menu>  
-                          </v-flex>
-                         <v-flex xs6 ml-1>                              
-                            <v-menu
-                              lazy
-                              :close-on-content-click="true"
-                              v-model="menuDateVuelta"
-                              transition="scale-transition"
-                              offset-y
-                              full-width
-                              :nudge-right="40"
-                              max-width="290px"
-                              min-width="290px"                              
-                            >
-                              <v-text-field
-                                readonly
-                                slot="activator"
-                                label="Vuelta"
-                                class="elevation-0"
-                                v-model="dateVueltaFormatted"
-                                append-icon="event"
-                              ></v-text-field>
-                              <v-date-picker 
-                                :min="minDateVuelta"
-                                v-model="dateVuelta" 
-                                locale="es"
-                                @input="dateVueltaFormatted = formatDate($event)" 
-                                no-title 
-                                scrollable 
-                                :show-current="minDateVuelta"
-                                :events="functionEvents"
-                                event-color="primary"
-                                actions>
-                              </v-date-picker>
-                            </v-menu>  
-                          </v-flex>                        
-                        </v-layout>                          
-                      </v-flex>
-                      <v-flex xs12 sm12 md12 lg12 v-if="!isVuelta">                  
-                        <v-menu
-                          lazy
-                          :close-on-content-click="true"
-                          v-model="menuDateSalida"
-                          transition="scale-transition"
-                          offset-y
-                          full-width
-                          :nudge-right="40"
-                          max-width="290px"
-                          min-width="290px"                          
-                        >
-                          <v-text-field
-                            readonly
-                            slot="activator"
-                            label="Salida"
-                            class="elevation-0"
-                            v-model="dateSalidaFormatted"
-                            append-icon="event"
-                          ></v-text-field>
-                          <v-date-picker 
-                            :min="minDate"
-                            v-model="dateSalida" 
-                            locale="es"
-                            @input="dateSalidaFormatted = formatDate($event)" 
-                            no-title 
-                            scrollable 
-                            actions>
-                          </v-date-picker>
-                        </v-menu>  
-                      </v-flex>
-
-                      <v-flex xs6 class="pr-1">
-                            <v-menu
-                              offset-y
-                              :close-on-content-click="false"
-                              :nudge-width="200"
-                              style="width:100%"
-                            >
-                               <v-btn 
-                                  large
-                                  slot="activator"
-                                  color="white" 
-                                  dark
-                                  block
-                                  style="width:100%"
-                                >
-                                  <v-icon color='gris' >person</v-icon><span class='ml-2 gris--text body-2'>{{numeroPasajeros}}</span>
-                                </v-btn> 
-                                <v-card>
-                                <v-card-title primary-title class="subheading highlighted layout justify-center">
-                                  Pasajeros             
-                                </v-card-title>  
-                                <v-divider></v-divider>                              
-                                  <v-list>
-                                    <v-list-tile>
-                                      <v-list-tile-title>Adultos</v-list-tile-title>
-                                      <v-list-tile-action>
-                                        <el-input-number v-model="numeroPasajeros" controls-position="right"  
-                                        :min="1" :max="4"></el-input-number>
-                                      </v-list-tile-action>
-                                      
-                                    </v-list-tile>
-                                  </v-list>
-                                </v-card>
-                             </v-menu>                             
-                          </v-flex>
-                          <v-flex xs6 class="pl-1">
-                            <v-menu
-                              offset-y
-                              :close-on-content-click="false"
-                              :nudge-width="200"
-                              style="width:100%"
-                            >
-                            <v-btn 
-                              large
-                              class='body-1'
-                              slot="activator"
-                              color="white" 
-                              dark
-                              block
-                            >
-                              <AmanecerIcon v-bind:fill-color="isManana ? '#666666' : '#eaeaea'" v-bind:style="[styleSelectMomentoActivo]"/>
-                              <SunIcon  v-bind:fill-color="isTarde ? '#666666' : '#eaeaea'" v-bind:style="[styleSelectMomentoActivo]" /> 
-                              <NocheIcon  v-bind:fill-color="isNoche ? '#666666' : '#eaeaea'" v-bind:style="[styleSelectMomentoActivo]" /> 
-                            </v-btn> 
-                                <v-card>
-                                <v-card-title primary-title class="subheading highlighted layout justify-center">
-                                  Momento del día             
-                                </v-card-title>  
-                                <v-divider></v-divider>                              
-                                  <v-list>
-                                    <v-list-tile>
-                                      <AmanecerIcon  fillColor="#666"  style="height: 24px; width: 24px" /> 
-                                      <v-list-tile-title> 
-                                        <v-list-tile-title>Mañana</v-list-tile-title>
-                                      </v-list-tile-title>
-                                      <v-list-tile-action>
-                                        <el-switch v-model="isManana"></el-switch>
-                                      </v-list-tile-action>
-                                    </v-list-tile>
-                                    <v-list-tile>
-                                      <SunIcon  fillColor="#666"  style="height: 24px; width: 24px" /> 
-                                      <v-list-tile-title>Tarde</v-list-tile-title>
-                                      <v-list-tile-action>
-                                        <el-switch v-model="isTarde"></el-switch>
-                                      </v-list-tile-action>
-                                    </v-list-tile>      
-                                    <v-list-tile>
-                                      <NocheIcon  fillColor="#666"  style="height: 24px; width: 24px" /> 
-                                      <v-list-tile-title>Noche</v-list-tile-title>
-                                      <v-list-tile-action>
-                                        <el-switch v-model="isNoche"></el-switch>
-                                      </v-list-tile-action>
-                                    </v-list-tile>                                                                
-                                  </v-list>
-                                </v-card>
-                             </v-menu>                            
-                          </v-flex>                                      
-                          <v-flex xs12>
-                            <v-btn 
-                              large 
-                              block
-
-                              color="buscar" 
-                              dark
-                              @click="buscarViajes"
-                            >
-                              Buscar
-                            </v-btn>  
-                          </v-flex>                                                
-                    </v-layout>
-                  </v-container>
-                </v-form>
-              </v-card>
+            <SearchMain></SearchMain>
           </v-flex>
           <v-flex xs12 sm6 lg7 md8 xl8 hidden-sm-and-down mt-5 pt-5 pl-2>
             <div class="display-2 white--text text-xs-center highlighted mt-5 pt-3">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                  
@@ -332,172 +69,28 @@
         <v-flex xs12>
            <p class="text-xs-left mb-3 color-texto-titulos display-1 highlighted">Destinos destacados</p>
         </v-flex>
-        <v-flex xs12 lg xl3 sm6>
-        <v-card flat>
-          <v-card-media
-            class="white--text"
-            height="200px"
-            :src="ulrCiudades +'/cuenca2.jpg'"
-          >
-            <v-container fill-height fluid>
-              <v-layout fill-height>
-              </v-layout>
-            </v-container>
-          </v-card-media>
-          <v-card-title>
-            <div>
-              <span class="headline">Cuenca</span><br>
-            </div>
-          </v-card-title>          
-        </v-card>
-      </v-flex>
-
-      <v-flex xs12 lg3 xl3 sm6>
-      <v-card flat>
-        <v-card-media
-          class="white--text"
-          height="200px"
-          :src="ulrCiudades +'/guayaquil2.jpg'"
-        >
-          <v-container fill-height fluid>
-            <v-layout fill-height>
-            </v-layout>
-          </v-container>
-        </v-card-media>
-        <v-card-title>
-          <div>
-            <span class="headline">Guayaquil</span><br>
-          </div>
-        </v-card-title>        
-      </v-card>
-    </v-flex>  
-      <v-flex xs12 lg3 xl3 sm6>
-      <v-card flat>
-        <v-card-media
-          class="white--text"
-          height="200px"
-          :src="ulrCiudades +'/banos2.jpg'"
-        >
-          <v-container fill-height fluid>
-            <v-layout fill-height>
-            </v-layout>
-          </v-container>
-        </v-card-media>
-        <v-card-title>
-          <div>
-            <span class="headline">Baños</span><br>
-          </div>
-        </v-card-title>        
-      </v-card>
-    </v-flex>      
-      <v-flex xs12 lg6 xl3 sm6>
-        <v-card flat>
-          <v-card-media
-            class="white--text"
-            height="200px"
-            :src="ulrCiudades +'/quito4.jpg'"
-          >
-            <v-container fill-height fluid>
-              <v-layout fill-height>
-              </v-layout>
-            </v-container>
-          </v-card-media>
-          <v-card-title>
-            <div>
-              <span class="headline">Quito</span><br>
-            </div>
-          </v-card-title>          
-        </v-card>
-      </v-flex>    
-      <v-flex xs12 lg6 xl3 sm6>
-      <v-card flat>
-        <v-card-media
-          class="white--text"
-          height="200px"
-          :src="ulrCiudades +'/montanita.jpg'"
-        >
-        </v-card-media>
-        <v-card-title>
-          <div>
-            <span class="headline">Montañita</span><br>
-          </div>
-        </v-card-title>        
-      </v-card>
-    </v-flex>   
-      <v-flex xs12 lg3 xl3 sm6>
-      <v-card flat>
-        <v-card-media
-          class="white--text"
-          height="200px"
-          :src="ulrCiudades +'/ingapirca.jpg'"
-        >
-          <v-container fill-height fluid>
-            <v-layout fill-height>
-            </v-layout>
-          </v-container>
-        </v-card-media>
-        <v-card-title>
-          <div>
-            <span class="headline">Ingapirca</span><br>
-          </div>
-        </v-card-title>        
-      </v-card>
-    </v-flex>     
-    <v-flex xs12 lg3 xl3 sm6>
-      <v-card flat>
-        <v-card-media
-          class="white--text"
-          height="200px"
-          :src="ulrCiudades +'/otavalo.jpg'"
-        >
-          <v-container fill-height fluid>
-            <v-layout fill-height>
-            </v-layout>
-          </v-container>
-        </v-card-media>
-        <v-card-title>
-          <div>
-            <span class="headline">Otavalo</span><br>
-          </div>
-        </v-card-title>        
-      </v-card>
-    </v-flex>    
-           <v-flex xs12 lg3 xl4 sm6>
-      <v-card flat>
-        <v-card-media
-          class="white--text"
-          height="200px"
-          :src="ulrCiudades +'/loja.jpg'"
-        >
-          <v-container fill-height fluid>
-            <v-layout fill-height>
-            </v-layout>
-          </v-container>
-        </v-card-media>
-        <v-card-title>
-          <div>
-            <span class="headline">Loja</span><br>
-          </div>
-        </v-card-title>        
-      </v-card>
-    </v-flex>     
-      <v-flex xs12 lg3 xl3 sm6>
-      <v-card flat>
-        <v-card-media
-          class="white--text"
-          height="200px"
-          :src="ulrCiudades +'/gualaquiza.jpg'"
-        >
-          <v-container fill-height fluid>
-          </v-container>
-        </v-card-media>
-        <v-card-title>
-          <div>
-            <span class="headline">Gualaquiza</span><br>  
-          </div>
-        </v-card-title>        
-      </v-card>
-    </v-flex>                   
+        
+        <v-flex xs12 sm6 md3 v-for="(item, index) in popularCities">
+          <a>
+          <v-card flat @click.native="cambiarDestino">
+            <v-card-media
+              class="white--text"
+              height="200px"
+              :src="urlCiudades + item.img"
+            >
+              <v-container fill-height fluid>
+                <v-layout fill-height>
+                </v-layout>
+              </v-container>
+            </v-card-media>
+            <v-card-title>
+              <div>
+                <span class="headline">{{item.nombre}}</span><br>
+              </div>
+            </v-card-title>          
+          </v-card>
+        </a>
+      </v-flex>               
     </v-layout>
   </v-container>         
   </section>  
@@ -538,22 +131,31 @@
         <v-flex xs12>
            <p class="text-xs-left mb-3 color-texto-titulos display-1 highlighted">Eventos destacados</p>
         </v-flex>
-        <v-flex xs12 lg4 xl4 sm6>
-        <v-card flat>
-          <v-card-media
-            class="white--text"
-            height="200px"
-            :src="urlFiestas+'diablada.jpg'"
-          >
-          </v-card-media>
-          <v-card-title>
+
+        <v-flex xs12 sm6 md3 v-for="(item, index) in fiestas">
+          <a>
+          <v-card flat @click.native="cambiarFiesta">
+            <v-card-media
+              class="white--text"
+              height="200px"
+              :src="urlFiestas + item.img"
+            >
+              <v-container fill-height fluid>
+                <v-layout fill-height>
+                </v-layout>
+              </v-container>
+            </v-card-media>
+            <v-card-title>
             <div>
-              <span class="headline">Diablada de Píllaro</span><br>
-              <span class="grey--text">Píllaro</span><br>
-              <span>Fiesta tradicional del 1 al 6 de enero</span><br>
+              <span class="headline">{{item.nombre}}</span><br>
+              <span class="grey--text">{{item.ciudad}}</span><br>
+              <span>{{item.descripcion}}</span><br>
             </div>
-          </v-card-title>          
-        </v-card>
+            </v-card-title>          
+          </v-card>
+        </a>
+      </v-flex>  
+
       </v-flex>                                
       </v-layout>
     </v-container>         
@@ -579,9 +181,6 @@
 </template>
 
 <style scoped>
-  li{
-
-  }
   a{
     text-decoration-line: none;
   }
@@ -622,35 +221,6 @@
   {
     background-color:rgba(0,0,0,.5) !important;
   } 
-
-  .el-carousel__item h3 {
-    color: #475669;
-    font-size: 14px;
-    opacity: 0.75;
-    line-height: 200px;
-    margin: 0;
-  }
-
-  .el-carousel__item:nth-child(2n) {
-    background-color: #99a9bf;
-  }
-
-  .el-carousel__item:nth-child(2n+1) {
-    background-color: #d3dce6;
-  } 
-
-  .lom-carousel-caption {
-    color: white;
-    font-weight: bold;
-    width: 100%;
-    margin: auto;
-    position: absolute;
-    bottom: 20px;
-    z-index: 10;
-    padding-top: 20px;
-    padding-bottom: 20px;
-    text-align: center;
-  }    
   .section-purple-dark{
     background-image: linear-gradient(to right bottom, #4A4090, #372E6C);
   }  
@@ -692,79 +262,27 @@
 </style>
 
 <script>
+  import LeafletGeocoder from 'leaflet-control-geocoder';
   import axios from 'axios';
   import { HTTP } from '../app.config';
   import { APIENDPOINT } from '../app.config';
-  import AmanecerIcon from "vue-material-design-icons/weather-sunset-up.vue"
-  import SunIcon from "vue-material-design-icons/weather-sunny.vue"
-  import NocheIcon from "vue-material-design-icons/weather-night.vue"
   import moment from 'moment'
+  import SearchMain from './search/SearchMain'
    
-
-
   var list_background = ['background4.jpg','background10.jpg','background2.jpg',
   'background12.jpg','background13.jpg','background14.jpg','background15.jpg', 'background20.jpg', 'background21.jpg']
 
   export default {  
     components: {
-      AmanecerIcon,
-      SunIcon,
-      NocheIcon
+      SearchMain
     },  
     data () {
-      return {
-        items: [
-          {
-            src: 'static/img/quito.jpg',
-            nombre: 'Quito'
-          },
-          {
-            src: 'static/img/cuenca.jpg',
-            nombre: 'Cuenca'
-          },
-          {
-            src: 'static/img/guayaquil.jpg',
-            nombre: 'Guayaquil'
-          }       
-        ],        
-        valid: false,
+      return {      
         randomBackground: list_background[0],
-        seleccionado_lugar_desde: null,
-        seleccionado_lugar_hasta: null,
-        lugares_desde: [],
-        lugares_hasta: [],
-        timestamp: Date.now(),
-        dateSalida: null,
-        prueba: './static/img/quito.jpg',
-        dateVuelta: null,
-        menuDateVuelta: false,
-        menuDateSalida: false,
-        dateVueltaFormatted: null,
-        dateSalidaFormatted: null,
-        modal: false,
-        search_desde: null,
-        search_hasta: null,
-        resultado_lugares:[],
-        isVuelta: false,
-        minDate:'2018-02-20',   
-        minDateVuelta: '',
-        lenguaje:'es', 
-        diasRangoInicial: 7,
-        numeroPasajeros: 1,
-        isManana: true,
-        isTarde: true,
-        isNoche: true,
-        numeroMomentoDia:3,
-        ulrCiudades: './static/img/img_ciudades/',
+        urlCiudades: './static/img/img_ciudades/',
         urlFiestas: './static/img/img_fiestas/',
-        rules: {
-          required: (value) => !!value || 'Requerido'                     
-        },
-        styleSelect: {
-          "color": 'gray',
-          "background-color": 'transparent',
-          "border" : "1px solid white",
-        },
+        ciudad: '',
+        canton: '',
         styleSearch: {
           "color": 'white',
           "background-image": "",
@@ -775,40 +293,23 @@
           'background-position': 'center', 
           'margin-top' : '-75px',
           'min-height' : '655px',
-
-        },
-        styleSelectMomentoActivo: {
-          "color": '#6666',
-          "height": '24px', 
-          "width": '24px'
-        },       
-        styleSelectMomentoInactivo: {
-          "color": '#fff',
-          "height": '24px', 
-          "width": '24px'          
-        },                                             
+        },  
+        popularCities:[
+          {nombre:"Cuenca", img: 'cuenca2.jpg',},
+          {nombre:"Quito", img: 'quito4.jpg'},
+          {nombre:"Guayaquil", img: 'guayaquil2.jpg'},
+          {nombre:"Baños", img: 'banos2.jpg'},
+          {nombre:"Ingapirca", img: 'ingapirca.jpg'},
+          {nombre:"Otavalo", img: 'otavalo.jpg'},
+          {nombre:"Loja", img: 'loja.jpg'},
+          {nombre:"Gualaquqiza", img: 'gualaquiza.jpg'},                                        
+        ],
+        fiestas:[
+          {nombre:"Diablada de Píllaro", ciudad: "Píllaro", descripcion: "Del 1 al 6 de enero", img: 'diablada.jpg', fecha_value:"01-01-2019"},                                      
+        ]                                                           
       }
-    },
-    watch: {
-      search_desde (val) {
-        val && this.querySelectionsDesde(val)
-      },
-      search_hasta (val) {
-        val && this.querySelectionsHasta(val)
-      }      
-    },    
+    },  
     methods: {
-      querySelectionsDesde (v) {
-        this.lugares_desde = this.resultado_lugares.filter(e => {
-          return (e || '').toLowerCase().indexOf((v || '').toLowerCase()) > -1
-        })
-      },   
-      querySelectionsHasta (v) {
-        this.lugares_hasta = this.resultado_lugares.filter(e => {
-          return (e || '').toLowerCase().indexOf((v || '').toLowerCase()) > -1
-        })
-        
-      },           
       getRandomInt (min, max) {
         min = Math.ceil(min)
         max = Math.floor(max)
@@ -816,70 +317,37 @@
       },
       getRandom () {
         this.randomBackground = list_background[this.getRandomInt(0,8)]
+      },   
+      cambiarDestino(){
+        this.$vuetify.goTo(0, {easing:"easeInOutCubic", duration:256})
       },
-      formatDate (date) {
-        if (!date) {
-          return null
-        }
-        //para cambiar la fecha minima del regreso cuando cambia la del salida
-        if(this.dateSalida > this.dateVuelta){
-          this.dateVuelta = moment(date).add(this.diasRangoInicial,"days").format('YYYY-MM-DD');   
-          this.dateVueltaFormatted = moment(date).add(this.diasRangoInicial,"days").format('ddd D MMM');
-        }
-        
-        this.minDateVuelta = moment(this.dateSalida).format('YYYY-MM-DD');
-        return moment(date).format('ddd D MMM');
-      },
-      buscarViajes () {
-        if (this.$refs.form.validate()) {
-          localStorage.setItem('seleccionado_lugar_desde', this.seleccionado_lugar_desde)
-          localStorage.setItem('seleccionado_lugar_hasta', this.seleccionado_lugar_hasta)
-
-          this.$router.push(`/search/origen/${this.seleccionado_lugar_desde}/destino/${this.seleccionado_lugar_hasta}/fsalida/${this.dateSalida}/isvuelta/${this.isVuelta}/fvuelta/${this.dateVuelta}/adultos/${this.numeroPasajeros}/manana/${this.isManana}/tarde/${this.isTarde}/noche/${this.isNoche}`)     
-    
-        }
-
-      },
-      functionEvents (date) {
-        return(date > this.dateSalida && date <this.dateVuelta)
-      }            
+      cambiarFiesta(){
+         this.$vuetify.goTo(0, {easing:"easeInOutCubic", duration:256})
+       },
+      obtenerDireccion(lat, lon){
+        L.Control.Geocoder.nominatim().reverse(L.latLng(lat, lon), 18, (street) =>  {
+            var direccion = street[0].properties.address;
+            var calle = direccion.road;
+            this.ciudad = direccion.city;
+            this.canton = direccion.county
+          });     
+      },              
     },   
     created () {
       this.getRandom()      
       this.styleSearch["background-image"] = `url("./static/img/background/${this.randomBackground}")`
+
     },
     mounted:function () {
-      this.styleSearch["height"] = window.innerHeight + 'px';
-      moment.locale(this.lenguaje);
-      this.dateSalida = this.minDate = moment().format('YYYY-MM-DD');
-      this.dateVuelta = moment().add(this.diasRangoInicial,"days").format('YYYY-MM-DD');
-      this.minDateVuelta = moment().format('YYYY-MM-DD');
-    
-      this.dateSalidaFormatted = moment().format('ddd D MMM');
-      this.dateVueltaFormatted = moment().add(this.diasRangoInicial,"days").format('ddd D MMM');
-      HTTP.get('places')
-      .then(response => {
-        for (var i = 0; i < response.data.length; i++) {
-          this.resultado_lugares.push(response.data[i].lugar+', '+response.data[i].country)
-        }
-
-      
-      if(localStorage.getItem('seleccionado_lugar_desde')){
-        this.querySelectionsDesde(localStorage.getItem('seleccionado_lugar_desde'))
-        this.seleccionado_lugar_desde = localStorage.getItem('seleccionado_lugar_desde')
-      } 
-              
-      if(localStorage.getItem('seleccionado_lugar_hasta')){
-        this.querySelectionsHasta(localStorage.getItem('seleccionado_lugar_hata'))
-        this.seleccionado_lugar_hasta = localStorage.getItem('seleccionado_lugar_hasta')            
-      } 
-        
-      })
-      .catch(e => {
-       console.log(e)
-      })       
+      this.styleSearch["height"] = window.innerHeight + 'px';  
+      if ('geolocation' in navigator) {
+        var gl = navigator.geolocation
+        gl.getCurrentPosition(function(position) {
+          this.obtenerDireccion(position.coords.latitude,  position.coords.longitude)
+        }.bind(this)) // bind to `this` so it's the current component.
     }
   }
+}
 
 </script>
 
