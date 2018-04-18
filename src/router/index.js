@@ -48,6 +48,23 @@ const routerOptions = [
 
   },
   { 
+    path: '/timeout', 
+    component: 'Timeout' 
+  },
+  {
+    path: '/account/signup',
+    component: 'account/Signup'
+
+  },  
+  {
+    path: '/account/login',
+    component: 'account/Login'
+  },   
+  {
+    path: '/account/reset-password',
+    component: 'account/ResetPassword'
+  },       
+  { 
   	path: '*', 
   	component: 'NotFound' 
   },  

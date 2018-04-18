@@ -186,9 +186,7 @@
       	var isValidTres = true;
       	var isValidCuatro = true;
       	var isValidCinco = true;
-
       	var isAllSeats = this.$refs.bus.isValid();
-
       	if(!isAllSeats){
 
 		        this.$notify({
@@ -200,70 +198,53 @@
 		        });	      		
 
       	}
-      	
+   	
       	isValidMain= this.$refs.principal.submitForm();
 
       	if (this.numeroPasajeros > 1)
-      	{
       		isValidDos= this.$refs.dos.submitForm();
-      	}
-
       	if (this.numeroPasajeros > 2)
-      	{
       		isValidTres= this.$refs.tres.submitForm();	   
-      	}
-
       	if (this.numeroPasajeros > 3)
-      	{
       		isValidCuatro= this.$refs.cuatro.submitForm();	      		
-      	}	
       	if (this.numeroPasajeros > 4)
-      	{	
       		isValidCinco= this.$refs.cinco.submitForm();	 	      		   	
-			}
 
       	if(isValidMain && isValidDos && isValidTres && isValidCuatro && isValidCinco && isAllSeats){
 
       		pasajerosColection.push(this.$refs.principal.getPassanger())
 
-
 	      	if (this.numeroPasajeros > 1)
-	      	{
 	      		pasajerosColection.push(this.$refs.dos.getPassanger())
-	      	}
-
 	      	if (this.numeroPasajeros > 2)
-	      	{
 	      		pasajerosColection.push(this.$refs.tres.getPassanger())  
-	      	}
-
 	      	if (this.numeroPasajeros > 3)
-	      	{
 	      		pasajerosColection.push(this.$refs.cuatro.getPassanger())	      		
-	      	}	
 	      	if (this.numeroPasajeros > 4)
-	      	{	
 	      		pasajerosColection.push(this.$refs.cinco.getPassanger()) 	      		   	
-				}
       	  
-      	   this.pasajeros = pasajerosColection
+      	  this.pasajeros = pasajerosColection
 
       		this.paso++
-      	}
-      },	      
+      	}  	
+      },
+      recuperarBooking(){
+         	
+      }	
+
    	},
     mounted(){
 
-    			const idBooking = this.$route.params.id
+      	const idBooking = this.$route.params.id
 
-          HTTP.get('booking/'+idBooking)
-            .then(response => {
-              //console.log(response.data.booking)
-              this.horario = response.data.booking
-              this.numeroPasajeros = this.horario.numero_personas
+	      HTTP.get('booking/'+idBooking)
+	        .then(response => {
+	          if(response.data.message=="OK"){
+		          this.horario = response.data.booking
+		          this.numeroPasajeros = this.horario.numero_personas
 
-              this.tramo = this.horario.tramo ? this.horario.tramo : `${this.horario.ciudad_origen},${this.horario.ciudad_destino}`
-              this.idHorario = this.horario.id_horario
+		          this.tramo = this.horario.tramo ? this.horario.tramo : `${this.horario.ciudad_origen},${this.horario.ciudad_destino}`
+		          this.idHorario = this.horario.id_horario
 
 			          HTTP.get('virtualtransport/'+this.horario.id_horario+'/'+this.horario.fecha_salida+'/'+this.tramo)
 			            .then(response => {
@@ -275,13 +256,18 @@
 			            .catch(e => {
 			              console.log(e)
 			              
-			            })  
+			            })  	          	
+	          }else{
+	          	this.$router.replace('/timeout')
+	          }
 
-            })
-            .catch(e => {
-              console.log(e)
-              
-            })   
+	        })
+	        .catch(e => {
+	          console.log(e)
+	          this.$router.replace('/timeout')
+	          
+	        }) 	    	
+
     }  		
   }
 </script>

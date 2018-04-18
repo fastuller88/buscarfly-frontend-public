@@ -34,7 +34,11 @@
         </v-list-tile>
       </v-list>
     </v-navigation-drawer>      
-      <v-toolbar height="75px" style="margin:auto; background-color:transparent" class="elevation-0 pr-2">      
+      <v-toolbar height="75px" 
+      style="margin:auto; background-color:transparent" 
+      class="elevation-0 pr-2"
+      v-if="$route.path != '/account/login' && $route.path != '/account/reset-password'"      
+      >      
         <v-toolbar-title>
           <v-layout   wrap justify-space-between align-center>
           <v-flex hidden-md-and-up class="text-xs-left">
@@ -53,7 +57,8 @@
           </v-layout>          
         </v-toolbar-title>
         <v-spacer></v-spacer> 
-        <v-flex hidden-sm-and-down class="text-xs-right" v-if="$route.path != '/booking'">
+        <v-flex hidden-sm-and-down class="text-xs-right" 
+        v-if="$route.path != '/booking'  && $route.path != '/timeout' && $route.path != '/account/login' && $route.path != '/account/reset-password'">
           <el-radio-group fill="#67C23A" text-color="#ffffff">
             <el-radio-button label="barato"><a class="body-2" href="/infocom">Eres una empresa de transporte?</a></el-radio-button>
             <el-radio-button label="rapido">Idioma</el-radio-button>

@@ -153,7 +153,8 @@
       }
     },
     methods: {
-		    reservar(){		    	
+		    reservar(){		 
+		    	const tramo = this.horario.tramo ?  this.horario.tramo : `${this.horario.ciudad_origen},${this.horario.ciudad_destino}`
 		    	const formData = {
 				    id_horario: this.horario.id_horario,
 				    fecha_salida: this.fechaSalida,
@@ -172,7 +173,8 @@
 				    logo: this.horario.logo,
 				    numero_personas: this.adultos,  	
 				    valor_servicio: VALOR_SERVICIO,
-				    is_active: true   		
+				    is_active: true,
+				    tramo: tramo   		
 		    	} 
 
           HTTP.post('booking', formData)

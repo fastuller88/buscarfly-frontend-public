@@ -17,9 +17,9 @@
 					       			<span class="display-3">Acercate a nuevos clientes vendiendo boletos de transporte con Buscarfly</span>
 											<br/>
 											<br/>
-						          <router-link to="/infocom">
+						          <a href="/account/signup">
 						            <v-btn large dark style="height:50px; width:300px" color="buscar">Comenzar</v-btn>   
-						          </router-link>
+						          </a>
 
 					       		</v-flex>       
 					       		<v-flex xs12 sm6 md6 lg6 xl6 mt-5>
@@ -156,9 +156,9 @@
 		        <v-flex xs6 sm6 md6 text-xs-center >
 		          <p class="mt-4 white--text display-2 highlighted">Empieza a crear tu cuenta</p>   
 		          <br/>
-		          <router-link to="/infocom">
+		          <a href="/account/signup">
 		            <v-btn outline large dark style="height:50px; width:300px" color="white">Comenzar</v-btn>   
-		          </router-link>		            
+		          </a>		            
 		        </v-flex>     
 		        <v-flex xs6 sm6 md6 class="text-xs-center">
 		          <img height="50%" width="50%" src="static/img/ilustraciones/undraw_mission_impossible_ye.svg"></img>
