@@ -147,7 +147,7 @@
         this.error = false;
       },
       consultarEmail(){
-          HTTP.get('usuario/'+this.registro.email)
+          HTTP.get('user/auth/'+this.registro.email)
             .then(response => {
               if (response.data.message === "ok") 
                 this.validacion_email = true;

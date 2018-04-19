@@ -84,7 +84,7 @@
               </el-dropdown-menu>
             </el-dropdown>
 
-            <el-dropdown class="ml-3"  @command="cambiarIdioma">
+            <el-dropdown class="ml-3 mr-3"  @command="cambiarIdioma">
               <span class="el-dropdown-link">{{idiomaSeleccionado}}
               </span>
               <el-dropdown-menu slot="dropdown" class="my-4">
@@ -93,7 +93,18 @@
                 <el-dropdown-item :command="idioma[2].nombre">{{idioma[2].nombre}}</el-dropdown-item>
               </el-dropdown-menu>
             </el-dropdown>
-            <a class="ml-3 body-2 caja-menu mt-5 pr-3" href="/account/login">Login</a>
+
+            <el-dropdown  class="mr-3">
+              <span class="el-dropdown-link">Usuario
+              </span>
+              <el-dropdown-menu slot="dropdown" class="my-4">
+                <el-dropdown-item>
+                  <el-button @click="logout" type="text">Salir</el-button>
+                </el-dropdown-item>
+              </el-dropdown-menu>
+            </el-dropdown>
+
+            
           </div>  
         </v-flex>                
       </v-toolbar>
@@ -149,7 +160,6 @@
     border-radius:4px;
     color:#303641;
     margin: auto;
-
   }  
   .menu{
     border-radius: 4px 4px 4px 4px ! important;
@@ -180,6 +190,7 @@
 
 <script >
   import { URLWEB } from '../app.config';
+  import store from '../store'
 
   export default {  
     data () {   
@@ -187,6 +198,7 @@
         url: URLWEB,
         drawer: false,
         idiomaSeleccionado: "Español",
+        session: false,
         idioma: [
             {nombre: "Español", valor: "es"},
             {nombre: "Inglés", valor: "en"},
@@ -197,10 +209,16 @@
     methods: {
       cambiarIdioma(command){
         this.idiomaSeleccionado = command
+      },
+      logout(){
+        this.$store.dispatch('logout')
+        this.session = this.$store.isAuthenticated
+        console.log("Salir")
       }
     },    
 
     created() {
+      this.session = this.$store.isAuthenticated
 
     }
   }

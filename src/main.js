@@ -7,6 +7,7 @@ import Vuetify from 'vuetify'
 //import i18n from 'voo-i18n'
 import ElementUI from 'element-ui'
 import locale from 'element-ui/lib/locale/lang/es'
+import store from './store'
 
 import VueI18n from 'vue-i18n'
 Vue.use(VueI18n)
@@ -82,6 +83,7 @@ new Vue({
   el: '#app',
   i18n,
   router,
+  store,
   template: '<App/>',
   components: { App }
 })

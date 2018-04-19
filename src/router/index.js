@@ -1,5 +1,6 @@
 import Vue from 'vue'
 import Router from 'vue-router'
+import store from '../store'
 
 
 const routerOptions = [
@@ -39,13 +40,26 @@ const routerOptions = [
   },  
   {
     path: '/admin',
-    component: 'admin/Dashboard'
-
+    component: 'admin/Dashboard',
+    // beforeEnter (to, from, next) {
+    //   console.log(store.state.idToken)
+    //   if (store.state.idToken) {
+    //     next()
+    //   } else {
+    //     next('/account/login')
+    //   }
+    // }    
   },
   {
     path: '/admin/routes/new',
-    component: 'admin/CreateRoute'
-
+    component: 'admin/CreateRoute',
+    // beforeEnter (to, from, next) {
+    //   if (store.state.idToken) {
+    //     next()
+    //   } else {
+    //     next('/account/login')
+    //   }
+    // }     
   },
   { 
     path: '/timeout', 

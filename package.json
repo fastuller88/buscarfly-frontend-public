@@ -26,7 +26,8 @@
     "vue-material-design-icons": "^1.1.0",
     "vue-router": "^3.0.1",
     "vuejs-auto-complete": "^0.6.3",
-    "vuetify": "^1.0.1"
+    "vuetify": "^1.0.1",
+    "vuex": "^3.0.1"
   },
   "devDependencies": {
     "autoprefixer": "^7.2.6",
