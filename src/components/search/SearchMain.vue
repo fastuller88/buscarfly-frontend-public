@@ -279,7 +279,8 @@
       SunIcon,
       NocheIcon
     },  
-    data () {
+    props: ['origen', 'destino', 'fechaSalida'],   
+    data () { 	
       return {
         valid: false,
         seleccionado_lugar_desde: null,
@@ -344,6 +345,21 @@
       },
       search_hasta (val) {
         val && this.querySelectionsHasta(val)
+      },
+      origen (val){
+        this.querySelectionsDesde(val)
+        this.seleccionado_lugar_desde = val
+      },
+      destino (val){
+        this.querySelectionsHasta(val)
+        this.seleccionado_lugar_hasta = val
+      },
+      fechaSalida(val){
+        this.dateSalida = this.minDate = moment(val, "DD-MM-YYYY").format('YYYY-MM-DD');
+        this.dateVuelta = moment(val, "DD-MM-YYYY").add(this.diasRangoInicial,"days").format('YYYY-MM-DD');   
+        this.minDateVuelta = moment(val, "DD-MM-YYYY").format('YYYY-MM-DD');
+        this.dateSalidaFormatted = moment(val, "DD-MM-YYYY").format('ddd D MMM');
+        this.dateVueltaFormatted = moment(val, "DD-MM-YYYY").add(this.diasRangoInicial,"days").format('ddd D MMM');           
       }      
     },    
     methods: {

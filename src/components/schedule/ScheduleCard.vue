@@ -123,7 +123,6 @@
 						        </v-card-actions>								    	    		    
 							</v-card>
 						</v-flex>
-
 					  </v-layout>
 			          </v-card-text>
 			        </v-slide-y-transition>				    
@@ -136,10 +135,7 @@
 <script>
   import Vue from 'vue'
   import axios from 'axios';
-  import { HTTP } from '../../app.config';
-  import { URLWEB } from '../../app.config';
-  import { VALOR_SERVICIO } from '../../app.config';
-
+  import { HTTP, URLWEB, VALOR_SERVICIO } from '../../app.config';
   
   export default {
     components: {
@@ -186,8 +182,6 @@
           .catch(e => {
            	this.cosole(e)
           })  
-
-
 		    }        
     },
     mounted(){

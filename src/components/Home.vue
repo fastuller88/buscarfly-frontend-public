@@ -10,7 +10,7 @@
             <div class="headline white--text text-xs-center highlighted mt-5 pt-1 pb-0 pl-2 pr-2">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                               
           </v-flex>
           <v-flex xs12 sm12 lg4 md4 xl4 mt-5 pa-3 pl-4 pr-4> 
-            <SearchMain></SearchMain>
+            <SearchMain :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
           </v-flex>
           <v-flex xs12 sm6 lg7 md8 xl8 hidden-sm-and-down mt-5 pt-5 pl-2>
             <div class="display-2 white--text text-xs-center highlighted mt-5 pt-3">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                  
@@ -72,7 +72,7 @@
         
         <v-flex xs12 sm6 md3 v-for="(item, index) in popularCities">
           <a>
-          <v-card flat @click.native="cambiarDestino">
+          <v-card flat @click.native="cambiarDestino(item.ciudad)">
             <v-card-media
               class="white--text"
               height="200px"
@@ -134,7 +134,7 @@
 
         <v-flex xs12 sm6 md3 v-for="(item, index) in fiestas">
           <a>
-          <v-card flat @click.native="cambiarFiesta">
+          <v-card flat @click.native="cambiarFiesta(item.ciudad, item.fecha_value)">
             <v-card-media
               class="white--text"
               height="200px"
@@ -180,7 +180,7 @@
  </div>
 </template>
 
-<style scoped>
+<style>
   a{
     text-decoration-line: none;
   }
@@ -197,29 +197,11 @@
     font-weight: bold;
     font-size: 100;
   }
-  .section-def__card {
-      top: 25px;
-      margin-top: -25px;
-  }
-  .box-places{
-    min-width: 300px;
-  }
-  .box-info-home{
-    max-width: 200px;
-  }
-  .card-home{
-    height: 250px;
-  }
   .box-dark{
     background-color: rgba(0,0,0,0.8);
-   
   }
   .box-dark2{
     background-color:rgba(0,0,0,.4);
-  } 
-  .input-group--select__autocomplete
-  {
-    background-color:rgba(0,0,0,.5) !important;
   } 
   .section-purple-dark{
     background-image: linear-gradient(to right bottom, #4A4090, #372E6C);
@@ -258,7 +240,20 @@
   }
   .ico-gray{
     color: 666666;
-  } 
+  }
+  .el-notification__title{
+    font-family: 'Roboto', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 700 ! important;   
+  }
+  .el-notification__content {
+    font-family: 'Roboto', sans-serif !important;
+    font-size: 14px;
+    line-height: 21px;
+    margin: 6px 0 0;
+    color: #606266;
+    text-align: justify;
+  }   
 </style>
 
 <script>
@@ -277,7 +272,10 @@
       SearchMain
     },  
     data () {
-      return {      
+      return {
+        origen: '',  
+        destino: '',   
+        fechaSalida: '', 
         randomBackground: list_background[0],
         urlCiudades: './static/img/img_ciudades/',
         urlFiestas: './static/img/img_fiestas/',
@@ -295,17 +293,17 @@
           'min-height' : '655px',
         },  
         popularCities:[
-          {nombre:"Cuenca", img: 'cuenca2.jpg',},
-          {nombre:"Quito", img: 'quito4.jpg'},
-          {nombre:"Guayaquil", img: 'guayaquil2.jpg'},
-          {nombre:"Baños", img: 'banos2.jpg'},
-          {nombre:"Ingapirca", img: 'ingapirca.jpg'},
-          {nombre:"Otavalo", img: 'otavalo.jpg'},
-          {nombre:"Loja", img: 'loja.jpg'},
-          {nombre:"Gualaquqiza", img: 'gualaquiza.jpg'},                                        
+          {nombre:"Cuenca", img: 'cuenca2.jpg', ciudad: "Cuenca, Ecuador"},
+          {nombre:"Quito", img: 'quito4.jpg',  ciudad: "Quito, Ecuador"},
+          {nombre:"Guayaquil", img: 'guayaquil2.jpg',  ciudad: "Guayaquil, Ecuador"},
+          {nombre:"Baños", img: 'banos2.jpg',  ciudad: "Baños, Ecuador"},
+          {nombre:"Ingapirca", img: 'ingapirca.jpg',  ciudad: "Ingapirca, Ecuador"},
+          {nombre:"Otavalo", img: 'otavalo.jpg',  ciudad: "Otavalo, Ecuador"},
+          {nombre:"Loja", img: 'loja.jpg',  ciudad: "Loja, Ecuador"},
+          {nombre:"Gualaquiza", img: 'gualaquiza.jpg',  ciudad: "Gualaquiza, Ecuador"},                                        
         ],
         fiestas:[
-          {nombre:"Diablada de Píllaro", ciudad: "Píllaro", descripcion: "Del 1 al 6 de enero", img: 'diablada.jpg', fecha_value:"01-01-2019"},                                      
+          {nombre:"Diablada de Píllaro", ciudad: "Pillaro, Ecuador", descripcion: "Del 1 al 6 de enero", img: 'diablada.jpg', fecha_value:"15-01-2019"},                                      
         ]                                                           
       }
     },  
@@ -318,17 +316,39 @@
       getRandom () {
         this.randomBackground = list_background[this.getRandomInt(0,8)]
       },   
-      cambiarDestino(){
-        this.$vuetify.goTo(0, {easing:"easeInOutCubic", duration:256})
+      cambiarDestino(destino){
+        this.origen = this.ciudad
+        this.destino = destino
+        //console.log(this.origen)
+        if(this.origen)
+          this.$vuetify.goTo(0, {easing:"easeInOutCubic", duration:256})
+        else{
+              this.$notify({
+                title: 'Info',
+                message: 'Estamos obteniendo tu ubicación actual, inténtalo nuevamente en unos segundos',
+                type: 'info'
+              });          
+        }
       },
-      cambiarFiesta(){
-         this.$vuetify.goTo(0, {easing:"easeInOutCubic", duration:256})
+      cambiarFiesta(destino, fechaSalida){
+        this.origen = this.ciudad
+        this.destino = destino
+        this.fechaSalida = fechaSalida
+        if(this.origen)
+          this.$vuetify.goTo(0, {easing:"easeInOutCubic", duration:256})
+        else{
+              this.$notify({
+                title: 'Info',
+                message: 'Estamos obteniendo tu ubicación actual, inténtalo nuevamente en unos segundos',
+                type: 'info'
+              });          
+        }
        },
       obtenerDireccion(lat, lon){
         L.Control.Geocoder.nominatim().reverse(L.latLng(lat, lon), 18, (street) =>  {
             var direccion = street[0].properties.address;
             var calle = direccion.road;
-            this.ciudad = direccion.city;
+            this.ciudad = direccion.city + ", " +direccion.country;
             this.canton = direccion.county
           });     
       },              
@@ -336,16 +356,18 @@
     created () {
       this.getRandom()      
       this.styleSearch["background-image"] = `url("./static/img/background/${this.randomBackground}")`
+      this.styleSearch["height"] = window.innerHeight + 'px';      
 
     },
     mounted:function () {
-      this.styleSearch["height"] = window.innerHeight + 'px';  
+
       if ('geolocation' in navigator) {
         var gl = navigator.geolocation
         gl.getCurrentPosition(function(position) {
           this.obtenerDireccion(position.coords.latitude,  position.coords.longitude)
         }.bind(this)) // bind to `this` so it's the current component.
-    }
+    }  
+
   }
 }
 
