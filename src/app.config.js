@@ -4,18 +4,23 @@ import axios from 'axios'
 
 var endpoint;
 
+let url;
+
 if (process.env.NODE_ENV === 'production') {
     //endpoint = 'http://167.99.14.82:3000/lomodeboa/';
     endpoint = 'https://buscarfly.com/api/';
+    url = 'https://buscarfly.com/';
 } else {
     //endpoint = 'http://localhost:3000/lomodeboa/';
     endpoint = 'http://localhost:3000/lomodeboa/';
+    url = 'http://localhost:8080/';
 }
 
 
-export const APIENDPOINT = endpoint;
 
-export const URLWEB = 'https://buscarfly.com/';
+export const URLWEB = url;
+
+export const APIENDPOINT = endpoint;
 
 export const VALOR_SERVICIO = 1.20;
 
