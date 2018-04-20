@@ -4,6 +4,7 @@
     && $route.path != '/account/reset-password' 
     && $route.path != '/account/login' && $route.path != '/admin'
     && $route.path != '/admin/routes/new'
+    && $route.path != '/account/reset'
     " >
     <v-container  grid-list-gl fluid fill-height class="footer">
       <v-layout 

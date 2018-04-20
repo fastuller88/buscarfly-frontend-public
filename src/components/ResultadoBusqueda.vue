@@ -1,6 +1,6 @@
 <template>
 	<v-container grid-list-md style='max-width:88%;'>
-		<v-layout row wrap justify-space-between>
+		<v-layout row wrap>
 		  	<v-flex xs12>
 		 			<span class="verde--text mr-2 headline">{{seleccionado_lugar_desde}}</span>
 		 			<v-icon color="verde" >trending_flat</v-icon>
@@ -8,158 +8,158 @@
 		  	</v-flex>	  	
 	      <v-flex xs12>
 	        <v-card flat style='background-color:rgba(245,245,245,1)' class='pa-2 elevation-0'>
-	        	<v-layout>
-					<v-flex xs4>
-					    <el-autocomplete
-					      popper-class="my-autocomplete"
-					      placeholder="Desde: Ciudad O Lugar"	     
-					      v-model="seleccionado_lugar_desde"
-					      :fetch-suggestions="querySearch"
-					      :trigger-on-focus="false"
-					      @select="handleSelect"
-					      size='large'
-					      style="width:100%"
-					    ></el-autocomplete>					
-					</v-flex>
-					<v-flex xs4>
-   		 				<el-autocomplete
-					      v-model="seleccionado_lugar_hasta"
-					       placeholder="Hasta: Ciudad O Lugar"	
-					      :fetch-suggestions="querySearch"
-					      :trigger-on-focus="false"
-					      @select="handleSelect"
+	        <v-layout  row wrap>
+						<v-flex xs12 sm4 md4>
+						    <el-autocomplete
+						      popper-class="my-autocomplete"
+						      placeholder="Desde: Ciudad O Lugar"	     
+						      v-model="seleccionado_lugar_desde"
+						      :fetch-suggestions="querySearch"
+						      :trigger-on-focus="false"
+						      @select="handleSelect"
+						      size='large'
+						      style="width:100%"
+						    ></el-autocomplete>					
+						</v-flex>
+						<v-flex xs12 sm4 md4>
+	   		 				<el-autocomplete
+						      v-model="seleccionado_lugar_hasta"
+						       placeholder="Hasta: Ciudad O Lugar"	
+						      :fetch-suggestions="querySearch"
+						      :trigger-on-focus="false"
+						      @select="handleSelect"
 
-					      style="width:100%"
-					    ></el-autocomplete>		
-					</v-flex>		
-					<v-flex xs3>
-					    <el-date-picker
-					      v-model="dateSalida"
+						      style="width:100%"
+						    ></el-autocomplete>		
+						</v-flex>		
+						<v-flex xs12 sm3 md3>
+						    <el-date-picker
+						      v-model="dateSalida"
 
-					      type="date"
-					      style='width:100%'
-					      placeholder="Pick a day"
-					      format="dddd dd MMM"
-					      value-format="dd-MM-yyyy"      
-					      :picker-options="pickerOptionsSalida"    
-					      >
-					    </el-date-picker>
-					</v-flex>				
-					<v-flex xs3>
-					    <el-date-picker
-					      v-model="dateVuelta"
-					
-					      type="date"
-					      style='width:100%'
-					      placeholder="Pick a day"
-					      format="dddd dd MMM"
-					      value-format="dd-MM-yyyy"  
-					      :picker-options="pickerOptionsVuelta"  
-					      @focus="fechaSalidaFocus"  
-					      >
-					    </el-date-picker>
-					</v-flex>	
-	                  <v-flex xs2>
-	                    <v-menu
-	                      offset-y
-	                      :close-on-content-click="false"
-	                      :nudge-width="200"
-	                      style="width:100%"
-	                    >
-	                       <v-btn 
-	                          block
-	                          
-	                          slot="activator"
-	                          dark
-                          	  class="mt-0 mb-0 elevation-0"
-                          	  style="height:40px; border:1px solid #dcdfe6; background-color:#fff"
+						      type="date"
+						      style='width:100%'
+						      placeholder="Pick a day"
+						      format="dddd dd MMM"
+						      value-format="dd-MM-yyyy"      
+						      :picker-options="pickerOptionsSalida"    
+						      >
+						    </el-date-picker>
+						</v-flex>				
+						<v-flex xs12 sm3 md3>
+						    <el-date-picker
+						      v-model="dateVuelta"
+						
+						      type="date"
+						      style='width:100%'
+						      placeholder="Pick a day"
+						      format="dddd dd MMM"
+						      value-format="dd-MM-yyyy"  
+						      :picker-options="pickerOptionsVuelta"  
+						      @focus="fechaSalidaFocus"  
+						      >
+						    </el-date-picker>
+						</v-flex>	
+		                  <v-flex xs6 sm2 md2>
+		                    <v-menu
+		                      offset-y
+		                      :close-on-content-click="false"
+		                      :nudge-width="200"
+		                      style="width:100%"
+		                    >
+		                       <v-btn 
+		                          block
+		                          
+		                          slot="activator"
+		                          dark
+	                          	  class="mt-0 mb-0 elevation-0"
+	                          	  style="height:40px; border:1px solid #dcdfe6; background-color:#fff"
+		                        >
+		                          <v-icon color='gris' >person</v-icon><span class='ml-2 gris--text body-2'>{{numeroPasajeros}}</span>
+		                        </v-btn> 
+		                        <v-card>
+		                        <v-card-title primary-title class="subheading highlighted layout justify-center">
+		                          Pasajeros             
+		                        </v-card-title>  
+		                        <v-divider></v-divider>                              
+		                          <v-list>
+		                            <v-list-tile>
+		                              <v-list-tile-title>Adultos</v-list-tile-title>
+		                              <v-list-tile-action>
+		                                <el-input-number v-model="numeroPasajeros" controls-position="right"  
+		                                :min="1" :max="4"></el-input-number>
+		                              </v-list-tile-action>
+		                              
+		                            </v-list-tile>
+		                          </v-list>
+		                        </v-card>
+		                     </v-menu>                             
+		                  </v-flex>  
+	                      <v-flex xs6 sm2 md2>
+	                        <v-menu
+	                          offset-y
+	                          :close-on-content-click="false"
+	                          :nudge-width="200"
+	                          style="width:100%"
 	                        >
-	                          <v-icon color='gris' >person</v-icon><span class='ml-2 gris--text body-2'>{{numeroPasajeros}}</span>
+	                        <v-btn 
+	                          block
+	                          small
+	                          slot="activator"
+	                          color="texto-opciones-filtros" 
+	                          dark
+							  
+	                          class="mt-0 mb-0 elevation-0"
+	                          style="height:40px; border:1px solid #dcdfe6; background-color:#fff"
+	                        >
+	                          <AmanecerIcon v-bind:fill-color="isManana ? '#666666' : '#eaeaea'" v-bind:style="[styleSelectMomentoActivo]"/>
+	                          <SunIcon  v-bind:fill-color="isTarde ? '#666666' : '#eaeaea'" v-bind:style="[styleSelectMomentoActivo]" /> 
+	                          <NocheIcon  v-bind:fill-color="isNoche ? '#666666' : '#eaeaea'" v-bind:style="[styleSelectMomentoActivo]" /> 
 	                        </v-btn> 
-	                        <v-card>
-	                        <v-card-title primary-title class="subheading highlighted layout justify-center">
-	                          Pasajeros             
-	                        </v-card-title>  
-	                        <v-divider></v-divider>                              
-	                          <v-list>
-	                            <v-list-tile>
-	                              <v-list-tile-title>Adultos</v-list-tile-title>
-	                              <v-list-tile-action>
-	                                <el-input-number v-model="numeroPasajeros" controls-position="right"  
-	                                :min="1" :max="4"></el-input-number>
-	                              </v-list-tile-action>
-	                              
-	                            </v-list-tile>
-	                          </v-list>
-	                        </v-card>
-	                     </v-menu>                             
-	                  </v-flex>  
-                      <v-flex xs2>
-                        <v-menu
-                          offset-y
-                          :close-on-content-click="false"
-                          :nudge-width="200"
-                          style="width:100%"
-                        >
-                        <v-btn 
-                          block
-                          small
-                          slot="activator"
-                          color="texto-opciones-filtros" 
-                          dark
-						  
-                          class="mt-0 mb-0 elevation-0"
-                          style="height:40px; border:1px solid #dcdfe6; background-color:#fff"
-                        >
-                          <AmanecerIcon v-bind:fill-color="isManana ? '#666666' : '#eaeaea'" v-bind:style="[styleSelectMomentoActivo]"/>
-                          <SunIcon  v-bind:fill-color="isTarde ? '#666666' : '#eaeaea'" v-bind:style="[styleSelectMomentoActivo]" /> 
-                          <NocheIcon  v-bind:fill-color="isNoche ? '#666666' : '#eaeaea'" v-bind:style="[styleSelectMomentoActivo]" /> 
-                        </v-btn> 
-                            <v-card>
-                            <v-card-title primary-title class="subheading highlighted layout justify-center">
-                              Momento del día             
-                            </v-card-title>  
-                            <v-divider></v-divider>                              
-                              <v-list>
-                                <v-list-tile>
-                                  <AmanecerIcon  fillColor="#666"  style="height: 24px; width: 24px" /> 
-                                  <v-list-tile-title> 
-                                    <v-list-tile-title>Mañana</v-list-tile-title>
-                                  </v-list-tile-title>
-                                  <v-list-tile-action>
-                                    <el-switch v-model="isManana"></el-switch>
-                                  </v-list-tile-action>
-                                </v-list-tile>
-                                <v-list-tile>
-                                  <SunIcon  fillColor="#666"  style="height: 24px; width: 24px" /> 
-                                  <v-list-tile-title>Tarde</v-list-tile-title>
-                                  <v-list-tile-action>
-                                    <el-switch v-model="isTarde"></el-switch>
-                                  </v-list-tile-action>
-                                </v-list-tile>      
-                                <v-list-tile>
-                                  <NocheIcon  fillColor="#666"  style="height: 24px; width: 24px" /> 
-                                  <v-list-tile-title>Noche</v-list-tile-title>
-                                  <v-list-tile-action>
-                                    <el-switch v-model="isNoche"></el-switch>
-                                  </v-list-tile-action>
-                                </v-list-tile>                                                                
-                              </v-list>
-                            </v-card>
-                         </v-menu>                            
-                     
-                      </v-flex>  	                  									
-					<v-flex xs3>
-						<el-button @click="buscar" style='width:100%; height:38px' type="primary" class='body-2 pa-2'>Buscar</el-button>
-					</v-flex>									
+	                            <v-card>
+	                            <v-card-title primary-title class="subheading highlighted layout justify-center">
+	                              Momento del día             
+	                            </v-card-title>  
+	                            <v-divider></v-divider>                              
+	                              <v-list>
+	                                <v-list-tile>
+	                                  <AmanecerIcon  fillColor="#666"  style="height: 24px; width: 24px" /> 
+	                                  <v-list-tile-title> 
+	                                    <v-list-tile-title>Mañana</v-list-tile-title>
+	                                  </v-list-tile-title>
+	                                  <v-list-tile-action>
+	                                    <el-switch v-model="isManana"></el-switch>
+	                                  </v-list-tile-action>
+	                                </v-list-tile>
+	                                <v-list-tile>
+	                                  <SunIcon  fillColor="#666"  style="height: 24px; width: 24px" /> 
+	                                  <v-list-tile-title>Tarde</v-list-tile-title>
+	                                  <v-list-tile-action>
+	                                    <el-switch v-model="isTarde"></el-switch>
+	                                  </v-list-tile-action>
+	                                </v-list-tile>      
+	                                <v-list-tile>
+	                                  <NocheIcon  fillColor="#666"  style="height: 24px; width: 24px" /> 
+	                                  <v-list-tile-title>Noche</v-list-tile-title>
+	                                  <v-list-tile-action>
+	                                    <el-switch v-model="isNoche"></el-switch>
+	                                  </v-list-tile-action>
+	                                </v-list-tile>                                                                
+	                              </v-list>
+	                            </v-card>
+	                         </v-menu>                            
+	                     
+	                      </v-flex>  	                  									
+												<v-flex xs12 sm3 md3>
+													<el-button @click="buscar" style='width:100%; height:38px' type="primary" class='body-2 pa-2'>Buscar</el-button>
+												</v-flex>									
 	          	</v-layout>
 	        </v-card>
 	      </v-flex>
 		</v-layout>
 	    <v-layout  row wrap >
-	      <v-flex d-flex xs6 style='max-width:25%'>
+	      <v-flex xs3 hidden-sm-and-down>
 	        <v-card flat class='section-gray-dark '>
-			<div id='map' class='map'> </div>
+						<div id='map' class='map'> </div>
 	           <v-container>
 	            <v-layout column>        	
 	              <v-flex xs12>
@@ -215,7 +215,7 @@
 	          </v-container>
 	        </v-card>
 	      </v-flex>
-	      <v-flex xs6 style='max-width:75%' class="mt-0 pt-0">
+	      <v-flex xs12 sm12 md9 class="mt-0 pt-0">
 	     	<v-layout column>
 			  	<v-flex xs12 class="pt-0">
 			  		<v-layout row 
@@ -654,7 +654,6 @@ Vue.com
 	.texto-titulos-filtros{
 		color: #333;
 		margin-top: 10px;
-
 	}
 	.texto-opciones-filtros{
 		color: #9B9FA2;

@@ -8,14 +8,14 @@
               style='width:100px' 
               small 
               class='highlighted ml-0 mr-0' 
-              v-bind:style="[isVuelta ? styleSelect : '']"
+              v-bind:style="[isVuelta ? styleUnSelect : '']"
               @click="isVuelta=false"
               >Ida
             </v-btn>
             <v-btn 
               style='width:100px' 
               small 
-              v-bind:style="[!isVuelta ? styleSelect : '']"
+              v-bind:style="[!isVuelta ? styleUnSelect : '']"
               class='highlighted ml-0 mr-0' 
               @click="isVuelta=true"
               >Ida y Vuelta
@@ -268,10 +268,6 @@
   import SunIcon from "vue-material-design-icons/weather-sunny.vue"
   import NocheIcon from "vue-material-design-icons/weather-night.vue"
   import moment from 'moment'
- 
-
-  var list_background = ['background4.jpg','background10.jpg','background2.jpg',
-  'background12.jpg','background13.jpg','background14.jpg','background15.jpg', 'background20.jpg', 'background21.jpg']
 
   export default {  
     components: {
@@ -310,22 +306,9 @@
         rules: {
           required: (value) => !!value || 'Requerido'                     
         },
-        styleSelect: {
-          "color": 'gray',
-          "background-color": 'transparent',
-          "border" : "1px solid white",
-        },
-        styleSearch: {
-          "color": 'white',
-          "background-image": "",
-          "background-repeat": "no-repeat",
-          "height": '575px', 
-          'z-index':'2',
-          'background-size': 'cover',
-          'background-position': 'center', 
-          'margin-top' : '-75px',
-          'min-height' : '655px',
-
+        styleUnSelect: {
+          "color": 'grey',
+          "background-color": 'transparent'
         },
         styleSelectMomentoActivo: {
           "color": '#6666',
@@ -374,14 +357,6 @@
         })
         
       },           
-      getRandomInt (min, max) {
-        min = Math.ceil(min)
-        max = Math.floor(max)
-        return Math.floor(Math.random() * (max - min + 1)) + min
-      },
-      getRandom () {
-        this.randomBackground = list_background[this.getRandomInt(0,8)]
-      },
       formatDate (date) {
         if (!date) {
           return null
@@ -403,7 +378,6 @@
           this.$router.push(`/search/origen/${this.seleccionado_lugar_desde}/destino/${this.seleccionado_lugar_hasta}/fsalida/${this.dateSalida}/isvuelta/${this.isVuelta}/fvuelta/${this.dateVuelta}/adultos/${this.numeroPasajeros}/manana/${this.isManana}/tarde/${this.isTarde}/noche/${this.isNoche}`)     
     
         }
-
       },
       functionEvents (date) {
         return(date > this.dateSalida && date <this.dateVuelta)
@@ -443,62 +417,6 @@
 </script>
 
 
-<style scoped>
-  a{
-    text-decoration-line: none;
-  }
-  .head{
-    background-color: white;
-    height: 75px;
-    width: 100%;
-  }
-  .title-head{
-    height: 75px;
-    width: 100%;
-  }
-  .highlighted {
-    font-weight: bold;
-    font-size: 100;
-  }
-  .section-def__card {
-      top: 25px;
-      margin-top: -25px;
-  }
-  .box-places{
-    min-width: 300px;
-  }
-  .box-info-home{
-    max-width: 200px;
-  }
-  .card-home{
-    height: 250px;
-  }
-  .input-group--select__autocomplete
-  {
-    background-color:rgba(0,0,0,.5) !important;
-  }  
-  .texto-tips{
-    color:rgba(255,255,255,0.75)
-  }
-  .sub-header{
-    background-color:white;
-    box-shadow: 0 -85px 50px rgba(0,0,0,0.025); 
-    border-top: 1px solid #d3d3d3;
-    border-bottom: 1px solid #d3d3d3;
-  }
-  .texto-sub-header{
-    color:rgba(121, 88, 159, 0.75);
-  }
-  .text-ico-head{
-    color:rgba(72,72,72,.72) !important;
-  }
-  .color-caja-infocom{
-    background: linear-gradient(to right, rgba(0,66,74,1) 5%,rgba(0,125,131,1) 25%) !important;
-  }
-  .color-texto-titulos{
-    color:#484848;
-  }
-  .ico-gray{
-    color: 666666;
-  } 
+<style>
+
 </style>

@@ -37,7 +37,9 @@
       <v-toolbar height="75px" 
       style="margin:auto; background-color:transparent" 
       class="elevation-0 pr-2"
-      v-if="$route.path != '/account/login' && $route.path != '/account/reset-password'"      
+      v-if="$route.path != '/account/login' && $route.path != '/account/reset-password'
+      && $route.path != '/account/reset'
+      "      
       >      
         <v-toolbar-title>
           <v-layout wrap justify-space-between align-center>
@@ -60,7 +62,9 @@
         <v-flex hidden-sm-and-down class="text-xs-right" 
         v-if="$route.path != '/booking'  && $route.path != '/timeout' 
         && $route.path != '/account/login' 
-        && $route.path != '/account/reset-password'"
+        && $route.path != '/account/reset-password'
+        && $route.path != '/account/reset'
+        "
         >
           <div class="menu" >   
             <el-dropdown class="ml-3" v-if="$route.path != '/admin'">

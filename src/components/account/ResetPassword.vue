@@ -31,7 +31,6 @@
             <v-flex></v-flex>
             <v-flex xs12>
               <v-text-field v-show="false"
-                
               ></v-text-field>
              <v-flex></v-flex> 
             </v-flex>               
@@ -41,7 +40,6 @@
                 v-model="email"
                 :rules="[rules.required, rules.email]"
                 v-on:keyup="keymonitor"
-                required
               ></v-text-field>
              <v-flex></v-flex> 
             </v-flex>          
@@ -75,13 +73,11 @@
         <v-card-text>Estimado usuario la inforamción ha sido enviada a su correo electrónico</v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="green darken-1" flat="flat" @click.native="$router.push('/login')">Aceptar</v-btn>
+          <v-btn color="green darken-1" flat="flat" @click.native="$router.push('/account/login')">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
   </v-layout>
-
-
   </div>       
 </template>
 
@@ -111,7 +107,7 @@
         submit() {  
           if (this.email){
             if (this.$refs.form.validate()) {             
-              HTTP.get('usuario/reset_password/'+this.email)
+              HTTP.get('user/auth/reset_password/'+this.email)
                 .then(response => {
                   if(response.data.message === 'ok'){
                     this.dialog = true

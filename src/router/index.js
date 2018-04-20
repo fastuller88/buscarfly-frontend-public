@@ -77,6 +77,18 @@ const routerOptions = [
   {
     path: '/account/reset-password',
     component: 'account/ResetPassword'
+  },   
+  {
+    path: '/account/reset',
+    component:'account/ConfirmReset',  
+    beforeEnter (to, from, next) {
+      //to.params.token para tomar el token de la url
+      if (to.query.token) {
+        next()
+      } else {
+        next('/account/login')
+      }
+    }   
   },       
   { 
   	path: '*', 
@@ -93,6 +105,7 @@ const routes = routerOptions.map(route => {
 
 export default new Router({
   routes,
+  base: '/',
   mode: 'history'
 })
 

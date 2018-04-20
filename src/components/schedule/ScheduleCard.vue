@@ -1,5 +1,5 @@
 <template>
-	<div id="horarios"> 
+	<div id="horarios" style="width:100%"> 
 		  <v-layout column>
 		    <v-flex xs12>
 		      	<v-card @click.native="isVisibleDetalles = !isVisibleDetalles" flat hover class="white card-resultado pa-2 pb-3">
@@ -192,12 +192,9 @@
   }
 </script>
 
-<style scoped>
+<style>
 	 .texto-opaco{
 	 	color:rgba(0,0,0,.54) ! important
-	 }
-	 .ingresada{
-	 	background-color: red 
 	 }
 	 .card-resultado{
 	 	border-style: solid ! important;
