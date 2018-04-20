@@ -2,6 +2,7 @@ import Vue from 'vue'
 import Router from 'vue-router'
 import store from '../store'
 
+Vue.use(Router)
 
 const routerOptions = [
   { 
@@ -41,25 +42,24 @@ const routerOptions = [
   {
     path: '/admin',
     component: 'admin/Dashboard',
-    // beforeEnter (to, from, next) {
-    //   console.log(store.state.idToken)
-    //   if (store.state.idToken) {
-    //     next()
-    //   } else {
-    //     next('/account/login')
-    //   }
-    // }    
+    beforeEnter (to, from, next) {
+      if (store.state.idToken) {
+        next()
+      } else {
+        next('/account/login')
+      }
+    }    
   },
   {
     path: '/admin/routes/new',
     component: 'admin/CreateRoute',
-    // beforeEnter (to, from, next) {
-    //   if (store.state.idToken) {
-    //     next()
-    //   } else {
-    //     next('/account/login')
-    //   }
-    // }     
+    beforeEnter (to, from, next) {
+      if (store.state.idToken) {
+        next()
+      } else {
+        next('/account/login')
+      }
+    }     
   },
   { 
     path: '/timeout', 
@@ -90,10 +90,6 @@ const routes = routerOptions.map(route => {
     component: () => import(`@/components/${route.component}.vue`),    
   }
 })
-
-
-Vue.use(Router)
-
 
 export default new Router({
   routes,

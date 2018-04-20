@@ -121,7 +121,7 @@ var config = {
           }
           else{
             this.$store.dispatch('login', {email: formData.email, password: formData.password}).then(() => {
-              console.log(this.$store.getters.isAuthenticated);
+               //console.log(this.$store.getters.isAuthenticated);
                this.error = !this.$store.getters.isAuthenticated;
                this.isVisibleProgress = false;
             })

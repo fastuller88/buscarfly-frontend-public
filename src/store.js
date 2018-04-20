@@ -34,7 +34,7 @@ export default new Vuex.Store({
     signup ({commit, dispatch}, authData) {
           HTTP.post('user', authData)
           .then(res => {
-            console.log(res)
+            //console.log(res)
             commit('authUser', {
               token: res.data.idToken,
               userId: res.data.localId     
@@ -54,7 +54,7 @@ export default new Vuex.Store({
       return new Promise ((resolve, reject) => {
         HTTP.get('user/auth/'+authData.email+'/'+authData.password)
           .then(res => {
-            console.log(res)
+            //console.log(res)
             const now = new Date()
             const expirationDate = new Date(res.data.expiresIn * 1000)
             localStorage.setItem('token', res.data.idToken)
@@ -91,6 +91,7 @@ export default new Vuex.Store({
       router.replace('/admin')
     },
     logout ({commit}) {
+      console.log("Vamos a salir")
       commit('clearAuthData')
       localStorage.removeItem('expirationDate')
       localStorage.removeItem('token')

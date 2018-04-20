@@ -1,5 +1,5 @@
 <template>
- <div id="menu">
+  <div id="menu">
     <div class="head">
     <v-navigation-drawer
       fixed
@@ -40,7 +40,7 @@
       v-if="$route.path != '/account/login' && $route.path != '/account/reset-password'"      
       >      
         <v-toolbar-title>
-          <v-layout   wrap justify-space-between align-center>
+          <v-layout wrap justify-space-between align-center>
           <v-flex hidden-md-and-up class="text-xs-left">
             <v-toolbar-side-icon  color="white" @click.stop="drawer = !drawer"></v-toolbar-side-icon>   
           </v-flex>             
@@ -58,9 +58,12 @@
         </v-toolbar-title>
         <v-spacer></v-spacer> 
         <v-flex hidden-sm-and-down class="text-xs-right" 
-        v-if="$route.path != '/booking'  && $route.path != '/timeout' && $route.path != '/account/login' && $route.path != '/account/reset-password'">
+        v-if="$route.path != '/booking'  && $route.path != '/timeout' 
+        && $route.path != '/account/login' 
+        && $route.path != '/account/reset-password'"
+        >
           <div class="menu" >   
-            <el-dropdown class="ml-3">
+            <el-dropdown class="ml-3" v-if="$route.path != '/admin'">
               <span class="el-dropdown-link">¿Eres una empresa de transporte?
               </span>
               <el-dropdown-menu slot="dropdown"  class="my-4">
@@ -76,15 +79,17 @@
 
                      </v-flex> 
                      <v-flex xs3 class="text-xs-center"> <a href="/infocom">
-                         <img height="60px" src="static/img/ilustraciones/undraw_make_it_rain.svg"></img></a>
+                         <img height="60px" :src="url+'static/img/ilustraciones/undraw_make_it_rain.svg'"></img></a>
                      </v-flex>                    
                   </v-layout>                 
               </el-dropdown-item>
-                <el-dropdown-item><a href="/account/login"><span class="body-2 highlighted">Iniciar sesión como transportista</span></a></el-dropdown-item>
+                <el-dropdown-item>
+                  <a href="/account/login"><span class="body-2 highlighted">Iniciar sesión como transportista</span>
+                  </a></el-dropdown-item>
               </el-dropdown-menu>
             </el-dropdown>
 
-            <el-dropdown class="ml-3 mr-3"  @command="cambiarIdioma">
+            <el-dropdown class="ml-3 mr-3"  @command="cambiarIdioma" v-if="$route.path != '/admin'">
               <span class="el-dropdown-link">{{idiomaSeleccionado}}
               </span>
               <el-dropdown-menu slot="dropdown" class="my-4">
@@ -94,12 +99,11 @@
               </el-dropdown-menu>
             </el-dropdown>
 
-            <el-dropdown  class="mr-3">
-              <span class="el-dropdown-link">Usuario
-              </span>
+            <el-dropdown v-show="session" class="mr-3">
+              <span class="el-dropdown-link">Empresa</span>
               <el-dropdown-menu slot="dropdown" class="my-4">
                 <el-dropdown-item>
-                  <el-button @click="logout" type="text">Salir</el-button>
+                  <el-button @click="logout" type="text">Salir <i class="el-icon-circle-close el-icon-right" /></el-button>
                 </el-dropdown-item>
               </el-dropdown-menu>
             </el-dropdown>
@@ -109,7 +113,8 @@
         </v-flex>                
       </v-toolbar>
     </div>
-  </div>
+  </div v-if="$route.path == '/admin'">
+
 </template>    
 
 <style scoped>
@@ -212,13 +217,14 @@
       },
       logout(){
         this.$store.dispatch('logout')
-        this.session = this.$store.isAuthenticated
+        this.session = this.$store.getters.isAuthenticated
         console.log("Salir")
       }
     },    
 
     created() {
-      this.session = this.$store.isAuthenticated
+      console.log(this.$store.getters.isAuthenticated)
+      this.session = this.$store.getters.isAuthenticated
 
     }
   }
