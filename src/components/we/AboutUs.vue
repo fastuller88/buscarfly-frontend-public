@@ -12,9 +12,9 @@
 					        style="padding-top:75px"
 					       >
 					       		<v-flex xs12 pt-5 class="text-xs-center">
-					       			<span class="white--text display-2">Nuestra Visión</span><br />
+					       			<span class="white--text title-head">Nuestra Visión</span><br />
 
-					       			<span class="white--text headline">Proveer una platorma para facilitar los viajes</span>
+					       			<span class="white--text sub-title-head">Proveer una platorma para facilitar los viajes</span>
 
 					       		</v-flex>       
 					       </v-layout>
@@ -134,5 +134,21 @@
   .blockquote{
   	text-align: justify; 
   }  
+  .title-head {
+		font-size: 50px;
+		line-height: 24px;
+		color: #484848;
+		font-weight: 500 !important;
+		font-family: Circular,-apple-system,BlinkMacSystemFont,Roboto,Helvetica Neue,sans-serif !important;
+  }	   
+  .sub-title-head {
+		font-size: 30px;
+		line-height: 1.3 ! important;
+		font-weight: 300 !important;
+		font-family: Circular,-apple-system,BlinkMacSystemFont,Roboto,Helvetica Neue,sans-serif !important;
+  }	   
+	blockquote{
+		margin-right: 20px
+	}
 </style>
 

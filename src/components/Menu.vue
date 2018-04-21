@@ -27,12 +27,12 @@
         </v-layout>   
       <v-list dense>
      
-        <v-list-tile @click="">
+        <v-list-tile @click="$router.push('/')">
           <v-list-tile-content>
             <v-list-tile-title class="body-2 gris--text">Buscarfly</v-list-tile-title>
           </v-list-tile-content>
         </v-list-tile>
-        <v-list-tile @click="">
+        <v-list-tile @click="$router.push('/infocom')">
           <v-list-tile-content>
             <v-list-tile-title class="body-2 gris--text">¿Eres una empresa de transporte?</v-list-tile-title>
           </v-list-tile-content>
