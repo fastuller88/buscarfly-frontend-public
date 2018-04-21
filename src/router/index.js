@@ -23,7 +23,7 @@ const routerOptions = [
     component: 'Companies' 
   },
   { 
-    path: '/booking/:id', 
+    path: '/booking', 
     component: 'booking/Booking' 
   },      
   { 

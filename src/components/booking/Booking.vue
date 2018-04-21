@@ -235,7 +235,7 @@
    	},
     mounted(){
 
-      	const idBooking = this.$route.params.id
+      	const idBooking = this.$route.query.id
 
 	      HTTP.get('booking/'+idBooking)
 	        .then(response => {

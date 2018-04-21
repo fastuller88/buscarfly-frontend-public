@@ -177,7 +177,7 @@
           .then(response => {
             // this.numeroDenuncia = response.data.codigo_denuncia;
             const id_booking = response.data.id_booking;
-            this.$router.push('/booking/'+id_booking)
+            this.$router.push('/booking?id='+id_booking)
           })
           .catch(e => {
            	this.cosole(e)

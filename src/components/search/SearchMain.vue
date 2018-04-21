@@ -1,5 +1,5 @@
 <template>
-  <v-card style="background-color:white; margin:auto"  class="ml-2 pa-1 mt-5">
+  <v-card style="background-color:white; margin:auto"  class="pa-1">
     <v-form v-model="valid" ref="form" lazy-validation>
       <v-container fluid grid-list-xs>
         <v-layout pa-2 row wrap justify-space-between>
@@ -53,8 +53,8 @@
             ></v-select>
           </v-flex>   
           <v-flex xs12 sm12 md12 lg12 v-if="isVuelta"> 
-           <v-layout row >           
-             <v-flex xs6 pr-1>                              
+           <v-layout row wrap>           
+             <v-flex xs12 sm6 pr-1>                              
                 <v-menu
                   lazy
                   :close-on-content-click="true"
@@ -88,7 +88,7 @@
                   </v-date-picker>
                 </v-menu>  
               </v-flex>
-             <v-flex xs6 ml-1>                              
+             <v-flex xs12 sm6 pl-1>                              
                 <v-menu
                   lazy
                   :close-on-content-click="true"

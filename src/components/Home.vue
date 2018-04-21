@@ -1,23 +1,38 @@
 <template>
  <div id="home">
   <section>
-    <div id="fondo" v-bind:style="[styleSearch]">
+    <div id="fondo" v-bind:style="[styleSearch]" class="hidden-xs-only">
       <v-layout
         justify-center
         row wrap        
         class="pt-5">
-          <v-flex xs12 hidden-md-and-up style="margin-top:-10px; margin-bottom:-95px">
+          <v-flex xs12 hidden-sm-and-up style="margin-top:-10px; margin-bottom:-95px">
             <div class="headline white--text text-xs-center highlighted mt-5 pt-1 pb-0 pl-2 pr-2">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                               
           </v-flex>
-          <v-flex xs12 sm12 lg4 md4 xl4 mt-5 pa-3 pl-4 pr-4> 
-            <SearchMain :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
+          <v-flex xs12 sm6 lg4 md5 xl4 mt-5 pa-3 pl-4 pr-4> 
+            <SearchMain class="mt-5 ml-4" :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
           </v-flex>
-          <v-flex xs12 sm6 lg7 md8 xl8 hidden-sm-and-down mt-5 pt-5 pl-2>
+          <v-flex xs12 sm6 lg8 md7 xl8 hidden-xs-only mt-5 pt-5 pl-2 pr-3 text-xs-center >
             <div class="display-2 white--text text-xs-center highlighted mt-5 pt-3">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                  
             <div class="headline white--text mt-1 text-xs-center highlighted">La mejor forma de planificar tu viaje</div>                
           </v-flex>  
           <v-flex xs12 lg1></v-flex>            
       </v-layout>   
+    </div>
+    <div class="hidden-sm-and-up pt-3 primary" style="margin-top:-75px">
+      <v-layout
+        justify-center
+        row wrap    
+        style="padding-top:75px"
+        >
+         <v-flex xs12 mb-4> 
+          <div class="headline white--text text-xs-center highlighted pb-0 pl-2 pr-2">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>
+        </v-flex>
+        <v-flex>
+          <SearchMain :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
+        </v-flex>              
+      </v-layout>      
+      
     </div>
   </section>    
   <section class='sub-header pa-4' style="z-index:1;">
@@ -324,7 +339,7 @@
           this.$vuetify.goTo(0, {easing:"easeInOutCubic", duration:256})
         else{
               this.$notify({
-                title: 'Info',
+                title: 'Información',
                 message: 'Estamos obteniendo tu ubicación actual, inténtalo nuevamente en unos segundos',
                 type: 'info'
               });          
@@ -349,6 +364,7 @@
             var direccion = street[0].properties.address;
             var calle = direccion.road;
             this.ciudad = direccion.city + ", " +direccion.country;
+            console.log(this.ciudad)
             this.canton = direccion.county
           });     
       },              
@@ -361,9 +377,11 @@
     },
     mounted:function () {
 
+
       if ('geolocation' in navigator) {
         var gl = navigator.geolocation
         gl.getCurrentPosition(function(position) {
+          console.log(position)
           this.obtenerDireccion(position.coords.latitude,  position.coords.longitude)
         }.bind(this)) // bind to `this` so it's the current component.
     }  
