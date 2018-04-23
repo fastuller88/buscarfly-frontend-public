@@ -83,7 +83,10 @@
         "
         >
           <div class="menu" >   
-            <el-dropdown class="ml-3" v-if="$route.path != '/admin'">
+            <el-dropdown class="ml-3" 
+            v-if="$route.path != '/admin'
+              && $route.path != '/admin/routes/new'
+            ">
               <span class="el-dropdown-link">¿Eres una empresa de transporte?
               </span>
               <el-dropdown-menu slot="dropdown"  class="my-4">
@@ -111,7 +114,10 @@
               </el-dropdown-menu>
             </el-dropdown>
 
-            <el-dropdown class="ml-3 mr-3"  @command="cambiarIdioma" v-if="$route.path != '/admin'">
+            <el-dropdown class="ml-3 mr-3"  @command="cambiarIdioma" 
+              v-if="$route.path != '/admin'
+                && $route.path != '/admin/routes/new'
+              ">
               <span class="el-dropdown-link">{{idiomaSeleccionado}}
               </span>
               <el-dropdown-menu slot="dropdown" class="my-4">

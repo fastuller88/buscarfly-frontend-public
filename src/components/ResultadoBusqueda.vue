@@ -67,7 +67,6 @@
               >
                  <v-btn 
                     block
-                    
                     slot="activator"
                     dark
                   	  class="mt-0 mb-0 elevation-0"
@@ -382,7 +381,6 @@
 	import axios from 'axios';
 	import { HTTP, MBOX_ACC_TOKEN } from '../app.config';
 	import ScheduleGroup from './schedule/ScheduleGroup'
-	// import Horarios from './Horarios'
 	import ScheduleCard from './schedule/ScheduleCard'
  	import BusIcon from "vue-material-design-icons/bus-school.vue"  	
 	import AmanecerIcon from "vue-material-design-icons/weather-sunset-up.vue"
@@ -642,7 +640,7 @@
 		mounted () {
          mapSimple = L.mapbox.map('map', 'mapbox.streets').setView([-3.59631906530246,-80.0611484075581], 14);
          mapSimple.scrollWheelZoom.disable();
-		 this.buscar();
+		 	this.buscar();
 	     
 		},
 		created (){
