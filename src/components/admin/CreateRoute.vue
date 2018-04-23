@@ -57,7 +57,7 @@
 	      		<v-flex xs12 sm12 md4 lg4>
 			    	<v-layout row wrap>
 
-						<SortableList lockAxis="y" @sortEnd="updateRoutes" v-model="stopsList">
+						<SortableList lockAxis="y" @input="updateRoutes($event)" v-model="stopsList">
 							<v-layout row wrap v-for="(item, index) in stopsList">
 								<SortableItem :index="index" :key="index" :item="item"></SortableItem>
 								<v-flex xs1 style="padding: 10px 10px">
@@ -646,11 +646,10 @@ export default {
       				this.routesList.push(route);
 
       			}
-      			console.log(this.routesList);
       		}
 
       	},
-      	updateRoutes() {
+      	updateRoutes(event) {
       		this.updateLocationToMap();
       		this.generateRoutes();
       	},
