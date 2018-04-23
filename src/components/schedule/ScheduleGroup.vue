@@ -31,10 +31,10 @@
 
   export default {
     components: {
-    	ScheduleCard    
-    },  
-    props: ['adultos', 'horarios', 'fechaSalida'],    	
-    data () {  	
+      ScheduleCard
+    },
+    props: ['adultos', 'horarios', 'fechaSalida'],
+    data () {
       return {
       }
     }

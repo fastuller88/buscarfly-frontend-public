@@ -32,23 +32,23 @@ export default new Vuex.Store({
       }, expirationTime * 1000)
     },
     signup ({commit, dispatch}, authData) {
-          HTTP.post('user', authData)
-          .then(res => {
-            //console.log(res)
-            commit('authUser', {
-              token: res.data.idToken,
-              userId: res.data.localId     
-            })         
-            const now = new Date()
-            const expirationDate = new Date(res.data.expiresIn * 1000)
-            localStorage.setItem('token', res.data.idToken)
-            localStorage.setItem('userId', res.data.localId)
-            localStorage.setItem('expirationDate', expirationDate)
-            //dispatch('storeUser', authData)
-            dispatch('setLogoutTimer', res.data.expiresIn)
-            router.replace('/admin')
-          })
-          .catch(error => console.log(error))
+      HTTP.post('user', authData)
+      .then(res => {
+        //console.log(res)
+        commit('authUser', {
+          token: res.data.idToken,
+          userId: res.data.localId     
+        })         
+        const now = new Date()
+        const expirationDate = new Date(res.data.expiresIn * 1000)
+        localStorage.setItem('token', res.data.idToken)
+        localStorage.setItem('userId', res.data.localId)
+        localStorage.setItem('expirationDate', expirationDate)
+        //dispatch('storeUser', authData)
+        dispatch('setLogoutTimer', res.data.expiresIn)
+        router.replace('/admin')
+      })
+      .catch(error => console.log(error))
     },
     login ({commit, dispatch}, authData) {
       return new Promise ((resolve, reject) => {

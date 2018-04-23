@@ -167,19 +167,17 @@
 </template>
 
 <script>
-
-  export default {  
-    data () {  	
-      return {
-      	isVisibleDetalles: false,
-      }
+export default {  
+    data() {
+		return {
+			isVisibleDetalles: false,
+		}
     },
     created() {
-        //Scrolls to top when view is displayed
-        window.scrollTo(0, 0);
-    }   
-   }
-
+        // Scrolls to top when view is displayed
+		window.scrollTo(0, 0);
+    }
+}
 </script>
 
 

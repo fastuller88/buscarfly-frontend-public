@@ -9,18 +9,16 @@
 requiere('materialize-css')
 
 <script>
-
-import app_menu from "./components/Menu"
-import app_footer from "./components/Footer"
+import app_menu from './components/Menu'
+import app_footer from './components/Footer'
 
 export default {
   name: 'app',
-  components:{app_menu, app_footer},
+  components: { app_menu, app_footer },
   created () {
     this.$store.dispatch('tryAutoLogin')
-  }  
+  }
 }
-
 </script>
 
 <style>
