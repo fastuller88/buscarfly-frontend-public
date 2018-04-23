@@ -139,16 +139,20 @@
 	import Passanger from '../passanger/Passanger'
 	import Payment from '../payment/Payment'	
 	import SummaryTrip from './SummaryTrip'
+	import VueTimers from 'vue-timers/mixin'
 
   export default {
 		components: {
 			BusType1,
 			Passanger,
 			Payment,
-			SummaryTrip
+			SummaryTrip,
+			mixins: [VueTimers]			
 		},    
 		data () {
 			return {
+				idBookingtemp:"",
+				contadorMin:0,
 			  show: false,
 			  isVisbleBus: false,
 			  paso: 1,
@@ -228,14 +232,19 @@
       		this.paso++
       	}  	
       },
-      recuperarBooking(){
-         	
-      }	
-
+	    log () {
+	    	console.log(this.contadorMin)
+	      this.contadorMin+=1
+	      if(this.contadorMin==15) this.$router.replace("/timeout")
+	    }	
    	},
     mounted(){
 
       	const idBooking = this.$route.query.id
+
+      	this.idBookingtemp =idBooking
+
+      	//console.log(idBooking)
 
 	      HTTP.get('booking/'+idBooking)
 	        .then(response => {
@@ -268,7 +277,31 @@
 	          
 	        }) 	    	
 
-    }  		
+    }, 
+    created(){
+	    // It looks OK for the first look
+	    // But imagine that you have more than one timer
+	    this.$options.interval = setInterval(this.log, 60000)
+	    // Ok? What about check if timer works?
+	    // And it's not reactive so you should create data option
+	    console.log(this.$options.interval !== null)  
+	    // Still ok? So what about reusable timers?
+	    // New method for that? Rly?      	
+    },
+	  beforeDestroy () {
+	    clearInterval(this.$options.interval)
+	    	// borrar asientos reservados no comprados
+	      HTTP.get('booking/'+this.idBookingtemp)
+	        .then(response => {
+		          this.horario = response.data.booking
+		          this.numeroPasajeros = this.horario.numero_personas
+		          this.tramo = this.horario.tramo ? this.horario.tramo : `${this.horario.ciudad_origen},${this.horario.ciudad_destino}`
+		          this.idHorario = this.horario.id_horario         	
+	        })
+	        .catch(e => {
+	          console.log(e)          
+	        }) 
+	  }		     		
   }
 </script>
 

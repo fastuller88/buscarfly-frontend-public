@@ -35,7 +35,6 @@
 						<v-flex xs12 sm3 md2 lg2>
 						    <el-date-picker
 						      v-model="dateSalida"
-
 						      type="date"
 						      style='width:100%'
 						      placeholder="Pick a day"
@@ -289,7 +288,7 @@
 				   		<ScheduleGroup 
 					   		:adultos="numeroPasajeros"
 					   		:horarios="horariosBus"
-					   		:fechaSalida="dateSalida"
+					   		:fechaSalida="$route.params.fecha_salida"
 					   		>				   			
 				   		</ScheduleGroup>
 				    </el-tab-pane>
@@ -300,7 +299,9 @@
 						</span>
 				   		<ScheduleGroup 
 				   		:adultos="numeroPasajeros"
-				   		:horarios="horariosMicroBus"></ScheduleGroup>						
+				   		:horarios="horariosMicroBus">
+				   	
+				   		</ScheduleGroup>						
 				    </el-tab-pane>
 				  	<el-tab-pane label="plane" :disabled="true">
 				    	<span slot="label" class="icon ml-5 mr-5 texto-subtitulos-filtros--text material-icons">
@@ -326,14 +327,60 @@
 				</v-flex> 
 			</v-layout>  	
 	      </v-flex>	      
-	    </v-layout>    
+	    </v-layout>   
+
+  <v-layout row justify-center>
+    <v-dialog v-model="dialog" persistent max-width="600">
+        <v-card flat class="pa-2">
+	        <v-layout row wrap align-center justify-center>
+	        	<v-flex xs12 sm3 d-flex align-content-center>
+	        		<v-icon color="gray" size="140px">access_time</v-icon>
+	        	</v-flex>
+	        	<v-flex xs12 sm9 class="text-xs-center px-5 mt-2">
+	        			<span class="title-dialog">Tiempo de espera agotado</span><br/><br/>
+                <span class="subheading negrita grey--text">Lo sentimos, el tiempo de espera ha terminado. Es posible que algunos horarios de los resultados ya no estén disponibles.</span>
+	        	</v-flex>	
+	        	<v-flex hidden-xs-only xs12 sm3 class="text-xs-center">
+	        	</v-flex>			        	
+	        	<v-flex xs12 sm4 text-xs-center mt-2>
+	        			<a href="/" class="body-2">Ir al inicio</a>
+	        	</v-flex>		  
+	        	<v-flex xs12 sm5 text-xs-center px-5>
+	        			<v-btn block  @click="$router.go()"   color="buscar white--text mt-3">Volver a buscar</v-btn>
+	        	</v-flex>	        	      			        	
+	        </v-layout>              	
+        </v-card>
+    </v-dialog>
+  </v-layout>		
+
+    <v-layout row justify-center>
+    <v-dialog v-model="dialogFechas" persistent max-width="600">
+        <v-card flat class="pa-2">
+	        <v-layout row wrap align-center justify-center>
+	        	<v-flex xs12 sm3 d-flex align-content-center>
+	        		<v-icon color="gray" size="140px">access_time</v-icon>
+	        	</v-flex>
+	        	<v-flex xs12 sm9 class="text-xs-center px-5 mt-2">
+	        			<span class="title-dialog">Búsqueda caducada</span><br/><br/>
+                <span class="subheading negrita grey--text">Lo sentimos, esta búsqueda ha caducado. A click en Volver al inicio y realice una nueva búsqueda.</span>
+	        	</v-flex>	
+	        	<v-flex hidden-xs-only xs12 sm3 class="text-xs-center">
+	        	</v-flex>			        	
+  
+	        	<v-flex xs12 sm5 text-xs-center px-5>
+	        			<v-btn block  @click="$router.replace('/')"   color="buscar white--text mt-3">Volver al inicio</v-btn>
+	        	</v-flex>	        	      			        	
+	        </v-layout>              	
+        </v-card>
+    </v-dialog>
+  </v-layout>	     
 	</v-container>
 
 </template>
 
 <script>
 	import axios from 'axios';
-	import { HTTP } from '../app.config';
+	import { HTTP, MBOX_ACC_TOKEN } from '../app.config';
 	import ScheduleGroup from './schedule/ScheduleGroup'
 	// import Horarios from './Horarios'
 	import ScheduleCard from './schedule/ScheduleCard'
@@ -343,17 +390,12 @@
 	import NocheIcon from "vue-material-design-icons/weather-night.vue" 	
   import moment from 'moment'	
 	import Vue from 'vue'
+	import VueTimers from 'vue-timers/mixin'
 
-var mapSimple
-var myLayer
+	var mapSimple
+	var myLayer
 
-Object.defineProperty(Vue.prototype, '$bus', {
-    get() {
-        return this.$root.bus;
-    }
-});
 
-Vue.com
 
 	export default {    
 		components: {
@@ -363,13 +405,16 @@ Vue.com
 			AmanecerIcon,
 			SunIcon,
 			NocheIcon,
-			ScheduleCard
+			ScheduleCard,
+			mixins: [VueTimers]
 			 
 		},
 		props: ["lugar_salida", "lugar_llegada"],
 	    data () {
 	    	return {  
-	    		dialog: true,
+	    	contadorMin:0,
+	    	dialog: false,
+	    	dialogFechas: false,
 				horarios: [],
 				horariosMicroBus: [],
 				horariosBus: [],
@@ -433,41 +478,40 @@ Vue.com
 	    }, 		
 		methods: {	
 		   buscar (){
+					this.seleccionado_lugar_desde_enviar = (this.seleccionado_lugar_desde.split(",")[0]).trim()
+					this.seleccionado_lugar_hasta_enviar = (this.seleccionado_lugar_hasta.split(",")[0]).trim()				   	
+						HTTP.get(`companies/trayectos/${this.seleccionado_lugar_desde_enviar}/${this.seleccionado_lugar_hasta_enviar}`)
+						.then(response => {
+							this.horarios = response.data
+							for (var i = 0; i < this.horarios.length; i++){
+									//mostrarDetalles
+									this.horarios[i].isVisibleDetalles = false
+									this.horarios[i].indice = i
+							}
 
-			this.seleccionado_lugar_desde_enviar = (this.seleccionado_lugar_desde.split(",")[0]).trim()
-			this.seleccionado_lugar_hasta_enviar = (this.seleccionado_lugar_hasta.split(",")[0]).trim()				   	
-				HTTP.get(`companies/trayectos/${this.seleccionado_lugar_desde_enviar}/${this.seleccionado_lugar_hasta_enviar}`)
-				.then(response => {
-					this.horarios = response.data
-					for (var i = 0; i < this.horarios.length; i++){
-							//mostrarDetalles
-							this.horarios[i].isVisibleDetalles = false
-							this.horarios[i].indice = i
-					}
+							 var vm = this
+							 this.horariosMicroBus = []
+							 this.horariosBus = []
+						     
+						     this.horarios.forEach(function(h) {
+						      	if(h.tipo === 'Microbus'){
+						      		vm.horariosMicroBus.push(h)
+						      	}
+						      	else if (h.tipo === 'Bus'){
+						      		vm.horariosBus.push(h)
 
-					 var vm = this
-					 this.horariosMicroBus = []
-					 this.horariosBus = []
-				     
-				     this.horarios.forEach(function(h) {
-				      	if(h.tipo === 'Microbus'){
-				      		vm.horariosMicroBus.push(h)
-				      	}
-				      	else if (h.tipo === 'Bus'){
-				      		vm.horariosBus.push(h)
+						      	}
 
-				      	}
+				
+						      });   
 
-		
-				      });   
-
-					 this.agregarGeoemtriasMapa()		
-				})
-				.catch(e => {
-					console.log(e)
-				})
- 
-		   },
+							 this.agregarGeoemtriasMapa()		
+						})
+						.catch(e => {
+							console.log(e)
+						})
+		 
+				   },
 	
 		    mapInitialized(map) {
 
@@ -587,8 +631,13 @@ Vue.com
 
 
 
-			}
+			},
+	    log () {
 
+	      this.contadorMin+=1
+	      console.log(this.contadorMin)
+	      if(this.contadorMin==15) this.dialog = true
+	    }				
 		},
 		mounted () {
          mapSimple = L.mapbox.map('map', 'mapbox.streets').setView([-3.59631906530246,-80.0611484075581], 14);
@@ -597,8 +646,20 @@ Vue.com
 	     
 		},
 		created (){
+
+			// this.dateSalida = "2018-04-22"
+
+	    // It looks OK for the first look
+	    // But imagine that you have more than one timer
+	    this.$options.interval = setInterval(this.log, 60000)
+	    // Ok? What about check if timer works?
+	    // And it's not reactive so you should create data option
+	    console.log(this.$options.interval !== null)  
+	    // Still ok? So what about reusable timers?
+	    // New method for that? Rly?  			
+
 			window.scrollTo(0, 0);
-			L.mapbox.accessToken = 'EXAMPLE_MAPBOX_TOKEN_NOT_VALID';
+			L.mapbox.accessToken = MBOX_ACC_TOKEN;
 
 			this.seleccionado_lugar_desde = this.$route.params.lugar_desde
 			this.seleccionado_lugar_hasta = this.$route.params.lugar_destino
@@ -608,31 +669,40 @@ Vue.com
 			this.seleccionado_pais_desde_enviar = (this.seleccionado_lugar_desde.split(",")[1]).trim()
 			this.seleccionado_pais_hasta_enviar = (this.seleccionado_lugar_hasta.split(",")[1]).trim()		
 
-			this.dateSalida = this.$route.params.fecha_salida
+
+			//esto es muy extrano, hay que agregar un dia para que coicida con la fecha
+			this.dateSalida = moment(this.$route.params.fecha_salida).add(1,"day").format("YYYY-MM-DD")
 			this.numeroPasajeros = this.$route.params.adultos
 			this.isManana = (this.$route.params.ismanana === "true")
 			this.isTarde = (this.$route.params.istarde === "true")
 			this.isNoche = (this.$route.params.isnoche === "true")
+
+			const ahora = moment().format("YYYY-MM-DD")
+			if(this.$route.params.fecha_salida < ahora)
+				this.$router.replace("/timeout")
+
 			if(this.$route.params.isvuelta==="true")
-				this.dateVuelta = this.$route.params.fecha_vuelta
-
-
-		      HTTP.get('places')
-		      .then(response => {
-		        for (var i = 0; i < response.data.length; i++) {
-		        	var newLugar = {value:response.data[i].lugar+', '+response.data[i].country, lugar:response.data[i].lugar+', '+response.data[i].country}
-		          		this.resultado_lugares.push(newLugar)
-		        }
-		      })
-		      .catch(e => {
-		        console.log(e)
-		      }) 
-
-
+				this.dateVuelta = moment(this.$route.params.fecha_vuelta).add(1,"day").format("YYYY-MM-DD")
+      
+      HTTP.get('places')
+      .then(response => {
+        for (var i = 0; i < response.data.length; i++) {
+        	var newLugar = {value:response.data[i].lugar+', '+response.data[i].country, lugar:response.data[i].lugar+', '+response.data[i].country}
+          		this.resultado_lugares.push(newLugar)
+        }
+      })
+      .catch(e => {
+        console.log(e)
+      }) 
 
 
 
-		}
+
+
+		},
+	  beforeDestroy () {
+	    clearInterval(this.$options.interval)
+	  }		
 	}
 </script>
 
@@ -693,6 +763,15 @@ Vue.com
 	 	border-width: 1px;
 	 	border-color: rgba(0,0,0,.2) ! important;
 	 	border-radius: 5px;
-	 }	 
+	 }	
+  .title-dialog {
+    font-size: 25px;
+    line-height: 24px;
+    font-weight: ;
+    color: #484848;
+    font-weight: 600 !important;
+    font-family: Circular,-apple-system,BlinkMacSystemFont,Roboto,Helvetica Neue,sans-serif !important;
+    text-align: left;
+  }   	  
 
 </style>

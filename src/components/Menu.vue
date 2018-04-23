@@ -92,20 +92,22 @@
                     row
                     wrap
                    >
-                     <v-flex xs9 style="line-height: normal !important">
-                        <a href="/infocom"><span class="body-2 highlighted">Vende boletos</span> <br/>
-                        <br/><span class="caption">Administra tu flota de transporte <br/> y empieza a vender boletos por internet</span>
-                        </a>
-
-                     </v-flex> 
-                     <v-flex xs3 class="text-xs-center"> <a href="/infocom">
-                         <img height="60px" :src="url+'static/img/ilustraciones/undraw_make_it_rain.svg'"></img></a>
+                    <a href="/infocom">
+                       <v-flex xs10 style="line-height: normal !important">
+                          <span class="body-2 highlighted">Vende boletos</span> <br/>
+                          <br/><span class="caption">Administra tu flota de transporte <br/> y empieza a vender boletos por internet</span>
+                       </v-flex> 
+                     </a>
+                     <v-flex xs2 class="text-xs-center"> <a href="/infocom">
+                         <img height="70px" :src="url+'static/img/ilustraciones/undraw_make_it_rain.svg'"></img></a>
                      </v-flex>                    
                   </v-layout>                 
               </el-dropdown-item>
+              <a href="/account/login">
                 <el-dropdown-item>
-                  <a href="/account/login"><span class="body-2 highlighted">Iniciar sesión como transportista</span>
-                  </a></el-dropdown-item>
+                  <span class="body-2 highlighted">Iniciar sesión como transportista</span>
+                 </el-dropdown-item>
+               </a>
               </el-dropdown-menu>
             </el-dropdown>
 

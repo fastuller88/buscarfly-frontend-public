@@ -104,7 +104,7 @@
 			}		   
 		},
     mounted(){
-    			 this.idBooking = this.$route.params.id	
+    			 this.idBooking = this.$route.query.id	
     	}			
   }
 </script>

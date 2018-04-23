@@ -144,16 +144,16 @@
     <v-container fluid grid-list-xl style="max-width:95%" >
       <v-layout row wrap justify-center>    
         <v-flex xs12>
-           <p class="text-xs-left mb-3 color-texto-titulos display-1 highlighted">Eventos destacados</p>
+           <p class="text-xs-left mb-3 color-texto-titulos display-1 highlighted">Próximos eventos</p>
         </v-flex>
 
         <v-flex xs12 sm6 md3 v-for="(item, index) in fiestas">
           <a>
-          <v-card flat @click.native="cambiarFiesta(item.ciudad, item.fecha_value)">
+          <v-card flat @click.native="cambiarFiesta(item.lugar, item.fecha_value)">
             <v-card-media
               class="white--text"
               height="200px"
-              :src="urlFiestas + item.img"
+              :src="urlFiestas + item.imagen"
             >
               <v-container fill-height fluid>
                 <v-layout fill-height>
@@ -163,7 +163,7 @@
             <v-card-title>
             <div>
               <span class="headline">{{item.nombre}}</span><br>
-              <span class="grey--text">{{item.ciudad}}</span><br>
+              <span class="grey--text">{{item.lugar}}</span><br>
               <span>{{item.descripcion}}</span><br>
             </div>
             </v-card-title>          
@@ -317,9 +317,7 @@
           {nombre:"Loja", img: 'loja.jpg',  ciudad: "Loja, Ecuador"},
           {nombre:"Gualaquiza", img: 'gualaquiza.jpg',  ciudad: "Gualaquiza, Ecuador"},                                        
         ],
-        fiestas:[
-          {nombre:"Diablada de Píllaro", ciudad: "Pillaro, Ecuador", descripcion: "Del 1 al 6 de enero", img: 'diablada.jpg', fecha_value:"15-01-2019"},                                      
-        ]                                                           
+        fiestas:[]                                                           
       }
     },  
     methods: {
@@ -384,7 +382,15 @@
           console.log(position)
           this.obtenerDireccion(position.coords.latitude,  position.coords.longitude)
         }.bind(this)) // bind to `this` so it's the current component.
-    }  
+      }  
+
+      HTTP.get('holiday/next')
+      .then(response => {
+        this.fiestas = response.data
+      })
+      .catch(e => {
+        console.log(e)
+      })      
 
   }
 }

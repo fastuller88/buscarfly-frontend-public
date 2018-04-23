@@ -79,7 +79,7 @@
 	    	// 
 	    	//console.log("fecha  "+this.horario.fecha_salida)
 	
-	    	return moment(this.horario.fecha_salida, 'DD-MM-YYYY').format('ddd D MMM');
+	    	return moment(this.horario.fecha_salida, 'YYYY-MM-DD').format('ddd D MMM');
 	    }	    
 	  },
 	  mounted:function () {
