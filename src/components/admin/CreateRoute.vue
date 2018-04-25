@@ -4,211 +4,236 @@
 			<v-flex xs12>
 				<v-slide-y-transition>
 					<v-card  v-show="paso==1" class="transparent" flat>
-			        <v-layout row wrap>
-		        		<v-flex xs12 mb-4>	
-		        		 	<span class="subheading negrita">1. NUEVA RUTA</span><br/>
-		        		 	<small>Ingrese el lugar de partida, paradas intermedias y lugar de llegada</small>
-		        		</v-flex>			        	
-			        	<v-flex xs12>
+				        <v-layout row wrap>
+			        		<v-flex xs12 mb-4>	
+			        		 	<span class="subheading negrita">1. NUEVA RUTA</span><br/>
+			        		 	<small>Ingrese el lugar de partida, paradas intermedias y lugar de llegada</small>
+			        		</v-flex>
+				        	<v-flex xs12>
 					      		<v-layout row wrap>
-											<v-flex xs12 sm12 md6 lg3 px-2>
-												<small>Iremos trazando la ruta en el mapa</small>
-												<div id='map' class='map'></div>
-											</v-flex>					      			
+									<v-flex xs12 sm12 md6 lg3 px-2>
+										<v-flex px-2>
+											<small>Iremos trazando la ruta en el mapa</small>
+										</v-flex>
+										<div id="map" class="map"></div>
+									</v-flex>					      			
 						      		<v-flex xs12 sm12 md6 lg4>
-						      			<small>Agregue todos los sitios donde se pueden comprar boletos del trayecto</small>
-									    	<v-card flat class="pa-4 caja-rutas">
-										    	<v-layout row wrap>
-														<SortableList lockAxis="y" @input="updateRoutes($event)" v-model="stopsList" class="transparent white--text">
-															<v-layout row wrap v-for="(item, index) in stopsList">
-																<SortableItem :index="index" :key="index" :item="item"></SortableItem>
-																<v-flex xs1 text-xs-center>
-																	<v-btn icon class="mx-0" @click="removeStop(item)">
-																    	<v-icon small color="grey">close</v-icon>
-																  	</v-btn>
-																</v-flex>
-															</v-layout>
-													    </SortableList>
-													   <!--  seccion del buscador -->
-											      	<v-layout row wrap>
-											      		<v-flex xs12>
-																	<section class="stops-list-header transparent">
-																		<footer class="header">
-																			<v-select class="new-stop"
-																				@input="addStop"
-																	          :items="depFilter"
-																	          item-text="label"
-																	          v-model="newStop"
-																	          :placeholder="stopsList.length ==0 ? 'Buscar Ciudad o lugar de partida':'Buscar Ciudad o lugar de destino'"
-																	          autocomplete
-																	          max-height="155"
-																	          no-data-text="No hay resultados"
-																	          prepend-icon="pin_drop"
-																	          append-icon="search"
-																	          dense
-																	          :search-input.sync="searchDeparture"
-																	          ref="selectplace"
-																	        ></v-select>
-																		</footer>
-																	</section>
-																</v-flex>
-															</v-layout>
+						      			<v-flex px-2>
+						      				<small>Agregue todos los sitios donde se pueden comprar boletos del trayecto</small>
+						      			</v-flex>
+								    	<v-card flat class="pa-4 caja-rutas">
+									    	<v-layout row wrap>
+												<SortableList lockAxis="y" @input="updateRoutes($event)" v-model="stopsList" class="transparent white--text">
+													<v-layout row wrap v-for="(item, index) in stopsList">
+														<SortableItem :index="index" :key="index" :item="item"></SortableItem>
+														<v-flex xs1 text-xs-center>
+															<v-btn icon class="mx-0" @click="removeStop(item)">
+														    	<v-icon small color="grey">close</v-icon>
+														  	</v-btn>
+														</v-flex>
 													</v-layout>
-												</v-card>
-											</v-flex>
-											<v-flex xs12 sm12 md6 lg5 text-xs-left mb-5 px-2 >
-												<small>Cuando haya agregado todos los lugares seleccione los tiempos y precios de cada tramo</small>
-												<v-card flat class="azul pl-2 pr-4 py-4" dark v-show="stopsList.length > 1">
+											    </SortableList>
+												   <!--  seccion del buscador -->
+										      	<v-layout row wrap>
+										      		<v-flex xs12>
+														<section class="stops-list-header transparent">
+															<footer class="header">
+																<v-select class="new-stop input-group--focused"
+																	@input="addStop"
+														          :items="depFilter"
+														          item-text="label"
+														          v-model="newStop"
+														          :placeholder="stopsList.length ==0 ? 'Buscar Ciudad o lugar de partida':'Buscar Ciudad o lugar de destino'"
+														          autocomplete
+														          max-height="155"
+														          no-data-text="No hay resultados"
+														          prepend-icon="pin_drop"
+														          append-icon="search"
+														          dense
+														          :search-input.sync="searchDeparture"
+														          ref="selectplace"
+														        ></v-select>
+															</footer>
+														</section>
+													</v-flex>
+												</v-layout>
+											</v-layout>
+										</v-card>
+									</v-flex>
+									<v-flex xs12 sm12 md6 lg5 text-xs-left mb-5 px-2>
+										<v-flex px-2>
+											<small>Cuando haya agregado todos los lugares seleccione los tiempos y precios de cada tramo</small>
+										</v-flex>
+										<v-card flat class="azul pl-2 pr-4 py-2" dark v-show="stopsList.length > 1">
+											<v-layout row wrap
+												v-for="(route, index) in routesList"
+												:key="route._id"
+												class="mb-1"
+												align-center justify-center
+											>
+												<v-flex x12 sm12 md4 lg6>
 													<v-layout row wrap
-														v-for="(route, index) in routesList"
-														:key="route._id"
-														class="mb-2"
 														align-center justify-center
 													>
-														<v-flex x12 sm12 md4 lg6>
-															<v-layout row wrap
-																align-center justify-center
-															>
-															<v-flex xs4>
-																<span>{{route.lugar_origen.lugar}}</span>
-															</v-flex>	
-															<v-flex xs2>
-																<v-icon>keyboard_arrow_right</v-icon>
-															</v-flex>	
-															<v-flex xs4>
-																<span>{{route.lugar_destino.lugar}}</span> 
-															</v-flex>																													
-														</v-layout>
+														<v-flex xs4>
+															<span>{{route.lugar_origen.lugar}}</span>
+														</v-flex>	
+														<v-flex xs2>
+															<v-icon>keyboard_arrow_right</v-icon>
+														</v-flex>	
+														<v-flex xs4>
+															<span>{{route.lugar_destino.lugar}}</span> 
 														</v-flex>
-													    <v-flex xs12 sm12 md4 lg3>
-															<v-text-field
-													          label="Duración"
-													          prepend-icon="timer"
-													          type="time"
-													          v-model="route.duration"
-													        ></v-text-field>
-													    </v-flex>
-													    <v-flex xs12 sm12 md4 lg3>
-															<v-text-field
-													          label="Precio"
-													          prepend-icon="attach_money"
-													          suffix="USD"
-													          v-model="route.price"
-													        ></v-text-field>
-													    </v-flex>												    
 													</v-layout>
-												</v-card>		
-													<v-flex xs12 sm12 md6 lg5 text-xs-left>
-														<v-btn block color="fly white--text" @click.native="paso++" :disabled="stopsList.length < 2">Continuar</v-btn>			
-													</v-flex>									
 												</v-flex>
-												</v-layout> 
-										
-			        	</v-flex>        	
-							</v-layout>
+											    <v-flex xs12 sm12 md4 lg3>
+													<v-text-field
+											          label="Duración"
+											          prepend-icon="timer"
+											          type="time"
+											          v-model="route.duration"
+											        ></v-text-field>
+											    </v-flex>
+											    <v-flex xs12 sm12 md4 lg3>
+													<v-text-field
+											          label="Precio"
+											          prepend-icon="attach_money"
+											          v-model="route.price"
+											        ></v-text-field>
+											    </v-flex>												    
+											</v-layout>
+										</v-card>		
+										<v-flex xs12 sm12 md6 lg5 text-xs-left>
+											<v-btn block color="fly white--text" @click.native="paso++" :disabled="stopsList.length < 2">Continuar</v-btn>			
+										</v-flex>
+									</v-flex>
+								</v-layout> 			
+				        	</v-flex>        	
+						</v-layout>
 					</v-card>		
 				</v-slide-y-transition>					
 			</v-flex>
 
-<!-- 			Resumen paso 1 -->			
+			<!-- 			Resumen paso 1 -->			
 
-  		<v-flex  v-show="paso==2" xs5 mb-4>	
-    		 	<span class="subheading negrita">1. NUEVA RUTA</span><br/>
-    		 	<small>Aquí hay que poner un resumen de la ruta con los tiempos Cuenca -> Alausí -> Ambato -> Quito</small>
-  		</v-flex>		
+	  		<v-flex  v-show="paso==2" xs5 mb-4>	
+	    		 	<span class="subheading negrita">1. NUEVA RUTA</span><br/>
+	    		 	<small>Ruta {{routeTextDescription}}</small>
+	  		</v-flex>
 
-  		<v-flex  v-show="paso==2" xs2 mb-4>	
-  		 	<v-btn block flat color="transparent" style="padding:0px; margin:0"  @click.stop="paso--">
-  		 		<span style="text-transform: lowercase;" class="blue--text body-1">Editar</span>
-  		 	</v-btn>
-  		</v-flex>	  				
+	  		<v-flex  v-show="paso==2" xs2 mb-4>	
+	  		 	<v-btn block flat color="transparent" style="padding:0px; margin:0"  @click.stop="paso--">
+	  		 		<span style="text-transform: lowercase;" class="blue--text body-1">Editar</span>
+	  		 	</v-btn>
+	  		</v-flex>	  				
 
-<!-- 			Paso dos (Definnicion de horarios) -->
+			<!-- 			Paso dos (Definnicion de horarios) -->
 			<v-flex xs12>
 				<v-slide-y-transition>
 					<v-card  v-show="paso==2" class="transparent" flat>
-			        <v-layout row wrap>
-		        		<v-flex xs12 mb-4>	
-		        		 	<span class="subheading negrita">2. HORARIOS</span><br/>
-		        		 	<small>Defina los horarios de salida de sus unidades de transporte</small>
-		        		</v-flex>	
-						    	<v-toolbar>
-						    			<v-btn
-							    		  @click.native="createNewSchedule"
-									      color="blue-grey"
-									      class="white--text"
-									    >
-									      Nuevo Registro
-									      <v-icon right dark>add</v-icon>
-									    </v-btn>
-							    		<v-btn
-							    		  :disabled="!selectedSchedules.length > 0"
-							    		  @click.native="copyScheduleRows"
-									      color="blue-grey"
-									      class="white--text"
-									    >
-									      Copiar Fila(s)
-									      <v-icon right dark>content_copy</v-icon>
-									    </v-btn>
-									</v-toolbar>
-						    	<v-container grid-list-md>
-							    	<v-layout row wrap>
-							  			<v-flex xs12 sm12 md12 lg12>
-									
-											<v-layout row wrap
-												v-for="(item, index) in items"
-												:key="item.id_trayecto"
-											>
-												<v-flex xs12 sm12 md3 lg3 class="px-3">
-													<v-layout>
-														<v-checkbox
-														    primary
-														    hide-details
-														    class="shrink mr-4"
-														    @click.native="toggleAllSchedules"
-														></v-checkbox>
-														<v-select
-															append-icon="date_range"
-												          	label="Días disponible"
-												          	multiple
-												          	persistent-hint
-												        ></v-select>
-												    </v-layout>
-											    </v-flex>
-												<v-flex xs12 sm12 md2 lg2 class="px-3">
-													<v-layout>
-														<v-text-field
-												          label="Hora Salida"
-												          append-icon="timer"
-												          type="time"
-												          suffix="24h"
-												        ></v-text-field>
-											    	</v-layout>
-											    </v-flex>
-											    <v-flex xs12 sm12 md2 lg2 class="px-3">
-											    	<v-layout>
-														<v-select
-															append-icon="directions_bus"
-												          	label="Tipo Vehiculo"
-												          	persistent-hint
-												        ></v-select>
-												    </v-layout>
-											    </v-flex>
-											    <v-flex xs12 sm12 md2 lg2 style="padding: 10px 10px">
-											    	<v-btn icon class="mx-0" @click="removeStop(stop)">
-												    	<v-icon color="pink">delete</v-icon>
-												  	</v-btn>
-											    </v-flex>
-										    </v-layout>
-										</v-flex>
-									</v-layout>
-								</v-container>
+				        <v-layout row wrap>
+			        		<v-flex xs12 mb-4>	
+			        		 	<span class="subheading negrita">2. HORARIOS</span><br/>
+			        		 	<small>Defina los horarios de salida de sus unidades de transporte</small>
+			        		</v-flex>	
+					    	<v-toolbar>
+				    			<v-checkbox
+								    primary
+								    hide-details
+								    class="shrink mr-4"
+								    @click.native="toggleAllSchedules"
+								    v-model="selectAllSched"
+								></v-checkbox>
+				    			<v-btn
+					    		  @click.native="createNewSchedule"
+							      color="primary"
+							      class="white--text"
+							    >
+							      Nuevo Registro
+							      <v-icon right dark>add</v-icon>
+							    </v-btn>
+					    		<v-btn
+					    		  :disabled="!selectedSchedules.length > 0"
+					    		  @click.native="copyScheduleRows"
+							      color="primary"
+							      class="white--text"
+							    >
+							      Copiar Fila(s)
+							      <v-icon right dark>content_copy</v-icon>
+							    </v-btn>
+							</v-toolbar>
+					    	<v-container grid-list-md>
+						    	<!-- <v-layout row wrap> -->
+						  			<!-- <v-flex xs12 sm12 md12 lg12> -->
+								
+										<v-layout row wrap
+											v-for="(sched, index) in schedules"
+											:key="sched._id"
+										>
+											<v-flex xs12 sm12 md6 lg6 class="px-3">
+												<v-layout>
+													<v-checkbox
+											            primary
+											            hide-details
+											            class="shrink mr-4"
+											            :input-value="sched.selected"
+											            @click="addSelection(sched)"
+											        ></v-checkbox>
+													<v-select
+														append-icon="date_range"
+											          	label="Días disponible"
+											          	multiple
+											          	persistent-hint
+											          	v-model="sched.dias"
+											          	:items="daysOfWeek"
+											        ></v-select>
+											    </v-layout>
+										    </v-flex>
+											<v-flex xs12 sm12 md2 lg2 class="px-3">
+												<v-layout>
+													<v-text-field
+											          label="Hora Salida"
+											          append-icon="timer"
+											          type="time"
+											          suffix="24h"
+											          v-model="sched.hora_salida"
+											        ></v-text-field>
+										    	</v-layout>
+										    </v-flex>
+										    <v-flex xs12 sm12 md2 lg2 class="px-3">
+										    	<v-layout>
+													<v-select
+														append-icon="directions_bus"
+											          	label="Tipo Vehiculo"
+											          	persistent-hint
+											          	v-model="sched.tipo"
 
-								        	</v-layout>
-								      </v-card>
-								    </v-slide-y-transition>
-								  </v-flex>
-								</v-flex>
+											          	:items="transportTypes"
+														autocomplete
+														dense
+														:search-input.sync="getVehicleTypes"
+											        ></v-select>
+											    </v-layout>
+										    </v-flex>
+										    <v-flex xs12 sm12 md2 lg2 style="padding: 10px 10px">
+										    	<v-btn icon class="mx-0" @click="deleteSchedule(sched)">
+											    	<v-icon color="pink">delete</v-icon>
+											  	</v-btn>
+										    </v-flex>
+									    </v-layout>
+									<!-- </v-flex> -->
+								<!-- </v-layout> -->
+							</v-container>
+
+			        	</v-layout>
+			        	<v-flex xs12 text-xs-right>
+							<v-btn block color="fly white--text" @click.native="paso++" :disabled="schedules.length == 0">Continuar</v-btn>			
+						</v-flex>
+		      		</v-card>
+		      		
+			    </v-slide-y-transition>
+			  </v-flex>
+			</v-flex>
 <!--     	<v-toolbar>
     			<v-btn
 	    		  @click.native="createNewSchedule"
@@ -331,8 +356,42 @@
 	    </v-data-table> -->
       <!-- <v-btn flat>Cancel</v-btn> -->
 
- </v-layout>
-</v-container> 
+      		<!-- 			Resumen paso 2 -->
+
+	  		<v-flex  v-show="paso==3" xs5 mb-4>	
+	    		 	<span class="subheading negrita">1. HORARIOS</span><br/>
+	    		 	<small>Total Frecuencias {{routeTextDescription}}</small>
+	  		</v-flex>		
+
+      		<v-flex  v-show="paso==3" xs2 mb-4>	
+	  		 	<v-btn block flat color="transparent" style="padding:0px; margin:0"  @click.stop="paso--">
+	  		 		<span style="text-transform: lowercase;" class="blue--text body-1">Editar</span>
+	  		 	</v-btn>
+	  		</v-flex>	  				
+
+			<!-- 			Paso dos (Definnicion de horarios) -->
+			<v-flex xs12>
+				<v-slide-y-transition>
+					<v-card  v-show="paso==3" class="transparent" flat>
+				        <v-layout row wrap>
+				        	<v-flex xs12 mb-4>	
+			        		 	<span class="subheading negrita">3. RESUMEN</span><br/>
+			        		 	<small>Resumen del Regitro de Nueva Ruta</small>
+			        		</v-flex>	
+					    	
+					    	<v-container grid-list-md>
+					    	</v-container>
+
+				        </v-layout>
+				        <v-flex xs12 text-xs-right>
+							<v-btn block color="fly white--text" @click.native="saveNewRecord()">Guardar</v-btn>			
+						</v-flex>
+				    </v-card>
+				</v-slide-y-transition>
+			</v-flex>
+
+ 		</v-layout>
+	</v-container> 
 </template>
 
 <script>
@@ -390,59 +449,31 @@ export default {
         	rules: {
           		required: (value) => !!value || 'Requerido'                     
         	},
+        	transportTypes: ["Normal", "VIP"],
 
         	newStop: null,
-        	stopsList: [
-        		// {
-        		// 	id: 'id1',
-        		// 	place: 'Cajas',
-        		// 	completed: true
-        		// },
-        		// {
-        		// 	id: 'id2',
-        		// 	place: 'Molleturo',
-        		// 	completed: false
-        		// }
-        	],
+        	stopsList: [],
+
 	      	mboxMap: null,
 	      	stopsLayer: null,
 
+	      	routeTextDescription: null,
+
 	      	routesList: [],
 
-
-        	pagination: {
-		    	sortBy: 'name'
-		    },
-
-        	selectedSchedules: [],
-
-        	headers: [
-		        {
-		          text: 'Hora Salida',
-		          align: 'center',
-		          sortable: true,
-		          value: 'hora_salida'
-		        },
-		        { text: 'Días', value: 'dias' },
-		        { text: 'Tipo', value: 'tipo' },
-		        { text: 'Duración (Est.)', value: 'duracion' },
-		        { text: 'Precio', value: 'precio' },
-		        { text: 'Permite Reserva', value: 'isreserva' },
-		        { text: 'Acciones', value: '_id', sortable: false }
-	      	],
-		    items: [],
+	      	selectedSchedules: [],
+		    schedules: [],
+		    selectAllSched: false,
 		    defaultItem: {
-				"id_trayecto": 1,
-				"horario": {
-					"_id": 1,
-					"hora_salida": "18:30",
-					"precio": 0,
-					"dias": "lun mar mie jue vie sab dom",
-					"tipo": "Normal",
-					"duracion": "02:30",
-					"isreserva": false
-				}
-			}
+				"_id": null,
+				"selected": false,
+				"trayecto": null,
+				"hora_salida": null,
+				"isreserva": false,
+				"dias": [0, 1, 2, 3, 4, 5, 6, 7],
+				"tipo": "Normal"
+			},
+			daysOfWeek: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sabado', 'Domingo']
 
       	}
     },
@@ -456,7 +487,7 @@ export default {
     },
     created() {
     	L.mapbox.accessToken = MBOX_ACC_TOKEN;
-      	this.initialize();
+    	this.initialize();
     },
     mounted() {
     	this.mboxMap = L.mapbox.map('map', 'mapbox.streets').setView([-2.894747, -79.000668], 14);
@@ -611,54 +642,84 @@ export default {
 
       	},
       	updateRoutes(event) {
+      		this.routeTextDescription = _.reduce(_.map(this.stopsList, (stop) => {return stop.lugar}), 
+		    	(memory, stop, index) => {
+		    	return memory + (index < this.stopsList.length ? ' -> ':'') + stop ;
+		    });
+
       		this.updateLocationToMap();
       		this.generateRoutes();
       	},
-
       	// table
-
-      	toggleAllSchedules() {
-      		if (this.selectedSchedules.length) this.selectedSchedules = [];
-        	else this.selectedSchedules = this.items.slice();
-
+      	initialize() {
+      		this.createNewSchedule();
+      		// this.schedules.push(this.defaultItem);
       	},
-      	changeSort (column) {
-	        if (this.pagination.sortBy === column) {
-	          this.pagination.descending = !this.pagination.descending;
-	        } else {
-	          this.pagination.sortBy = column
-	          this.pagination.descending = false;
-	        }
-	    },
+      	addSelection(sched) {
+      		sched.selected = !sched.selected;
+      		if(sched.selected) {
+      			this.selectedSchedules.push(_.clone(sched));	
+      		} else {
+      			this.selectedSchedules = _.filter(this.selectedSchedules, (item) => { return item._id != sched._id});
+      		}
+      		
+      		
+      	},
+      	toggleAllSchedules() {
+      		if (this.selectedSchedules.length) {
+      			_.each(this.schedules, (item) =>{ item.selected = false; });
+      			this.selectedSchedules = [];
+        	} else {
+        		_.each(this.schedules, (item) =>{ item.selected = true; });
+        		this.selectedSchedules = _.map(this.schedules.slice(), (item) => { return _.clone(item) });
+        	}
 
-      	initialize () {
-        this.items = [
-        	{
-				"id_trayecto": 1,
-				"horario": {
-					"_id": 1,
-					"hora_salida": "18:30",
-					"precio": 0,
-					"dias": "lun mar mie jue vie sab dom",
-					"tipo": "Normal",
-					"duracion": "02:30",
-					"isreserva": false
-				}
-			}
-        ]
       	},
       	createNewSchedule() {
-      		this.items.push(this.defaultItem);
+      		this.schedules.push({
+				"_id": this.schedules.length,
+				"selected": false,
+				"trayecto": null,
+				"hora_salida": null,
+				"isreserva": false,
+				"dias": [],
+				"tipo": "Normal"
+			});
+			console.log(this.schedules);
       	},
       	copyScheduleRows() {
-      		console.log(this.selectedSchedules);
-      	},
-      	editItem(item) {
+      		this.selectAllSched = false;
+      		_.each(this.selectedSchedules, (item) => {
+      			item._id = this.schedules.length;
+      			this.schedules.push(item);	
+      		});
+      		this.selectedSchedules = [];
+      		_.each(this.schedules, (item) =>{ item.selected = false; });
 
+      		console.log(this.schedules);
+      		
       	},
-      	deleteItem(item) {
-
+      	deleteSchedule(schedule) {
+      		let schedList = _.filter(this.schedules, (item) => {return item._id != schedule._id});
+      		this.schedules = _.map(schedList, (item, index) => {
+      			item._id = index;
+      			return item;
+      		});
       	},
+      	getVehicleTypes() {
+      		const types = HTTP.get('config/vehicle/types');
+      		console.log(types)
+      		return types;
+      	},
+      	saveNewRecord() {
+      		HTTP.post('routes/new', {test: true})
+      			.then((res) => {
+      				console.log(res);
+      			})
+      			.catch((err) => {
+      				console.log(err);
+      			});
+      	}
     }
 }
 
