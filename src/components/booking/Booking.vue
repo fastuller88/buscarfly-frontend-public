@@ -26,7 +26,7 @@
 											<Passanger :isMain="false" ref="cinco" :numero="5"></Passanger>      	
 						            </v-flex>						            						            						            
 										<v-flex xs6 mt-3 pb-5 hidden-sm-and-down>			
-											<v-btn large block color="fly white--text" @click.native="siguiente">Continuar</v-btn>	
+											<!-- <v-btn large block color="fly white--text" @click.native="siguiente">Continuar</v-btn> -->
 										</v-flex>			
 						    			</v-layout>
 					        	</v-card>
@@ -121,10 +121,9 @@
 
 						</v-layout>
 	      </v-flex>
-
-
 	      <v-flex xs12 sm12 md12 lg3 xl3 order-xs1 class="mt-4 pt-3">
 	      		<SummaryTrip :horario="horario"></SummaryTrip>
+	      		<v-btn v-if="paso==1" large block color="fly white--text" @click.native="siguiente" class="hidden-md-and-down">Continuar</v-btn>	
 				</v-flex>  	      
 	    </v-layout>    
 	</v-container>

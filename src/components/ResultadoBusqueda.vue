@@ -1,12 +1,25 @@
 <template>
-	<v-container grid-list-md style='max-width:88%;'>
-		<v-layout row wrap>
-		  	<v-flex xs12>
+	<v-container grid-list-md v-bind:style='[styleContainerSearch]'>
+		<!-- ********************* version phone******************** -->	
+  	<div class="primary pa-3 mb-3 hidden-md-and-up" style="margin-left:-8px; margin-right:-8px">
+  	<v-flex xs12 hidden-md-and-up>
+ 			<span class="white--text mr-2 subheading negrita">{{seleccionado_lugar_desde}}</span>
+ 			<v-icon color="white">trending_flat</v-icon>
+ 			<span class="white--text ml-2 subheading negrita">{{seleccionado_lugar_hasta}}</span>
+  	</v-flex>	 	
+  	<v-flex xs12 hidden-md-and-up style="margin-top:-4px">
+ 			<span class="white--text mr-2 body-1">{{dateSalida}}</span>
+  	</v-flex>	 
+  	</div>			
+		<v-layout row wrap v-resize="onResize">
+				<!-- ********************* version web******************** -->
+		  	<v-flex xs12 sm12 hidden-sm-and-down>
 		 			<span class="verde--text mr-2 headline">{{seleccionado_lugar_desde}}</span>
-		 			<v-icon color="verde" >trending_flat</v-icon>
+		 			<v-icon color="verde">trending_flat</v-icon>
 		 			<span class="verde--text ml-2 headline">{{seleccionado_lugar_hasta}}</span>
-		  	</v-flex>	  	
-	      <v-flex xs12>
+		  	</v-flex>	
+		  	<!-- ********************* version phone******************** -->			  		  	  	
+	      <v-flex xs12 hidden-xs-only>
 	        <v-card flat style='background-color:rgba(245,245,245,1)' class='pa-2 elevation-0'>
 	        <v-layout row wrap>
 						<v-flex xs12 sm3 md3 lg2>
@@ -218,7 +231,7 @@
 			  		<v-layout row 
 			        align-center
 			  		>
-			  			<v-flex xs12 class="pt-0">
+			  			<v-flex xs12 class="pt-0" hidden-xs-only>
 					      <v-card class="pa-2 elevation-0 card-resultado">
 							<div class="mb-3">
 							  <span class="ml-1 texto-opaco">Ordenar</span><br/>
@@ -273,7 +286,7 @@
 				    </v-layout>
 			  	</v-flex>	
 			  	<v-flex xs12>
-				  <el-tabs type="border-card" class="section-gray-dark">
+				  <el-tabs :type="valorWidth == '100%' ? '' : 'border-card'" class="section-gray-dark-schedule">
 			 
 				  	<el-tab-pane label="bus">
   						
@@ -410,6 +423,7 @@
 		props: ["lugar_salida", "lugar_llegada"],
 	    data () {
 	    	return {  
+	    	valorWidth: "80%",
 	    	contadorMin:0,
 	    	dialog: false,
 	    	dialogFechas: false,
@@ -454,6 +468,7 @@
 		        search_desde: null,
 		        search_hasta: null,	
         		numeroPasajeros: 1,  
+        		styleContainerSearch: {'max-width':'88%'},
 		        pickerOptionsSalida: {
 		          disabledDate(time) {
 		            return time.getTime() < Date.now() - 3600 * 1000 * 24;
@@ -472,9 +487,20 @@
 	      },
 	      search_hasta (val) {
 	        val && this.querySelectionsHasta(val)
-	      }      
+	      },
+	      valorWidth (val) {
+	      	console.log("val")
+	      	this.styleContainerSearch = {"max-width": val}
+	      }    
 	    }, 		
 		methods: {	
+      onResize () {
+	      var widthWindows = window.innerWidth;
+       	if(widthWindows > 1196) this.valorWidth = "80%"
+       	else if(widthWindows <= 1196 && widthWindows > 780) this.valorWidth = "95%"
+       	else if(widthWindows <= 780 && widthWindows > 400) this.valorWidth = "98%"
+       	else if (widthWindows <= 400) this.valorWidth = "100%"
+      },			
 		   buscar (){
 					this.seleccionado_lugar_desde_enviar = (this.seleccionado_lugar_desde.split(",")[0]).trim()
 					this.seleccionado_lugar_hasta_enviar = (this.seleccionado_lugar_hasta.split(",")[0]).trim()				   	
@@ -711,6 +737,12 @@
 		border : 1px solid #d3d3d3;
 		box-shadow: 0 -85px 50px rgba(0,0,0,0.025);		
 	}
+
+	.section-gray-dark-schedule{
+		background-color : transparent;
+/*		background-image : linear-gradient(#fff, #f7f7f7);*/
+	}
+
 	.texto-subtitulos-filtros{
 		display: block;
 		color: #596981;

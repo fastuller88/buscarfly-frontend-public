@@ -9,20 +9,22 @@
 		                align-center
 		                row
 		                wrap
-			          >		   
-				          	<v-flex xs6 class="title texto-opaco text-xs-left">
+			          >		
+										<!-- ********************* version web******************** -->			          		   
+				          	<v-flex xs6 class="title texto-opaco text-xs-left" hidden-xs-only>
 				          		<h1 v-show="!horario.logo" class="negrita title gris--text mb-0">{{ horario.cooperativa }}</h1>
 				            	<img v-show="horario.logo" height="50px" style="max-width:190px" :src="url+horario.logo"></img>
 				            </v-flex>			                 
-				            <v-flex xs6 class="text-xs-right">
+				            <v-flex xs6 class="text-xs-right" hidden-xs-only>
 				            	<span class="body-1 mr-1 texto-opaco">Total</span>
 				            	<span class="headline">{{ $n(horario.precio * adultos, 'currency') }}</span>
-  										
 				            </v-flex>  
-				          	<v-flex xs12 class="texto-opaco text-xs-left" style="margin-bottom:-15px;">
+				          	<v-flex xs12 class="texto-opaco text-xs-left" style="margin-bottom:-15px;" hidden-xs-only>
 				            	<h1 v-show="horario.logo" class="title gris--text mb-0">{{ horario.cooperativa }}</h1>
 				            </v-flex>				            
-				          	<v-flex xs12 class="text-xs-left mt-3" style="margin-bottom:-20px;">
+				          	
+										<!-- ********************** version web ******************** -->
+				          	<v-flex xs12 class="text-xs-left mt-3" style="margin-bottom:-20px;" hidden-xs-only>
 						         <v-layout 
 					                row
 					                wrap
@@ -41,8 +43,33 @@
 					            		<span class="body-2">{{horario.duracion}}</span>
 					            	</v-flex>				            	
 						      	</v-layout>
-				            </v-flex>				
-				          	<v-flex xs12 class="text-xs-left mt-3" style="margin-bottom:-10px;">
+				            </v-flex>	
+
+										<!-- ********************** version phone ******************** -->
+				          	<v-flex xs12 class="text-xs-left" style="margin-bottom:-20px;" hidden-sm-and-up>
+						         <v-layout 
+					                row
+					                wrap
+						         >
+					            	<v-flex xs3 text-xs-left>
+					            		<span class="title caja-nombres-ciudad">{{ horario.hora_salida }}</span>
+					            	</v-flex>	
+						            <v-flex xs2 text-xs-left>
+						            	<v-icon small color="grey">directions_bus</v-icon>
+						            </v-flex>					            			            	
+					            	<v-flex xs3 text-xs-left>
+					            		<span class="title">{{ horario.hora_llegada }}</span>
+					            	</v-flex>				            	
+					            	<v-flex xs1 class="text-xs-right">
+					            	</v-flex>
+					            	<v-flex xs3 class="text-xs-right">
+					            		<span class="title verde--text">{{ $n(horario.precio * adultos, 'currency') }}</span>
+					            	</v-flex>				            	
+						      	</v-layout>
+				            </v-flex>	
+
+				            <!-- ********************** version web ******************** -->			
+				          	<v-flex xs12 class="text-xs-left mt-3" style="margin-bottom:-10px;" hidden-xs-only>
 						         <v-layout 
 					                row
 					                wrap
@@ -61,10 +88,41 @@
 					            	<v-flex xs2>
 					            	</v-flex>						            						            								            				        
 						      	</v-layout>
-				            </v-flex>					            	            	            
+				            </v-flex>	
+
+
+				            <!-- ********************** version phone ******************** -->			
+				          	<v-flex xs12 class="text-xs-left mt-3" style="margin-bottom:-10px;" hidden-sm-and-up>
+						         <v-layout 
+					                row
+					                wrap
+						         >
+					            	<v-flex xs3>
+					            		<span class="body-1">{{ horario.lugar_origen  === 'Ciudad' ? horario.ciudad_origen : horario.lugar_origen }}</span>
+					            	</v-flex>	
+					            	<v-flex xs2>
+					            	</v-flex>						            		
+					            	<v-flex xs2>
+					            		<span class="body-1">{{ horario.lugar_destino === 'Ciudad' ? horario.ciudad_destino : horario.lugar_destino }}</span>
+					            	</v-flex>
+					            	<v-flex xs2>
+					            	</v-flex>
+					            	<v-flex xs2>
+					            	</v-flex>		
+					            	<v-flex xs5 text-xs-left>
+				            			<img v-show="horario.logo" height="22px" style="max-width:80px" :src="url+horario.logo"></img>	
+				            			<span v-show="!horario.logo" class="negrita caption gris--text mb-0">{{ horario.cooperativa }}</span>
+					            	</v-flex>			
+					            	<v-flex xs7 text-xs-left>
+				            			<span class="body-2">{{horario.duracion}}</span>
+					            	</v-flex>							            					            					            						            								            				        
+						      	</v-layout>
+				            </v-flex>					            
+
+
 		 		       	</v-layout>
 				    </v-card-title>
-			        <v-card-actions>
+			        <v-card-actions class="hidden-xs-only">
 		            	<v-flex xs12 class="ml-2 mr-2">
 					         <v-layout 
 				                justify-center
@@ -95,7 +153,7 @@
 				          	<span class="subheading negrita">Aviso importante</span>
 				          </v-flex>
 				          <v-flex xs12 class="pl-4 pr-4">
-				          	<span class="body-1 texto-opaco">Estos horarios han sido tomados de la inforamción publicada por los terminales de transporte. Estos datos no han sido verificados por el momento. Estamos trabajando por brindarte un mejor servicio conforme se realicen convenios con los compañias de transporte.</span>
+				          	<span class="body-1 texto-opaco">Estos horarios han sido tomados de la inforamción publicada por los terminales de transporte. Estos datos no han sido verificados por el momento. Estamos trabajando para brindarte un mejor servicio conforme se realicen convenios con los compañias de transporte.</span>
 				          </v-flex>				          
 							
 				          <v-flex xs12>			          	
@@ -111,7 +169,7 @@
 						            		<span class="caption mr-1">Precio a pagar por {{adultos}}</span>
 						            		<v-icon size="20px">person</v-icon>
 							            	<span class="body-1 ml-2 mr-1">$</span>
-							            	<span class="headline">{{ horario.precio }}</span>
+							            	<span class="headline">{{ $n(horario.precio * adultos, 'currency') }}</span>
 							            </v-flex>
 					 		       	</v-layout>
 							    </v-card-title>		
