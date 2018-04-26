@@ -61,6 +61,17 @@ const routerOptions = [
       }
     }     
   },
+  {
+    path: '/admin/schedule/search',
+    component: 'admin/SearchSchedule',
+    beforeEnter (to, from, next) {
+      if (store.state.idToken) {
+        next()
+      } else {
+        next('/account/login')
+      }
+    }     
+  },  
   { 
     path: '/timeout', 
     component: 'Timeout' 

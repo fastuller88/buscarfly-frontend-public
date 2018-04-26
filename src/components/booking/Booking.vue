@@ -103,7 +103,6 @@
 					    		</v-layout>
 					        </v-card>		
 					       </v-flex>
-
 				        		 <v-flex xs12 mt-4 mb-3>	
 				        		 	<span class="subheading negrita">2. SELECCIONE LA FORMA DE PAGO</span>
 				        		 </v-flex>				        		 
@@ -130,10 +129,8 @@
 </template>
 
 <script>
-  import { URLWEB } from '../../app.config';
+  import { URLWEB, HTTP } from '../../app.config';
   import axios from 'axios';
-  import { HTTP } from '../../app.config';  
-
 	import BusType1 from '../bus_types/BusType1'
 	import Passanger from '../passanger/Passanger'
 	import Payment from '../payment/Payment'	
@@ -194,10 +191,10 @@
 
 		        this.$notify({
 		          title: 'Oops',
-		          message: 'Parece que has olvidado seleccionar todos los asientos',
+		          message: 'Parece que has olvidado seleccionar los asientos',
 		          type: 'warning',
-						 	offset: 50,
-						 	position: 'top-left'
+						 	// offset: 50,
+						 	// position: 'top-left'
 		        });	      		
 
       	}

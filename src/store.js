@@ -102,7 +102,7 @@ export default new Vuex.Store({
       if (!state.idToken) {
         return
       }
-      globalAxios.post('/users.json' + '?auth=' + state.idToken, userData)
+      HTTP.post('/users.json' + '?auth=' + state.idToken, userData)
         .then(res => console.log(res))
         .catch(error => console.log(error))
     },
@@ -110,7 +110,7 @@ export default new Vuex.Store({
       if (!state.idToken) {
         return
       }
-      globalAxios.get('/users.json' + '?auth=' + state.idToken)
+      HTTP.get('/users.json' + '?auth=' + state.idToken)
         .then(res => {
           console.log(res)
           const data = res.data

@@ -79,13 +79,14 @@
         v-if="$route.path != '/booking'  && $route.path != '/timeout' 
         && $route.path != '/account/login' 
         && $route.path != '/account/reset-password'
-        && $route.path != '/account/reset'
+        && $route.path != '/account/reset'        
         "
         >
           <div class="menu" >   
             <el-dropdown class="ml-3" 
             v-if="$route.path != '/admin'
               && $route.path != '/admin/routes/new'
+              && $route.path != '/admin/schedule/search'
             ">
               <span class="el-dropdown-link">¿Eres una empresa de transporte?
               </span>
@@ -117,6 +118,7 @@
             <el-dropdown class="ml-3 mr-3"  @command="cambiarIdioma" 
               v-if="$route.path != '/admin'
                 && $route.path != '/admin/routes/new'
+                && $route.path != '/admin/schedule/search'
               ">
               <span class="el-dropdown-link">{{idiomaSeleccionado}}
               </span>

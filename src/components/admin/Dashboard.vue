@@ -76,7 +76,7 @@
 									</v-flex>
 	                <v-card-actions>
 	                  <v-spacer></v-spacer>
-	                  <v-btn color="primary" dark to="admin/routes/new">
+	                  <v-btn color="primary" dark to="admin/schedule/search">
 	                  	Reservar <v-icon class="ml-2">check</v-icon>
 	                  </v-btn>
 	                  <!-- <v-btn icon>

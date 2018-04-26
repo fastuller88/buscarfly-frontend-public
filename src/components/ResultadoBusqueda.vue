@@ -564,9 +564,6 @@
 			},
 			agregarGeoemtriasMapa(){
 
-				
-				
-
 			      HTTP.get(`places/${this.seleccionado_lugar_desde_enviar}/${this.seleccionado_pais_desde_enviar}`)
 			      .then(response => {
 			         this.latlon_lug_salida = response.data.coordenates
@@ -651,10 +648,6 @@
 			      .catch(e => {
 			       console.log(e)
 			      })    	    				
-
-
-
-
 			},
 	    log () {
 
