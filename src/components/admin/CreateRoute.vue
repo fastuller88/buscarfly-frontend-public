@@ -6,8 +6,8 @@
 					<v-card  v-show="paso==1" class="transparent" flat>
 				        <v-layout row wrap>
 			        		<v-flex xs12 mb-4>	
-			        		 	<span class="subheading negrita">1. NUEVA RUTA</span><br/>
-			        		 	<small>Ingrese el lugar de partida, paradas intermedias y lugar de llegada</small>
+			        		 	<span class="title negrita">1. RUTA</span><br/>
+			        		 	<span>Ingrese el lugar de partida, paradas intermedias y lugar de llegada</span>
 			        		</v-flex>
 				        	<v-flex xs12>
 					      		<v-layout row wrap>
@@ -116,8 +116,8 @@
 
 			<!-- 			Resumen paso 1 -->			
 
-	  		<v-flex  v-show="paso==2" xs5>	
-    		 	<span class="subheading negrita">1. NUEVA RUTA</span><br/>
+	  		<v-flex  v-show="paso==2" xs8>	
+    		 	<span class="title">1. RUTA</span><br/>
     		 	<!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
 	  		</v-flex>
 
@@ -130,16 +130,7 @@
 	  		<v-flex xs5></v-flex>
 
 	  		<v-flex xs12 mb-4 v-show="paso==2" v-if="journey.length > 0">
-	  			<v-stepper>
-					<v-stepper-header>
-						<template v-for="(route, index) in journey">
-						  <v-stepper-step :step="index+1">{{route.pair[0].lugar}}</v-stepper-step>
-						  <v-divider v-show="route.pair[1] != undefined"></v-divider>
-						  <small v-show="route.pair[1] != undefined"><v-icon>timer</v-icon> {{route.duracion}}</small>
-						  <v-divider v-show="route.pair[1] != undefined"></v-divider>
-					  </template>
-					</v-stepper-header>
-				</v-stepper>
+	  			<Ruta :journey="journey"></Ruta>
 	  		</v-flex>				
 
 			<!-- 			Paso dos (Definnicion de horarios) -->
@@ -148,8 +139,8 @@
 					<v-card  v-show="paso==2" class="transparent" flat>
 				        <v-layout row wrap>
 			        		<v-flex xs12 mb-4>	
-			        		 	<span class="subheading negrita">2. HORARIOS</span><br/>
-			        		 	<small>Defina los horarios de salida de sus unidades de transporte</small>
+			        		 <span class="title negrita">2. HORARIOS</span><br/>
+			        		 	<span>Defina los horarios de salida de sus unidades de transporte</span>			        		 	
 			        		</v-flex>	
 					    	<v-toolbar>
 				    			<v-checkbox
@@ -348,6 +339,8 @@
 
 import { HTTP, MBOX_ACC_TOKEN } from '../../app.config';
 import { ContainerMixin, ElementMixin } from 'vue-slicksort';
+import Ruta from '../schedule/Path'
+
 import { _ } from 'underscore';
 
 var G = require('generatorics');
@@ -385,7 +378,8 @@ export default {
 	name: 'create-route',
 	components: {
 		SortableItem,
-    	SortableList
+    SortableList,
+    Ruta		
 	},
 	data () {
     	return {
