@@ -1,5 +1,5 @@
 <template>
-	<v-container grid-list-md style='max-width:90%;'>
+	<v-container grid-list-md style='max-width:98%;'>
 		<v-layout row wrap>	
 			<v-flex xs12>
 				<v-slide-y-transition>
@@ -60,7 +60,7 @@
 											</v-layout>
 										</v-card>
 									</v-flex>
-									<v-flex xs12 sm12 md6 lg5 text-xs-left mb-5 px-2>
+									<v-flex xs12 sm12 md6 lg5 text-xs-left mb-5>
 										<v-flex px-2>
 											<small>Cuando haya agregado todos los lugares seleccione los tiempos y precios de cada tramo</small>
 										</v-flex>
@@ -91,20 +91,20 @@
 											          label="Duración"
 											          prepend-icon="timer"
 											          type="time"
-											          v-model="route.duration"
+											          v-model="route.duracion"
 											        ></v-text-field>
 											    </v-flex>
 											    <v-flex xs12 sm12 md4 lg3>
 													<v-text-field
 											          label="Precio"
 											          prepend-icon="attach_money"
-											          v-model="route.price"
+											          v-model="route.precio"
 											        ></v-text-field>
 											    </v-flex>												    
 											</v-layout>
 										</v-card>		
 										<v-flex xs12 sm12 md6 lg5 text-xs-left>
-											<v-btn block color="fly white--text" @click.native="paso++" :disabled="stopsList.length < 2">Continuar</v-btn>			
+											<v-btn block color="fly white--text" @click.native="paso++; getJourney()" :disabled="stopsList.length < 2">Continuar</v-btn>			
 										</v-flex>
 									</v-flex>
 								</v-layout> 			
@@ -116,16 +116,31 @@
 
 			<!-- 			Resumen paso 1 -->			
 
-	  		<v-flex  v-show="paso==2" xs5 mb-4>	
-	    		 	<span class="subheading negrita">1. NUEVA RUTA</span><br/>
-	    		 	<small>Ruta {{routeTextDescription}}</small>
+	  		<v-flex  v-show="paso==2" xs5>	
+    		 	<span class="subheading negrita">1. NUEVA RUTA</span><br/>
+    		 	<!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
 	  		</v-flex>
 
-	  		<v-flex  v-show="paso==2" xs2 mb-4>	
+	  		<v-flex  v-show="paso==2" xs2>	
 	  		 	<v-btn block flat color="transparent" style="padding:0px; margin:0"  @click.stop="paso--">
 	  		 		<span style="text-transform: lowercase;" class="blue--text body-1">Editar</span>
 	  		 	</v-btn>
-	  		</v-flex>	  				
+	  		</v-flex>
+
+	  		<v-flex xs5></v-flex>
+
+	  		<v-flex xs12 mb-4 v-show="paso==2" v-if="journey.length > 0">
+	  			<v-stepper>
+					<v-stepper-header>
+						<template v-for="(route, index) in journey">
+						  <v-stepper-step :step="index+1">{{route.pair[0].lugar}}</v-stepper-step>
+						  <v-divider v-show="route.pair[1] != undefined"></v-divider>
+						  <small v-show="route.pair[1] != undefined"><v-icon>timer</v-icon> {{route.duracion}}</small>
+						  <v-divider v-show="route.pair[1] != undefined"></v-divider>
+					  </template>
+					</v-stepper-header>
+				</v-stepper>
+	  		</v-flex>				
 
 			<!-- 			Paso dos (Definnicion de horarios) -->
 			<v-flex xs12>
@@ -227,167 +242,102 @@
 
 			        	</v-layout>
 			        	<v-flex xs12 text-xs-right>
-							<v-btn block color="fly white--text" @click.native="paso++" :disabled="schedules.length == 0">Continuar</v-btn>			
+							<v-btn block color="fly white--text" @click.native="paso++;" :disabled="schedules.length == 0">Continuar</v-btn>			
 						</v-flex>
 		      		</v-card>
 		      		
 			    </v-slide-y-transition>
 			  </v-flex>
 			</v-flex>
-<!--     	<v-toolbar>
-    			<v-btn
-	    		  @click.native="createNewSchedule"
-			      color="blue-grey"
-			      class="white--text"
-			    >
-			      Nuevo Registro
-			      <v-icon right dark>add</v-icon>
-			    </v-btn>
-	    		<v-btn
-	    		  :disabled="!selectedSchedules.length > 0"
-	    		  @click.native="copyScheduleRows"
-			      color="blue-grey"
-			      class="white--text"
-			    >
-			      Copiar Fila(s)
-			      <v-icon right dark>content_copy</v-icon>
-			    </v-btn>
-		</v-toolbar>
-      
-    	<v-data-table
-	      :headers="headers"
-	      :items="items"
-	      select-all
-	      class="elevation-1 mb-3"
-	      v-model="selectedSchedules"
-	      item-key="id_trayecto"
-	      :pagination.sync="pagination"
-	    >
-	    	<template slot="headers" slot-scope="props">
-				<tr>
-					<th>
-					  <v-checkbox
-					    primary
-					    hide-details
-					    @click.native="toggleAllSchedules"
-					    :input-value="props.all"
-					    :indeterminate="props.indeterminate"
-					  ></v-checkbox>
-					</th>
-					<th
-					  v-for="header in props.headers"
-					  :key="header.text"
-					  :class="['column sortable', pagination.descending ? 'desc' : 'asc', header.value === pagination.sortBy ? 'active' : '']"
-					  @click="changeSort(header.value)"
-					>
 
-						<v-icon small>arrow_upward</v-icon>
-						{{ header.text }}
-					</th>
-				</tr>
-		    </template>
-			<template slot="items" slot-scope="props">
-				<tr :active="props.selected">
-					<td>
-			          <v-checkbox
-			            primary
-			            hide-details
-			            :input-value="props.selected"
-			            @click="props.selected = !props.selected"
-			          ></v-checkbox>
-			        </td>
-					<td class="text-xs-center">
-						<v-edit-dialog
-					      :return-value.sync="props.item.horario.hora_salida"
-					      lazy
-					    > {{ props.item.horario.hora_salida }}
-							<v-text-field
-								slot="input"
-					          label="Editar"
-					          v-model="props.item.horario.hora_salida"
-					          single-line
-					          type="time"
-					          suffix="24h"
-					        ></v-text-field>
-					    </v-edit-dialog>
-					</td>
-					<td class="text-xs-center">{{ props.item.horario.dias }}</td>
-					<td class="text-xs-center">{{ props.item.horario.tipo }}</td>
-					<td class="text-xs-center">
-						<v-edit-dialog
-					      :return-value.sync="props.item.horario.duracion"
-					      lazy
-					    > {{ props.item.horario.duracion }}
-							<v-text-field
-								slot="input"
-					          label="Editar"
-					          v-model="props.item.horario.duracion"
-					          single-line
-					          type="time"
-					        ></v-text-field>
-					    </v-edit-dialog>
-					</td>
-					<td class="text-xs-center">
-						<v-edit-dialog
-					      :return-value.sync="props.item.horario.precio"
-					      lazy
-					    > {{ props.item.horario.precio }}
-							<v-text-field
-								slot="input"
-					          label="Editar"
-					          v-model="props.item.horario.precio"
-					          single-line
-					          prefix="$"
-					        ></v-text-field>
-					    </v-edit-dialog>
-						
-					</td>
-					<td class="text-xs-center">{{ props.item.horario.isreserva }}</td>
-					<td class="justify-center layout px-0">
-					  <v-btn icon class="mx-0" @click="editItem(props.item)">
-					    <v-icon color="teal">edit</v-icon>
-					  </v-btn>
-					  <v-btn icon class="mx-0" @click="deleteItem(props.item)">
-					    <v-icon color="pink">delete</v-icon>
-					  </v-btn>
-					</td>
-				</tr>
-			</template>
-	    </v-data-table> -->
-      <!-- <v-btn flat>Cancel</v-btn> -->
+      		<!-- 			Paso 3 (Resumen) -->
 
-      		<!-- 			Resumen paso 2 -->
+      		<!-- 			Paso tres (Resumen) -->
+			<v-flex xs12 v-show="paso==3">
+				<v-slide-y-transition>
+					<v-card class="transparent" flat>
+				        <v-layout row wrap>
+				        	<v-flex xs12 mb-4>	
+			        		 	<span class="subheading negrita">RESUMEN</span><br/>
+			        		 	<h4 style="margin-left: 30px">Resumen del Regitro de Nueva Ruta</h4>
+			        		</v-flex>	
+				        </v-layout>
+				    </v-card>
+				</v-slide-y-transition>
+			</v-flex>
 
-	  		<v-flex  v-show="paso==3" xs5 mb-4>	
-	    		 	<span class="subheading negrita">1. HORARIOS</span><br/>
-	    		 	<small>Total Frecuencias {{routeTextDescription}}</small>
+
+	  		<v-flex xs5 v-show="paso==3">
+	    		<span class="subheading negrita">1. NUEVA RUTA</span><br/>
+		 		<!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
 	  		</v-flex>		
 
-      		<v-flex  v-show="paso==3" xs2 mb-4>	
+      		<v-flex xs2 mb-4 v-show="paso==3">	
+	  		 	<v-btn block flat color="transparent" style="padding:0px; margin:0"  @click.stop="paso=paso-2">
+	  		 		<span style="text-transform: lowercase;" class="blue--text body-1">Editar</span>
+	  		 	</v-btn>
+	  		</v-flex>
+	  		<v-flex xs5 v-show="paso==3">
+	  		</v-flex>
+
+	  		<v-flex xs12 mb-4 v-show="paso==3" v-if="journey.length > 0">
+	  			<v-stepper>
+					<v-stepper-header>
+						<template v-for="(route, index) in journey">
+						  <v-stepper-step :step="index+1">{{route.pair[0].lugar}}</v-stepper-step>
+						  <v-divider v-show="route.pair[1] != undefined"></v-divider>
+						  <small v-show="route.pair[1] != undefined"><v-icon>timer</v-icon> {{route.duracion}}</small>
+						  <v-divider v-show="route.pair[1] != undefined"></v-divider>
+					  </template>
+					</v-stepper-header>
+				</v-stepper>
+	  		</v-flex>
+
+	  		<v-flex xs5 mb-4 v-show="paso==3">
+	    		 	<span class="subheading negrita">2. HORARIOS</span><br/>
+	  		</v-flex>		
+
+      		<v-flex xs2 mb-4 v-show="paso==3">	
 	  		 	<v-btn block flat color="transparent" style="padding:0px; margin:0"  @click.stop="paso--">
 	  		 		<span style="text-transform: lowercase;" class="blue--text body-1">Editar</span>
 	  		 	</v-btn>
-	  		</v-flex>	  				
+	  		</v-flex>
+	  		<v-flex xs5 v-show="paso==3">
+	  		</v-flex>
 
-			<!-- 			Paso dos (Definnicion de horarios) -->
-			<v-flex xs12>
-				<v-slide-y-transition>
-					<v-card  v-show="paso==3" class="transparent" flat>
-				        <v-layout row wrap>
-				        	<v-flex xs12 mb-4>	
-			        		 	<span class="subheading negrita">3. RESUMEN</span><br/>
-			        		 	<small>Resumen del Regitro de Nueva Ruta</small>
-			        		</v-flex>	
-					    	
-					    	<v-container grid-list-md>
-					    	</v-container>
+  			<v-flex xs10 v-show="paso==3" xs5 mb-4>
 
-				        </v-layout>
-				        <v-flex xs12 text-xs-right>
-							<v-btn block color="fly white--text" @click.native="saveNewRecord()">Guardar</v-btn>			
-						</v-flex>
-				    </v-card>
-				</v-slide-y-transition>
+	  		 	<template>
+				  	<v-data-table
+					    :items="schedules"
+					    item-key="_id"
+					    class="elevation-1"
+				  	>
+					    <template slot="headers" slot-scope="props">
+					      <tr>
+					        <th>
+					        	<strong>Días Disponible</strong>
+					        	<v-icon small>date_range</v-icon>
+					        </th>
+					        <th><strong>Hora Salida</strong></th>
+					        <th><strong>Hora Llegada</strong></th>
+					        <th><strong>Tipo Vehículo</strong></th>
+					      </tr>
+					    </template>
+					    <template slot="items" slot-scope="props">
+					      <tr>
+					        <td class="text-xs-center">{{ props.item.dias }}</td>
+					        <td class="text-xs-center">{{ props.item.hora_salida }}</td>
+					        <td class="text-xs-center">{{ props.item.hora_salida }}</td>
+					        <td class="text-xs-center">{{ props.item.tipo }}</td>
+					      </tr>
+					    </template>
+				  	</v-data-table>
+				</template>
+  			</v-flex>
+
+  			<v-flex xs12 v-show="paso==3">
+  				<v-btn block color="fly white--text" @click.native="saveNewRecord()">Guardar</v-btn>
 			</v-flex>
 
  		</v-layout>
@@ -460,6 +410,8 @@ export default {
 	      	routeTextDescription: null,
 
 	      	routesList: [],
+
+	      	journey: [],
 
 	      	selectedSchedules: [],
 		    schedules: [],
@@ -638,6 +590,7 @@ export default {
       				this.routesList.push(route);
 
       			}
+
       		}
 
       	},
@@ -649,6 +602,31 @@ export default {
 
       		this.updateLocationToMap();
       		this.generateRoutes();
+      	},
+      	getJourney() {
+      		const stopPairs = _.zip(this.stopsList, _.rest(this.stopsList));
+  			this.journey = _.map(stopPairs, (pair) => {
+  				if(pair[1]) {
+	  				const route = _.find(this.routesList, (route) => {
+	  					return route.lugar_origen._id == pair[0]._id && route.lugar_destino._id == pair[1]._id;
+	  				});
+	  				console.log(route);
+	  				return {
+	  					pair: pair,
+	  					duracion: route.duracion,
+	  					precio: route.precio
+	  				};
+	  			} else {
+	  				return {
+	  					pair: pair,
+	  					duracion: null,
+	  					precio: null
+	  				}
+
+	  			}
+
+  			});
+  			console.log(this.journey);
       	},
       	// table
       	initialize() {
@@ -712,13 +690,21 @@ export default {
       		return types;
       	},
       	saveNewRecord() {
-      		HTTP.post('routes/new', {test: true})
-      			.then((res) => {
-      				console.log(res);
-      			})
-      			.catch((err) => {
-      				console.log(err);
-      			});
+
+      		console.log(this.stopsList);
+
+     //  		journey = [{
+  			// 	origin: this.stopsList[0],
+  			// 	destination: this.stopsList[1],
+  			// 	duration: 
+  			// }];
+      		// HTTP.post('routes/new', {test: true})
+      		// 	.then((res) => {
+      		// 		console.log(res);
+      		// 	})
+      		// 	.catch((err) => {
+      		// 		console.log(err);
+      		// 	});
       	}
     }
 }
