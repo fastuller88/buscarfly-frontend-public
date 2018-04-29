@@ -116,7 +116,7 @@
 
 			<!-- 			Resumen paso 1 -->			
 
-	  		<v-flex  v-show="paso==2" xs8>	
+	  		<v-flex  v-show="paso==2" xs2>	
     		 	<span class="title">1. RUTA</span><br/>
     		 	<!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
 	  		</v-flex>
@@ -127,11 +127,11 @@
 	  		 	</v-btn>
 	  		</v-flex>
 
-	  		<v-flex xs5></v-flex>
+	  		<v-flex xs8></v-flex>
 
 	  		<v-flex xs12 mb-4 v-show="paso==2" v-if="journey.length > 0">
 	  			<Ruta :journey="journey"></Ruta>
-	  		</v-flex>				
+	  		</v-flex>
 
 			<!-- 			Paso dos (Definnicion de horarios) -->
 			<v-flex xs12>
@@ -249,8 +249,8 @@
 					<v-card class="transparent" flat>
 				        <v-layout row wrap>
 				        	<v-flex xs12 mb-4>	
-			        		 	<span class="subheading negrita">RESUMEN</span><br/>
-			        		 	<h4 style="margin-left: 30px">Resumen del Regitro de Nueva Ruta</h4>
+			        		 	<span class="title" v-if="stopsList.length > 0">RESUMEN RUTA {{stopsList[0].lugar}} - {{stopsList[stopsList.length-1].lugar}}</span><br/>
+			        		 	<!-- <h4 style="margin-left: 30px">Resumen del Regitro de Nueva Ruta</h4> -->
 			        		</v-flex>	
 				        </v-layout>
 				    </v-card>
@@ -258,8 +258,8 @@
 			</v-flex>
 
 
-	  		<v-flex xs5 v-show="paso==3">
-	    		<span class="subheading negrita">1. NUEVA RUTA</span><br/>
+	  		<v-flex xs2 v-show="paso==3">
+	    		<span class="title">1. RUTA</span><br/>
 		 		<!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
 	  		</v-flex>		
 
@@ -268,10 +268,14 @@
 	  		 		<span style="text-transform: lowercase;" class="blue--text body-1">Editar</span>
 	  		 	</v-btn>
 	  		</v-flex>
-	  		<v-flex xs5 v-show="paso==3">
+	  		<v-flex xs8 v-show="paso==3">
 	  		</v-flex>
 
 	  		<v-flex xs12 mb-4 v-show="paso==3" v-if="journey.length > 0">
+	  			<Ruta :journey="journey"></Ruta>
+	  		</v-flex>
+
+	  		<!-- <v-flex xs12 mb-4 v-show="paso==3" v-if="journey.length > 0">
 	  			<v-stepper>
 					<v-stepper-header>
 						<template v-for="(route, index) in journey">
@@ -282,10 +286,10 @@
 					  </template>
 					</v-stepper-header>
 				</v-stepper>
-	  		</v-flex>
+	  		</v-flex> -->
 
-	  		<v-flex xs5 mb-4 v-show="paso==3">
-	    		 	<span class="subheading negrita">2. HORARIOS</span><br/>
+	  		<v-flex xs2 mb-4 v-show="paso==3">
+	    		 	<span class="title">2. HORARIOS</span><br/>
 	  		</v-flex>		
 
       		<v-flex xs2 mb-4 v-show="paso==3">	
@@ -293,7 +297,7 @@
 	  		 		<span style="text-transform: lowercase;" class="blue--text body-1">Editar</span>
 	  		 	</v-btn>
 	  		</v-flex>
-	  		<v-flex xs5 v-show="paso==3">
+	  		<v-flex xs8 v-show="paso==3">
 	  		</v-flex>
 
   			<v-flex xs10 v-show="paso==3" xs5 mb-4>
@@ -317,7 +321,7 @@
 					    </template>
 					    <template slot="items" slot-scope="props">
 					      <tr>
-					        <td class="text-xs-center">{{ props.item.dias }}</td>
+					        <td class="text-xs-center">{{ daysToStr(props.item.dias) }}</td>
 					        <td class="text-xs-center">{{ props.item.hora_salida }}</td>
 					        <td class="text-xs-center">{{ props.item.hora_salida }}</td>
 					        <td class="text-xs-center">{{ props.item.tipo }}</td>
@@ -599,16 +603,18 @@ export default {
       	},
       	getJourney() {
       		const stopPairs = _.zip(this.stopsList, _.rest(this.stopsList));
+      		let durationMemo = "00:00";
   			this.journey = _.map(stopPairs, (pair) => {
   				if(pair[1]) {
 	  				const route = _.find(this.routesList, (route) => {
 	  					return route.lugar_origen._id == pair[0]._id && route.lugar_destino._id == pair[1]._id;
 	  				});
-	  				console.log(route);
+	  				durationMemo = this.sumOfTimes(durationMemo, route.duracion); 
 	  				return {
 	  					pair: pair,
 	  					duracion: route.duracion,
-	  					precio: route.precio
+	  					precio: route.precio,
+	  					cumTime: durationMemo
 	  				};
 	  			} else {
 	  				return {
@@ -620,7 +626,6 @@ export default {
 	  			}
 
   			});
-  			console.log(this.journey);
       	},
       	// table
       	initialize() {
@@ -655,9 +660,9 @@ export default {
 				"hora_salida": null,
 				"isreserva": false,
 				"dias": [],
-				"tipo": "Normal"
+				"tipo": "Normal",
+				"horarios": []
 			});
-			console.log(this.schedules);
       	},
       	copyScheduleRows() {
       		this.selectAllSched = false;
@@ -665,11 +670,12 @@ export default {
       			item._id = this.schedules.length;
       			this.schedules.push(item);	
       		});
+      		this.cleanSelection();
+      		
+      	},
+      	cleanSelection() {
       		this.selectedSchedules = [];
       		_.each(this.schedules, (item) =>{ item.selected = false; });
-
-      		console.log(this.schedules);
-      		
       	},
       	deleteSchedule(schedule) {
       		let schedList = _.filter(this.schedules, (item) => {return item._id != schedule._id});
@@ -677,21 +683,97 @@ export default {
       			item._id = index;
       			return item;
       		});
+      		this.cleanSelection();
       	},
       	getVehicleTypes() {
       		const types = HTTP.get('config/vehicle/types');
       		console.log(types)
       		return types;
       	},
+      	daysToStr(days) {
+      		return _.reduce(days, (memo, item) => {
+      			return memo + ', ' + item;
+      		});
+
+      	},
+      	sumOfTimes(t1, t2) {
+
+      		let times = [0, 0];
+      		let time_split1 = (t1 || '').split(':');
+  			let time_split2 = (t2 || '').split(':');
+  			time_split1[0] = isNaN(parseInt(time_split1[0])) ? 0:parseInt(time_split1[0]);
+  			time_split1[1] = isNaN(parseInt(time_split1[1])) ? 0:parseInt(time_split1[1]);
+
+  			time_split2[0] = isNaN(parseInt(time_split2[0])) ? 0:parseInt(time_split2[0]);
+  			time_split2[1] = isNaN(parseInt(time_split2[1])) ? 0:parseInt(time_split2[1]);
+
+  			times[0] = time_split1[0] + time_split2[0];
+  			times[1] = time_split1[1] + time_split2[1];
+
+  			if (times[1] >= 60) {
+				const hours = (times[1] / 60) << 0;
+				times[0] += hours;
+				times[1] -= 60 * hours;
+			}
+
+			return ('0' + times[0]).slice(-2) + ':' + ('0' + times[1]).slice(-2);
+
+      	},
       	saveNewRecord() {
 
-      		console.log(this.stopsList);
+      		// console.log(this.journey);
+      		// console.log(this.routesList);
+      		// console.log(this.schedules);
 
-     //  		journey = [{
-  			// 	origin: this.stopsList[0],
-  			// 	destination: this.stopsList[1],
-  			// 	duration: 
-  			// }];
+      		const journeyStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.lugar}, '');
+
+      		const newRecord = _.map(this.schedules, (sched, idx) => {
+
+      			sched.trayecto = journeyStr;
+
+      			const departureTime = sched.hora_salida;
+
+      			const scheduleRoutes = _.map(this.routesList, (route, idx) => {
+
+      				console.log(route.tramo);
+
+      				const destId = route.lugar_destino._id;
+
+      				let stop = undefined;
+
+  					let stops = this.journey;
+  					while(stops.length > 0) {
+  						console.log(stops);
+  						if(stops[0].pair[0]._id == route.lugar_origen._id) {
+  							break;
+  						} else {
+  							stop = stops[0];
+  							stops = _.rest(stops);
+  						}
+  					}
+      					
+      				
+
+	  				const duration = stop ? stop.cumTime:'00:00';
+
+	  				// console.log(duration);
+	  				// console.log(this.sumOfTimes(departureTime, duration));
+      				
+      				route.dias = sched.dias;
+      				route.hora_salida = this.sumOfTimes(departureTime, duration);
+      				route.tipo = sched.tipo;
+      				route.id = idx;
+
+      				return route;
+      			});
+      			sched.horarios = scheduleRoutes;
+
+      			return _.omit(sched, 'selected');
+
+      		});
+
+      		console.log(newRecord);
+
       		// HTTP.post('routes/new', {test: true})
       		// 	.then((res) => {
       		// 		console.log(res);
