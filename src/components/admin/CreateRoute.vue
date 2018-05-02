@@ -1,5 +1,7 @@
 <template>
-	<v-container grid-list-md style='max-width:98%;'>
+	<div id="serachSchedule">
+		<Menu class="mb-3"></Menu>	
+		<v-container grid-list-md style='max-width:85%;'>
 		<v-layout row wrap>	
 			<v-flex xs12>
 				<v-slide-y-transition>
@@ -142,7 +144,7 @@
 			        		 <span class="title negrita">2. HORARIOS</span><br/>
 			        		 	<span>Defina los horarios de salida de sus unidades de transporte</span>			        		 	
 			        		</v-flex>	
-					    	<v-toolbar>
+					    	<v-toolbar flat color="transparent" dense class="mb-3">
 				    			<v-checkbox
 								    primary
 								    hide-details
@@ -168,11 +170,11 @@
 							      <v-icon right dark>content_copy</v-icon>
 							    </v-btn>
 							</v-toolbar>
-					    	<v-container grid-list-md>
+
 						    	<!-- <v-layout row wrap> -->
 						  			<!-- <v-flex xs12 sm12 md12 lg12> -->
 								
-										<v-layout row wrap
+										<v-layout row wrap ml-1
 											v-for="(sched, index) in schedules"
 											:key="sched._id"
 										>
@@ -229,11 +231,11 @@
 									    </v-layout>
 									<!-- </v-flex> -->
 								<!-- </v-layout> -->
-							</v-container>
+
 
 			        	</v-layout>
-			        	<v-flex xs12 text-xs-right>
-							<v-btn block color="fly white--text" @click.native="paso++;" :disabled="schedules.length == 0">Continuar</v-btn>			
+			        	<v-flex xs11 text-xs-left>
+								<v-btn  color="fly white--text" @click.native="paso++;" :disabled="schedules.length == 0">Continuar</v-btn>			
 						</v-flex>
 		      		</v-card>
 		      		
@@ -300,7 +302,7 @@
 	  		<v-flex xs8 v-show="paso==3">
 	  		</v-flex>
 
-  			<v-flex xs10 v-show="paso==3" xs5 mb-4>
+  			<v-flex xs12 v-show="paso==3" xs5 mb-4>
 
 	  		 	<template>
 				  	<v-data-table
@@ -330,20 +332,27 @@
 				  	</v-data-table>
 				</template>
   			</v-flex>
+  			<v-flex xs12>
+  				<!-- <ScheduleCard adultos="1" :horario="horario" fechaSalida="22-02-2018"></ScheduleCard> -->
+  			</v-flex>
 
-  			<v-flex xs12 v-show="paso==3">
-  				<v-btn block color="fly white--text" @click.native="saveNewRecord()">Guardar</v-btn>
+
+  			<v-flex xs12 v-if="paso==3" text-xs-left>
+  				<v-btn color="fly white--text" @click.native="saveNewRecord()">Guardar ruta {{stopsList[0].lugar}} - {{stopsList[stopsList.length-1].lugar}}</v-btn>
 			</v-flex>
 
  		</v-layout>
-	</v-container> 
+		</v-container> 
+	</div>
 </template>
 
 <script>
-
+import Menu from './Menu'
 import { HTTP, MBOX_ACC_TOKEN } from '../../app.config';
 import { ContainerMixin, ElementMixin } from 'vue-slicksort';
 import Ruta from '../schedule/Path'
+
+import ScheduleCard from '../schedule/ScheduleCard'
 
 import { _ } from 'underscore';
 
@@ -383,11 +392,14 @@ export default {
 	components: {
 		SortableItem,
     SortableList,
-    Ruta		
+    Ruta,
+    Menu,
+    ScheduleCard		
 	},
 	data () {
     	return {
         	paso: 1,
+        	horario: [],
         	searchDeparture: null,
         	depFilter: [],
         	departure: '',
