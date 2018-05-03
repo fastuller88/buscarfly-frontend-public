@@ -1,27 +1,33 @@
 <template>
 	<div id="serachSchedule">
-		<Menu class="mb-3"></Menu>	
-		<v-container grid-list-md style='max-width:85%;'>
-		<v-layout row wrap>	
+		<Menu class="mb-4"></Menu>	
+		<v-container grid-list-md style='max-width:80%;'>
+			<v-layout row wrap>	
+			<v-flex xs12 mb-4>
+				<div class="subhead">
+					<span class="headline">Crear nueva ruta</span><br/>
+					<span class="gris--text subheading">Una ruta contiene todas las paradas y frecuencias de tu trayecto</span><br/>
+				</div>
+			</v-flex>				
 			<v-flex xs12>
 				<v-slide-y-transition>
 					<v-card  v-show="paso==1" class="transparent" flat>
 				        <v-layout row wrap>
 			        		<v-flex xs12 mb-4>	
-			        		 	<span class="title negrita">1. RUTA</span><br/>
-			        		 	<span>Ingrese el lugar de partida, paradas intermedias y lugar de llegada</span>
+			        		 	<span class="headline">1. Ruta</span><br/>
+			        		 	<span class="gris--text">Ingresa el lugar de partida, paradas intermedias y lugar de llegada</span>
 			        		</v-flex>
 				        	<v-flex xs12>
 					      		<v-layout row wrap>
 									<v-flex xs12 sm12 md6 lg3 px-2>
 										<v-flex px-2>
-											<small>Iremos trazando la ruta en el mapa</small>
+											<small class="gris--text">Iremos trazando la ruta en el mapa</small>
 										</v-flex>
 										<div id="map" class="map"></div>
 									</v-flex>					      			
 						      		<v-flex xs12 sm12 md6 lg4>
 						      			<v-flex px-2>
-						      				<small>Agregue todos los sitios donde se pueden comprar boletos del trayecto</small>
+						      				<small class="gris--text">Agrega todos los sitios donde se pueden comprar boletos de tu ruta</small>
 						      			</v-flex>
 								    	<v-card flat class="pa-4 caja-rutas">
 									    	<v-layout row wrap>
@@ -45,7 +51,7 @@
 														          :items="depFilter"
 														          item-text="label"
 														          v-model="newStop"
-														          :placeholder="stopsList.length ==0 ? 'Buscar Ciudad o lugar de partida':'Buscar Ciudad o lugar de destino'"
+														          :placeholder="stopsList.length ==0 ? ' Ciudad o lugar de partida':' Ciudad o lugar de destino'"
 														          autocomplete
 														          max-height="155"
 														          no-data-text="No hay resultados"
@@ -64,7 +70,7 @@
 									</v-flex>
 									<v-flex xs12 sm12 md6 lg5 text-xs-left mb-5>
 										<v-flex px-2>
-											<small>Cuando haya agregado todos los lugares seleccione los tiempos y precios de cada tramo</small>
+											<small class="gris--text">Cuando haya agregado todos los lugares seleccione los tiempos y precios de cada tramo</small>
 										</v-flex>
 										<v-card flat class="azul pl-2 pr-4 py-2" dark v-show="stopsList.length > 1">
 											<v-layout row wrap
@@ -118,8 +124,8 @@
 
 			<!-- 			Resumen paso 1 -->			
 
-	  		<v-flex  v-show="paso==2" xs2>	
-    		 	<span class="title">1. RUTA</span><br/>
+	  		<v-flex  v-show="paso==2" xs6>	
+    		 	<span class="headline">1. Ruta<v-icon medium class="px-2" color="green">check_circle</v-icon></span>
     		 	<!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
 	  		</v-flex>
 
@@ -133,7 +139,9 @@
 
 	  		<v-flex xs12 mb-4 v-show="paso==2" v-if="journey.length > 0">
 	  			<Ruta :journey="journey"></Ruta>
+	  			<hr/>
 	  		</v-flex>
+
 
 			<!-- 			Paso dos (Definnicion de horarios) -->
 			<v-flex xs12>
@@ -141,8 +149,8 @@
 					<v-card  v-show="paso==2" class="transparent" flat>
 				        <v-layout row wrap>
 			        		<v-flex xs12 mb-4>	
-			        		 <span class="title negrita">2. HORARIOS</span><br/>
-			        		 	<span>Defina los horarios de salida de sus unidades de transporte</span>			        		 	
+			        		 <span class="headline">2. Horarios</span><br/>
+			        		 	<span class="gris--text">Defina los horarios de salida de sus unidades de transporte</span>			        		 	
 			        		</v-flex>	
 					    	<v-toolbar flat color="transparent" dense class="mb-3">
 				    			<v-checkbox
@@ -223,7 +231,7 @@
 											        ></v-select>
 											    </v-layout>
 										    </v-flex>
-										    <v-flex xs12 sm12 md2 lg2 style="padding: 10px 10px">
+										    <v-flex xs12 sm12 md2 lg2 style="padding: 10px 10px" text-xs-right>
 										    	<v-btn icon class="mx-0" @click="deleteSchedule(sched)">
 											    	<v-icon color="pink">delete</v-icon>
 											  	</v-btn>
@@ -246,22 +254,22 @@
       		<!-- 			Paso 3 (Resumen) -->
 
       		<!-- 			Paso tres (Resumen) -->
-			<v-flex xs12 v-show="paso==3">
+<!-- 			<v-flex xs12 v-show="paso==3">
 				<v-slide-y-transition>
 					<v-card class="transparent" flat>
 				        <v-layout row wrap>
-				        	<v-flex xs12 mb-4>	
-			        		 	<span class="title" v-if="stopsList.length > 0">RESUMEN RUTA {{stopsList[0].lugar}} - {{stopsList[stopsList.length-1].lugar}}</span><br/>
-			        		 	<!-- <h4 style="margin-left: 30px">Resumen del Regitro de Nueva Ruta</h4> -->
+				        	<v-flex xs12 mb-4 text-xs-center>	
+			        		 	<span class="headline gris--text" v-if="stopsList.length > 0">Resumen ruta {{stopsList[0].lugar}} - {{stopsList[stopsList.length-1].lugar}}</span><br/>
+			        		 
 			        		</v-flex>	
 				        </v-layout>
 				    </v-card>
 				</v-slide-y-transition>
-			</v-flex>
+			</v-flex> -->
 
 
-	  		<v-flex xs2 v-show="paso==3">
-	    		<span class="title">1. RUTA</span><br/>
+	  		<v-flex xs6 v-show="paso==3">
+	    		<span class="headline">1. Ruta<v-icon medium class="px-2" color="green">check_circle</v-icon></span><br/>
 		 		<!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
 	  		</v-flex>		
 
@@ -290,8 +298,8 @@
 				</v-stepper>
 	  		</v-flex> -->
 
-	  		<v-flex xs2 mb-4 v-show="paso==3">
-	    		 	<span class="title">2. HORARIOS</span><br/>
+	  		<v-flex xs6 mb-4 v-show="paso==3">
+	    		 	<span class="headline">2. Horarios<v-icon medium class="px-2" color="green">check_circle</v-icon></span><br/>
 	  		</v-flex>		
 
       		<v-flex xs2 mb-4 v-show="paso==3">	
@@ -318,7 +326,7 @@
 					        </th>
 					        <th><strong>Hora Salida</strong></th>
 					        <th><strong>Hora Llegada</strong></th>
-					        <th><strong>Tipo Vehículo</strong></th>
+					        <th><strong>Tipo</strong></th>
 					      </tr>
 					    </template>
 					    <template slot="items" slot-scope="props">
@@ -331,17 +339,18 @@
 					    </template>
 				  	</v-data-table>
 				</template>
+				<hr/>
   			</v-flex>
   			<v-flex xs12>
   				<!-- <ScheduleCard adultos="1" :horario="horario" fechaSalida="22-02-2018"></ScheduleCard> -->
   			</v-flex>
 
 
-  			<v-flex xs12 v-if="paso==3" text-xs-left>
+  			<v-flex xs12 v-if="paso==3" text-xs-left mb-5>
   				<v-btn color="fly white--text" @click.native="saveNewRecord()">Guardar ruta {{stopsList[0].lugar}} - {{stopsList[stopsList.length-1].lugar}}</v-btn>
 			</v-flex>
 
- 		</v-layout>
+ 			</v-layout>
 		</v-container> 
 	</div>
 </template>
@@ -409,7 +418,7 @@ export default {
         	rules: {
           		required: (value) => !!value || 'Requerido'                     
         	},
-        	transportTypes: ["Normal", "VIP"],
+        	transportTypes: ["Estándar"],
 
         	newStop: null,
         	stopsList: [],
@@ -1034,7 +1043,7 @@ export default {
 	#map {
 	  width: 100% !important;
 	  /*height: 100vh;*/
-	  height: 350px ! important;
+	  height: 250px ! important;
 	}
 	 .negrita{
 	 	font-weight: bold;
@@ -1044,5 +1053,18 @@ export default {
 	 	border-width: 1px;
 	 	border-color: rgba(0,0,0,.2) ! important;
 	 	border-radius: 7px;
-	}		 
+	}		
+	.subhead{
+		padding-bottom: 16px;
+		border-bottom: 1px #e1e4e8 solid;
+	} 
+	hr{
+    display: block;
+    height: 1px;
+    border: 0;
+    border-top: 1px solid #e1e4e8;
+    margin: 1em 0;
+    padding: 0;
+    margin-top: 18px 
+	}
 </style>

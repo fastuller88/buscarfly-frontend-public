@@ -2,7 +2,7 @@
 	<div id="ruta">
 		<v-layout row wrap align-content-center justify-center mx-5>
 			<v-flex xs12 d-flex text-xs-left>
-				<div class="texto-segmento headline" v-for="(route, index) in journey" v-show="route.pair[1] != undefined || index > journey.length-2">
+				<div class="texto-segmento subheading" v-for="(route, index) in journey" v-show="route.pair[1] != undefined || index > journey.length-2">
 						<span>{{route.pair[0].lugar}}</span>
 				</div>
 			</v-flex>
@@ -71,7 +71,7 @@
 
 .texto-segmento{
 	font-size: 14px;
-	color: #999;
+	color: #666666;
 	text-align: center;
 	justify-content: space-between;
 	align-items: center;
@@ -79,7 +79,7 @@
 
 .texto-segmento-abajo{
 	font-size: 13px;
-	color: #999;
+	color: #666666;
 	text-align: center;
 	justify-content: space-between;
 	align-items: center;
@@ -93,7 +93,7 @@ ul {
 }
 
 li {
-  background: #007D83;
+  background: #666666;
   color: white;
   content: '';
   display: flex;

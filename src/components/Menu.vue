@@ -1,5 +1,10 @@
 <template>
-  <div id="menu">
+  <div id="menu" 
+  v-if="
+  $route.path != '/admin/routes/new'
+  && $route.path != '/admin/schedule/search'
+  "
+  >
     <div class="head">
     <v-navigation-drawer
       fixed

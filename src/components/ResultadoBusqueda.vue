@@ -50,7 +50,7 @@
 						      v-model="dateSalida"
 						      type="date"
 						      style='width:100%'
-						      placeholder="Pick a day"
+						      placeholder="Salida"
 						      format="dddd dd MMM"
 						      value-format="dd-MM-yyyy"      
 						      :picker-options="pickerOptionsSalida"    
@@ -60,10 +60,9 @@
 						<v-flex xs12 sm3 md2 lg2>
 						    <el-date-picker
 						      v-model="dateVuelta"
-						
 						      type="date"
 						      style='width:100%'
-						      placeholder="Pick a day"
+						      placeholder="Vuelta"
 						      format="dddd dd MMM"
 						      value-format="dd-MM-yyyy"  
 						      :picker-options="pickerOptionsVuelta"  
@@ -122,7 +121,7 @@
                   class="mt-0 mb-0 elevation-0"
                   style="height:40px; border:1px solid #dcdfe6; background-color:#fff"
                 >
-                  <AmanecerIcon v-bind:fill-color="isManana ? '#666666' : '#eaeaea'" v-bind:style="[styleSelectMomentoActivo]"/>
+                  <AmanecerIcon  v-bind:fill-color="isManana ? '#666666' : '#eaeaea'" v-bind:style="[styleSelectMomentoActivo]"/>
                   <SunIcon  v-bind:fill-color="isTarde ? '#666666' : '#eaeaea'" v-bind:style="[styleSelectMomentoActivo]" /> 
                   <NocheIcon  v-bind:fill-color="isNoche ? '#666666' : '#eaeaea'" v-bind:style="[styleSelectMomentoActivo]" /> 
                 </v-btn> 
@@ -133,7 +132,7 @@
                     <v-divider></v-divider>                              
                       <v-list>
                         <v-list-tile>
-                          <AmanecerIcon  fillColor="#666"  style="height: 24px; width: 24px" /> 
+                          <AmanecerIcon  fillColor="#666"  style="height: 24px; width: 44px" /> 
                           <v-list-tile-title> 
                             <v-list-tile-title>Mañana</v-list-tile-title>
                           </v-list-tile-title>
@@ -142,14 +141,14 @@
                           </v-list-tile-action>
                         </v-list-tile>
                         <v-list-tile>
-                          <SunIcon  fillColor="#666"  style="height: 24px; width: 24px" /> 
+                          <SunIcon  fillColor="#666"  style="height: 24px; width: 44px" /> 
                           <v-list-tile-title>Tarde</v-list-tile-title>
                           <v-list-tile-action>
                             <el-switch v-model="isTarde"></el-switch>
                           </v-list-tile-action>
                         </v-list-tile>      
                         <v-list-tile>
-                          <NocheIcon  fillColor="#666"  style="height: 24px; width: 24px" /> 
+                          <NocheIcon  fillColor="#666"  style="height: 24px; width: 44px" /> 
                           <v-list-tile-title>Noche</v-list-tile-title>
                           <v-list-tile-action>
                             <el-switch v-model="isNoche"></el-switch>
@@ -227,7 +226,7 @@
 	      </v-flex>
 	      <v-flex xs12 sm12 md9 class="mt-0 pt-0">
 	     	<v-layout column>
-			  	<v-flex xs12 class="pt-0">
+			  	<v-flex xs12 class="pt-0" v-if="false">
 			  		<v-layout row 
 			        align-center
 			  		>
@@ -396,17 +395,15 @@
 	import ScheduleGroup from './schedule/ScheduleGroup'
 	import ScheduleCard from './schedule/ScheduleCard'
  	import BusIcon from "vue-material-design-icons/bus-school.vue"  	
-	import AmanecerIcon from "vue-material-design-icons/weather-sunset-up.vue"
-	import SunIcon from "vue-material-design-icons/weather-sunny.vue"
-	import NocheIcon from "vue-material-design-icons/weather-night.vue" 	
+	import AmanecerIcon from "../../static/img/icons/weather-sunset-up.vue"
+	import SunIcon from "../../static/img/icons/weather-sunny.vue"
+	import NocheIcon from "../../static/img/icons/weather-night.vue" 	
   import moment from 'moment'	
 	import Vue from 'vue'
 	import VueTimers from 'vue-timers/mixin'
 
 	var mapSimple
 	var myLayer
-
-
 
 	export default {    
 		components: {
