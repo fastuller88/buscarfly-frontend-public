@@ -796,7 +796,7 @@ export default {
 
       		});
 
-      		// console.log(newRecord);
+      		console.log(newRecord);
       		// console.log(store.state.userId);
 
       		HTTP.post('routes/new', {
@@ -804,6 +804,9 @@ export default {
       			data: newRecord
       		}).then((res) => {
       				console.log(res);
+      				if(res.status==200){
+      					alert("Exitos")
+      				}
       			})
       			.catch((err) => {
       				console.log(err);

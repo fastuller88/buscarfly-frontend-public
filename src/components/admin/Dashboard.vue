@@ -12,7 +12,7 @@
 	        mb-5
 	      >
 	        <v-avatar
-	          :tile="Logo"
+	          
 	          size="200"
 	          class="grey lighten-4"
 	        >

@@ -2,7 +2,7 @@
   <div id="menuAdmin">
       <v-toolbar flat class="primary" dark>    
         <v-toolbar-items class="hidden-sm-and-down">
-          <BuscarflyIcon decorative=true size="65px" fillColor="white"></BuscarflyIcon>
+          <BuscarflyIcon size="65px" fillColor="white"></BuscarflyIcon>
           <v-btn flat @click="$router.push('/admin')">Inicio</v-btn>          
           <v-btn flat @click="$router.push('/admin/schedule/search')">Boletría</v-btn>
           <v-btn flat>Estadísticas</v-btn>
@@ -45,6 +45,12 @@
       items: [
         'All', 'Family', 'Friends', 'Coworkers'
       ]
-    })
+    }),
+    methods: {
+      logout(){
+        this.$store.dispatch('logout')
+        this.session = this.$store.getters.isAuthenticated
+      }      
+    }
   }
 </script>
