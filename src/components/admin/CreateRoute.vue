@@ -358,6 +358,7 @@
 <script>
 import Menu from './Menu'
 import { HTTP, MBOX_ACC_TOKEN } from '../../app.config';
+import store from '../../store'
 import { ContainerMixin, ElementMixin } from 'vue-slicksort';
 import Ruta from '../schedule/Path'
 
@@ -708,7 +709,7 @@ export default {
       	},
       	getVehicleTypes() {
       		const types = HTTP.get('config/vehicle/types');
-      		console.log(types)
+      		// console.log(types);
       		return types;
       	},
       	daysToStr(days) {
@@ -756,7 +757,7 @@ export default {
 
       			const scheduleRoutes = _.map(this.routesList, (route, idx) => {
 
-      				console.log(route.tramo);
+      				// console.log(route.tramo);
 
       				const destId = route.lugar_destino._id;
 
@@ -764,7 +765,7 @@ export default {
 
   					let stops = this.journey;
   					while(stops.length > 0) {
-  						console.log(stops);
+  						// console.log(stops);
   						if(stops[0].pair[0]._id == route.lugar_origen._id) {
   							break;
   						} else {
@@ -788,20 +789,25 @@ export default {
       				return route;
       			});
       			sched.horarios = scheduleRoutes;
+      			sched.trayecto = journeyStr;
+      			sched.isreserva = false;
 
-      			return _.omit(sched, 'selected');
+      			return _.omit(sched, 'selected', 'dias');
 
       		});
 
-      		console.log(newRecord);
+      		// console.log(newRecord);
+      		// console.log(store.state.userId);
 
-      		// HTTP.post('routes/new', {test: true})
-      		// 	.then((res) => {
-      		// 		console.log(res);
-      		// 	})
-      		// 	.catch((err) => {
-      		// 		console.log(err);
-      		// 	});
+      		HTTP.post('routes/new', {
+      			userId: store.state.userId, 
+      			data: newRecord
+      		}).then((res) => {
+      				console.log(res);
+      			})
+      			.catch((err) => {
+      				console.log(err);
+      			});
       	}
     }
 }
