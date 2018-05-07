@@ -1,7 +1,7 @@
 <template>
 	<div id="serachSchedule">
 		<Menu class="mb-4"></Menu>	
-		<v-container grid-list-md style='max-width:80%;'>
+		<v-container grid-list-md style='max-width:90%;'>
 			<v-layout row wrap>	
 			<v-flex xs12 mb-4>
 				<div class="subhead">
