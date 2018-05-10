@@ -10,12 +10,14 @@ export default new Vuex.Store({
   state: {
     idToken: null,
     userId: null,
+    companyId: null,
     user: null
   },
   mutations: {
     authUser (state, userData) {
       state.idToken = userData.token
       state.userId = userData.userId
+      state.companyId = userData.companyId
     },
     storeUser (state, user) {
       state.user = user
@@ -23,6 +25,7 @@ export default new Vuex.Store({
     clearAuthData (state) {
       state.idToken = null
       state.userId = null
+      state.companyId = null
     }
   },
   actions: {
@@ -37,14 +40,15 @@ export default new Vuex.Store({
         //console.log(res)
         commit('authUser', {
           token: res.data.idToken,
-          userId: res.data.localId     
+          userId: res.data.localId,
+          companyId: res.data.companyId      
         })         
         const now = new Date()
         const expirationDate = new Date(res.data.expiresIn * 1000)
         localStorage.setItem('token', res.data.idToken)
         localStorage.setItem('userId', res.data.localId)
         localStorage.setItem('expirationDate', expirationDate)
-        localStorage.setItem('company', res.data.company)
+        localStorage.setItem('companyId', res.data.companyId)
         //dispatch('storeUser', authData)
         dispatch('setLogoutTimer', res.data.expiresIn)
         router.replace('/admin')
@@ -55,16 +59,17 @@ export default new Vuex.Store({
       return new Promise ((resolve, reject) => {
         HTTP.get('user/auth/'+authData.email+'/'+authData.password)
           .then(res => {
-            //console.log(res)
+            console.log(res)
             const now = new Date()
             const expirationDate = new Date(res.data.expiresIn * 1000)
             localStorage.setItem('token', res.data.idToken)
             localStorage.setItem('userId', res.data.localId)
             localStorage.setItem('expirationDate', expirationDate)
-            localStorage.setItem('company', res.data.company)
+            localStorage.setItem('companyId', res.data.companyId)
             commit('authUser', {
               token: res.data.idToken,
-              userId: res.data.localId
+              userId: res.data.localId,
+              companyId: res.data.companyId    
             })
             dispatch('setLogoutTimer', res.data.expiresIn)
             router.replace('/admin')      
@@ -86,9 +91,11 @@ export default new Vuex.Store({
         return
       }
       const userId = localStorage.getItem('userId')
+      const companyId = localStorage.getItem('companyId')
       commit('authUser', {
         token: token,
-        userId: userId
+        userId: userId,
+        companyId: companyId    
       })
       router.replace('/admin')
     },
@@ -98,6 +105,7 @@ export default new Vuex.Store({
       localStorage.removeItem('expirationDate')
       localStorage.removeItem('token')
       localStorage.removeItem('userId')
+      localStorage.removeItem('companyId')
       router.replace('/')
     },
     storeUser ({commit, state}, userData) {

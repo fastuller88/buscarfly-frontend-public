@@ -73,6 +73,7 @@ Vue.use(Vuetify, {
     verde: '#007D83',
     fly: '#fd9426',    
     azul: '#007eff',
+    negro: '#24292e'
     
   }
 })

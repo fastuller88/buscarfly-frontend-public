@@ -801,6 +801,7 @@ export default {
 
       		HTTP.post('routes/new', {
       			userId: store.state.userId, 
+      			companyId: store.state.companyId,
       			data: newRecord
       		}).then((res) => {
       				console.log(res);
