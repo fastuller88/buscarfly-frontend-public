@@ -23,7 +23,7 @@
 	      <v-flex>
 	        <v-text-field
 	          label="Nombre Empresa"
-	          :value="data.nombreEmpresa"
+	          :value="data.cooperativa"
 	        ></v-text-field>
 	      </v-flex>  
 	      
@@ -50,7 +50,7 @@
 	      </v-flex>  	      
 
 	      <v-flex text-xs-center>
-					<v-btn color="fly" dark>Actualizar datos empresa</v-btn>
+					<v-btn color="fly" dark @click.stop="updateInfoCompany">Actualizar datos empresa</v-btn>
 	      </v-flex>  		      
 	           	
 
@@ -151,18 +151,34 @@
 </template>
 
 <script>
+
+  import { URLWEB, HTTP } from '../../app.config';
   export default {
   	name: 'dashboard',
   	data () {
   		return {
-  			data:{
-	  			nombreEmpresa: "Empresa Buscarfly Socieda Anónima",
-	  			email: "fastuller88@gmail.com",
-	  			direccion: "Remigio Romero 5-55",
-	  			telefono: "0983802060"
-	  		}
+  			data:{}
+  		}
+  	},
+    methods: {
+      updateInfoCompany() {
 
-  		};
+      	console.log(this.data)
+
+	      HTTP.put('admin/company/'+this.data)
+    		.then(response => {
+    			console.log(response)
+    		})	      	
+      }
+		 }, 		
+	    mounted(){
+	  			const idCompany = localStorage.getItem('company')
+
+		      HTTP.get('admin/company/'+idCompany)
+	    		.then(response => {
+	    			console.log(response)
+	    			this.data = response.data.company
+	    		})
+	  	}
   	}
-  }
 </script>

@@ -44,6 +44,7 @@ export default new Vuex.Store({
         localStorage.setItem('token', res.data.idToken)
         localStorage.setItem('userId', res.data.localId)
         localStorage.setItem('expirationDate', expirationDate)
+        localStorage.setItem('company', res.data.company)
         //dispatch('storeUser', authData)
         dispatch('setLogoutTimer', res.data.expiresIn)
         router.replace('/admin')
@@ -60,6 +61,7 @@ export default new Vuex.Store({
             localStorage.setItem('token', res.data.idToken)
             localStorage.setItem('userId', res.data.localId)
             localStorage.setItem('expirationDate', expirationDate)
+            localStorage.setItem('company', res.data.company)
             commit('authUser', {
               token: res.data.idToken,
               userId: res.data.localId
