@@ -1,8 +1,22 @@
 <template>
   	<v-layout row wrap
   	>
+		<v-toolbar flat class="negro mb-5" dark>			
+			<v-toolbar-title>
+				<span class="logo">buscarfly</span>
+			</v-toolbar-title>		
+			<v-spacer></v-spacer>
+      <el-dropdown  class="mr-3">
+        <span class="el-dropdown-link2">Administrador</span>
+        <el-dropdown-menu slot="dropdown" class="my-2">
+          <el-dropdown-item>
+            <el-button @click="logout" type="text">Salir <i class="el-icon-circle-close el-icon-right" /></el-button>
+          </el-dropdown-item>
+        </el-dropdown-menu>
+      </el-dropdown>			
+		</v-toolbar>  	
   	<v-flex xs12 sm12 md4 lg3 px-3 text-text-center>
-  		<v-card class="white pa-3">
+  		<v-card class="white pa-3 elevation-0">
 	      <v-flex
 	        xs12
 	        text-xs-center
@@ -16,11 +30,11 @@
 	          size="200"
 	          class="grey lighten-4"
 	        >
-	          <img :src="urlLogos+company.data.logo" alt="avatar">
+	          <img :src="urlLogos+company.data.logo" >
 	        </v-avatar>  	
 	      </v-flex> 
 	      <v-flex text-xs-center mb-4 v-if="!showUpload">
-	      	 <el-button type="text" @click="showUpload=true">Cambiar imagen</el-button>
+	      	 <el-button type="text" @click="showUpload=true; nameFile=''; imageUrl=''">Cambiar imagen</el-button>
 	      </v-flex> 			
 	      <v-flex
 	        xs12
@@ -44,8 +58,8 @@
 					</el-upload>
 	      </v-flex>
 	      <v-flex text-xs-center mb-5 v-if="showUpload">
-	      	 <el-button type="success"  size="small" @click="updateLogoCompany">Guardar</el-button>
-	      	 <el-button type="info" size="small" @click="showUpload=false; imageUrl=''">Cancelar</el-button>
+	      	<v-btn small color="fly" dark  @click="updateLogoCompany" flat>Guardar</v-btn>
+	      	<v-btn small color="gris" dark   @click="showUpload=false; imageUrl=''" flat>Cancelar</v-btn>
 	      </v-flex> 		      
 				
 				<div v-show="!isUpdateCompany">
@@ -90,10 +104,8 @@
 		      </v-flex>  	      
 
 		      <v-flex text-xs-center>
-	      	 <el-button type="success"  size="small" @click="updateInfoCompany">Guardar</el-button>
-	      	 <el-button type="info" size="small" @click="isUpdateCompany=false">Cancelar</el-button>						
-
-
+		      	<v-btn small color="fly" dark  @click="updateInfoCompany" flat>Guardar</v-btn>
+		      	<v-btn small color="gris" dark    @click="isUpdateCompany=false" flat>Cancelar</v-btn>
 		      </v-flex>  		      
 	     	</div>      	
 	
@@ -101,25 +113,22 @@
   	</v-flex>
   	<v-flex xs12 sm12 md8 lg9 pl-2 pr-4>
   		<v-card flat height="800">
-<!--   				<v-toolbar dense flat class="primary" dark>					
-					<v-spacer></v-spacer>
-					<v-toolbar-title>Administrador</v-toolbar-title>
-				</v-toolbar> -->
+
 	    	<v-container fluid grid-list-lg>
-	      		<v-layout row wrap justify-center>
+	      		<v-layout row wrap justify-left>
 
 			          <v-flex xs12 lg xl3 sm4>
 
-								<v-card to="" class="">		
+								<v-card to="" class="card-resultado" flat>		
 						      <v-flex xs12 text-xs-left class="white--text">									
-										<span class="title primary--text">Boletería</span>
+										<span class="title negro--text">Boletería</span>
 									</v-flex>													
 						      <v-flex xs12 text-xs-center >									
 										<img src="static/img/ilustraciones/undraw_select_13cv.svg" height="120px" />
 									</v-flex>
 	                <v-card-actions>
 	                  <v-spacer></v-spacer>
-	                  <v-btn outline color="primary" dark to="admin/schedule/search">
+	                  <v-btn outline color="gris" dark to="admin/schedule/search">
 	                  	Reservar <v-icon class="ml-2">check</v-icon>
 	                  </v-btn>
 	                  <!-- <v-btn icon>
@@ -132,19 +141,19 @@
 			          </v-card>
 			          </v-flex>
 	      			<v-flex xs12 lg xl3 sm4>
-								<v-card to="" class="">		
+								<v-card to="" class="card-resultado" flat>		
 						      <v-flex xs12 text-xs-left class="white--text">									
-										<span class="title primary--text">Rutas</span>
+										<span class="title negro--text">Rutas</span>
 									</v-flex>									
 						      <v-flex xs12 text-xs-center>									
 										<img src="static/img/ilustraciones/undraw_map_primary.svg" height="120px" />
 									</v-flex>
 	                <v-card-actions>
 	                  <v-spacer></v-spacer>
-	                  <v-btn outline color="primary" dark to="admin/routes/new">
+	                  <v-btn outline color="gris" dark to="admin/routes/new">
 	                  	Nueva<v-icon class="ml-2">add</v-icon>
 	                  </v-btn>
-	                  <v-btn outline color="primary" dark to="admin/routes/new">
+	                  <v-btn outline color="gris" dark to="admin/routes/new">
 	                  	Rutas<v-icon class="ml-2">edit</v-icon>
 	                  </v-btn>	                  
 	                  <!-- <v-btn icon>
@@ -158,16 +167,16 @@
 			         </v-flex>			          
 
 	      			<v-flex xs12 lg xl3 sm4>
-								<v-card to="" class="">
+								<v-card to="" class="card-resultado" flat>
 						      <v-flex xs12 text-xs-left class="white--text">									
-										<span class="title primary--text">Estadísticas</span>
+										<span class="title negro--text">Estadísticas</span>
 									</v-flex>														
 						      <v-flex xs12 text-xs-center>									
 										<img src="static/img/ilustraciones/undraw_statistics_ctoq.svg" height="120px" />
 									</v-flex>
 	                <v-card-actions>
 	                  <v-spacer></v-spacer>
-	                  <v-btn outline color="primary" dark to="admin/routes/new">
+	                  <v-btn outline color="gris" dark to="admin/routes/new">
 	                  	Ver<v-icon class="ml-2">remove_red_eye</v-icon>
 	                  </v-btn>	                  
 	                  <!-- <v-btn icon>
@@ -179,6 +188,32 @@
 	                </v-card-actions>
 			          </v-card>
 			         </v-flex>	
+
+
+
+			          <v-flex xs12 lg xl3 sm4>
+
+								<v-card to="" class="card-resultado" flat>		
+						      <v-flex xs12 text-xs-left class="negro--text">									
+										<span class="title negro--text">Datos Empresa</span>
+									</v-flex>													
+						      <v-flex xs12 text-xs-center >									
+										<img src="static/img/ilustraciones/undraw_control_panel2.svg" height="120px" />
+									</v-flex>
+	                <v-card-actions>
+	                  <v-spacer></v-spacer>
+	                  <v-btn outline color="gris" dark to="admin/schedule/search">
+	                  	Editar <v-icon class="ml-2">check</v-icon>
+	                  </v-btn>
+	                  <!-- <v-btn icon>
+	                    <v-icon>list</v-icon>
+	                  </v-btn> -->
+	                  <!-- <v-btn icon>
+	                    <v-icon>share</v-icon>
+	                  </v-btn> -->
+	                </v-card-actions>
+			          </v-card>
+			          </v-flex>			         
 
 			          <v-flex xs12 lg xl3 sm4>
 	
@@ -201,16 +236,18 @@
   	data () {
   		return {
   			isUpdateCompany: false,
-  			logoDefault:"logo.svg",
+  			logoDefault:"company_default.svg",
   			nameFile:"",
   			companyId:"",
   			urlEndPoint: APIENDPOINT + 'upload',
-  			urlLogos: URLWEB+"img/",
+  			urlLogos: "./static/img/upload/",
   			showUpload: false,
   			imageUrl: '',
   			company:{
   				id: "",
-  				data:{}
+  				data:{
+  					logo:""
+  				}
   			}
   		}
   	},
@@ -227,7 +264,11 @@
 	      HTTP.post('admin/company', data)
     		.then(response => {
     			this.showUpload=false
-    			this.company.data.logo = response.data.company.logo
+    			this.company.data.logo =  this.nameFile
+    			console.log(this.nameFile)
+    			if(this.nameFile ==""){
+    					this.company.data.logo = this.logoDefault
+    			}    			
     		})
       },
       handleAvatarSuccess(res, file) {
@@ -236,7 +277,10 @@
       },
       beforeAvatarUpload(file) {
       },
-
+      logout(){
+        this.$store.dispatch('logout')
+        this.session = this.$store.getters.isAuthenticated
+      }      
 		 }, 		
 	    mounted(){
 	  			//const companyId = store.state.companyId
@@ -279,5 +323,31 @@
     height: 178px;
     display: block;
   }	
+  .logo{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    letter-spacing: -.07em;
+    font-weight: bold;
+    font-style: italic;
+    color: white;
+    padding: 5px
+  }   
+  .el-dropdown-link2 {
+    cursor: pointer;
+    color: white;
+    font-size: 18px;
+  }
+  .el-icon-arrow-down {
+    font-size: 14px;
+  }  
 
+  .el-dropdown-menu__item{
+    font-family: Helvetica Neue,Helvetica,PingFang SC,Hiragino Sans GB,Microsoft YaHei,SimSun,sans-serif;
+  }  
+	 .card-resultado{
+	 	border-style: solid ! important;
+	 	border-width: 1px ! important;
+	 	border-color: rgba(0,0,0,.2) ! important;
+	 	border-radius: 5px ! important;
+	 }
 </style>

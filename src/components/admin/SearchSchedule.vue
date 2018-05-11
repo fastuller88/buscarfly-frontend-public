@@ -231,6 +231,7 @@
 </template>
 
 <script>
+	import store from '../../store'
 	import axios from 'axios';
 	import { HTTP, MBOX_ACC_TOKEN } from '../../app.config';
 	import ScheduleGroup from '../schedule/ScheduleGroup'
@@ -348,7 +349,7 @@
 					this.seleccionado_pais_desde_enviar = (this.seleccionado_lugar_desde.split(",")[1]).trim()
 					this.seleccionado_pais_hasta_enviar = (this.seleccionado_lugar_hasta.split(",")[1]).trim()							  
 
-						HTTP.get(`companies/trayectos/${this.seleccionado_lugar_desde_enviar}/${this.seleccionado_lugar_hasta_enviar}`)
+						HTTP.get(`schedule/${this.seleccionado_lugar_desde_enviar}/${this.seleccionado_lugar_hasta_enviar}/${store.state.companyId}`)
 						.then(response => {
 							this.horarios = response.data
 							for (var i = 0; i < this.horarios.length; i++){
@@ -365,7 +366,7 @@
 						      	if(h.tipo === 'Microbus'){
 						      		vm.horariosMicroBus.push(h)
 						      	}
-						      	else if (h.tipo === 'Bus'){
+						      	else if (h.tipo === 'bus'){
 						      		vm.horariosBus.push(h)
 
 						      	}
