@@ -240,7 +240,7 @@
   			nameFile:"",
   			companyId:"",
   			urlEndPoint: APIENDPOINT + 'upload',
-  			urlLogos: "./static/img/upload/",
+  			urlLogos: "./upload/",
   			showUpload: false,
   			imageUrl: '',
   			company:{
