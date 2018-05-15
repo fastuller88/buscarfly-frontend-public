@@ -9,13 +9,19 @@
           <v-btn flat>Cartera</v-btn>       
         </v-toolbar-items>                   
         <v-spacer></v-spacer>
+<!--       <h1 v-show="horario.logo" class="title gris--text mb-0">{{ horario.cooperativa }}</h1> -->
         <el-dropdown  class="mr-3">
-          <span class="el-dropdown-link">Empresa</span>
-          <el-dropdown-menu slot="dropdown" class="my-1">
-            <el-dropdown-item>
-              <el-button @click="logout" type="text">Salir <i class="el-icon-circle-close el-icon-right" /></el-button>
-            </el-dropdown-item>
-          </el-dropdown-menu>
+          <div class="el-dropdown-link">
+          <img v-show="isLogo" height="35px"  :src="logo"  class="avatar-logo"></img>
+          <v-icon color="white">expand_more</v-icon>
+        </div>
+        <el-dropdown-menu slot="dropdown" class="my-2">
+          <li class="item px-3">{{userEmail}}</li>
+          <li class="dropdown-divider"></li>
+          <el-dropdown-item>
+            <el-button @click="logout" type="text">Salir</el-button>
+          </el-dropdown-item>
+        </el-dropdown-menu>
         </el-dropdown>        
       </v-toolbar>    
   </div>
@@ -33,6 +39,21 @@
   .el-dropdown-menu__item{
     font-family: Helvetica Neue,Helvetica,PingFang SC,Hiragino Sans GB,Microsoft YaHei,SimSun,sans-serif;
   }
+  .avatar-logo{
+    border-radius: 3px;
+    vertical-align: middle;
+    display: inline-block;
+    overflow: hidden;
+    line-height: 1;
+  }
+  .item{
+    font-family: Helvetica Neue,Helvetica,PingFang SC,Hiragino Sans GB,Microsoft YaHei,SimSun,sans-serif;
+  }   
+  .dropdown-divider{
+    height: 1px;
+    margin: 8px 1px;
+    background-color: #e1e4e8;
+  } 
 </style>
 
 <script >
@@ -42,9 +63,9 @@
       BuscarflyIcon,
     },    
     data: () => ({
-      items: [
-        'All', 'Family', 'Friends', 'Coworkers'
-      ]
+      logo: "../../../upload/" + localStorage.getItem('logo'),
+      isLogo: true,
+      userEmail: localStorage.getItem('userEmail')
     }),
     methods: {
       logout(){

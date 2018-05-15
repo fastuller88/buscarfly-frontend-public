@@ -9,8 +9,10 @@
       <el-dropdown  class="mr-3">
         <span class="el-dropdown-link2">Administrador</span>
         <el-dropdown-menu slot="dropdown" class="my-2">
+        	<li class="item px-3">{{company.data.email}}</li>
+        	<li class="dropdown-divider"></li>
           <el-dropdown-item>
-            <el-button @click="logout" type="text">Salir <i class="el-icon-circle-close el-icon-right" /></el-button>
+            <el-button @click="logout" type="text">Salir</el-button>
           </el-dropdown-item>
         </el-dropdown-menu>
       </el-dropdown>			
@@ -26,12 +28,7 @@
 	        mb-3
 	        v-if="!showUpload"
 	      >
-	        <v-avatar
-	          size="200"
-	          class="grey lighten-4"
-	        >
-	          <img :src="urlLogos+company.data.logo" >
-	        </v-avatar>  	
+	      	<img style="max-width:300px" :src="urlLogos+company.data.logo" >	
 	      </v-flex> 
 	      <v-flex text-xs-center mb-4 v-if="!showUpload">
 	      	 <el-button type="text" @click="showUpload=true; nameFile=''; imageUrl=''">Cambiar imagen</el-button>
@@ -129,7 +126,7 @@
 	                <v-card-actions>
 	                  <v-spacer></v-spacer>
 	                  <v-btn outline color="gris" dark to="admin/schedule/search">
-	                  	Reservar <v-icon class="ml-2">check</v-icon>
+	                  	Vender<v-icon class="ml-2">check</v-icon>
 	                  </v-btn>
 	                  <!-- <v-btn icon>
 	                    <v-icon>list</v-icon>
@@ -154,7 +151,7 @@
 	                  	Nueva<v-icon class="ml-2">add</v-icon>
 	                  </v-btn>
 	                  <v-btn outline color="gris" dark to="admin/routes/new">
-	                  	Rutas<v-icon class="ml-2">edit</v-icon>
+	                  	Mis Rutas<v-icon class="ml-2">edit</v-icon>
 	                  </v-btn>	                  
 	                  <!-- <v-btn icon>
 	                    <v-icon>list</v-icon>
@@ -169,7 +166,7 @@
 	      			<v-flex xs12 lg xl3 sm4>
 								<v-card to="" class="card-resultado" flat>
 						      <v-flex xs12 text-xs-left class="white--text">									
-										<span class="title negro--text">Estadísticas</span>
+										<span class="title negro--text">Reportes</span>
 									</v-flex>														
 						      <v-flex xs12 text-xs-center>									
 										<img src="static/img/ilustraciones/undraw_statistics_ctoq.svg" height="120px" />
@@ -246,7 +243,8 @@
   			company:{
   				id: "",
   				data:{
-  					logo:""
+  					logo:"",
+  					email: ""
   				}
   			}
   		}
@@ -265,9 +263,11 @@
     		.then(response => {
     			this.showUpload=false
     			this.company.data.logo =  this.nameFile
+    			localStorage.setItem('logo', this.nameFile)
     			console.log(this.nameFile)
     			if(this.nameFile ==""){
     					this.company.data.logo = this.logoDefault
+    					localStorage.setItem('logo', this.logoDefault)
     			}    			
     		})
       },
@@ -294,6 +294,7 @@
 
 		    			if(response.data.company.logo ==""){
 		    					this.company.data.logo = this.logoDefault
+		    					localStorage.setItem('logo', this.logoDefault)
 		    			}
 	    		})
 	    	}	  	
@@ -315,7 +316,7 @@
     color: #8c939d;
     width: 178px;
     height: 178px;
-    line-height: 178px;
+    line-height: 178px ! important;
     text-align: center;
   }
   .avatar {
@@ -350,4 +351,12 @@
 	 	border-color: rgba(0,0,0,.2) ! important;
 	 	border-radius: 5px ! important;
 	 }
+	.dropdown-divider{
+		height: 1px;
+		margin: 8px 1px;
+		background-color: #e1e4e8;
+	} 
+  .item{
+    font-family: Helvetica Neue,Helvetica,PingFang SC,Hiragino Sans GB,Microsoft YaHei,SimSun,sans-serif;
+  } 
 </style>

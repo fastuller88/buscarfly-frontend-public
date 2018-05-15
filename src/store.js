@@ -18,6 +18,7 @@ export default new Vuex.Store({
       state.idToken = userData.token
       state.userId = userData.userId
       state.companyId = userData.companyId
+      state.logo = userData.logo
     },
     storeUser (state, user) {
       state.user = user
@@ -26,6 +27,8 @@ export default new Vuex.Store({
       state.idToken = null
       state.userId = null
       state.companyId = null
+      state.logo = null
+      state.userEmail = null
     }
   },
   actions: {
@@ -49,6 +52,8 @@ export default new Vuex.Store({
         localStorage.setItem('userId', res.data.localId)
         localStorage.setItem('expirationDate', expirationDate)
         localStorage.setItem('companyId', res.data.companyId)
+        localStorage.setItem('logo', res.data.logo)
+        localStorage.setItem('userEmail', res.data.userEmail)
         //dispatch('storeUser', authData)
         dispatch('setLogoutTimer', res.data.expiresIn)
         router.replace('/admin')
@@ -66,6 +71,8 @@ export default new Vuex.Store({
             localStorage.setItem('userId', res.data.localId)
             localStorage.setItem('expirationDate', expirationDate)
             localStorage.setItem('companyId', res.data.companyId)
+            localStorage.setItem('logo', res.data.logo)
+            localStorage.setItem('userEmail', res.data.userEmail)
             commit('authUser', {
               token: res.data.idToken,
               userId: res.data.localId,
@@ -92,10 +99,14 @@ export default new Vuex.Store({
       }
       const userId = localStorage.getItem('userId')
       const companyId = localStorage.getItem('companyId')
+      const logo = localStorage.getItem('logo')
+      const userEmail = localStorage.getItem('userEmail')
       commit('authUser', {
         token: token,
         userId: userId,
-        companyId: companyId    
+        companyId: companyId,
+        logo: logo,
+        userEmail: userEmail    
       })
       router.replace('/admin')
     },
@@ -106,6 +117,8 @@ export default new Vuex.Store({
       localStorage.removeItem('token')
       localStorage.removeItem('userId')
       localStorage.removeItem('companyId')
+      localStorage.removeItem('logo')
+      localStorage.removeItem('userEmail')
       router.replace('/')
     },
     storeUser ({commit, state}, userData) {

@@ -47,7 +47,7 @@
 														<section class="stops-list-header transparent">
 															<footer class="header">
 																<v-select class="new-stop input-group--focused"
-																	@input="addStop"
+																			@input="addStop"
 														          :items="depFilter"
 														          item-text="label"
 														          v-model="newStop"
@@ -342,7 +342,7 @@
 				<hr/>
   			</v-flex>
   			<v-flex xs12>
-  				<!-- <ScheduleCard adultos="1" :horario="horario" fechaSalida="22-02-2018"></ScheduleCard> -->
+  			
   			</v-flex>
 
 
@@ -360,9 +360,7 @@ import Menu from './Menu'
 import { HTTP, MBOX_ACC_TOKEN } from '../../app.config';
 import store from '../../store'
 import { ContainerMixin, ElementMixin } from 'vue-slicksort';
-import Ruta from '../schedule/Path'
-
-import ScheduleCard from '../schedule/ScheduleCard'
+import Ruta from './schedule/Path'
 
 import { _ } from 'underscore';
 
@@ -403,8 +401,7 @@ export default {
 		SortableItem,
     SortableList,
     Ruta,
-    Menu,
-    ScheduleCard		
+    Menu	
 	},
 	data () {
     	return {

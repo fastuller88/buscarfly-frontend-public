@@ -250,7 +250,7 @@
   }
 </script>
 
-<style>
+<style scoped>
 	 .texto-opaco{
 	 	color:rgba(0,0,0,.54) ! important
 	 }

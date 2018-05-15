@@ -59,7 +59,7 @@
                     <v-btn 
                     block
                     large
-                    class="btn-buscar" 
+                    class="btn-buscar white--text" 
                     @click="submit"
                     >
                       Crear cuenta
@@ -176,13 +176,13 @@
     text-decoration-line: none;
   }
   .btn-primary{
-    color: #fff;
-    background-color: #28a745;
-    background-image: linear-gradient(-180deg, #34d058 0%, #28a745 90%);
+    color: #fff ! important;
+    background-color: #28a745 ! important;
+    background-image: linear-gradient(-180deg, #34d058 0%, #28a745 90%) ! important;
   }
   .btn-buscar{
-    color: #fff;
-    background-color: #28a745;
-    background-image: linear-gradient(-180deg, #ff595e 0%, #e64a4e 90%);
+    color: #fff ! important;
+    background-color: #28a745 ! important;
+    background-image: linear-gradient(-180deg, #ff595e 0%, #e64a4e 90%) ! important;
   }  
 </style>

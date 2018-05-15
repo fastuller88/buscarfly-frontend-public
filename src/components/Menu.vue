@@ -120,17 +120,6 @@
                 <el-dropdown-item :command="idioma[2].nombre">{{idioma[2].nombre}}</el-dropdown-item>
               </el-dropdown-menu>
             </el-dropdown>
-
-            <el-dropdown v-show="session" class="mr-3">
-              <span class="el-dropdown-link">Empresa</span>
-              <el-dropdown-menu slot="dropdown" class="my-4">
-                <el-dropdown-item>
-                  <el-button @click="logout" type="text">Salir <i class="el-icon-circle-close el-icon-right" /></el-button>
-                </el-dropdown-item>
-              </el-dropdown-menu>
-            </el-dropdown>
-
-            
           </div>  
         </v-flex>                
       </v-toolbar>

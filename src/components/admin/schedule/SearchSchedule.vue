@@ -2,6 +2,10 @@
 	<div id="serachSchedule">
 	<Menu class="mb-3"></Menu>
 	<v-container grid-list-md v-bind:style='[styleContainerSearch]'>		
+		<div class="subhead">
+			<span class="headline">Venta de boletos</span><br/>
+			<!-- <span class="gris--text subheading">Rellena los campos, busca, selecciona y vende fácilmente</span><br/> -->
+		</div><br/>
 		<v-layout row wrap v-resize="onResize" class="card-busqueda">	  		  	  	
 	      <v-flex xs12 hidden-xs-only>
 	        <v-card flat style='background-color:rgba(245,245,245,1)' class='pa-3 elevation-0'>
@@ -177,7 +181,21 @@
 				   		:horarios="horariosBus"
 				   		:fechaSalida="$route.params.fecha_salida"
 				   		>				   			
-			   		</ScheduleGroup>			  		
+			   		</ScheduleGroup>	
+			      <v-layout v-if="horariosBus.length==0 && isBuscar == true" 
+			        my-5
+			        py-5
+			        justify-center
+			        align-center
+			        row wrap
+			      >	
+			          <v-flex xs12 text-xs-center>
+									<img src="../../../../static/img/ilustraciones/undraw_outer_space_3v6n.svg" height="150px"></img>
+								</v-flex>			
+								<v-flex xs6 text-xs-center>
+									<span class="headline">Lo sentimos, no se han encontrado rutas para los datos ingresados</span>   
+								</v-flex>                              
+			      </v-layout> 			   				  		
 				</v-flex>     
  		 </v-layout>   
 
@@ -231,16 +249,16 @@
 </template>
 
 <script>
-	import store from '../../store'
+	import store from '../../../store'
 	import axios from 'axios';
-	import { HTTP, MBOX_ACC_TOKEN } from '../../app.config';
-	import ScheduleGroup from '../schedule/ScheduleGroup'
-	import ScheduleCard from '../schedule/ScheduleCard'
-	import Menu from './Menu'
+	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';
+	import ScheduleGroup from './ScheduleGroup'
+	import ScheduleCard from './ScheduleCard'
+	import Menu from '../Menu'
  	import BusIcon from "vue-material-design-icons/bus-school.vue"  	
-	import AmanecerIcon from "../../../static/img/icons/weather-sunset-up.vue"
-	import SunIcon from "../../../static/img/icons/weather-sunny.vue"
-	import NocheIcon from "../../../static/img/icons/weather-night.vue" 	
+	import AmanecerIcon from "../../../../static/img/icons/weather-sunset-up.vue"
+	import SunIcon from "../../../../static/img/icons/weather-sunny.vue"
+	import NocheIcon from "../../../../static/img/icons/weather-night.vue" 	
   import moment from 'moment'	
 	import Vue from 'vue'
 	import VueTimers from 'vue-timers/mixin'
@@ -263,6 +281,7 @@
 		props: ["lugar_salida", "lugar_llegada"],
 	    data () {
 	    	return {  
+	    	isBuscar: false,
 	    	valorWidth: "80%",
 	    	contadorMin:0,
 	    	dialog: false,
@@ -342,6 +361,7 @@
        	else if (widthWindows <= 400) this.valorWidth = "100%"
       },			
 		   buscar (){
+		   		this.isBuscar = true
 					
 					this.seleccionado_lugar_desde_enviar = (this.seleccionado_lugar_desde.split(",")[0]).trim()
 					this.seleccionado_lugar_hasta_enviar = (this.seleccionado_lugar_hasta.split(",")[0]).trim()				
@@ -621,5 +641,8 @@
     font-family: Circular,-apple-system,BlinkMacSystemFont,Roboto,Helvetica Neue,sans-serif !important;
     text-align: left;
   }   	  
-
+	.subhead{
+		padding-bottom: 16px;
+		border-bottom: 1px #e1e4e8 solid;
+	} 
 </style>

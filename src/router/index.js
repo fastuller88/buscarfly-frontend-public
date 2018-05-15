@@ -43,7 +43,7 @@ const routerOptions = [
     path: '/admin',
     component: 'admin/Dashboard',
     beforeEnter (to, from, next) {
-      if (store.state.idToken) {
+      if (localStorage.getItem('userId')) {
         next()
       } else {
         next('/account/login')
@@ -54,7 +54,7 @@ const routerOptions = [
     path: '/admin/routes/new',
     component: 'admin/CreateRoute',
     beforeEnter (to, from, next) {
-      if (store.state.idToken) {
+      if (localStorage.getItem('userId')) {
         next()
       } else {
         next('/account/login')
@@ -63,9 +63,9 @@ const routerOptions = [
   },
   {
     path: '/admin/schedule/search',
-    component: 'admin/SearchSchedule',
+    component: 'admin/schedule/SearchSchedule',
     beforeEnter (to, from, next) {
-      if (store.state.idToken) {
+      if (localStorage.getItem('userId')) {
         next()
       } else {
         next('/account/login')
