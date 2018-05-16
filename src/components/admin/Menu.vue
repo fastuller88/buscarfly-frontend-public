@@ -1,7 +1,7 @@
 <template>
-  <div id="menuAdmin">
-      <v-toolbar flat class="negro" dark>    
-        <v-toolbar-items class="hidden-sm-and-down">
+  <div id="menuAdmin" class="negro">
+      <v-toolbar  flat class="negro container-lg" dark>    
+        <v-toolbar-items class="hidden-sm-and-down ma-0 pa-0 text-xs-left">
           <BuscarflyIcon size="65px" fillColor="white"></BuscarflyIcon>
           <v-btn flat @click="$router.push('/admin')">Inicio</v-btn>          
           <v-btn flat @click="$router.push('/admin/schedule/search')">Boletría</v-btn>
@@ -10,7 +10,7 @@
         </v-toolbar-items>                   
         <v-spacer></v-spacer>
 <!--       <h1 v-show="horario.logo" class="title gris--text mb-0">{{ horario.cooperativa }}</h1> -->
-        <el-dropdown  class="mr-3">
+        <el-dropdown class="ma-0 pa-0">
           <div class="el-dropdown-link">
           <img v-show="isLogo" height="35px"  :src="logo"  class="avatar-logo"></img>
           <v-icon color="white">expand_more</v-icon>
@@ -28,6 +28,9 @@
 </template>    
 
 <style>
+  
+/*  @import '../../../static/css/style.css'*/
+
   .el-dropdown-link {
     cursor: pointer;
     color: white;
@@ -54,9 +57,13 @@
     margin: 8px 1px;
     background-color: #e1e4e8;
   } 
+
 </style>
 
 <script >
+
+  require('../../../static/css/style.css')
+
   import BuscarflyIcon from "../../../static/img/icons/buscarfly.vue"
   export default {
     components: {

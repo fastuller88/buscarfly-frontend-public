@@ -1,5 +1,6 @@
 <template>
-	<v-container grid-list-md v-bind:style='[styleContainerSearch]'>
+<!-- 	<v-container grid-list-md v-bind:style='[styleContainerSearch]'> -->
+		<v-container grid-list-md  class="container-xl">
 		<!-- ********************* version phone******************** -->	
   	<div class="primary pa-3 mb-3 hidden-md-and-up" style="margin-left:-8px; margin-right:-8px">
   	<v-flex xs12 hidden-md-and-up>
@@ -14,9 +15,9 @@
 		<v-layout row wrap v-resize="onResize">
 				<!-- ********************* version web******************** -->
 		  	<v-flex xs12 sm12 hidden-sm-and-down>
-		 			<span class="verde--text mr-2 headline">{{seleccionado_lugar_desde}}</span>
-		 			<v-icon color="verde">trending_flat</v-icon>
-		 			<span class="verde--text ml-2 headline">{{seleccionado_lugar_hasta}}</span>
+		 			<span class="negro--text mr-2 headline">{{seleccionado_lugar_desde}}</span>
+		 			<v-icon color="negro">trending_flat</v-icon>
+		 			<span class="negro--text ml-2 headline">{{seleccionado_lugar_hasta}}</span>
 		  	</v-flex>	
 		  	<!-- ********************* version phone******************** -->			  		  	  	
 	      <v-flex xs12 hidden-xs-only>
@@ -158,8 +159,8 @@
                     </v-card>
                  </v-menu>                            
               </v-flex>  	                  									
-							<v-flex xs12 sm6 md3 lg2>
-								<el-button @click="buscar" style='width:100%; height:38px' type="primary" class='body-2 pa-2'>Buscar</el-button>
+							<v-flex xs12 sm6 md3 lg2 text-xs-center>
+								<el-button @click="buscar" style='width:90%; height:38px' type="danger" class='body-2 pa-2'>Buscar</el-button>
 							</v-flex>									
 	          	</v-layout>
 	        </v-card>
@@ -291,7 +292,7 @@
   						
 <span  slot="label" class="icon ml-5 mr-5 texto-subtitulos-filtros--text material-icons">
 <svg  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Capa_1" x="0px" y="0px" viewBox="0 0 45.437 45.437" style="enable-background:new 0 0 45.437 45.437;" xml:space="preserve" width="25px" height="25px">
-	<path d="M41.403,11.11c-0.371-3.627-0.962-6.451-1.897-7.561c-3.855-4.564-30.859-4.898-33.925,0   c-0.75,1.2-1.276,4.014-1.629,7.567c-1.139,0.134-2.026,1.093-2.026,2.267v4.443c0,0.988,0.626,1.821,1.5,2.146   c-0.207,6.998-0.039,14.299,0.271,17.93c0,2.803,1.883,2.338,1.883,2.338h1.765v3.026c0,1.2,1.237,2.171,2.761,2.171   c1.526,0,2.763-0.971,2.763-2.171V40.24h20.534v3.026c0,1.2,1.236,2.171,2.762,2.171c1.524,0,2.761-0.971,2.761-2.171V40.24h0.58   c0,0,2.216,0.304,2.358-1.016c0-3.621,0.228-11.646,0.04-19.221c0.929-0.291,1.607-1.147,1.607-2.177v-4.443   C43.512,12.181,42.582,11.206,41.403,11.11z M12.176,4.2h20.735v3.137H12.176V4.2z M12.472,36.667c-1.628,0-2.947-1.32-2.947-2.948   c0-1.627,1.319-2.946,2.947-2.946s2.948,1.319,2.948,2.946C15.42,35.347,14.101,36.667,12.472,36.667z M32.8,36.667   c-1.627,0-2.949-1.32-2.949-2.948c0-1.627,1.321-2.946,2.949-2.946s2.947,1.319,2.947,2.946   C35.748,35.347,34.428,36.667,32.8,36.667z M36.547,23.767H8.54V9.077h28.007V23.767z" fill="#007d83"/>
+	<path d="M41.403,11.11c-0.371-3.627-0.962-6.451-1.897-7.561c-3.855-4.564-30.859-4.898-33.925,0   c-0.75,1.2-1.276,4.014-1.629,7.567c-1.139,0.134-2.026,1.093-2.026,2.267v4.443c0,0.988,0.626,1.821,1.5,2.146   c-0.207,6.998-0.039,14.299,0.271,17.93c0,2.803,1.883,2.338,1.883,2.338h1.765v3.026c0,1.2,1.237,2.171,2.761,2.171   c1.526,0,2.763-0.971,2.763-2.171V40.24h20.534v3.026c0,1.2,1.236,2.171,2.762,2.171c1.524,0,2.761-0.971,2.761-2.171V40.24h0.58   c0,0,2.216,0.304,2.358-1.016c0-3.621,0.228-11.646,0.04-19.221c0.929-0.291,1.607-1.147,1.607-2.177v-4.443   C43.512,12.181,42.582,11.206,41.403,11.11z M12.176,4.2h20.735v3.137H12.176V4.2z M12.472,36.667c-1.628,0-2.947-1.32-2.947-2.948   c0-1.627,1.319-2.946,2.947-2.946s2.948,1.319,2.948,2.946C15.42,35.347,14.101,36.667,12.472,36.667z M32.8,36.667   c-1.627,0-2.949-1.32-2.949-2.948c0-1.627,1.321-2.946,2.949-2.946s2.947,1.319,2.947,2.946   C35.748,35.347,34.428,36.667,32.8,36.667z M36.547,23.767H8.54V9.077h28.007V23.767z" fill="#666666"/>
 </svg>
 
 				    	<!-- <span slot="label"><v-icon size="30px" class="ml-5 mr-5" color="verde">directions_bus</v-icon> -->
@@ -306,7 +307,7 @@
 				  	<el-tab-pane label="micro">
 						<span slot="label">
 							<!-- <v-icon size="30px" class="ml-5 mr-5" color="verde">directions_car</v-icon> -->
-							<v-icon size="30px" class="ml-5 mr-5" color="verde">directions_bus</v-icon>
+							<v-icon size="30px" class="ml-5 mr-5" color="gris">directions_bus</v-icon>
 						</span>
 				   		<ScheduleGroup 
 				   		:adultos="numeroPasajeros"
@@ -319,7 +320,7 @@
 				    		<!-- <v-icon size="30px"   class="ml-5 mr-5" color="texto-subtitulos-filtros">airplanemode_active</v-icon> -->
 
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Capa_1" x="0px" y="0px" width="25px" height="25px" viewBox="0 0 400.156 400.155" style="enable-background:new 0 0 400.156 400.155;" xml:space="preserve">
-	<path d="M396.31,49.545c6.088-18.271,4.949-32.354-3.432-42.255c-9.897-8.376-23.983-9.514-42.258-3.434   c-18.273,6.091-34.643,16.368-49.111,30.833l-45.679,45.683L65.973,34.978c-3.046-0.953-5.901-0.192-8.564,2.282L20.862,73.805   c-2.091,2.096-2.95,4.665-2.568,7.71c0.571,3.049,2.19,5.33,4.854,6.854l145.038,79.656l-73.948,73.948L38.85,226.845   c-0.38-0.192-1.139-0.288-2.282-0.288c-2.666,0-4.853,0.855-6.567,2.57L2.594,256.819c-1.903,2.279-2.758,4.66-2.568,7.132   c0.378,3.045,1.615,5.235,3.711,6.57l71.946,53.957l53.959,71.944c1.714,2.098,3.999,3.329,6.854,3.716h0.571   c2.666,0,4.853-0.855,6.567-2.566l27.406-27.404c2.474-2.669,3.236-5.619,2.286-8.854l-15.133-55.388l73.947-73.953L311.8,377.019   c1.14,2.475,3.138,3.997,5.995,4.569c0.568,0.191,1.235,0.284,1.999,0.284c2.279,0,4.09-0.572,5.421-1.712l36.552-27.407   c3.23-2.663,4.373-5.801,3.426-9.418l-45.68-198.711l45.967-45.965C379.942,84.188,390.219,67.816,396.31,49.545z" fill="#007d83"/>			    			
+	<path d="M396.31,49.545c6.088-18.271,4.949-32.354-3.432-42.255c-9.897-8.376-23.983-9.514-42.258-3.434   c-18.273,6.091-34.643,16.368-49.111,30.833l-45.679,45.683L65.973,34.978c-3.046-0.953-5.901-0.192-8.564,2.282L20.862,73.805   c-2.091,2.096-2.95,4.665-2.568,7.71c0.571,3.049,2.19,5.33,4.854,6.854l145.038,79.656l-73.948,73.948L38.85,226.845   c-0.38-0.192-1.139-0.288-2.282-0.288c-2.666,0-4.853,0.855-6.567,2.57L2.594,256.819c-1.903,2.279-2.758,4.66-2.568,7.132   c0.378,3.045,1.615,5.235,3.711,6.57l71.946,53.957l53.959,71.944c1.714,2.098,3.999,3.329,6.854,3.716h0.571   c2.666,0,4.853-0.855,6.567-2.566l27.406-27.404c2.474-2.669,3.236-5.619,2.286-8.854l-15.133-55.388l73.947-73.953L311.8,377.019   c1.14,2.475,3.138,3.997,5.995,4.569c0.568,0.191,1.235,0.284,1.999,0.284c2.279,0,4.09-0.572,5.421-1.712l36.552-27.407   c3.23-2.663,4.373-5.801,3.426-9.418l-45.68-198.711l45.967-45.965C379.942,84.188,390.219,67.816,396.31,49.545z" fill="#666666"/>			    			
 </svg>
 				    		
 				    	</span>
@@ -329,7 +330,7 @@
 				  	<el-tab-pane label="car" :disabled="true">
 						<span slot="label">
 							<!-- <v-icon size="30px" class="ml-5 mr-5" color="verde">directions_car</v-icon> -->
-							<v-icon size="30px" class="ml-5 mr-5" color="verde">directions_car</v-icon>
+							<v-icon size="30px" class="ml-5 mr-5" color="gris">directions_car</v-icon>
 						</span>
 				
 				    </el-tab-pane>
@@ -390,6 +391,7 @@
 </template>
 
 <script>
+  require('../../static/css/style.css')
 	import axios from 'axios';
 	import { HTTP, MBOX_ACC_TOKEN } from '../app.config';
 	import ScheduleGroup from './schedule/ScheduleGroup'

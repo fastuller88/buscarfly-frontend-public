@@ -129,7 +129,7 @@
 		            		</v-layout>
 		            	</v-flex>	
 			         	<v-spacer></v-spacer>
-			         	<v-btn small color="white--text fly" @click="reservar">Vender</v-btn>					
+			         	<v-btn outline small color="primary" @click="reservar">Vender</v-btn>					
 			        </v-card-actions>				    			    
 				</v-card>				
 			</v-flex>	    	    	    	       	

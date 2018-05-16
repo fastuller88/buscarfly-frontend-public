@@ -1,7 +1,7 @@
 <template>
 	<div id="serachSchedule">
 		<Menu class="mb-4"></Menu>	
-		<v-container grid-list-md style='max-width:90%;'>
+		<v-container grid-list-md class="container-lg">
 			<v-layout row wrap>	
 			<v-flex xs12 mb-4>
 				<div class="subhead">
@@ -19,13 +19,13 @@
 			        		</v-flex>
 				        	<v-flex xs12>
 					      		<v-layout row wrap>
-									<v-flex xs12 sm12 md6 lg3 px-2>
+									<v-flex xs12 sm12 md6 lg12 px-2>
 										<v-flex px-2>
 											<small class="gris--text">Iremos trazando la ruta en el mapa</small>
 										</v-flex>
 										<div id="map" class="map"></div>
 									</v-flex>					      			
-						      		<v-flex xs12 sm12 md6 lg4>
+						      		<v-flex xs12 sm12 md6 lg6>
 						      			<v-flex px-2>
 						      				<small class="gris--text">Agrega todos los sitios donde se pueden comprar boletos de tu ruta</small>
 						      			</v-flex>
@@ -68,7 +68,7 @@
 											</v-layout>
 										</v-card>
 									</v-flex>
-									<v-flex xs12 sm12 md6 lg5 text-xs-left mb-5>
+									<v-flex xs12 sm12 md6 lg6 text-xs-left mb-5>
 										<v-flex px-2>
 											<small class="gris--text">Cuando haya agregado todos los lugares seleccione los tiempos y precios de cada tramo</small>
 										</v-flex>
@@ -356,6 +356,7 @@
 </template>
 
 <script>
+require('../../../static/css/style.css')
 import Menu from './Menu'
 import { HTTP, MBOX_ACC_TOKEN } from '../../app.config';
 import store from '../../store'

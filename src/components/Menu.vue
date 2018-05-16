@@ -4,6 +4,7 @@
   $route.path != '/admin/routes/new'
   && $route.path != '/admin/schedule/search'
   && $route.path != '/admin'
+  && $route.path != '/admin/routes/list-routes'
   "
   >
     <div class="head">
@@ -79,6 +80,7 @@
             v-if="$route.path != '/admin'
               && $route.path != '/admin/routes/new'
               && $route.path != '/admin/schedule/search'
+              && $route.path != '/search'
             ">
               <span class="el-dropdown-link">¿Eres una empresa de transporte?
               </span>
@@ -140,7 +142,7 @@
   }
   .logo{
     font-family: 'Montserrat', sans-serif;
-    font-size: 32px;
+    font-size: 34px;
     letter-spacing: -.07em;
     font-weight: bold;
     font-style: italic;
@@ -156,7 +158,7 @@
   }    
   .logonegativo{
     font-family: 'Montserrat', sans-serif;
-    font-size: 30px;
+    font-size: 34px;
     letter-spacing: -.07em;
     font-weight: bold;
     font-style: italic;
