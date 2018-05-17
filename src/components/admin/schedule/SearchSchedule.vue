@@ -178,11 +178,11 @@
 		    <v-flex xs12 sm12 md9>
 			   		<ScheduleGroup 
 				   		:adultos="numeroPasajeros"
-				   		:horarios="horariosBus"
+				   		:horarios="horarios"
 				   		:fechaSalida="$route.params.fecha_salida"
 				   		>				   			
 			   		</ScheduleGroup>	
-			      <v-layout v-if="horariosBus.length==0 && isBuscar == true" 
+			      <v-layout v-if="horarios.length==0 && isBuscar == true" 
 			        my-5
 			        py-5
 			        justify-center
@@ -372,28 +372,8 @@
 						HTTP.get(`schedule/${this.seleccionado_lugar_desde_enviar}/${this.seleccionado_lugar_hasta_enviar}/${store.state.companyId}`)
 						.then(response => {
 							this.horarios = response.data
-							for (var i = 0; i < this.horarios.length; i++){
-									//mostrarDetalles
-									this.horarios[i].isVisibleDetalles = false
-									this.horarios[i].indice = i
-							}
-
-							 var vm = this
-							 this.horariosMicroBus = []
-							 this.horariosBus = []
-						     
-						     this.horarios.forEach(function(h) {
-						      	if(h.tipo === 'Microbus'){
-						      		vm.horariosMicroBus.push(h)
-						      	}
-						      	else if (h.tipo === 'bus'){
-						      		vm.horariosBus.push(h)
-
-						      	}
-
-				
-						      });  
-						      this.agregarGeoemtriasMapa()		 
+							console.log(response.data)
+						  this.agregarGeoemtriasMapa()		 
 						})
 						.catch(e => {
 							console.log(e)
