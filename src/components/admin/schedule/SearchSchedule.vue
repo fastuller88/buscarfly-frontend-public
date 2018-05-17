@@ -1,14 +1,15 @@
 <template>
 	<div id="serachSchedule">
 	<Menu class="mb-3"></Menu>
-	<v-container grid-list-md v-bind:style='[styleContainerSearch]'>		
+	<!-- <v-container grid-list-md v-bind:style='[styleContainerSearch]'>		 -->
+		<v-container grid-list-md class="container-lg">		
 		<div class="subhead">
 			<span class="headline">Venta de boletos</span><br/>
 			<!-- <span class="gris--text subheading">Rellena los campos, busca, selecciona y vende fácilmente</span><br/> -->
 		</div><br/>
-		<v-layout row wrap v-resize="onResize" class="card-busqueda">	  		  	  	
+		<v-layout row wrap v-resize="onResize" class="card-busqueda mb-2">	  		  	  	
 	      <v-flex xs12 hidden-xs-only>
-	        <v-card flat style='background-color:rgba(245,245,245,1)' class='pa-3 elevation-0'>
+	        <v-card flat style='background-color:#fafbfc' class='pa-3 elevation-0'>
 	        <v-layout row wrap>
 						<v-flex xs12 sm3 md3 lg2>
 						    <el-autocomplete
@@ -48,7 +49,6 @@
 						<v-flex xs12 sm3 md2 lg2>
 						    <el-date-picker
 						      v-model="dateVuelta"
-						
 						      type="date"
 						      style='width:100%'
 						      placeholder="Pick a day"
@@ -59,7 +59,7 @@
 						      >
 						    </el-date-picker>
 						</v-flex>	
-            <v-flex xs6 sm3 md2 lg1>
+            <v-flex xs6 sm3 md2 lg2>
               <v-menu
                 offset-y
                 :close-on-content-click="false"
@@ -93,7 +93,7 @@
                   </v-card>
                </v-menu>                             
             </v-flex>  
-              <v-flex xs6 sm3 md3 lg1>
+<!--               <v-flex xs6 sm3 md3 lg1>
                 <v-menu
                   offset-y
                   :close-on-content-click="false"
@@ -145,9 +145,9 @@
                       </v-list>
                     </v-card>
                  </v-menu>                            
-              </v-flex>  	                  									
+              </v-flex>  	      -->             									
 							<v-flex xs12 sm6 md3 lg2>
-								<el-button @click="buscar" style='width:100%; height:38px' type="primary" class='body-2 pa-2'>Buscar</el-button>
+								<el-button @click="buscar" style='width:100%; height:38px' type="danger"  class='body-2 pa-2'>Buscar</el-button>
 							</v-flex>									
 	          	</v-layout>
 	        </v-card>
@@ -249,6 +249,7 @@
 </template>
 
 <script>
+  require('../../../../static/css/style.css')
 	import store from '../../../store'
 	import axios from 'axios';
 	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';
@@ -264,7 +265,6 @@
 	import VueTimers from 'vue-timers/mixin'
 	var mapSimple
 	var myLayer
-
 	export default {    
 		components: {
 			// 'horarios': Horarios,
@@ -327,7 +327,7 @@
 		        search_desde: null,
 		        search_hasta: null,	
         		numeroPasajeros: 1,  
-        		styleContainerSearch: {'max-width':'88%'},
+        		styleContainerSearch: {'max-width':'1012px'},
 		        pickerOptionsSalida: {
 		          disabledDate(time) {
 		            return time.getTime() < Date.now() - 3600 * 1000 * 24;
@@ -355,7 +355,7 @@
 		methods: {	
       onResize () {
 	      var widthWindows = window.innerWidth;
-       	if(widthWindows > 1196) this.valorWidth = "78%"
+       	if(widthWindows > 1196) this.valorWidth = "1012px"
        	else if(widthWindows <= 1196 && widthWindows > 780) this.valorWidth = "95%"
        	else if(widthWindows <= 780 && widthWindows > 400) this.valorWidth = "98%"
        	else if (widthWindows <= 400) this.valorWidth = "100%"
@@ -606,11 +606,9 @@
 	 	border-radius: 5px;
 	 }	
 	 .card-busqueda{
-	 	background-color: #f5f5f5;
-	 	border-style: solid;
-	 	border-width: 1px;
-	 	border-color: rgba(0,0,0,.2) ! important;
+	 	background-color: #fafbfc;
 	 	border-radius: 4px;
+	 	border: 1px solid #e1e4e8;
 	 }		 
   .title-dialog {
     font-size: 25px;

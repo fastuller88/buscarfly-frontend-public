@@ -72,6 +72,17 @@ const routerOptions = [
       }
     }     
   },  
+  {
+    path: '/admin/routes/list-routes',
+    component: 'admin/route/ListRoutesCompany',
+    beforeEnter (to, from, next) {
+      if (localStorage.getItem('userId')) {
+        next()
+      } else {
+        next('/account/login')
+      }
+    }     
+  },   
   { 
     path: '/timeout', 
     component: 'Timeout' 

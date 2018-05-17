@@ -15,7 +15,7 @@
             <img src="../../../static/img/ilustraciones/undraw_outer_space_3v6n.svg" height="150px"></img>
           </v-flex>     
           <v-flex xs6 text-xs-center>
-            <span class="headline">Lo sentimos, no se han encontrado rutas para los datos ingresados</span>   
+            <span class="headline">Lo sentimos, no hemos podido encontrar resultados para tu viaje</span>   
           </v-flex>                              
       </v-layout>            
 	</div>

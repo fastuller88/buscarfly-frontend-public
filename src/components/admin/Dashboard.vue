@@ -1,231 +1,237 @@
 <template>
-  	<v-layout row wrap
-  	>
-		<v-toolbar flat class="negro mb-5" dark>			
-			<v-toolbar-title>
-				<span class="logo">buscarfly</span>
-			</v-toolbar-title>		
-			<v-spacer></v-spacer>
-      <el-dropdown  class="mr-3">
-        <span class="el-dropdown-link2">Administrador</span>
-        <el-dropdown-menu slot="dropdown" class="my-2">
-        	<li class="item px-3">{{company.data.email}}</li>
-        	<li class="dropdown-divider"></li>
-          <el-dropdown-item>
-            <el-button @click="logout" type="text">Salir</el-button>
-          </el-dropdown-item>
-        </el-dropdown-menu>
-      </el-dropdown>			
-		</v-toolbar>  	
-  	<v-flex xs12 sm12 md4 lg3 px-3 text-text-center>
-  		<v-card class="white pa-3 elevation-0">
-	      <v-flex
-	        xs12
-	        text-xs-center
-	        layout
-	        align-center
-	        justify-center
-	        mb-3
-	        v-if="!showUpload"
-	      >
-	      	<img style="max-width:300px" :src="urlLogos+company.data.logo" >	
-	      </v-flex> 
-	      <v-flex text-xs-center mb-4 v-if="!showUpload">
-	      	 <el-button type="text" @click="showUpload=true; nameFile=''; imageUrl=''">Cambiar imagen</el-button>
-	      </v-flex> 			
-	      <v-flex
-	        xs12
-	        text-xs-center
-	        layout
-	        align-center
-	        justify-center
-	        mb-3
-	        v-if="showUpload"
-	      >	
-					<el-upload class="avatar-uploader" 
-					 name="foo"
-					:action="urlEndPoint" 
-					:show-file-list="false" 
-					accept="image/*"
-					:on-success="handleAvatarSuccess" 
-					:before-upload="beforeAvatarUpload"
-					>
-					  <img v-if="imageUrl" :src="imageUrl" class="avatar">
-					  <i v-else class="el-icon-plus avatar-uploader-icon"></i>
-					</el-upload>
-	      </v-flex>
-	      <v-flex text-xs-center mb-5 v-if="showUpload">
-	      	<v-btn small color="fly" dark  @click="updateLogoCompany" flat>Guardar</v-btn>
-	      	<v-btn small color="gris" dark   @click="showUpload=false; imageUrl=''" flat>Cancelar</v-btn>
-	      </v-flex> 		      
-				
-				<div v-show="!isUpdateCompany">
-		      <v-flex>
-		      	<span class="headline">{{company.data.cooperativa}}</span><br/>
-		      	<span class="subheading gris--text mt-5">{{company.data.email}}</span><br/>
-		      	<span class="subheading gris--text">{{company.data.direccion}}</span><br/>
-		      	<span class="subheading gris--text">{{company.data.telefono}}</span>
-		      </v-flex>  
-		      <v-flex text-xs-center>
-						<v-btn color="gris2" block  @click.stop="isUpdateCompany=true">Editar</v-btn>
-		      </v-flex>  		      
-	     	</div>      					
-				<div v-show="isUpdateCompany">
-		      <v-flex>
-		        <v-text-field
-		          label="Nombre Empresa"
-		          v-model="company.data.cooperativa"
-		        ></v-text-field>
-		      </v-flex>  
-		      
-		      <v-flex>
-		        <v-text-field
-		          label="Email"
-		          v-model="company.data.email"
-		          disabled
-		        ></v-text-field>	              	
+  	<div id="dashboard">
+  	<div class="negro"  style="justify-content: center">
+			<v-toolbar flat class="negro mb-3 container-lg" dark>			
+				<v-toolbar-title class="ma-0 pa-0">
+					<span class="logo">buscarfly</span>
+				</v-toolbar-title>		
+				<v-spacer></v-spacer>
+	      <el-dropdown>
+	        <span class="el-dropdown-link2">Administrador</span>
+	        <el-dropdown-menu slot="dropdown" class="my-2">
+	        	<li class="item px-3">{{company.data.email}}</li>
+	        	<li class="dropdown-divider"></li>
+	          <el-dropdown-item>
+	            <el-button @click="logout" type="text">Salir</el-button>
+	          </el-dropdown-item>
+	        </el-dropdown-menu>
+	      </el-dropdown>			
+			</v-toolbar>
+		</div>
+		<v-container grid-list-lg class="container-lg">		
+			<v-layout row wrap>
+	  	<v-flex xs12 sm12 md5 lg4 text-text-center>
+	  		<v-card class="white elevation-0 pt-3">
+		      <v-flex
+		        xs12
+		        text-xs-center
+		        layout
+		        align-center
+		        justify-center
+		        mb-3
+		        v-if="!showUpload"
+		      >
+		      	<img style="max-width:100%" :src="urlLogos+company.data.logo" >	
+		      </v-flex> 
+		      <v-flex text-xs-center mb-4 v-if="!showUpload">
+		      	 <el-button type="text" @click="showUpload=true; nameFile=''; imageUrl=''">Cambiar imagen</el-button>
+		      </v-flex> 			
+		      <v-flex
+		        xs12
+		        text-xs-center
+		        layout
+		        align-center
+		        justify-center
+		        mb-3
+		        v-if="showUpload"
+		      >	
+						<el-upload class="avatar-uploader" 
+						 name="foo"
+						:action="urlEndPoint" 
+						:show-file-list="false" 
+						accept="image/*"
+						:on-success="handleAvatarSuccess" 
+						:before-upload="beforeAvatarUpload"
+						>
+						  <img v-if="imageUrl" :src="imageUrl" class="avatar">
+						  <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+						</el-upload>
 		      </v-flex>
+		      <v-flex text-xs-center mb-5 v-if="showUpload">
+		      	<v-btn small color="fly" dark  @click="updateLogoCompany" flat>Guardar</v-btn>
+		      	<v-btn small color="gris" dark   @click="showUpload=false; imageUrl=''" flat>Cancelar</v-btn>
+		      </v-flex> 		      
+					
+					<div v-show="!isUpdateCompany">
+			      <v-flex>
+			      	<span class="headline">{{company.data.cooperativa}}</span><br/>
+			      	<span class="subheading gris--text mt-5">{{company.data.email}}</span><br/>
+			      	<span class="subheading gris--text">{{company.data.direccion}}</span><br/>
+			      	<span class="subheading gris--text">{{company.data.telefono}}</span>
+			      </v-flex>  
+			      <v-flex text-xs-center>
+							<v-btn color="gris2" block  @click.stop="isUpdateCompany=true">Editar</v-btn>
+			      </v-flex>  		      
+		     	</div>      					
+					<div v-show="isUpdateCompany">
+			      <v-flex>
+			        <v-text-field
+			          label="Nombre Empresa"
+			          v-model="company.data.cooperativa"
+			        ></v-text-field>
+			      </v-flex>  
+			      
+			      <v-flex>
+			        <v-text-field
+			          label="Email"
+			          v-model="company.data.email"
+			          disabled
+			        ></v-text-field>	              	
+			      </v-flex>
 
-		      <v-flex>
-		        <v-text-field
-		          label="Dirección"
-		          v-model="company.data.direccion"
-		        ></v-text-field>
-		      </v-flex>  
+			      <v-flex>
+			        <v-text-field
+			          label="Dirección"
+			          v-model="company.data.direccion"
+			        ></v-text-field>
+			      </v-flex>  
 
-		      <v-flex>
-		        <v-text-field
-		          label="Teléfono"
-		          v-model="company.data.telefono"
-		        ></v-text-field>
-		      </v-flex>  	      
+			      <v-flex>
+			        <v-text-field
+			          label="Teléfono"
+			          v-model="company.data.telefono"
+			        ></v-text-field>
+			      </v-flex>  	      
 
-		      <v-flex text-xs-center>
-		      	<v-btn small color="fly" dark  @click="updateInfoCompany" flat>Guardar</v-btn>
-		      	<v-btn small color="gris" dark    @click="isUpdateCompany=false" flat>Cancelar</v-btn>
-		      </v-flex>  		      
-	     	</div>      	
-	
-  		</v-card>
-  	</v-flex>
-  	<v-flex xs12 sm12 md8 lg9 pl-2 pr-4>
-  		<v-card flat height="800">
+			      <v-flex text-xs-center>
+			      	<v-btn small color="fly" dark  @click="updateInfoCompany" flat>Guardar</v-btn>
+			      	<v-btn small color="gris" dark    @click="isUpdateCompany=false" flat>Cancelar</v-btn>
+			      </v-flex>  		      
+		     	</div>      	
+		
+	  		</v-card>
+	  	</v-flex>
+	  	<v-flex xs12 sm12 md7 lg8>
+	  		<v-card flat>
 
-	    	<v-container fluid grid-list-lg>
-	      		<v-layout row wrap justify-left>
+		    	<v-container fluid grid-list-lg>
+		      		<v-layout row wrap justify-left>
 
-			          <v-flex xs12 lg xl3 sm4>
+				          <v-flex xs12 sm6>
 
-								<v-card to="" class="card-resultado" flat>		
-						      <v-flex xs12 text-xs-left class="white--text">									
-										<span class="title negro--text">Boletería</span>
-									</v-flex>													
-						      <v-flex xs12 text-xs-center >									
-										<img src="static/img/ilustraciones/undraw_select_13cv.svg" height="120px" />
-									</v-flex>
-	                <v-card-actions>
-	                  <v-spacer></v-spacer>
-	                  <v-btn outline color="gris" dark to="admin/schedule/search">
-	                  	Vender<v-icon class="ml-2">check</v-icon>
-	                  </v-btn>
-	                  <!-- <v-btn icon>
-	                    <v-icon>list</v-icon>
-	                  </v-btn> -->
-	                  <!-- <v-btn icon>
-	                    <v-icon>share</v-icon>
-	                  </v-btn> -->
-	                </v-card-actions>
-			          </v-card>
-			          </v-flex>
-	      			<v-flex xs12 lg xl3 sm4>
-								<v-card to="" class="card-resultado" flat>		
-						      <v-flex xs12 text-xs-left class="white--text">									
-										<span class="title negro--text">Rutas</span>
-									</v-flex>									
-						      <v-flex xs12 text-xs-center>									
-										<img src="static/img/ilustraciones/undraw_map_primary.svg" height="120px" />
-									</v-flex>
-	                <v-card-actions>
-	                  <v-spacer></v-spacer>
-	                  <v-btn outline color="gris" dark to="admin/routes/new">
-	                  	Nueva<v-icon class="ml-2">add</v-icon>
-	                  </v-btn>
-	                  <v-btn outline color="gris" dark to="admin/routes/new">
-	                  	Mis Rutas<v-icon class="ml-2">edit</v-icon>
-	                  </v-btn>	                  
-	                  <!-- <v-btn icon>
-	                    <v-icon>list</v-icon>
-	                  </v-btn> -->
-	                  <!-- <v-btn icon>
-	                    <v-icon>share</v-icon>
-	                  </v-btn> -->
-	                </v-card-actions>
-			          </v-card>
-			         </v-flex>			          
+									<v-card to="" class="card-resultado" flat>		
+							      <v-flex xs12 text-xs-left class="white--text">									
+											<span class="subheading negro--text">Boletería</span>
+										</v-flex>													
+							      <v-flex xs12 text-xs-center >									
+											<img src="static/img/ilustraciones/undraw_select_13cv.svg" height="100px" />
+										</v-flex>
+		                <v-card-actions>
+		                  <v-spacer></v-spacer>
+		                  <v-btn small outline color="gris" dark to="admin/schedule/search">
+		                  	Vender<v-icon class="ml-2">check</v-icon>
+		                  </v-btn>
+		                  <!-- <v-btn icon>
+		                    <v-icon>list</v-icon>
+		                  </v-btn> -->
+		                  <!-- <v-btn icon>
+		                    <v-icon>share</v-icon>
+		                  </v-btn> -->
+		                </v-card-actions>
+				          </v-card>
+				          </v-flex>
+		      			<v-flex xs12 sm6>
+									<v-card to="" class="card-resultado" flat>		
+							      <v-flex xs12 text-xs-left class="white--text">									
+											<span class="subheading negro--text">Rutas</span>
+										</v-flex>									
+							      <v-flex xs12 text-xs-center>									
+											<img src="static/img/ilustraciones/undraw_map_primary.svg" height="100px" />
+										</v-flex>
+		                <v-card-actions>
+		                  <v-spacer></v-spacer>
+		                  <v-btn small  outline color="gris" dark to="admin/routes/new">
+		                  	Nueva<v-icon class="ml-2">add</v-icon>
+		                  </v-btn>
+		                  <v-btn outline small color="gris" dark to="admin/routes/list-routes">
+		                  	Mis Rutas<v-icon class="ml-2">edit</v-icon>
+		                  </v-btn>	                  
+		                  <!-- <v-btn icon>
+		                    <v-icon>list</v-icon>
+		                  </v-btn> -->
+		                  <!-- <v-btn icon>
+		                    <v-icon>share</v-icon>
+		                  </v-btn> -->
+		                </v-card-actions>
+				          </v-card>
+				         </v-flex>			          
 
-	      			<v-flex xs12 lg xl3 sm4>
-								<v-card to="" class="card-resultado" flat>
-						      <v-flex xs12 text-xs-left class="white--text">									
-										<span class="title negro--text">Reportes</span>
-									</v-flex>														
-						      <v-flex xs12 text-xs-center>									
-										<img src="static/img/ilustraciones/undraw_statistics_ctoq.svg" height="120px" />
-									</v-flex>
-	                <v-card-actions>
-	                  <v-spacer></v-spacer>
-	                  <v-btn outline color="gris" dark to="admin/routes/new">
-	                  	Ver<v-icon class="ml-2">remove_red_eye</v-icon>
-	                  </v-btn>	                  
-	                  <!-- <v-btn icon>
-	                    <v-icon>list</v-icon>
-	                  </v-btn> -->
-	                  <!-- <v-btn icon>
-	                    <v-icon>share</v-icon>
-	                  </v-btn> -->
-	                </v-card-actions>
-			          </v-card>
-			         </v-flex>	
-
-
-
-			          <v-flex xs12 lg xl3 sm4>
-
-								<v-card to="" class="card-resultado" flat>		
-						      <v-flex xs12 text-xs-left class="negro--text">									
-										<span class="title negro--text">Datos Empresa</span>
-									</v-flex>													
-						      <v-flex xs12 text-xs-center >									
-										<img src="static/img/ilustraciones/undraw_control_panel2.svg" height="120px" />
-									</v-flex>
-	                <v-card-actions>
-	                  <v-spacer></v-spacer>
-	                  <v-btn outline color="gris" dark to="admin/schedule/search">
-	                  	Editar <v-icon class="ml-2">check</v-icon>
-	                  </v-btn>
-	                  <!-- <v-btn icon>
-	                    <v-icon>list</v-icon>
-	                  </v-btn> -->
-	                  <!-- <v-btn icon>
-	                    <v-icon>share</v-icon>
-	                  </v-btn> -->
-	                </v-card-actions>
-			          </v-card>
-			          </v-flex>			         
-
-			          <v-flex xs12 lg xl3 sm4>
-	
-			          </v-flex>
-				</v-layout>
-			</v-container>	
-		</v-card>			
-  	</v-flex>
+		      			<v-flex xs12 sm6>
+									<v-card to="" class="card-resultado" flat>
+							      <v-flex xs12 text-xs-left class="white--text">									
+											<span class="subheading negro--text">Reportes</span>
+										</v-flex>														
+							      <v-flex xs12 text-xs-center>									
+											<img src="static/img/ilustraciones/undraw_statistics_ctoq.svg" height="100px" />
+										</v-flex>
+		                <v-card-actions>
+		                  <v-spacer></v-spacer>
+		                  <v-btn outline small color="gris" dark to="admin/routes/new">
+		                  	Ver<v-icon  class="ml-2">remove_red_eye</v-icon>
+		                  </v-btn>	                  
+		                  <!-- <v-btn icon>
+		                    <v-icon>list</v-icon>
+		                  </v-btn> -->
+		                  <!-- <v-btn icon>
+		                    <v-icon>share</v-icon>
+		                  </v-btn> -->
+		                </v-card-actions>
+				          </v-card>
+				         </v-flex>	
 
 
 
-	</v-layout>
+				          <v-flex xs12 sm6>
+
+									<v-card to="" class="card-resultado" flat>		
+							      <v-flex xs12 text-xs-left class="negro--text">									
+											<span class="subheading negro--text">Datos Empresa</span>
+										</v-flex>													
+							      <v-flex xs12 text-xs-center >									
+											<img src="static/img/ilustraciones/undraw_control_panel2.svg" height="100px" />
+										</v-flex>
+		                <v-card-actions>
+		                  <v-spacer></v-spacer>
+		                  <v-btn small outline color="gris" dark to="admin/schedule/search">
+		                  	Editar <v-icon class="ml-2">check</v-icon>
+		                  </v-btn>
+		                  <!-- <v-btn icon>
+		                    <v-icon>list</v-icon>
+		                  </v-btn> -->
+		                  <!-- <v-btn icon>
+		                    <v-icon>share</v-icon>
+		                  </v-btn> -->
+		                </v-card-actions>
+				          </v-card>
+				          </v-flex>			         
+
+				          <v-flex xs12 lg xl3 sm4>
+		
+				          </v-flex>
+					</v-layout>
+				</v-container>	
+			</v-card>			
+	  	</v-flex>
+
+
+
+		</v-layout>
+	</v-container>
+</div>
 </template>
 
 <script>
+  require('../../../static/css/style.css')
 	import store from '../../store'
   import { APIENDPOINT, URLWEB, HTTP } from '../../app.config';
   export default {

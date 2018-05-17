@@ -6,6 +6,7 @@
     && $route.path != '/admin/routes/new'
     && $route.path != '/account/reset'
     && $route.path != '/admin/schedule/search'
+    && $route.path != '/admin/routes/list-routes'
     " >
     <v-container  grid-list-gl fluid fill-height class="footer">
       <v-layout 
