@@ -7,13 +7,13 @@
         row wrap        
         class="pt-5">
           <v-flex xs12 hidden-sm-and-up style="margin-top:-10px; margin-bottom:-95px">
-            <div class="headline white--text text-xs-center highlighted mt-5 pt-1 pb-0 pl-2 pr-2">{{ $t('Encuentra tu destino aquí', { locale: 'en' }) }}</div>                               
+            <div class="headline white--text text-xs-center highlighted mt-5 pt-1 pb-0 pl-2 pr-2">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                               
           </v-flex>
           <v-flex xs12 sm6 lg4 md5 xl4 mt-5 pa-3 pl-4 pr-4> 
             <SearchMain class="mt-5 ml-4" :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
           </v-flex>
           <v-flex xs12 sm6 lg8 md7 xl8 hidden-xs-only mt-5 pt-5 pl-2 pr-3 text-xs-center >
-            <div class="display-2 white--text text-xs-center highlighted mt-5 pt-3">{{ $t('Encuentra tu destino aquí', { locale: 'en' }) }}</div>                  
+            <div class="display-2 white--text text-xs-center highlighted mt-5 pt-3">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>                  
             <div class="headline white--text mt-1 text-xs-center highlighted">La mejor forma de planificar tu viaje</div>                
           </v-flex>  
           <v-flex xs12 lg1></v-flex>            
@@ -26,7 +26,7 @@
         style="padding-top:75px"
         >
          <v-flex xs12 mb-4> 
-          <div class="headline white--text text-xs-center highlighted pb-0 pl-2 pr-2">{{ $t('Encuentra tu destino aquí', { locale: 'en' }) }}</div>
+          <div class="headline white--text text-xs-center highlighted pb-0 pl-2 pr-2">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>
         </v-flex>
         <v-flex>
           <SearchMain :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>

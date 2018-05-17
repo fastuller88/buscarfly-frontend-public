@@ -2,12 +2,14 @@
 	<div id="serachSchedule">
 	<Menu class="mb-3"></Menu>
 	<!-- <v-container grid-list-md v-bind:style='[styleContainerSearch]'>		 -->
-		<v-container grid-list-md class="container-lg">		
+		<div class="container-lg mx-auto">
+		<v-container grid-list-md>		
 		<div class="subhead">
 			<span class="headline">Venta de boletos</span><br/>
 			<!-- <span class="gris--text subheading">Rellena los campos, busca, selecciona y vende fácilmente</span><br/> -->
 		</div><br/>
-		<v-layout row wrap v-resize="onResize" class="card-busqueda mb-2">	  		  	  	
+<!-- 		<v-layout row wrap v-resize="onResize" class="card-busqueda mb-2">	  --> 
+		<v-layout row wrap class="card-busqueda mb-2">	  		  	  	
 	      <v-flex xs12 hidden-xs-only>
 	        <v-card flat style='background-color:#fafbfc' class='pa-3 elevation-0'>
 	        <v-layout row wrap>
@@ -245,6 +247,7 @@
     </v-dialog>
   </v-layout>	     
 	</v-container>
+</div>
 </div>
 </template>
 

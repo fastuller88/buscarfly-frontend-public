@@ -18,8 +18,7 @@
 	      </el-dropdown>			
 			</v-toolbar>
 		</div>
-		<v-container grid-list-lg class="container-lg">		
-			<v-layout row wrap>
+			<v-layout row wrap class="container-lg mx-auto">
 	  	<v-flex xs12 sm12 md5 lg4 text-text-center>
 	  		<v-card class="white elevation-0 pt-3">
 		      <v-flex
@@ -226,7 +225,7 @@
 
 
 		</v-layout>
-	</v-container>
+
 </div>
 </template>
 

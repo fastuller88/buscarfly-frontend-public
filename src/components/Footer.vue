@@ -13,10 +13,9 @@
         row 
         wrap 
         mx-auto
-        style="max-width:80%;"
+        class="container-footer"
       >
         <v-flex md1></v-flex>
-        
         <v-flex xs12 sm12 md2 mb-5 pr-3>          
            <span class="logonegativo">buscarfly</span><br />
            © 2018 <br/>
@@ -115,9 +114,13 @@
     font-weight: bold;
     font-size: 100;
   }
+  .container-footer{
+    max-width: 1215px
+  }
 </style>
 
 <script>
+  require('../../static/css/style.css')
   import facebookIco from "vue-material-design-icons/facebook-box.vue"  
   import instagramIco from "vue-material-design-icons/instagram.vue" 
   import twitterIco from "vue-material-design-icons/twitter.vue"  

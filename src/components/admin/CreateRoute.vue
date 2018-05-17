@@ -1,7 +1,8 @@
 <template>
 	<div id="serachSchedule">
 		<Menu class="mb-4"></Menu>	
-		<v-container grid-list-md class="container-lg">
+		<div class="container-lg">
+		<v-container grid-list-md>
 			<v-layout row wrap>	
 			<v-flex xs12 mb-4>
 				<div class="subhead">
@@ -352,6 +353,7 @@
 
  			</v-layout>
 		</v-container> 
+	</div>
 	</div>
 </template>
 

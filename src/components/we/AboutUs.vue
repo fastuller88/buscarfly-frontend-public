@@ -2,7 +2,7 @@
 	<div>
 	 	<section>
 	    	<div class="header">
-	    		<div class="steps-box">
+	    		<div class="container-lg">
 			    	<v-container fill-height >
 						   <v-layout
 					        row
@@ -23,45 +23,45 @@
 	    	</div>
 	   	</section>   
 	 	<section>
-	  	<v-container fill-height >
+	  	<v-container fill-height>
 			   <v-layout
 		        row
 		        wrap
-		        full-width
 		        justify-center
+		        class="container-lg"
 		       >
 		       		<v-flex xs12 mt-5>
-		       			<span class="blockquote display-1">Nosotros</span>
+		       			<span class="blockquote display-1 mx-0 px-0">Nosotros</span>
 		       		</v-flex>
 
 		       		<v-flex xs12 class="text-xs-center">
 		       			<img height="250px" src="static/img/ilustraciones/undraw_fans.svg"></img>
 		       		</v-flex> 			       
 		       		<v-flex xs12>   			
-		       			<blockquote class="blockquote mb-5">
+		       			<blockquote class="blockquote mx-0 px-0 mb-5">
 									Somos un grupo de amigos principalmente de Ecuador y Francia, para nosotros, viajar es un estilo de vida y un momento obligado para abrir la mente y conocer otras formas de ver la vida. Deseamos que los viajes sean más accesibles por todo el mundo, sin importar donde te encuentres y que lengua hables, para que puedas planificar tu viaje a tus gusto.  Nos encanta tomar el canelazo porque en Cuenca, de noche, hace frío y tocar pasillo para animar cada momento cuando tenemos una guitarra cerca de las manos.    				
 		       			</blockquote>
 		       		</v-flex>
 		       		<v-flex xs12>
-		       			<span class="blockquote display-1">Como ha empezado</span>
+		       			<span class="blockquote mx-0 px-0 display-1">Como ha empezado</span>
 		       		</v-flex>		       		
 		       		<v-flex xs12 class="text-xs-center">
 		       			<img height="250px" src="static/img/ilustraciones/undraw_to_the_stars.svg"></img>
 		       		</v-flex> 		       		
 		       		<v-flex xs12>  			
-		       			<blockquote class="blockquote mb-5">
-									Volviendo en Ecuador después de unos años de estudio en España, Francia e Inglaterra y de varios viajes por Europa, quisimos planificar un viaje por Sudamérica, empezando por Ecuador para que podamos descubrir algunas de sus maravillas. Pero rápidamente se volvió complicado: no sabíamos como llegar a los lugares y que transporte nos convenía debido a que pocos horarios estaban en internet. Así, hemos empezado a pensar en un sitio web de fácil de uso, para comprar boletos de todos los modos de transportes posibles (bus, busetas, auto compartido, avión, etc). Pero vimos otro problema: varias compañías de autobuses no tienen sistema de reservación; por eso, queremos ofrecerles a las compañías de transporte una plataforma totalmente gratuita donde puedan publicar sus horarios en línea y vender boletos de la forma más sencilla posible. Así nació Buscarfly.
+		       			<blockquote class="blockquote mx-0 px-0 mb-5">
+									Volviendo en Ecuador después de unos años de estudio en España, Francia y Reino Unido y de varios viajes por Europa, quisimos planificar un viaje por Sudamérica, empezando por Ecuador para que podamos descubrir algunas de sus maravillas. Pero rápidamente se volvió complicado: no sabíamos como llegar a los lugares y que transporte nos convenía debido a que pocos horarios estaban en internet. Así, hemos empezado a pensar en un sitio web de fácil de uso, para comprar boletos de todos los modos de transportes posibles (bus, busetas, auto compartido, avión, etc). Pero vimos otro problema: varias compañías de autobuses no tienen sistema de reservación; por eso, queremos ofrecerles a las compañías de transporte una plataforma totalmente gratuita donde puedan publicar sus horarios en línea y vender boletos de la forma más sencilla posible. Así nació Buscarfly.
 		       			</blockquote>
 		       		</v-flex>   	
 		       		<v-flex xs12>
-		       			<span class="blockquote display-1">Somos únicos</span>
+		       			<span class="blockquote mx-0 px-0 display-1">Somos únicos</span>
 		       		</v-flex>
 
 		       		<v-flex xs12 class="text-xs-center">
 		       			<img height="250px" src="static/img/ilustraciones/undraw_taken.svg"></img>
 		       		</v-flex> 		       			       		       
 		       		<v-flex xs12>   			
-		       			<blockquote class="blockquote mb-5">
+		       			<blockquote class="blockquote mx-0 px-0 mb-5">
 									Buscarfly es la única plataforma de este ámbito que esté de libre uso para las compañías de transporte y que es totalmente gratuita. Es también el único sitio web de transporte que para que no te pierdas ninguna oportunidad de vivir algo nuevo, proponiéndote las próximas fiestas y eventos que hay a tu alrededor. Por fin, Buscarfly es el único en Latino América que te permite comparar todos los modos de transporte y precios en una sola búsqueda.
 		       			</blockquote>
 		       		</v-flex>   			       				
@@ -72,11 +72,12 @@
 </template>
 
 <script>
-
+  require('../../../static/css/style.css')
   export default {  
-    data () {},
+    data () {
+    	message: ""
+    }
    }
-
 
 </script>
 

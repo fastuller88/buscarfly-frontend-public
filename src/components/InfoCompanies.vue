@@ -7,9 +7,9 @@
 	        full-width
 	        justify-center
 	        style="padding-top:95px"
-	        class="pb-5"
+	        class="pb-5 container-info"
 	       >
-	       		<v-flex xs12 sm12 md7 lg6 xl6 pl-5 pr-5 order-xs2 oreder-md1>
+	       		<v-flex xs12 sm12 md7 lg6 xl6 px-3 order-xs2 oreder-md1>
 	       			<br/>
 	       			<span class="title-head">Acercate a nuevos clientes vendiendo boletos de transporte con Buscarfly</span>
 							<br/>
@@ -28,13 +28,13 @@
 	    	</v-layout>
 	  	</section>
 	 	<section>
-	    	<div class="steps-box">
+	    	<div class="container-lg mx-auto">
 			   <v-layout
 		        row
 		        wrap
 		        full-width
 		        justify-center
-		        class="text-xs-left pt-5"
+		        class="text-xs-left pt-5 mx-3"
 		       >
 		       		<v-flex xs12 sm12 md4 lg4 xl4 pr-4 mb-5>
 		       			<span class="title-why">¿Por qué vender boletos con Buscarfly?</span>
@@ -56,13 +56,13 @@
 	    	</div>
 	   	</section>	 	   	
 	 	<section>
-	    	<div class="steps-box">
+	    	<div class="container-lg mx-auto">
 			   <v-layout
 		        row
 		        wrap
 		        full-width
 		        justify-center
-		        class="text-xs-left"		        
+		        class="text-xs-left mx-3"		        
 		       >       
 		       		<v-flex xs12 text-xs-left mt-5 mb-5>
 		       			<span class="title-why-h2">¿Cómo vender boletos en Buscarfly?</span>
@@ -122,13 +122,13 @@
 
 
 	 	<section>
-	    	<div class="steps-box">
+	    	<div class="container-lg mx-auto">
 			   <v-layout
 		        row
 		        wrap
 		        full-width
 		        justify-center
-		        class="text-xs-left pt-5 pb-5"
+		        class="text-xs-left pt-5 pb-5 mx-3"
 		       >
 		       		<v-flex xs12 text-xs-center mt-5 mb-5>
 		       			<span class="title-why-h2">Seguridad de Buscarfly</span>
@@ -148,7 +148,7 @@
 
 
 		  <section class="color-caja-infocom" >
-		    <v-container>
+		    <v-container class="container-lg mx-auto">
 		      <v-layout row wrap align-center justify-center>
 		        <v-flex xs12 sm6 md6 text-xs-center order-xs2>
 		          <span class="mt-4 white--text title-head">Empieza a crear tu cuenta</span>   
@@ -158,7 +158,7 @@
 		          </a>		            
 		        </v-flex>     
 		        <v-flex xs12 sm6 md6 class="text-xs-center" order-xs1>
-		          <img height="55%" width="55%" src="static/img/ilustraciones/undraw_mission_impossible_ye.svg"></img>
+		          <img height="55%" width="55%" src="static/img/ilustraciones/undraw_mission_impossible_ye.svg" />
 		        </v-flex>               
 		      </v-layout>
 		    </v-container>
@@ -167,17 +167,18 @@
 </template>
 
 <script>
-export default {  
-    data() {
-		return {
-			isVisibleDetalles: false,
-		}
-    },
-    created() {
-        // Scrolls to top when view is displayed
-		window.scrollTo(0, 0);
-    }
-}
+  require('../../static/css/style.css')
+	export default {  
+	    data() {
+			return {
+				isVisibleDetalles: false,
+			}
+	    },
+	    created() {
+	        // Scrolls to top when view is displayed
+			window.scrollTo(0, 0);
+	    }
+	}
 </script>
 
 
@@ -241,5 +242,9 @@ export default {
   .color-caja-infocom{
     background-color: #4264fb!important
   }  
+  .container-info{
+  	max-width: 1200px;
+  	margin:auto;
+  }
 </style>
 

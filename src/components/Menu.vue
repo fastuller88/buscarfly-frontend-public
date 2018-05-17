@@ -215,6 +215,7 @@
 </style>
 
 <script >
+  require('../../static/css/style.css')
   import { URLWEB } from '../app.config';
   import store from '../store'
 
