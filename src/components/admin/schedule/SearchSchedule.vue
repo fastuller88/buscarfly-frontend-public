@@ -192,10 +192,11 @@
 			        row wrap
 			      >	
 			          <v-flex xs12 text-xs-center>
-									<img src="../../../../static/img/ilustraciones/undraw_outer_space_3v6n.svg" height="150px"></img>
+									<!-- <img src="../../../../static/img/ilustraciones/undraw_outer_space_3v6n.svg" height="150px"></img> -->
+									<v-icon size='50'> sentiment_very_dissatisfied</v-icon>
 								</v-flex>			
 								<v-flex xs6 text-xs-center>
-									<span class="headline">Lo sentimos, no se han encontrado rutas para los datos ingresados</span>   
+									<span class="headline gris--text">Lo sentimos, no se han encontrado rutas para los datos ingresados</span>   
 								</v-flex>                              
 			      </v-layout> 			   				  		
 				</v-flex>     
@@ -427,21 +428,21 @@
 
 							var geojson = [
 
-							  {
-							    type: 'Feature',
-							    geometry: {
-							      type: 'LineString',
-							      coordinates: [[this.latlon_lug_salida.longitud, this.latlon_lug_salida.latitud],
-							      				[this.latlon_lug_destino.longitud, this.latlon_lug_destino.latitud]
-							      				]
-							    },
-							     "properties": {
-							        "stroke": "#fd9426",
-							        "stroke-opacity": 1,
-							        "stroke-width": 3
-							      }             
+							  // {
+							  //   type: 'Feature',
+							  //   geometry: {
+							  //     type: 'LineString',
+							  //     coordinates: [[this.latlon_lug_salida.longitud, this.latlon_lug_salida.latitud],
+							  //     				[this.latlon_lug_destino.longitud, this.latlon_lug_destino.latitud]
+							  //     				]
+							  //   },
+							  //    "properties": {
+							  //       "stroke": "#fd9426",
+							  //       "stroke-opacity": 1,
+							  //       "stroke-width": 3
+							  //     }             
 
-							  },			
+							  // },			
 							  {
 							    type: 'Feature',
 							    geometry: {
@@ -575,7 +576,7 @@
 	
 	#map {
 	  width: 100%;
-	  height: 230px;
+	  height: 220px;
 	}	
 	.icono-transporte{
 		height: 40px;

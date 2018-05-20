@@ -19,13 +19,7 @@
 			        		 	<span class="gris--text">Ingresa el lugar de partida, paradas intermedias y lugar de llegada</span>
 			        		</v-flex>
 				        	<v-flex xs12>
-					      		<v-layout row wrap>
-									<v-flex xs12 sm12 md6 lg12 px-2>
-										<v-flex px-2>
-											<small class="gris--text">Iremos trazando la ruta en el mapa</small>
-										</v-flex>
-										<div id="map" class="map"></div>
-									</v-flex>					      			
+					      		<v-layout row wrap>				      			
 						      		<v-flex xs12 sm12 md6 lg6>
 						      			<v-flex px-2>
 						      				<small class="gris--text">Agrega todos los sitios donde se pueden comprar boletos de tu ruta</small>
@@ -69,7 +63,13 @@
 											</v-layout>
 										</v-card>
 									</v-flex>
-									<v-flex xs12 sm12 md6 lg6 text-xs-left mb-5>
+									<v-flex xs12 sm12 md6 lg6 px-2>
+										<v-flex px-2>
+											<small class="gris--text">Iremos trazando la ruta en el mapa</small>
+										</v-flex>
+										<div id="map" class="map"></div>
+									</v-flex>										
+									<v-flex xs12 sm12 md12 lg12 text-xs-left mb-5 v-show="stopsList.length > 1">
 										<v-flex px-2>
 											<small class="gris--text">Cuando haya agregado todos los lugares seleccione los tiempos y precios de cada tramo</small>
 										</v-flex>
@@ -1053,7 +1053,7 @@ export default {
 	#map {
 	  width: 100% !important;
 	  /*height: 100vh;*/
-	  height: 250px ! important;
+	  height: 350px ! important;
 	}
 	 .negrita{
 	 	font-weight: bold;

@@ -11,9 +11,11 @@
 	        <el-dropdown-menu slot="dropdown" class="my-2">
 	        	<li class="item px-3">{{company.data.email}}</li>
 	        	<li class="dropdown-divider"></li>
-	          <el-dropdown-item>
-	            <el-button @click="logout" type="text">Salir</el-button>
-	          </el-dropdown-item>
+          <div @click="logout">
+            <el-dropdown-item>
+              <el-button @click="logout" type="text">Salir</el-button>
+            </el-dropdown-item>
+        </div>
 	        </el-dropdown-menu>
 	      </el-dropdown>			
 			</v-toolbar>

@@ -12,10 +12,11 @@
         row wrap
       > 
           <v-flex xs12 text-xs-center>
-            <img src="../../../static/img/ilustraciones/undraw_outer_space_3v6n.svg" height="150px"></img>
+            <!-- <img src="../../../static/img/ilustraciones/undraw_outer_space_3v6n.svg" height="150px"></img> -->
+            <v-icon size='50'> sentiment_very_dissatisfied</v-icon>
           </v-flex>     
           <v-flex xs6 text-xs-center>
-            <span class="headline">Lo sentimos, no hemos podido encontrar resultados para tu viaje</span>   
+            <span class="headline gris--text">Lo sentimos, no hemos podido encontrar resultados para tu viaje</span>   
           </v-flex>                              
       </v-layout>            
 	</div>

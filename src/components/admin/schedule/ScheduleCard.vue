@@ -24,10 +24,10 @@
 					            	<v-flex xs2>
 					            		<span class="subheading">{{ horario.hora_llegada }}</span>
 					            	</v-flex>				            	
-					            	<v-flex xs2 class="text-xs-center texto-opaco">
+					            	<v-flex xs1 class="text-xs-center texto-opaco">
 					            		<span class="body-2">{{horario.duracion}}</span>
 					            	</v-flex>
-					            	<v-flex xs4 class="text-xs-right">
+					            	<v-flex xs5 class="text-xs-right">
 
 				            		<span class="caption mr-1">Precio a pagar por {{adultos}}</span>
 				            		<v-icon size="20px">person</v-icon>
@@ -75,10 +75,13 @@
 					            	<v-flex xs2>
 					            		<span class="body-1">{{ horario.lugar_destino === 'Ciudad' ? horario.ciudad_destino : horario.lugar_destino }}</span>
 					            	</v-flex>
-					            	<v-flex xs2>
+					            	<v-flex xs4>
+					            		
 					            	</v-flex>
-					            	<v-flex xs2>
-					            	</v-flex>						            						            								            				        
+			            		<v-flex xs12>
+			            			<span class="caption gris--text">Ruta: {{horario.trayecto}}</span>
+			            		</v-flex>		 					            	
+				            						            								            				        
 						      	</v-layout>
 				            </v-flex>	
 
@@ -125,7 +128,7 @@
 			            			<span class="caption">{{ horario.hora_salida }}</span>
 			            			<v-icon class="ml-3 mr-3" size="15px" color="primary">directions_bus</v-icon>
 			            			<span class="caption">{{ horario.hora_llegada }}</span>
-			            		</v-flex>				            		
+			            		</v-flex>		           		
 		            		</v-layout>
 		            	</v-flex>	
 			         	<v-spacer></v-spacer>
