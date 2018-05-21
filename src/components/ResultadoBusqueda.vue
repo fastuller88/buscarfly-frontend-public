@@ -687,6 +687,8 @@
 
 
 			//esto es muy extrano, hay que agregar un dia para que coicida con la fecha
+
+
 			this.dateSalida = moment(this.$route.params.fecha_salida).add(1,"day").format("YYYY-MM-DD")
 			this.numeroPasajeros = this.$route.params.adultos
 			this.isManana = (this.$route.params.ismanana === "true")
@@ -735,21 +737,6 @@
 /*		background-image : linear-gradient(#fff, #f7f7f7);*/
 	}
 
-	.texto-subtitulos-filtros{
-		display: block;
-		color: #596981;
-		line-height: 1.4;
-		text-align: left;
-		margin-top: 10px;
-	}	
-	.texto-titulos-filtros{
-		color: #333;
-		margin-top: 10px;
-	}
-	.texto-opciones-filtros{
-		color: #9B9FA2;
-		margin-top: 10px;
-	}	
 	
 	#map {
 	  width: 100%;

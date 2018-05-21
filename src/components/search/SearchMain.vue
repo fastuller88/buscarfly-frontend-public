@@ -397,7 +397,6 @@
           this.resultado_lugares.push(response.data[i].lugar+', '+response.data[i].country)
         }
 
-      
       if(localStorage.getItem('seleccionado_lugar_desde')){
         this.querySelectionsDesde(localStorage.getItem('seleccionado_lugar_desde'))
         this.seleccionado_lugar_desde = localStorage.getItem('seleccionado_lugar_desde')

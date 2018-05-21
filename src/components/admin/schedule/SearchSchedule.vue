@@ -9,6 +9,7 @@
 			<!-- <span class="gris--text subheading">Rellena los campos, busca, selecciona y vende fácilmente</span><br/> -->
 		</div><br/>
 <!-- 		<v-layout row wrap v-resize="onResize" class="card-busqueda mb-2">	  --> 
+<!-- 		<el-form :model="datosBusqueda" :rules="rules" ref="ruleForm"> -->
 		<v-layout row wrap class="card-busqueda mb-2">	  		  	  	
 	      <v-flex xs12 hidden-xs-only>
 	        <v-card flat style='background-color:#fafbfc' class='pa-3 elevation-0'>
@@ -23,7 +24,7 @@
 						      @select="handleSelect"
 						      size='large'
 						      style="width:100%"
-						    ></el-autocomplete>					
+						    ></el-autocomplete>										
 						</v-flex>
 						<v-flex xs12 sm3 md3 lg2>
 	   		 				<el-autocomplete
@@ -154,16 +155,20 @@
 	          	</v-layout>
 	        </v-card>
 	      </v-flex>
-		</v-layout>		
+		</v-layout>	
+<!-- 		</el-form>	 -->
 	    <v-layout  row wrap>
 	      <v-flex xs3 hidden-sm-and-down>
 	        <v-card flat class='section-gray-dark '>
-						<div id='map' class='map'> </div>
+						<div id='map_search' class='map_search'> </div>
 	           <v-container>
 	            <v-layout column>        	
 	              <v-flex xs12>
 	                <span class="texto-titulos-filtros body-2">FILTROS</span>                
 	              </v-flex>
+	              <v-flex xs12>
+	                <span class="texto-subtitulos-filtros subheading">Hora de Salida</span>	                
+	              </v-flex>		              
 	              <v-flex xs12>
 							    <el-slider
 							      v-model="value8"
@@ -341,7 +346,12 @@
 		          disabledDate(time) {
 		            return time.getTime() < Date.now() - 3600 * 1000 * 24;
 		        	}
-		    	},	 		    	       		      			                	        	        
+		    	},	
+				rules: {
+					 salida: [
+				   	{ required: true, message: 'Requerido', trigger: 'blur' },
+				 	],				 					 						 				 		 			 				 
+				},		    	 		    	       		      			                	        	        
 			}
 		},
 	    watch: {
@@ -365,26 +375,40 @@
        	else if (widthWindows <= 400) this.valorWidth = "100%"
       },			
 		   buscar (){
+          localStorage.setItem('seleccionado_lugar_desde', this.seleccionado_lugar_desde)
+          localStorage.setItem('seleccionado_lugar_hasta', this.seleccionado_lugar_hasta)		   	
 		   		this.isBuscar = true
-					
-					this.seleccionado_lugar_desde_enviar = (this.seleccionado_lugar_desde.split(",")[0]).trim()
-					this.seleccionado_lugar_hasta_enviar = (this.seleccionado_lugar_hasta.split(",")[0]).trim()				
 
-					this.seleccionado_pais_desde_enviar = (this.seleccionado_lugar_desde.split(",")[1]).trim()
-					this.seleccionado_pais_hasta_enviar = (this.seleccionado_lugar_hasta.split(",")[1]).trim()							  
+		   		try{
+						this.seleccionado_lugar_desde_enviar = (this.seleccionado_lugar_desde.split(",")[0]).trim()
+						this.seleccionado_lugar_hasta_enviar = (this.seleccionado_lugar_hasta.split(",")[0]).trim()				
+						this.seleccionado_pais_desde_enviar = (this.seleccionado_lugar_desde.split(",")[1]).trim()
+						this.seleccionado_pais_hasta_enviar = (this.seleccionado_lugar_hasta.split(",")[1]).trim()			   			
 
-						HTTP.get(`schedule/${this.seleccionado_lugar_desde_enviar}/${this.seleccionado_lugar_hasta_enviar}/${store.state.companyId}`)
-						.then(response => {
-							this.horarios = response.data
-							console.log(response.data)
-						  this.agregarGeoemtriasMapa()		 
-						})
-						.catch(e => {
-							console.log(e)
-						})
-		 
-				   },
-	
+						//let fechaEnviar = moment(this.dateSalida).isValid()
+						let fechaEnviar = null
+
+						let companyId = localStorage.getItem('companyId')
+
+						if(moment(this.dateSalida).isValid()){
+							fechaEnviar = moment(this.dateSalida).format("DD-MM-YYYY")
+						}
+						else fechaEnviar = this.dateSalida
+
+							HTTP.get(`schedule/${this.seleccionado_lugar_desde_enviar}/${this.seleccionado_lugar_hasta_enviar}/${companyId}/${fechaEnviar}`)
+							.then(response => {
+								this.horarios = response.data
+								console.log(response.data)
+							  this.agregarGeoemtriasMapa()		 
+							})
+							.catch(e => {
+								console.log(e)
+							})		   			
+
+					}catch(err){
+						this.horarios = []
+					}
+				},
 		    mapInitialized(map) {
 
 		    },
@@ -428,21 +452,21 @@
 
 							var geojson = [
 
-							  // {
-							  //   type: 'Feature',
-							  //   geometry: {
-							  //     type: 'LineString',
-							  //     coordinates: [[this.latlon_lug_salida.longitud, this.latlon_lug_salida.latitud],
-							  //     				[this.latlon_lug_destino.longitud, this.latlon_lug_destino.latitud]
-							  //     				]
-							  //   },
-							  //    "properties": {
-							  //       "stroke": "#fd9426",
-							  //       "stroke-opacity": 1,
-							  //       "stroke-width": 3
-							  //     }             
+							  {
+							    type: 'Feature',
+							    geometry: {
+							      type: 'LineString',
+							      coordinates: [[this.latlon_lug_salida.longitud, this.latlon_lug_salida.latitud],
+							      				[this.latlon_lug_destino.longitud, this.latlon_lug_destino.latitud]
+							      				]
+							    },
+							     "properties": {
+							        "stroke": "#fd9426",
+							        "stroke-opacity": 0,
+							        "stroke-width": 3
+							      }             
 
-							  // },			
+							  },			
 							  {
 							    type: 'Feature',
 							    geometry: {
@@ -472,11 +496,8 @@
 
 							if(myLayer)
 								myLayer.clearLayers()
-							myLayer = L.mapbox.featureLayer().setGeoJSON(geojson).addTo(mapSimple);
-
+								myLayer = L.mapbox.featureLayer().setGeoJSON(geojson).addTo(mapSimple);
 					        var coordinates = geojson[0].geometry.coordinates;
-
-
 					        // Pass the first coordinates in the LineString to `lngLatBounds` &
 					        // wrap each coordinate pair in `extend` to include them in the bounds
 					        // result. A variation of this technique could be applied to zooming
@@ -486,12 +507,7 @@
 					            return bounds.extend(coord);
 					        }, new mapboxgl.LngLatBounds(coordinates[0], coordinates[0]));
 
-						   mapSimple.fitBounds([[
-								bounds._ne
-						    ], [
-							bounds._sw
-						    ]]);
-			                mapSimple.setZoom(mapSimple.getZoom() - 0.1)				         
+						   mapSimple.fitBounds([[bounds._ne], [bounds._sw]]);  
 				        
 				      })
 				      .catch(e => {
@@ -511,10 +527,20 @@
 	    }				
 		},
 		mounted () {
-      mapSimple = L.mapbox.map('map', 'mapbox.streets').setView([-2.1,-79], 6);
+      mapSimple = L.mapbox.map('map_search', 'mapbox.streets').setView([-2.1,-79], 6);
       mapSimple.scrollWheelZoom.disable();			     
+      
+      if(localStorage.getItem('seleccionado_lugar_desde')){
+        this.seleccionado_lugar_desde = localStorage.getItem('seleccionado_lugar_desde')
+      } 
+              
+      if(localStorage.getItem('seleccionado_lugar_hasta')){
+        this.seleccionado_lugar_hasta = localStorage.getItem('seleccionado_lugar_hasta')            
+      }       
 		},
 		created (){
+
+
 
 			// this.dateSalida = "2018-04-22"
 
@@ -524,6 +550,8 @@
 			window.scrollTo(0, 0);
 
 			const ahora = moment().format("YYYY-MM-DD")
+			this.dateSalida =  new Date()
+
       
       HTTP.get('places')
       .then(response => {
@@ -574,7 +602,7 @@
 		margin-top: 10px;
 	}	
 	
-	#map {
+	#map_search {
 	  width: 100%;
 	  height: 220px;
 	}	

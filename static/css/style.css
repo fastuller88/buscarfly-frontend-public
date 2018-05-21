@@ -8,3 +8,20 @@
     margin-right: auto;
     margin-left: auto;
   }    
+
+  .texto-subtitulos-filtros{
+    display: block;
+    color: #596981;
+    line-height: 1.4;
+    text-align: left;
+    margin-top: 10px;
+  } 
+  .texto-titulos-filtros{
+    color: #333;
+    margin-top: 10px;
+  }
+  .texto-opciones-filtros{
+    color: #9B9FA2;
+    margin-top: 10px;
+  } 
+  

@@ -755,6 +755,8 @@ export default {
 
       			const departureTime = sched.hora_salida;
 
+      			console.log("hora_salida" + departureTime)
+
       			const scheduleRoutes = _.map(this.routesList, (route, idx) => {
 
       				// console.log(route.tramo);
@@ -777,6 +779,8 @@ export default {
       				
 
 	  				const duration = stop ? stop.cumTime:'00:00';
+
+	  				//console.log("duration:" + duration)
 
 	  				// console.log(duration);
 	  				// console.log(this.sumOfTimes(departureTime, duration));
