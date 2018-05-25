@@ -7,7 +7,7 @@
 			<v-flex xs12 mb-4>
 				<div class="subhead">
 					<span class="headline">Crear nueva ruta</span><br/>
-					<span class="gris--text subheading">Una ruta contiene todas las paradas y frecuencias de tu trayecto</span><br/>
+					<span class="gris--text subheading">Una ruta contiene todas las paradas y frecuencias de tu trayecto</span><br/>		
 				</div>
 			</v-flex>				
 			<v-flex xs12>
@@ -56,6 +56,20 @@
 														          :search-input.sync="searchDeparture"
 														          ref="selectplace"
 														        ></v-select>
+ 
+
+        <vue-google-autocomplete
+            ref="address"
+            id="map5"
+            class="new-stop input-group--focused"
+            :placeholder="stopsList.length ==0 ? ' Ciudad o lugar de partida':' Ciudad o lugar de destino'"
+            types="(cities)"
+            v-on:placechanged="getAddressData"
+        >
+        </vue-google-autocomplete>	
+
+
+
 															</footer>
 														</section>
 													</v-flex>
@@ -364,6 +378,7 @@ import { HTTP, MBOX_ACC_TOKEN } from '../../app.config';
 import store from '../../store'
 import { ContainerMixin, ElementMixin } from 'vue-slicksort';
 import Ruta from './schedule/Path'
+import VueGoogleAutocomplete from 'vue-google-autocomplete'
 
 import { _ } from 'underscore';
 
@@ -404,10 +419,12 @@ export default {
 		SortableItem,
     SortableList,
     Ruta,
-    Menu	
+    Menu,
+  	VueGoogleAutocomplete    	
 	},
 	data () {
     	return {
+    			address: '',
         	paso: 1,
         	horario: [],
         	searchDeparture: null,
@@ -462,11 +479,16 @@ export default {
     	this.initialize();
     },
     mounted() {
+    	this.$refs.address.focus();
     	this.mboxMap = L.mapbox.map('map', 'mapbox.streets').setView([-2.894747, -79.000668], 14);
      	//this.mboxMap.scrollWheelZoom.disable();
     },
     methods: {
-    	
+        getAddressData: function (addressData, placeResultData, id) {
+            this.address = addressData;
+            this.addStop(this.address)
+            console.log(this.address)
+        },    	
       	filterDeparture(place) {
 
       		this.queryPlaces(place).then(response => {
@@ -499,6 +521,7 @@ export default {
 
       	},
       	addStop(stop) {
+      		console.log(stop)
       		let value = this.newStop;// && this.newStop.trim();
 			if (!value) return;
 
@@ -1066,7 +1089,8 @@ export default {
 	 	border-style: solid;
 	 	border-width: 1px;
 	 	border-color: rgba(0,0,0,.2) ! important;
-	 	border-radius: 7px;
+	 	border-radius: 3px;
+	 	box-shadow: inset 0 0 5px rgba(27,31,35,0.05);
 	}		
 	.subhead{
 		padding-bottom: 16px;

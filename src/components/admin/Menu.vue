@@ -5,8 +5,20 @@
           <BuscarflyIcon size="65px" fillColor="white"></BuscarflyIcon>
           <v-btn flat @click="$router.push('/admin')">Inicio</v-btn>          
           <v-btn flat @click="$router.push('/admin/schedule/search')">Boletría</v-btn>
+          <v-menu :nudge-width="100">
+              <v-btn flat slot="activator">Rutas</v-btn>
+            <v-list >
+              <v-list-tile @click="$router.push('/admin/routes/new')">
+                <v-list-tile-title>Nueva</v-list-tile-title>
+              </v-list-tile>
+              <v-list-tile @click="$router.push('/admin/routes/list-routes')">
+                <v-list-tile-title>Editar</v-list-tile-title>
+              </v-list-tile>              
+            </v-list>
+          </v-menu>   
           <v-btn flat>Estadísticas</v-btn>
-          <v-btn flat>Cartera</v-btn>       
+          <v-btn flat>Cartera</v-btn>   
+               
         </v-toolbar-items>                   
         <v-spacer></v-spacer>
 <!--       <h1 v-show="horario.logo" class="title gris--text mb-0">{{ horario.cooperativa }}</h1> -->
@@ -74,7 +86,7 @@
     data: () => ({
       logo: "../../../upload/" + localStorage.getItem('logo'),
       isLogo: true,
-      userEmail: localStorage.getItem('userEmail')
+      userEmail: localStorage.getItem('userEmail')   
     }),
     methods: {
       logout(){

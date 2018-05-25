@@ -162,22 +162,27 @@
 	        <v-card flat class='section-gray-dark '>
 						<div id='map_search' class='map_search'> </div>
 	           <v-container>
-	            <v-layout column>        	
+	            <v-layout column>
+	              <v-divider class='mt-2 mb-3'></v-divider>         	
 	              <v-flex xs12>
 	                <span class="texto-titulos-filtros body-2">FILTROS</span>                
 	              </v-flex>
 	              <v-flex xs12>
-	                <span class="texto-subtitulos-filtros subheading">Hora de Salida</span>	                
+	                <span class="texto-subtitulos-filtros body-1">Hora de Salida</span>	                
 	              </v-flex>		              
 	              <v-flex xs12>
 							    <el-slider
-							      v-model="value8"
+							      v-model="timeDeparture"
 							      range
-							      :show-tooltip="false"
+							      @change="changeTimeDeparture"
+							      :show-tooltip="true"
+							      :max="24"
+							      :format-tooltip="formatTooltipTime"
 							      >
-							    </el-slider>                
+							    </el-slider>   
+							     <!-- <v-slider :min="0" :persistent-hint="true" :max="24" v-model="timeDeparture"></v-slider>        -->
 	              </v-flex>	  
-	              <v-divider class='mt-3'></v-divider>                                                
+	  <!--             <v-divider class='mt-3'></v-divider>   -->                                              
 	            </v-layout>
 	          </v-container>
 	        </v-card>
@@ -190,18 +195,19 @@
 				   		>				   			
 			   		</ScheduleGroup>	
 			      <v-layout v-if="horarios.length==0 && isBuscar == true" 
-			        my-5
-			        py-5
+			        my-3
 			        justify-center
 			        align-center
 			        row wrap
+			        class="box-no-result"
 			      >	
 			          <v-flex xs12 text-xs-center>
 									<!-- <img src="../../../../static/img/ilustraciones/undraw_outer_space_3v6n.svg" height="150px"></img> -->
-									<v-icon size='50'> sentiment_very_dissatisfied</v-icon>
+									<v-icon size='40'> sentiment_very_dissatisfied</v-icon>
 								</v-flex>			
 								<v-flex xs6 text-xs-center>
-									<span class="headline gris--text">Lo sentimos, no se han encontrado rutas para los datos ingresados</span>   
+									<span class="title gris--text">Lo sentimos, no se han encontrado rutas para los datos ingresados</span>   
+								
 								</v-flex>                              
 			      </v-layout> 			   				  		
 				</v-flex>     
@@ -217,6 +223,7 @@
 	        	<v-flex xs12 sm9 class="text-xs-center px-5 mt-2">
 	        			<span class="title-dialog">Tiempo de espera agotado</span><br/><br/>
                 <span class="subheading negrita grey--text">Lo sentimos, el tiempo de espera ha terminado. Es posible que algunos horarios de los resultados ya no estén disponibles.</span>
+
 	        	</v-flex>	
 	        	<v-flex hidden-xs-only xs12 sm3 class="text-xs-center">
 	        	</v-flex>			        	
@@ -272,6 +279,7 @@
   import moment from 'moment'	
 	import Vue from 'vue'
 	import VueTimers from 'vue-timers/mixin'
+	var _ = require('lodash');
 	var mapSimple
 	var myLayer
 	export default {    
@@ -290,6 +298,8 @@
 		props: ["lugar_salida", "lugar_llegada"],
 	    data () {
 	    	return {  
+	    	horarioOriginal: [],
+	    	timeDeparture:[0, 24],
 	    	isBuscar: false,
 	    	valorWidth: "80%",
 	    	contadorMin:0,
@@ -367,6 +377,20 @@
 	      }    
 	    }, 		
 		methods: {	
+			changeTimeDeparture(val){
+				
+				//console.log(this.horariosBus)
+				let format = "HH:mm"
+				let inicio = moment(val[0], "HH").format(format)
+				let fin = moment(val[1] + ":59", "HH:mm").format(format)
+				this.horarios = _.filter(this.horarioOriginal, function(h) 
+					{ 
+						return h.hora_salida >=  inicio && h.hora_salida <=  fin ; 
+					})
+			},			
+			formatTooltipTime(val){
+				return val + ":00 h"
+			},			
       onResize () {
 	      var widthWindows = window.innerWidth;
        	if(widthWindows > 1196) this.valorWidth = "1012px"
@@ -375,6 +399,7 @@
        	else if (widthWindows <= 400) this.valorWidth = "100%"
       },			
 		   buscar (){
+		   		this.timeDeparture = [0,24]
           localStorage.setItem('seleccionado_lugar_desde', this.seleccionado_lugar_desde)
           localStorage.setItem('seleccionado_lugar_hasta', this.seleccionado_lugar_hasta)		   	
 		   		this.isBuscar = true
@@ -398,6 +423,7 @@
 							HTTP.get(`schedule/${this.seleccionado_lugar_desde_enviar}/${this.seleccionado_lugar_hasta_enviar}/${companyId}/${fechaEnviar}`)
 							.then(response => {
 								this.horarios = response.data
+								this.horarioOriginal = this.horarios
 								console.log(response.data)
 							  this.agregarGeoemtriasMapa()		 
 							})
@@ -637,11 +663,7 @@
 	 	border-color: rgba(0,0,0,.2) ! important;
 	 	border-radius: 5px;
 	 }	
-	 .card-busqueda{
-	 	background-color: #fafbfc;
-	 	border-radius: 4px;
-	 	border: 1px solid #e1e4e8;
-	 }		 
+	 
   .title-dialog {
     font-size: 25px;
     line-height: 24px;
@@ -655,4 +677,7 @@
 		padding-bottom: 16px;
 		border-bottom: 1px #e1e4e8 solid;
 	} 
+	.slider__thumb--label{
+
+	}
 </style>
