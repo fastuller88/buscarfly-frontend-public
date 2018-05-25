@@ -20,7 +20,7 @@
 			        		</v-flex>
 				        	<v-flex xs12>
 					      		<v-layout row wrap>				      			
-						      		<v-flex xs12 sm12 md6 lg6>
+						      		<v-flex xs12 sm12 md5 lg5>
 						      			<v-flex px-2>
 						      				<small class="gris--text">Agrega todos los sitios donde se pueden comprar boletos de tu ruta</small>
 						      			</v-flex>
@@ -41,7 +41,8 @@
 										      		<v-flex xs12>
 														<section class="stops-list-header transparent">
 															<footer class="header">
-																<v-select class="new-stop input-group--focused"
+																<v-layout>
+<!-- 																<v-select class="new-stop input-group--focused"
 																			@input="addStop"
 														          :items="depFilter"
 														          item-text="label"
@@ -55,21 +56,22 @@
 														          dense
 														          :search-input.sync="searchDeparture"
 														          ref="selectplace"
-														        ></v-select>
- 
-
-        <vue-google-autocomplete
-            ref="address"
-            id="map5"
-            class="new-stop input-group--focused"
-            :placeholder="stopsList.length ==0 ? ' Ciudad o lugar de partida':' Ciudad o lugar de destino'"
-            types="(cities)"
-            v-on:placechanged="getAddressData"
-        >
-        </vue-google-autocomplete>	
-
-
-
+															        ></v-select> -->
+															        <v-icon color="primary">pin_drop</v-icon>
+															        <vue-google-autocomplete
+															            ref="address"
+															            @focus="clear"
+															            id="map5"
+															            class="ml-2 new-stop"
+															            style="border: none; padding: 0px; margin: 0px; height: auto; width: 100%; outline: none;"
+															            :placeholder="stopsList.length ==0 ? ' Ciudad o lugar de partida':' Ciudad o lugar de destino'"
+															            types="(cities)"
+															            v-on:placechanged="getAddressData"
+															        >
+															        </vue-google-autocomplete>	
+															        <v-icon color="primary">search</v-icon>
+															        <span class="widget-directions-input-underline"></span>
+												      		</v-layout>
 															</footer>
 														</section>
 													</v-flex>
@@ -77,7 +79,7 @@
 											</v-layout>
 										</v-card>
 									</v-flex>
-									<v-flex xs12 sm12 md6 lg6 px-2>
+									<v-flex xs12 sm12 md7 lg7 px-2>
 										<v-flex px-2>
 											<small class="gris--text">Iremos trazando la ruta en el mapa</small>
 										</v-flex>
@@ -404,7 +406,6 @@ const SortableItem = {
 	  	<v-flex xs11>
 			<v-text-field
 				:label="index == 0 ? 'Lugar de Partida':'Parada'"
-				prepend-icon="directions_bus"
 				:value="item.label"
 				disabled
 			></v-text-field>
@@ -484,10 +485,26 @@ export default {
      	//this.mboxMap.scrollWheelZoom.disable();
     },
     methods: {
+			  clear: function () {
+			    this.$refs.address.clear()
+			  },    	
         getAddressData: function (addressData, placeResultData, id) {
             this.address = addressData;
-            this.addStop(this.address)
-            console.log(this.address)
+            let addressParse  = { 
+            	country: addressData.country,
+            	coordenates: {latitud:addressData.latitude, longitud: addressData.longitude},
+            	label: addressData.locality + " ," +  addressData.administrative_area_level_1,
+            	tipo_lugar: 'Ciudad',
+            	lugar: addressData.locality
+            }
+            this.addStop(addressParse)
+		    		//this.$refs.address.focus();
+//this.$refs.address.blur();
+		    		this.$refs.address.clear();     
+		    		//this.$refs.address.update("loja");  
+		    		//this.address = ''     
+
+
         },    	
       	filterDeparture(place) {
 
@@ -521,14 +538,10 @@ export default {
 
       	},
       	addStop(stop) {
-      		console.log(stop)
-      		let value = this.newStop;// && this.newStop.trim();
-			if (!value) return;
-
-			this.stopsList.push(this.newStop);
-		    this.$refs.selectplace.blur();
-
-		    this.updateRoutes();
+      		let value = stop;// && this.newStop.trim();
+					if (!value) return;
+						this.stopsList.push(stop);
+		    		this.updateRoutes();
 
       	},
       	updateLocationToMap() {
@@ -888,7 +901,7 @@ export default {
 		position: relative;
 		margin: 0;
 		width: 100%;
-		font-size: 24px;
+		font-size: 18px;
 		font-family: inherit;
 		font-weight: inherit;
 		line-height: 1.4em;
@@ -1105,4 +1118,24 @@ export default {
     padding: 0;
     margin-top: 18px 
 	}
+	.tactile-searchbox-input{
+		height: 24px !important;
+		line-height: 24px;
+		vertical-align:top;
+
+	}
+	.widget-directions-input-underline{
+		position:absolute;
+		z-index:2;
+		bottom: -1px;
+		height:5px;
+		border:none;
+		border-bottom: 2px solid #431195;
+		left:30px;
+		right: 30px;
+	}
+	.place::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
+	    color: red;
+	    opacity: 1; /* Firefox */
+	}	
 </style>
