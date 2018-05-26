@@ -71,7 +71,7 @@
 			      	<span class="subheading gris--text">{{company.data.telefono}}</span>
 			      </v-flex>  
 			      <v-flex text-xs-center>
-							<v-btn color="gris2" block  @click.stop="isUpdateCompany=true">Editar</v-btn>
+							<v-btn color="gris3" block  @click.stop="isUpdateCompany=true">Editar</v-btn>
 			      </v-flex>  		      
 		     	</div>      					
 					<div v-show="isUpdateCompany">
@@ -155,7 +155,7 @@
 		                  	Nueva<v-icon class="ml-2">add</v-icon>
 		                  </v-btn>
 		                  <v-btn outline small color="gris" dark to="admin/routes/list-routes">
-		                  	Mis Rutas<v-icon class="ml-2">edit</v-icon>
+		                  	Mis Rutas<v-icon class="ml-2">list</v-icon>
 		                  </v-btn>	                  
 		                  <!-- <v-btn icon>
 		                    <v-icon>list</v-icon>

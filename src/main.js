@@ -68,13 +68,15 @@ Vue.use(Vuetify, {
   	success: '#50514F',
   	warning: '#307eb5',
     gris:'#666666',
-    gris2:'#eaeaea',
+    gris3:'#eaeaea',
     buscar: '#ff595e',
     verde: '#007D83',
     fly: '#fd9426',    
     azul: '#007eff',
     negro: '#24292e',
-    azul2: '#0366d6'
+    azul2: '#0366d6',
+    gris2: '#586069',
+    amarillo: '#f1e05a'
     
   }
 })

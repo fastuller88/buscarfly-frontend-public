@@ -1,6 +1,6 @@
 <template>
 <!-- 	<v-container grid-list-md v-bind:style='[styleContainerSearch]'> -->
-		<v-container grid-list-md  class="container-xl">
+		<v-container grid-list-xs  class="container-xl">
 		<!-- ********************* version phone******************** -->	
   	<div class="primary pa-3 mb-3 hidden-md-and-up" style="margin-left:-8px; margin-right:-8px">
   	<v-flex xs12 hidden-md-and-up>
@@ -23,7 +23,7 @@
 	      <v-flex xs12 hidden-xs-only>
 	        <v-card flat style='background-color:rgba(245,245,245,1)' class='pa-2 elevation-0'>
 	        <v-layout row wrap>
-						<v-flex xs12 sm3 md3 lg2>
+						<v-flex xs12 sm3 md2 lg2>
 						    <el-autocomplete
 						      popper-class="my-autocomplete"
 						      placeholder="Desde: Ciudad O Lugar"	     
@@ -35,7 +35,7 @@
 						      style="width:100%"
 						    ></el-autocomplete>					
 						</v-flex>
-						<v-flex xs12 sm3 md3 lg2>
+						<v-flex xs12 sm3 md2 lg2>
 	   		 				<el-autocomplete
 						      v-model="seleccionado_lugar_hasta"
 						       placeholder="Hasta: Ciudad O Lugar"	
@@ -71,7 +71,7 @@
 						      >
 						    </el-date-picker>
 						</v-flex>	
-            <v-flex xs6 sm3 md2 lg1>
+            <v-flex xs6 sm3 md1 lg1>
               <v-menu
                 offset-y
                 :close-on-content-click="false"
@@ -105,7 +105,7 @@
                   </v-card>
                </v-menu>                             
             </v-flex>  
-              <v-flex xs6 sm3 md3 lg1>
+              <v-flex xs6 sm3 md1 lg1>
                 <v-menu
                   offset-y
                   :close-on-content-click="false"
@@ -159,7 +159,7 @@
                     </v-card>
                  </v-menu>                            
               </v-flex>  	                  									
-							<v-flex xs12 sm6 md3 lg2 text-xs-center>
+							<v-flex xs12 sm6 md2 lg2 text-xs-center>
 								<el-button @click="buscar" style='width:90%; height:38px' type="danger" class='body-2 pa-2'>Buscar</el-button>
 							</v-flex>									
 	          	</v-layout>
@@ -782,5 +782,7 @@
     font-family: Circular,-apple-system,BlinkMacSystemFont,Roboto,Helvetica Neue,sans-serif !important;
     text-align: left;
   }   	  
-
+	.container{
+		max-width: 1080px;
+	}
 </style>

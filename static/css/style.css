@@ -8,7 +8,6 @@
     margin-right: auto;
     margin-left: auto;
   }    
-
   .texto-subtitulos-filtros{
     display: block;
     color: #596981;
@@ -37,5 +36,9 @@
   background-color: #fafbfc;
   border-radius: 3px;
   border: 1px solid #e1e4e8;
-  
+
  }    
+
+ .list-space-location-input{
+
+ }

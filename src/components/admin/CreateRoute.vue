@@ -203,7 +203,7 @@
 											v-for="(sched, index) in schedules"
 											:key="sched._id"
 										>
-											<v-flex xs12 sm12 md6 lg6 class="px-3">
+											<v-flex xs12 sm12 md3 lg3 class="px-3">
 												<v-layout>
 													<v-checkbox
 											            primary
@@ -212,18 +212,6 @@
 											            :input-value="sched.selected"
 											            @click="addSelection(sched)"
 											        ></v-checkbox>
-													<v-select
-														append-icon="date_range"
-											          	label="Días disponible"
-											          	multiple
-											          	persistent-hint
-											          	v-model="sched.dias"
-											          	:items="daysOfWeek"
-											        ></v-select>
-											    </v-layout>
-										    </v-flex>
-											<v-flex xs12 sm12 md2 lg2 class="px-3">
-												<v-layout>
 													<v-text-field
 											          label="Hora Salida"
 											          append-icon="timer"
@@ -231,6 +219,19 @@
 											          suffix="24h"
 											          v-model="sched.hora_salida"
 											        ></v-text-field>
+											    </v-layout>
+										    </v-flex>
+											<v-flex xs12 sm12 md5 lg5 class="px-3">
+												<v-layout>
+													<v-select
+														append-icon="date_range"
+											          	label="Días disponible"
+											          	multiple
+											          	persistent-hint
+											          	v-model="sched.dias"
+											          	:items="daysOfWeek"
+											        ></v-select>													
+
 										    	</v-layout>
 										    </v-flex>
 										    <v-flex xs12 sm12 md2 lg2 class="px-3">
@@ -370,6 +371,16 @@
  			</v-layout>
 		</v-container> 
 	</div>
+    <v-dialog v-model="dialog" max-width="290" persistent>
+      <v-card>
+        <v-card-title class="headline">Info</v-card-title>
+        <v-card-text>Su nueva ruta ha sido guardada.</v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="fly" flat="flat" @click.native="dialog = false; $router.push('/admin/routes/list-routes')">Aceptar</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>	
 	</div>
 </template>
 
@@ -401,7 +412,7 @@ const SortableItem = {
   template: `
   	<v-layout row wrap class="list-item">
   		<v-flex xs1 pt-4>
-		  	<a><v-icon @click="$emit('removeStop', item)">drag_handle</v-icon></a>
+		  	<a><v-icon @click="$emit('removeStop', item)">more_vert</v-icon></a>
 	    </v-flex>
 	  	<v-flex xs11>
 			<v-text-field
@@ -425,6 +436,7 @@ export default {
 	},
 	data () {
     	return {
+    			dialog: false,
     			address: '',
         	paso: 1,
         	horario: [],
@@ -463,7 +475,7 @@ export default {
 				"dias": [0, 1, 2, 3, 4, 5, 6, 7],
 				"tipo": "Normal"
 			},
-			daysOfWeek: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sabado', 'Domingo']
+			daysOfWeek: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
 
       	}
     },
@@ -476,6 +488,9 @@ export default {
       	}      
     },
     created() {
+
+			//var geocoder = new google.maps.Geocoder;
+
     	L.mapbox.accessToken = MBOX_ACC_TOKEN;
     	this.initialize();
     },
@@ -846,7 +861,7 @@ export default {
       		}).then((res) => {
       				console.log(res);
       				if(res.status==200){
-      					alert("Exitos")
+      					this.dialog = true	
       				}
       			})
       			.catch((err) => {

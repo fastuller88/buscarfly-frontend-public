@@ -151,5 +151,8 @@
 	blockquote{
 		margin-right: 20px
 	}
+  .container{
+    max-width: 1012px !important;
+  }  	
 </style>
 

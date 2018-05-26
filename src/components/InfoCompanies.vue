@@ -246,5 +246,8 @@
   	max-width: 1200px;
   	margin:auto;
   }
+  .container{
+    max-width: 1012px !important;
+  }    
 </style>
 

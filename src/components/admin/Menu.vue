@@ -12,7 +12,7 @@
                 <v-list-tile-title>Nueva</v-list-tile-title>
               </v-list-tile>
               <v-list-tile @click="$router.push('/admin/routes/list-routes')">
-                <v-list-tile-title>Editar</v-list-tile-title>
+                <v-list-tile-title>Mis Rutas</v-list-tile-title>
               </v-list-tile>              
             </v-list>
           </v-menu>   

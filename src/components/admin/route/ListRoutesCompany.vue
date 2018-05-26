@@ -4,33 +4,27 @@
 		<div class="container-lg">	
 		<v-container grid-list-md>
 			<v-layout row wrap>	
-				<v-flex xs12 mb-4>
+				<v-flex xs12 mb-3>
 					<div class="subhead">
 						<span class="headline">Rutas</span><br/>
 						<span class="gris--text subheading">Listado de rutas que has ingresado</span><br/>
 					</div>
 				</v-flex>	
-				<v-flex xs12>
-				  <v-expansion-panel popout>
-				    <v-expansion-panel-content  v-for="trayecto in trayectos" :key="trayecto._id">
-				      <div slot="header">
-				      <span class="body-1">{{trayecto[0].trayecto}}</span>
-				    </div>
-				      <v-card>
-				        <v-card-text>
-
-									<div v-for="horario in trayecto[0].horarios" :key="trayecto._id">
-										{{horario.tramo}} {{horario.duracion}} {{horario.precio}} 
-									</div>
-									<v-divider></v-divider>
-									<div v-for="hor in trayecto" :key="trayecto._id">
-										{{hor.hora_salida}} {{hor.tipo}} {{hor.horarios[0].dias}}
-										
-									</div>									
-				      </v-card-text>
-				      </v-card>
-				    </v-expansion-panel-content>
-				  </v-expansion-panel>					
+				<v-flex xs10>
+					<el-input
+					  placeholder="Buscar ruta..."
+					  v-model="searchInput"
+					  clearable>
+					</el-input>					
+				</v-flex>
+				<v-flex xs2 ma-0 pa-0 text-xs-right>
+	       	<v-btn color="fly"  @click.native="$router.push('/admin/routes/new')" dark>
+	         		<v-icon  class="mr-2">add</v-icon ><span>Nueva</span>
+	       	</v-btn>					
+				</v-flex>
+	
+				<v-flex xs12 v-for="trayecto in trayectos" :key="trayecto._id">
+					<ViewCardRoute :trayecto="trayecto"></ViewCardRoute> 
 				</v-flex>	
 			</v-layout>
 		</v-container>
@@ -41,16 +35,19 @@
 <script>
   require('../../../../static/css/style.css')
   var _ = require('lodash');
+	import ViewCardRoute from './ViewCardRoute'  
 	import Menu from '../Menu'
 	import axios from 'axios';
 	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';	
 	export default {
 		name: 'list-routes-company',
 		components: {
-	    Menu	
+	    Menu,
+	    ViewCardRoute	
 		},
 		data () {
 	    	return {
+	    		searchInput: '',
 	    		trayectos:[]
 	    	}
 	  },
@@ -74,6 +71,6 @@
 	}
 </script>
 
-<style scoped>
+<style>
 	
 </style>
