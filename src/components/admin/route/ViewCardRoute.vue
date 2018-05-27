@@ -5,7 +5,7 @@
         align-center
         row
         wrap
-        mt-5
+        mt-2
         pa-0
 			 >	
 				<v-flex xs11 mb-3>
@@ -111,7 +111,7 @@
 			</v-flex>					
 			</v-layout>	
 
-				<v-flex xs12 ma-0 pa-0 >
+				<v-flex xs12 mt-1 pa-0 >
 					<v-divider></v-divider>
 				</v-flex>
 			</v-layout>
