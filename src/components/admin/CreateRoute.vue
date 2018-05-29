@@ -14,16 +14,20 @@
 				<v-slide-y-transition>
 					<v-card  v-show="paso==1" class="transparent" flat>
 				        <v-layout row wrap>
-			        		<v-flex xs12 mb-4>	
+			        		<v-flex xs12 >	
 			        		 	<span class="headline">1. Ruta</span><br/>
 			        		 	<span class="gris--text">Ingresa el lugar de partida, paradas intermedias y lugar de llegada</span>
 			        		</v-flex>
+			      			<v-flex mb-4>
+			      				<span class="caption verde--text negrita">Importante: </span>
+			      				<span class="caption gris--text">Agrega</span>
+										<span class="caption gris--text negrita">únicamente los lugares donde se pueden comprar boletos en tu ruta</span>
+			      				<span class="caption gris--text">.Si, por ejemplo, tienes una ruta Guayaquil - Máncora - Lima, pero ningún pasajero sube en Máncora, solamente crea tu ruta Guayaquil - Lima.</span>
+			      			</v-flex>			        		
 				        	<v-flex xs12>
 					      		<v-layout row wrap>				      			
-						      		<v-flex xs12 sm12 md5 lg5>
-						      			<v-flex px-2>
-						      				<small class="gris--text">Agrega todos los sitios donde se pueden comprar boletos de tu ruta</small>
-						      			</v-flex>
+						      		<v-flex xs12 sm12 md6 lg6>
+
 								    	<v-card flat class="pa-4 caja-rutas">
 									    	<v-layout row wrap>
 												<SortableList lockAxis="y" @input="updateRoutes($event)" v-model="stopsList" class="transparent white--text">
@@ -57,15 +61,25 @@
 														          :search-input.sync="searchDeparture"
 														          ref="selectplace"
 															        ></v-select> -->
-																			<v-flex xs12>
-  <places
-    v-model="form.country.label"
-    placeholder="Where are we going ?"
-    @change="val => { form.country.data = val }"
-    :options="{ countries: ['US'] }">
-  </places>																				
+																			<v-flex xs12 mt-2>
+																				<v-layout row wrap justify-center justify-space-between>
+																				<v-flex xs1 text-xs-center d-flex>
+																					<v-icon size="12" color="primary">trip_origin</v-icon>
+																				</v-flex>
+																				<v-flex xs11>
+																			  <places
+																			  	ref="lugares"
+																			    v-model="form.country.label"
+																			    :placeholder="stopsList.length ==0 ? ' Terminal, Dirección o Ciudad de partida':' Terminal, Dirección o Ciudad de destino'"
+																			    @change="handleChangePlace"
+																			    :options="{apiKey : 'EXAMPLE_GEOCODING_KEY_NOT_VALID', aroundLatLngViaIP : true, language: 'es', appId: 'plPDIG46ZYXW'}"
+																			    @suggestions="handleSuggestionsPlaces"
+																			    >
+																			  </places>
+																			  </v-flex>	
+																			  </v-layout>																
 																			</v-flex>	
-																			<v-flex>						        
+<!-- 																			<v-flex>						        
 															        <v-icon color="primary">pin_drop</v-icon>
 															        <vue-google-autocomplete
 															            ref="address"
@@ -80,6 +94,10 @@
 															        </vue-google-autocomplete>	
 															        <v-icon color="primary">search</v-icon>
 															        <span class="widget-directions-input-underline"></span>
+															      </v-flex> -->
+															      <v-flex xs12 mt-4>
+															      	<span class="caption verde--text negrita">Importante: </span>
+															      	<span class="caption gris--text">Empieza la búsqueda con la palabra terminal, estación o aeropuerto <code class="primary--text">(Ej. Terminal Cuenca)</code>. En caso que no exista la ubicación, indica la dirección del lugar de partida o llegada <code class="primary--text">(Ej. Avenida España)</code>. Por último, si no encuentras lo buscado, solo escribe la ciudad <code class="primary--text">(Ej. Cuenca)</code>.</span><br/>
 															      </v-flex>
 												      		</v-layout>
 															</footer>
@@ -89,58 +107,63 @@
 											</v-layout>
 										</v-card>
 									</v-flex>
-									<v-flex xs12 sm12 md7 lg7 px-2>
-										<v-flex px-2>
-											<small class="gris--text">Iremos trazando la ruta en el mapa</small>
-										</v-flex>
+									<v-flex xs12 sm12 md6 lg6 px-2>
 										<div id="map" class="map"></div>
 									</v-flex>										
 									<v-flex xs12 sm12 md12 lg12 text-xs-left mb-5 v-show="stopsList.length > 1">
 										<v-flex px-2>
-											<small class="gris--text">Cuando haya agregado todos los lugares seleccione los tiempos y precios de cada tramo</small>
+											<span class="caption gris--text">Ingresa los tiempos de duración y precios de cada trayecto. Procura ser lo más exacto posible en los tiempos, así tus viajeros podrán planificar mejor su viaje</span>
 										</v-flex>
-										<v-card flat class="azul pl-2 pr-4 py-2" dark v-show="stopsList.length > 1">
-											<v-layout row wrap
-												v-for="(route, index) in routesList"
-												:key="route._id"
-												class="mb-1"
-												align-center justify-center
-											>
-												<v-flex x12 sm12 md4 lg6>
-													<v-layout row wrap
-														align-center justify-center
-													>
-														<v-flex xs4>
-															<span>{{route.lugar_origen.lugar}}</span>
-														</v-flex>	
-														<v-flex xs2>
-															<v-icon>keyboard_arrow_right</v-icon>
-														</v-flex>	
-														<v-flex xs4>
-															<span>{{route.lugar_destino.lugar}}</span> 
-														</v-flex>
-													</v-layout>
-												</v-flex>
-											    <v-flex xs12 sm12 md4 lg3>
-													<v-text-field
-											          label="Duración"
-											          prepend-icon="timer"
-											          type="time"
-											          v-model="route.duracion"
-											        ></v-text-field>
-											    </v-flex>
-											    <v-flex xs12 sm12 md4 lg3>
-													<v-text-field
-											          label="Precio"
-											          prepend-icon="attach_money"
-											          v-model="route.precio"
-											        ></v-text-field>
-											    </v-flex>												    
-											</v-layout>
-										</v-card>		
+										<v-form v-model="validHoras" ref="formHoras" lazy-validation>
+											<v-card flat class="azul pl-2 pr-4 py-2" dark v-show="stopsList.length > 1">
+												<v-layout row wrap
+													v-for="(route, index) in routesList"
+													:key="route._id"
+													class="mb-1"
+													align-center justify-center
+												>
+													<v-flex x12 sm12 md4 lg6>
+														<v-layout row wrap
+															align-center justify-center
+														>
+															<v-flex xs4>
+																<span>{{route.lugar_origen.lugar}}</span><br/>
+																<span class="caption">Lugar: {{route.lugar_origen.direccion}}</span>
+															</v-flex>	
+															<v-flex xs2>
+																<v-icon>keyboard_arrow_right</v-icon>
+															</v-flex>	
+															<v-flex xs4>
+																<span>{{route.lugar_destino.lugar}}</span><br/>
+																<span class="caption">Lugar: {{route.lugar_destino.direccion}}</span>
+															</v-flex>
+														</v-layout>
+													</v-flex>
+												    <v-flex xs12 sm12 md4 lg3>
+														<v-text-field
+												          label="Duración"
+												          prepend-icon="timer"
+												          mask="##:##"
+												          value="00:00"
+												          v-model="route.duracion"
+												          :rules="[rules.required]"
+												        ></v-text-field>
+												    </v-flex>
+												    <v-flex xs12 sm12 md4 lg3>
+														<v-text-field
+												          label="Precio"
+												          prepend-icon="attach_money"
+												          v-model="route.precio"
+
+												          :rules="[rules.required]"
+												        ></v-text-field>
+												    </v-flex>												    
+												</v-layout>
+											</v-card>					
 										<v-flex xs12 sm12 md6 lg5 text-xs-left>
-											<v-btn block color="fly white--text" @click.native="paso++; getJourney()" :disabled="stopsList.length < 2">Continuar</v-btn>			
+											<v-btn block color="fly white--text" @click.native="paso++; getJourney()" :disabled="!validHoras">Continuar</v-btn>			
 										</v-flex>
+									</v-form>
 									</v-flex>
 								</v-layout> 			
 				        	</v-flex>        	
@@ -177,7 +200,7 @@
 				        <v-layout row wrap>
 			        		<v-flex xs12 mb-4>	
 			        		 <span class="headline">2. Horarios</span><br/>
-			        		 	<span class="gris--text">Defina los horarios de salida de sus unidades de transporte</span>			        		 	
+			        		 	<span class="gris--text">Defina los horarios de salida de sus unidades de transporte para este trayecto</span>			        		 	
 			        		</v-flex>	
 					    	<v-toolbar flat color="transparent" dense class="mb-3">
 				    			<v-checkbox
@@ -228,10 +251,11 @@
 											          type="time"
 											          suffix="24h"
 											          v-model="sched.hora_salida"
+											           :rules="[rules.required]"
 											        ></v-text-field>
 											    </v-layout>
 										    </v-flex>
-											<v-flex xs12 sm12 md5 lg5 class="px-3">
+											<v-flex xs12 sm12 md6 lg6 class="px-3">
 												<v-layout>
 													<v-select
 														append-icon="date_range"
@@ -240,6 +264,7 @@
 											          	persistent-hint
 											          	v-model="sched.dias"
 											          	:items="daysOfWeek"
+											          	 :rules="[rules.required_list]"
 											        ></v-select>													
 
 										    	</v-layout>
@@ -247,19 +272,18 @@
 										    <v-flex xs12 sm12 md2 lg2 class="px-3">
 										    	<v-layout>
 													<v-select
-														append-icon="directions_bus"
-											          	label="Tipo Vehiculo"
-											          	persistent-hint
-											          	v-model="sched.tipo"
-
-											          	:items="transportTypes"
+								          	label="Tipo"
+								          	persistent-hint
+								          	v-model="sched.tipo"
+								          	:items="transportTypes"
 														autocomplete
 														dense
 														:search-input.sync="getVehicleTypes"
-											        ></v-select>
+														 :rules="[rules.required_list]"
+											     ></v-select>
 											    </v-layout>
 										    </v-flex>
-										    <v-flex xs12 sm12 md2 lg2 style="padding: 10px 10px" text-xs-right>
+										    <v-flex xs12 sm12 md1 lg1 style="padding: 10px 10px" text-xs-right>
 										    	<v-btn icon class="mx-0" @click="deleteSchedule(sched)">
 											    	<v-icon color="pink">delete</v-icon>
 											  	</v-btn>
@@ -426,11 +450,10 @@ const SortableItem = {
 		  	<a><v-icon @click="$emit('removeStop', item)">more_vert</v-icon></a>
 	    </v-flex>
 	  	<v-flex xs11>
-			<v-text-field
-				:label="index == 0 ? 'Lugar de Partida':'Parada'"
-				:value="item.label"
-				disabled
-			></v-text-field>
+	  	<span class="caption grey--text">{{index == 0 ? 'Lugar de Partida':'Parada'}}</span><br/>
+	  	<span class="body-1 grey--text">{{item.label}}</span><br/>
+	  	<small class="grey--text">{{index == 0 ? 'Lugar de salida: ':'Lugar de llegada: '}}</small><small class="grey--text">{{item.direccion}}</small>
+	  	<hr style=" height: 0px; border: 0;  border-top: 1px solid rgba(0, 0, 0, 0.1); border-bottom: 1px solid rgba(255, 255, 255, 0.3);" class="ma-0 pa-0"></hr>
 		</v-flex>
     </v-layout>
   `,
@@ -448,12 +471,21 @@ export default {
 	},
 	data () {
     	return {
+		    money: {
+		        decimal: ',',
+		        thousands: '.',
+		        prefix: 'R$ ',
+		        suffix: ' #',
+		        precision: 2,
+		        masked: false /* doesn't work with directive */
+		      },    		
 		      form: {
 		        country: {
 		          label: null,
 		          data: {},
 		        },
 		      },    		
+		      validHoras: true,
     			dialog: false,
     			address: '',
         	paso: 1,
@@ -465,7 +497,8 @@ export default {
         	destFilter: [],
         	destination: '',
         	rules: {
-          		required: (value) => !!value || 'Requerido'                     
+          		required: (value) => !!value || 'Requerido',
+          		required_list: (value) => value.length > 0 || 'Requerido'                       
         	},
         	transportTypes: ["Estándar"],
 
@@ -482,20 +515,22 @@ export default {
 	      	journey: [],
 
 	      	selectedSchedules: [],
-		    schedules: [],
-		    selectAllSched: false,
-		    defaultItem: {
-				"_id": null,
-				"selected": false,
-				"trayecto": null,
-				"hora_salida": null,
-				"isreserva": false,
-				"dias": [0, 1, 2, 3, 4, 5, 6, 7],
-				"tipo": "Normal"
-			},
-			daysOfWeek: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
-
-      	}
+			    schedules: [],
+			    selectAllSched: false,
+			    defaultItem: {
+					"_id": null,
+					"selected": false,
+					"trayecto": null,
+					"hora_salida": null,
+					"isreserva": false,
+					"dias": [0, 1, 2, 3, 4, 5, 6, 7],
+					"tipo": "Normal"
+				},
+				daysOfWeek: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'],
+        rules: {
+          required: (value) => !!value || 'Requerido',
+        }				
+	    }
     },
     watch: {
     	searchDeparture(val) {
@@ -514,20 +549,54 @@ export default {
     	this.initialize();
     },
     mounted() {
-    	this.$refs.address.focus();
+    	//this.$refs.lugares.focus();
     	this.mboxMap = L.mapbox.map('map', 'mapbox.streets').setView([-2.894747, -79.000668], 14);
      	//this.mboxMap.scrollWheelZoom.disable();
     },
     methods: {
+    		handleChangePlace(val){
+    			console.log(val)
+					this.form.country.data = val 
+
+					if(val.value){
+						let city = val.name
+						if(val.city)
+							city = val.city						
+            let addressParse  = { 
+            	country: val.country,
+            	coordenates: {latitud:val.latlng.lat, longitud: val.latlng.lng},
+            	label: city + ", " +  val.country,
+            	tipo_lugar: 'Ciudad',
+            	lugar: city,
+            	direccion: val.name
+            }						
+						this.addStop(addressParse)
+						//this.form.country.label = ""
+					}
+    		},
+    		handleSuggestionsPlaces(e){
+			   	//markers.forEach(removeMarker);
+			    //markers = [];
+					console.log(e)
+			    if (e.suggestions.length === 0) {
+			      //map.setView(new L.LatLng(0, 0), 1);
+			      return;
+			    }
+
+			    //e.suggestions.forEach(addMarker);
+			    //findBestZoom();    			
+			    console.log(e)
+    		},
 			  clear: function () {
-			    this.$refs.address.clear()
+			    //this.$refs.address.clear()
+			    console.log(clear)
 			  },    	
         getAddressData: function (addressData, placeResultData, id) {
             this.address = addressData;
             let addressParse  = { 
             	country: addressData.country,
             	coordenates: {latitud:addressData.latitude, longitud: addressData.longitude},
-            	label: addressData.locality + " ," +  addressData.administrative_area_level_1,
+            	label: addressData.locality + ", " +  addressData.administrative_area_level_1,
             	tipo_lugar: 'Ciudad',
             	lugar: addressData.locality
             }
@@ -1172,4 +1241,18 @@ export default {
 	    color: red;
 	    opacity: 1; /* Firefox */
 	}	
+	.ap-input{
+		border-top: none;
+		border-left: none;
+		border-right: none;
+		border-width: 1.5px; 
+		border-bottom-style: solid;
+		border-color: #431195;
+		padding: 0px;
+		border-radius:0px !important;
+		
+	}
+	.ap-input-icon{
+		right: 8px;
+	}
 </style>
