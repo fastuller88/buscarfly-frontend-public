@@ -41,7 +41,7 @@
 										      		<v-flex xs12>
 														<section class="stops-list-header transparent">
 															<footer class="header">
-																<v-layout>
+																<v-layout wrap row>
 <!-- 																<v-select class="new-stop input-group--focused"
 																			@input="addStop"
 														          :items="depFilter"
@@ -57,6 +57,15 @@
 														          :search-input.sync="searchDeparture"
 														          ref="selectplace"
 															        ></v-select> -->
+																			<v-flex xs12>
+  <places
+    v-model="form.country.label"
+    placeholder="Where are we going ?"
+    @change="val => { form.country.data = val }"
+    :options="{ countries: ['US'] }">
+  </places>																				
+																			</v-flex>	
+																			<v-flex>						        
 															        <v-icon color="primary">pin_drop</v-icon>
 															        <vue-google-autocomplete
 															            ref="address"
@@ -71,6 +80,7 @@
 															        </vue-google-autocomplete>	
 															        <v-icon color="primary">search</v-icon>
 															        <span class="widget-directions-input-underline"></span>
+															      </v-flex>
 												      		</v-layout>
 															</footer>
 														</section>
@@ -394,8 +404,9 @@ import Ruta from './schedule/Path'
 import VueGoogleAutocomplete from 'vue-google-autocomplete'
 
 import { _ } from 'underscore';
-
+import Places from 'vue-places'
 var G = require('generatorics');
+
 
 const SortableList = {
   mixins: [ContainerMixin],
@@ -432,10 +443,17 @@ export default {
     SortableList,
     Ruta,
     Menu,
-  	VueGoogleAutocomplete    	
+  	VueGoogleAutocomplete,
+  	Places    	
 	},
 	data () {
     	return {
+		      form: {
+		        country: {
+		          label: null,
+		          data: {},
+		        },
+		      },    		
     			dialog: false,
     			address: '',
         	paso: 1,
@@ -488,6 +506,7 @@ export default {
       	}      
     },
     created() {
+
 
 			//var geocoder = new google.maps.Geocoder;
 
