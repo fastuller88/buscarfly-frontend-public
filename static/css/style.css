@@ -49,3 +49,40 @@
   background-color: rgba(27,31,35,0.08);
   border-radius:20px;  
  }
+
+.counter-paradas{
+  display:inline-block;
+  padding:3px 6px;
+  font-size:12px;
+  font-weight:600;
+  line-height:1;
+  color:white;
+  background-color: #701516;
+  border-radius:20px;  
+ }
+
+ .counter-tramos{
+  display:inline-block;
+  padding:3px 6px;
+  font-size:12px;
+  font-weight:600;
+  line-height:1;
+  color:white;
+  background-color: #178600;
+  border-radius:20px;  
+ }
+
+ .counter-horarios{
+  display:inline-block;
+  padding:3px 6px;
+  font-size:12px;
+  font-weight:600;
+  line-height:1;
+  color:white;
+  background-color: #3572A5;
+  border-radius:20px;  
+ }
+
+.highlighted {
+  font-weight: bold ! important;
+}

@@ -5,32 +5,28 @@
         align-center
         row
         wrap
-        mt-2
-        pa-0
+        mt-1
 			 >	
-				<v-flex xs11 mb-3>
-					<span class="title secondary--text" style="font-weight:410">{{trayecto[0].trayecto}}</span>					
+				<v-flex xs11 mb-1>
+					<span class="headline negro--text">{{trayecto[0].trayecto}}</span>					
 				</v-flex>			
 				<v-flex xs1 text-xs-right>
 	       	<v-btn class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
-	         		<v-icon color="secondary">{{ isVisibleDetalles ?  'keyboard_arrow_up' : 'keyboard_arrow_down'  }}</v-icon>
+	         		<v-icon color="negro">{{ isVisibleDetalles ?  'keyboard_arrow_up' : 'keyboard_arrow_down'  }}</v-icon>
 	       	</v-btn>
 				</v-flex>
-				<v-flex xs12 ml-4 mt-2>
-		    	<v-badge left class="mr-5" color="amarillo">
-			      <span  slot="badge">{{trayecto[0].trayecto.split('-').length -2}}</span>
-						<span class="mr-3 negrita gris--text">{{trayecto[0].trayecto.split('-').length -2 === 1 ? 'Parada': 'Paradas'}}</span>
-			    </v-badge>
+				<v-flex xs12 mt-0>
+			      <span  class="counter-paradas">{{trayecto[0].trayecto.split('-').length -2}}</span>
+						<span class="mr-3 highlighted gris--text">{{trayecto[0].trayecto.split('-').length -2 === 1 ? 'Parada': 'Paradas'}}</span>
 
-		    	<v-badge left class="mr-5" color="verde">
-			      <span  slot="badge">{{trayecto[0].horarios.length}}</span>
-						<span class="mr-3 negrita gris--text">{{trayecto[0].horarios.length === 1 ? 'Tramo' : 'Tramos'}}</span>
-			    </v-badge>
+		    							
+			      <span  class="counter-tramos">{{trayecto[0].horarios.length}}</span>
+						<span class="mr-3 highlighted gris--text">{{trayecto[0].horarios.length === 1 ? 'Tramo' : 'Tramos'}}</span>
 
-		    	<v-badge left class="mr-5" color="azul2">
-			      <span  slot="badge">{{trayecto.length}}</span>
-						<span class="mr-3 negrita gris--text">{{trayecto.length === 1 ? 'Horario' : 'Horarios'}}</span>
-			    </v-badge>			    
+
+			      <span  class="counter-horarios">{{trayecto.length}}</span>
+						<span class="mr-3 highlighted gris--text">{{trayecto.length === 1 ? 'Horario' : 'Horarios'}}</span>
+	    
 				</v-flex>
 				<v-layout
         justify-center
@@ -40,7 +36,7 @@
         pa-0
         ma-0
 				v-if="isVisibleDetalles">				
-				<v-flex xs12 mt-2>			
+				<v-flex xs12 mt-4>			
 					<v-layout row wrap>
 						<v-flex xs3 class="body-2">
 							<h3 class="gris--text">Tramos</h3>
@@ -53,7 +49,7 @@
 						</v-flex>																			
 					</v-layout>						
 				</v-flex>				
-				<v-flex xs12 my-1>			
+				<v-flex xs12>			
 					<v-layout row wrap v-for="horario in trayecto[0].horarios" :key="trayecto._id">
 						<v-flex xs3 class="body-2 gris--text">
 							{{horario.tramo}}
@@ -105,22 +101,24 @@
 	       	<v-btn small  @click.native="isVisibleDetalles = !isVisibleDetalles">
 	         		<v-icon small color="negro" class="mr-1">edit</v-icon ><span class="negro--text">Editar</span>
 	       	</v-btn>						
-	       	<v-btn small  @click.native="isVisibleDetalles = !isVisibleDetalles">
-	         		<v-icon small color="negro" class="mr-1">delete</v-icon ><span class="negro--text">ELiminar</span>
+	       	<v-btn small  @click.native="eliminar">
+	         		<v-icon small color="negro" class="mr-1">delete</v-icon><span class="negro--text">ELiminar</span>
 	       	</v-btn>				
 			</v-flex>					
 			</v-layout>	
 
-				<v-flex xs12 mt-1 pa-0 >
+				<v-flex xs12 mt-3 pa-0 >
 					<v-divider></v-divider>
 				</v-flex>
 			</v-layout>
-
 </div>
 </template>
 
 <script>
   require('../../../../static/css/style.css');
+	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';	 
+	import store from '../../../store'
+
   var _ = require('lodash');
 	export default {
 		name: 'view-card-route',
@@ -130,6 +128,7 @@
 		props: ['trayecto'],   
 		data () {
 	    	return {
+	    		dialog:false,
 	    		isVisibleDetalles: false,
 	    		daysOfWeek: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
 	    	}
@@ -143,6 +142,9 @@
 				  	respuesta = true
 				});    		
 	      return respuesta
+    	},
+    	eliminar(){
+				this.$emit("delete", this.trayecto[0].trayecto);  		
     	}
 
     },

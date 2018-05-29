@@ -42,7 +42,7 @@
 						      v-model="dateSalida"
 						      type="date"
 						      style='width:100%'
-						      placeholder="Pick a day"
+						      placeholder="Ida"
 						      format="dddd dd MMM"
 						      value-format="dd-MM-yyyy"      
 						      :picker-options="pickerOptionsSalida"    
@@ -54,7 +54,7 @@
 						      v-model="dateVuelta"
 						      type="date"
 						      style='width:100%'
-						      placeholder="Pick a day"
+						      placeholder="Vuelta"
 						      format="dddd dd MMM"
 						      value-format="dd-MM-yyyy"  
 						      :picker-options="pickerOptionsVuelta"  

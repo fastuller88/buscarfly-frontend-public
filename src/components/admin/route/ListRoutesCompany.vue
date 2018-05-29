@@ -23,18 +23,18 @@
 			    ></el-input>
 				</v-flex>
 				<v-flex xs2 text-xs-left pl-5>
-					<span class="negro--text subheading negrita">Rutas</span><span class="ml-1 counter">{{trayectos.length}}</span>
+					<span class="negro--text subheading highlighted">Rutas</span><span class="ml-1 counter">{{trayectos.length}}</span>
 
 				</v-flex>	
 				<v-flex xs3 ma-0 pa-0 text-xs-right>
-	       	 <el-button size="medium" @click.native="$router.push('/admin/routes/new')" type="success" icon="el-icon-add">Nueva Ruta</el-button>		
+	       	 <v-btn medium @click.native="$router.push('/admin/routes/new')" color="primary">Nueva Ruta</v-btn>		
 				</v-flex>
-				<v-flex xs12>
+				<v-flex xs12 mb-3>
 					<v-divider></v-divider>
 				</v-flex>
 	
 				<v-flex xs12 v-for="trayecto in trayectos" :key="trayecto._id">
-					<ViewCardRoute :trayecto="trayecto"></ViewCardRoute> 
+					<ViewCardRoute :trayecto="trayecto" @delete="deleteRoute($event)"></ViewCardRoute> 
 				</v-flex>	
 				<v-flex xs12 pa-2>
 			      <v-layout v-if="trayectos.length==0" 
@@ -45,13 +45,24 @@
 			        class="box-no-result"
 			      >	
 								<v-flex xs6 text-xs-center>
-									<span class="title gris--text">Lo sentimos, no se han encontrado rutas para los datos ingresados</span>   					
+									<span class="title gris--text">Ninguna ruta encontrada</span>   					
 								</v-flex>                              
 			      </v-layout> 
 			    </v-flex>  				
 			</v-layout>
 		</v-container>
 	</div>
+    <v-dialog v-model="dialog" max-width="500" persistent>
+      <v-card>
+        <v-card-title class="headline">Aviso</v-card-title>
+        <v-card-text><span>¿Esta seguro de elimnar la ruta </span><span class="highlighted">{{toDelete}}</span><span class="body-1">?</span></v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="fly" flat="flat" @click.native="dialog=false">Cancelar</v-btn>
+          <v-btn color="fly" flat="flat" @click.native="confirmDelete">Aceptar</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>		
 </div>
 </template>
 
@@ -62,6 +73,7 @@
 	import Menu from '../Menu'
 	import axios from 'axios';
 	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';	
+	import store from '../../../store'
 	export default {
 		name: 'list-routes-company',
 		components: {
@@ -70,9 +82,12 @@
 		},
 		data () {
 	    	return {
+	    		dialog:false,
 	    		trayectos:[],
 	    		trayectosOriginal: [],
-	    		searchInput: ''
+	    		searchInput: '',
+	    		toDelete: '',
+	    		companyId: null,
 	    	}
 	  },
 	  watch: {
@@ -100,26 +115,46 @@
 			},		
 			handleSelect(item) {
 				
-			},							 	  	
+			},		
+    	deleteRoute(trayecto){
+    		this.toDelete = trayecto
+    		this.dialog = true
+   		
+    	},	
+    	confirmDelete(){
+      		HTTP.post('routes/delete', {
+      			trayecto: this.toDelete, 
+      			companyId: this.companyId,
+      		}).then((res) => {
+      				if(res.status==200){
+      					this.dialog = false	
+      					this.cargarCompany()
+      				}
+      			})
+      			.catch((err) => {
+      				console.log(err);
+      			});    		
+    	},
+    	cargarCompany(){
+				HTTP.get(`company/find/${this.companyId}`)
+				.then(response => {
+					let company = response.data
+					let trayectos = _.groupBy(company.unidades, 'trayecto');
+					this.trayectos = _.sortBy(trayectos, [function(t) { return t[0].trayecto; }]);
+					this.trayectosOriginal = this.trayectos	  	
+				})
+				.catch(e => {
+					console.log(e)
+				})		     		
+
+    	}		    								 	  	
 	  },
 	  created(){
-
-			let companyId = localStorage.getItem('companyId')	  	
-
-			HTTP.get(`company/find/${companyId}`)
-			.then(response => {
-				
-				let company = response.data
-				let trayectos = _.groupBy(company.unidades, 'trayecto');
-
-				this.trayectos = _.sortBy(trayectos, [function(t) { return t[0].trayecto; }]);
-				this.trayectosOriginal = this.trayectos
-  	
-				// console.log(this.trayectos)
-			})
-			.catch(e => {
-				console.log(e)
-			})		   	  	
+			this.companyId = localStorage.getItem('companyId')	  	
+			this.cargarCompany()
+	  },
+	  mouted(){
+	  	
 	  }	
 	}
 </script>

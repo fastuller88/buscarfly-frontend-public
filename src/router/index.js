@@ -118,6 +118,8 @@ const routerOptions = [
   },  
 ]
 
+
+
 const routes = routerOptions.map(route => {
   return {
     ...route,
@@ -128,6 +130,6 @@ const routes = routerOptions.map(route => {
 export default new Router({
   routes,
   base: '/',
-  mode: 'history'
+  mode: 'history',
 })
 
