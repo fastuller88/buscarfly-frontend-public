@@ -405,7 +405,7 @@
  			</v-layout>
 		</v-container> 
 	</div>
-    <v-dialog v-model="dialog" max-width="290" persistent>
+    <v-dialog v-model="dialog" max-width="290">
       <v-card>
         <v-card-title class="headline">Info</v-card-title>
         <v-card-text>Su nueva ruta ha sido guardada.</v-card-text>
