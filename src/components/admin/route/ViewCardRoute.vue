@@ -8,7 +8,9 @@
         mt-1
 			 >	
 				<v-flex xs11 mb-1>
-					<span class="headline negro--text">{{trayecto[0].trayecto}}</span>					
+					<span class="headline negro--text">{{trayecto[0].trayecto}}</span><br/>					
+					<span class="caption gris--text" v-if="trayecto[0].trayecto != trayecto[0].trayecto_corto">{{trayecto[0].trayecto_corto}}</span>			
+					<span class="caption gris--text" v-else>Sin terminales</span>										
 				</v-flex>			
 				<v-flex xs1 text-xs-right>
 	       	<v-btn class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
@@ -52,7 +54,8 @@
 				<v-flex xs12>			
 					<v-layout row wrap v-for="horario in trayecto[0].horarios" :key="trayecto._id">
 						<v-flex xs3 class="body-2 gris--text">
-							{{horario.tramo}}
+							<span>{{horario.tramo}}</span><br/>
+							<small v-if="horario.tramo != horario.tramo_corto">{{horario.tramo_corto}}</small>
 						</v-flex>
 						<v-flex xs2 class="body-2 gris--text">
 							{{horario.duracion}}

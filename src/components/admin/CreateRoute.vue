@@ -70,7 +70,7 @@
 																			  <places
 																			  	ref="lugares"
 																			    v-model="form.country.label"
-																			    :placeholder="stopsList.length ==0 ? ' Terminal, Dirección o Ciudad de partida':' Terminal, Dirección o Ciudad de destino'"
+																			    :placeholder="stopsList.length ==0 ? ' Terminal, dirección o ciudad de partida':' Terminal, dirección o ciudad de destino'"
 																			    @change="handleChangePlace"
 																			    :options="{apiKey : 'EXAMPLE_GEOCODING_KEY_NOT_VALID', aroundLatLngViaIP : true, language: 'es', appId: 'plPDIG46ZYXW'}"
 																			    @suggestions="handleSuggestionsPlaces"
@@ -81,7 +81,7 @@
 																			</v-flex>	
 <!-- 																			<v-flex>						        
 															        <v-icon color="primary">pin_drop</v-icon>
-															        <vue-google-autocomplete
+															        <vue-google-autocomplet
 															            ref="address"
 															            @focus="clear"
 															            id="map5"
@@ -97,7 +97,7 @@
 															      </v-flex> -->
 															      <v-flex xs12 mt-4>
 															      	<span class="caption verde--text negrita">Importante: </span>
-															      	<span class="caption gris--text">Empieza la búsqueda con la palabra terminal, estación o aeropuerto <code class="primary--text">(Ej. Terminal Cuenca)</code>. En caso que no exista la ubicación, indica la dirección del lugar de partida o llegada <code class="primary--text">(Ej. Avenida España)</code>. Por último, si no encuentras lo buscado, solo escribe la ciudad <code class="primary--text">(Ej. Cuenca)</code>.</span><br/>
+															      	<span class="caption gris--text">Empieza cada búsqueda con la palabra terminal, estación o aeropuerto <code class="primary--text">(Ej. Terminal Cuenca)</code>. En caso que no exista la ubicación, indica la dirección del lugar de partida o llegada <code class="primary--text">(Ej. Avenida España)</code>. Por último, si no encuentras lo buscado, solo escribe la ciudad <code class="primary--text">(Ej. Cuenca)</code>.</span><br/>
 															      </v-flex>
 												      		</v-layout>
 															</footer>
@@ -122,24 +122,24 @@
 													class="mb-1"
 													align-center justify-center
 												>
-													<v-flex x12 sm12 md4 lg6>
+													<v-flex x12 sm12 md6 lg6>
 														<v-layout row wrap
 															align-center justify-center
 														>
 															<v-flex xs4>
-																<span>{{route.lugar_origen.lugar}}</span><br/>
-																<span class="caption">Lugar: {{route.lugar_origen.direccion}}</span>
+																<span>{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br/>
+																<span class="caption">Lugar: {{route.lugar_origen.name}}</span>
 															</v-flex>	
 															<v-flex xs2>
 																<v-icon>keyboard_arrow_right</v-icon>
 															</v-flex>	
 															<v-flex xs4>
-																<span>{{route.lugar_destino.lugar}}</span><br/>
-																<span class="caption">Lugar: {{route.lugar_destino.direccion}}</span>
+																<span>{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br/>
+																<span class="caption">Lugar: {{route.lugar_destino.name}}</span>
 															</v-flex>
 														</v-layout>
 													</v-flex>
-												    <v-flex xs12 sm12 md4 lg3>
+												    <v-flex xs12 sm12 md3 lg3>
 														<v-text-field
 												          label="Duración"
 												          prepend-icon="timer"
@@ -149,7 +149,7 @@
 												          :rules="[rules.required]"
 												        ></v-text-field>
 												    </v-flex>
-												    <v-flex xs12 sm12 md4 lg3>
+												    <v-flex xs12 sm12 md3 lg3>
 														<v-text-field
 												          label="Precio"
 												          prepend-icon="attach_money"
@@ -399,7 +399,7 @@
 
 
   			<v-flex xs12 v-if="paso==3" text-xs-left mb-5>
-  				<v-btn color="fly white--text" @click.native="saveNewRecord()">Guardar ruta {{stopsList[0].lugar}} - {{stopsList[stopsList.length-1].lugar}}</v-btn>
+  				<v-btn color="fly white--text" @click.native="saveNewRecord()">Guardar ruta {{stopsList[0].city}} - {{stopsList[stopsList.length-1].city}}</v-btn>
 			</v-flex>
 
  			</v-layout>
@@ -451,8 +451,8 @@ const SortableItem = {
 	    </v-flex>
 	  	<v-flex xs11>
 	  	<span class="caption grey--text">{{index == 0 ? 'Lugar de Partida':'Parada'}}</span><br/>
-	  	<span class="body-1 grey--text">{{item.label}}</span><br/>
-	  	<small class="grey--text">{{index == 0 ? 'Lugar de salida: ':'Lugar de llegada: '}}</small><small class="grey--text">{{item.direccion}}</small>
+	  	<span class="body-1 grey--text">{{item.type == 'city' ? item.name : item.city}}</span><br/>
+	  	<small class="grey--text">{{index == 0 ? 'Lugar de salida: ':'Lugar de llegada: '}}</small><small class="grey--text">{{item.name}}</small>
 	  	<hr style=" height: 0px; border: 0;  border-top: 1px solid rgba(0, 0, 0, 0.1); border-bottom: 1px solid rgba(255, 255, 255, 0.3);" class="ma-0 pa-0"></hr>
 		</v-flex>
     </v-layout>
@@ -550,25 +550,25 @@ export default {
     },
     mounted() {
     	//this.$refs.lugares.focus();
-    	this.mboxMap = L.mapbox.map('map', 'mapbox.streets').setView([-2.894747, -79.000668], 14);
+    	this.mboxMap = L.mapbox.map('map', 'mapbox.streets').setView([0, 0], 1);
      	//this.mboxMap.scrollWheelZoom.disable();
     },
     methods: {
     		handleChangePlace(val){
     			console.log(val)
 					this.form.country.data = val 
-
-					if(val.value){
-						let city = val.name
-						if(val.city)
-							city = val.city						
+					if(val.value){			
             let addressParse  = { 
-            	country: val.country,
-            	coordenates: {latitud:val.latlng.lat, longitud: val.latlng.lng},
-            	label: city + ", " +  val.country,
-            	tipo_lugar: 'Ciudad',
-            	lugar: city,
-            	direccion: val.name
+						  administrative: val.administrative,
+						  city: val.type =='city' ? val.name : val.city,
+						  country: val.country,
+						  countryCode: val.countryCode,
+						  county: val.county,
+						  latlng: val.latlng,
+						  name:  val.name,
+						  suburb: val.suburb,
+						  type: val.type,
+						  value: val.value
             }						
 						this.addStop(addressParse)
 						//this.form.country.label = ""
@@ -591,6 +591,7 @@ export default {
 			    //this.$refs.address.clear()
 			    console.log(clear)
 			  },    	
+			  //google
         getAddressData: function (addressData, placeResultData, id) {
             this.address = addressData;
             let addressParse  = { 
@@ -609,6 +610,7 @@ export default {
 
 
         },    	
+        //antigua busqueda
       	filterDeparture(place) {
 
       		this.queryPlaces(place).then(response => {
@@ -643,8 +645,8 @@ export default {
       	addStop(stop) {
       		let value = stop;// && this.newStop.trim();
 					if (!value) return;
-						this.stopsList.push(stop);
-		    		this.updateRoutes();
+					this.stopsList.push(stop);
+		    	this.updateRoutes();
 
       	},
       	updateLocationToMap() {
@@ -653,14 +655,14 @@ export default {
 
       		let geojson = [];
       		let lastPoint = null;
-      		if(this.stopsList.length > 1) {
 
+      		if(this.stopsList.length > 0){
       			_.each(this.stopsList, (stop) => {
       				let point = {
 					    type: 'Feature',
 					    geometry: {
 					      type: 'Point',
-					      coordinates: [stop.coordenates.longitud, stop.coordenates.latitud]
+					      coordinates: [stop.latlng.lng, stop.latlng.lat]
 					    },
 					    properties: {
 					      'marker-color': '#fd9426',
@@ -669,14 +671,14 @@ export default {
 				    	}
 				    };
 				    geojson.push(point);
-				    if(lastPoint) {
+				    if(lastPoint && this.stopsList.length > 1) {
 				    	let route = {
 						    type: 'Feature',
 						    geometry: {
 						    	type: 'LineString',
 						      	coordinates: [
-						      		[lastPoint.coordenates.longitud, lastPoint.coordenates.latitud],
-				      				[stop.coordenates.longitud, stop.coordenates.latitud]
+						      		[lastPoint.latlng.lng, lastPoint.latlng.lat],
+				      				[stop.latlng.lng, stop.latlng.lat]
 						      	]
 						    },
 						    properties: {
@@ -695,8 +697,8 @@ export default {
       			this.stopsLayer = L.mapbox.featureLayer().setGeoJSON(geojson).addTo(this.mboxMap);
 
       			let coords = [
-      				[this.stopsList[0].coordenates.longitud, this.stopsList[0].coordenates.latitud],
-      				[lastPoint.coordenates.longitud, lastPoint.coordenates.latitud]
+      				[this.stopsList[0].latlng.lng, this.stopsList[0].latlng.lat],
+      				[lastPoint.latlng.lng, lastPoint.latlng.lat]
   				]
 
 	      		let bounds = coords.reduce(function(bounds, coord) {
@@ -714,8 +716,10 @@ export default {
 				// this.mboxMap.fitBounds(bounds);
 				// console.log(bounds);
 				// this.mboxMap.flyTo({center: geojson[0].geometry.coordinates});
-      		}
 
+					}else{
+						this.mboxMap = this.mboxMap.setView([0, 0], 1);
+					}
       	},
       	removeStop(stop) {
       		this.stopsList.splice(this.stopsList.indexOf(stop), 1);
@@ -739,7 +743,9 @@ export default {
       					_id: i++,
       					lugar_origen: origin,
       					lugar_destino: dest,
-      					tramo: origin.lugar + ' - ' + dest.lugar,
+      					tramo: origin.city + ' - ' + dest.city,
+      					tramo_corto: origin.name + ' - ' + dest.name,
+      					tramo_extendido: origin.value + ' - ' + dest.value,
       					hora_salida: null,
       					duracion: null,
       					precio: null,
@@ -754,7 +760,7 @@ export default {
 
       	},
       	updateRoutes(event) {
-      		this.routeTextDescription = _.reduce(_.map(this.stopsList, (stop) => {return stop.lugar}), 
+      		this.routeTextDescription = _.reduce(_.map(this.stopsList, (stop) => {return stop.type == 'city' ? stop.name : stop.city}), 
 		    	(memory, stop, index) => {
 		    	return memory + (index < this.stopsList.length ? ' -> ':'') + stop ;
 		    });
@@ -818,6 +824,8 @@ export default {
 				"_id": this.schedules.length,
 				"selected": false,
 				"trayecto": null,
+				"trayecto_corto": null,
+				"trayecto_extendido": null,
 				"hora_salida": null,
 				"isreserva": false,
 				"dias": [],
@@ -886,11 +894,17 @@ export default {
       		// console.log(this.routesList);
       		// console.log(this.schedules);
 
-      		const journeyStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.lugar}, '');
+      		const journeyStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.value}, '');
+      		const journeyCitiesStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.city}, '');
+      		const journeyShortStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.name}, '');
 
       		const newRecord = _.map(this.schedules, (sched, idx) => {
 
-      			sched.trayecto = journeyStr;
+      			sched.trayecto = journeyCitiesStr;
+
+      			sched.trayecto_extendido = journeyStr;
+
+      			sched.trayecto_corto = journeyShortStr;
 
       			const departureTime = sched.hora_salida;
 
@@ -932,7 +946,9 @@ export default {
       				return route;
       			});
       			sched.horarios = scheduleRoutes;
-      			sched.trayecto = journeyStr;
+      			sched.trayecto = journeyCitiesStr;
+      			sched.trayecto_corto = journeyShortStr;
+      			sched.trayecto_extendido = journeyStr;
       			sched.isreserva = false;
 
       			return _.omit(sched, 'selected', 'dias');
@@ -1245,13 +1261,22 @@ export default {
 		border-top: none;
 		border-left: none;
 		border-right: none;
+		font-size: 16px ! important;
 		border-width: 1.5px; 
 		border-bottom-style: solid;
 		border-color: #431195;
 		padding: 0px;
-		border-radius:0px !important;
-		
+		border-radius:0px !important;		
 	}
+
+	.ap-input::-webkit-input-placeholder {
+		font-weight: 400 ! important;
+		font-size: 16px ! important;
+		font-style: normal ! important;
+		color: grey ! important;
+	}
+
+
 	.ap-input-icon{
 		right: 8px;
 	}

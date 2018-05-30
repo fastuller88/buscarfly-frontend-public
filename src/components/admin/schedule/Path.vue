@@ -3,7 +3,9 @@
 		<v-layout row wrap align-content-center justify-center mx-5>
 			<v-flex xs12 d-flex text-xs-left>
 				<div class="texto-segmento subheading" v-for="(route, index) in journey" v-show="route.pair[1] != undefined || index > journey.length-2">
-						<span>{{route.pair[0].lugar}}</span>
+						<span>{{route.pair[0].city}}</span><br/>
+						<span v-if="route.pair[0].city!= route.pair[0].name" class="caption gris--text">{{route.pair[0].name}}</span>
+						<span v-else class="caption gris--text">Ciudad</span>
 				</div>
 			</v-flex>
 			<v-flex xs10>
