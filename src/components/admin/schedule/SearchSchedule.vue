@@ -21,7 +21,7 @@
 						      v-model="seleccionado_lugar_desde"
 						      :fetch-suggestions="querySearch"
 						      :trigger-on-focus="false"
-						      @select="handleSelect"
+						      @select="handleSelectOrigin"
 						      size='large'
 						      style="width:100%"
 						    ></el-autocomplete>										
@@ -32,7 +32,7 @@
 						       placeholder="Hasta: Ciudad O Lugar"	
 						      :fetch-suggestions="querySearch"
 						      :trigger-on-focus="false"
-						      @select="handleSelect"
+						      @select="handleSelectFinish"
 
 						      style="width:100%"
 						    ></el-autocomplete>		
@@ -298,6 +298,8 @@
 		props: ["lugar_salida", "lugar_llegada"],
 	    data () {
 	    	return {  
+	    	placeOriginSelected:null,
+	    	placeFinishSelected:null,
 	    	horarioOriginal: [],
 	    	timeDeparture:[0, 24],
 	    	isBuscar: false,
@@ -400,15 +402,16 @@
       },			
 		   buscar (){
 		   		this.timeDeparture = [0,24]
+		   		console.log(this.seleccionado_lugar_desde)
           localStorage.setItem('seleccionado_lugar_desde', this.seleccionado_lugar_desde)
           localStorage.setItem('seleccionado_lugar_hasta', this.seleccionado_lugar_hasta)		   	
 		   		this.isBuscar = true
 
 		   		try{
-						this.seleccionado_lugar_desde_enviar = (this.seleccionado_lugar_desde.split(",")[0]).trim()
-						this.seleccionado_lugar_hasta_enviar = (this.seleccionado_lugar_hasta.split(",")[0]).trim()				
-						this.seleccionado_pais_desde_enviar = (this.seleccionado_lugar_desde.split(",")[1]).trim()
-						this.seleccionado_pais_hasta_enviar = (this.seleccionado_lugar_hasta.split(",")[1]).trim()			   			
+						// this.seleccionado_lugar_desde_enviar = (this.seleccionado_lugar_desde.split(",")[0]).trim()
+						// this.seleccionado_lugar_hasta_enviar = (this.seleccionado_lugar_hasta.split(",")[0]).trim()				
+						// this.seleccionado_pais_desde_enviar = (this.seleccionado_lugar_desde.split(",")[1]).trim()
+						// this.seleccionado_pais_hasta_enviar = (this.seleccionado_lugar_hasta.split(",")[1]).trim()			   			
 
 						//let fechaEnviar = moment(this.dateSalida).isValid()
 						let fechaEnviar = null
@@ -420,7 +423,14 @@
 						}
 						else fechaEnviar = this.dateSalida
 
-							HTTP.get(`schedule/${this.seleccionado_lugar_desde_enviar}/${this.seleccionado_lugar_hasta_enviar}/${companyId}/${fechaEnviar}`)
+							let data = {
+								salida: this.placeOriginSelected,
+								destino: this.placeFinishSelected,
+								companyId: companyId,
+								date_salida: fechaEnviar
+							}
+
+							HTTP.post('schedule/find/', data)
 							.then(response => {
 								this.horarios = response.data
 								this.horarioOriginal = this.horarios
@@ -440,8 +450,8 @@
 		    },
 			querySearch (queryString, cb) {
 				var lugares = this.resultado_lugares;
-        		var results = queryString ? lugares.filter(this.createFilter(queryString)) : lugares;		
-        		cb(results);	
+        var results = queryString ? lugares.filter(this.createFilter(queryString)) : lugares;		
+        cb(results);	
 			},   
 			querySelectionsHasta (v) {
 				this.lugares_hasta = this.resultado_lugares.filter(e => {
@@ -449,12 +459,15 @@
 			})
 
 			},
-			handleSelect(item) {
-				
+			handleSelectOrigin(item) {
+				this.placeOriginSelected = item
 			},
+			handleSelectFinish(item) {
+				this.placeFinishSelected = item
+			},			
 			createFilter(queryString) {
 				return (lugar) => {
-			  		return (lugar.value.toLowerCase().indexOf(queryString.toLowerCase()) === 0);
+			  		return (lugar.value.toLowerCase().indexOf(queryString.toLowerCase()) > -1);
 				};
 			},						  		    
 			fechaSalidaFocus(date){
@@ -579,12 +592,16 @@
 			this.dateSalida =  new Date()
 
       
-      HTTP.get('places')
+      HTTP.get('company/places/'+localStorage.getItem('companyId'))
       .then(response => {
-        for (var i = 0; i < response.data.length; i++) {
-        	var newLugar = {value:response.data[i].lugar+', '+response.data[i].country, lugar:response.data[i].lugar+', '+response.data[i].country}
-          		this.resultado_lugares.push(newLugar)
-        }
+      	console.log(response)
+
+      		this.resultado_lugares = response.data
+
+        // for (var i = 0; i < response.data.length; i++) {
+        // 	var newLugar = {value:response.data[i].lugar+', '+response.data[i].country, lugar:response.data[i].lugar+', '+response.data[i].country}
+        //   		this.resultado_lugares.push(newLugar)
+        // }
       })
       .catch(e => {
         console.log(e)
