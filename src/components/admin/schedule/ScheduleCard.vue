@@ -67,13 +67,15 @@
 					                wrap
 						         >
 					            	<v-flex xs2>
-					            		<span class="body-1">{{ horario.lugar_origen  === 'Ciudad' ? horario.ciudad_origen : horario.lugar_origen }}</span>
+					            		<span class="body-1">{{horario.ciudad_origen }}</span><br/>
+					            		<span v-if="horario.ciudad_origen != horario.lugar_origen"  class="caption gris--text">{{horario.lugar_origen }}</span>
 					            	</v-flex>	
 					            	<v-flex xs2>
 					            		<v-icon color="grey">trending_flat</v-icon>
 					            	</v-flex>						            		
 					            	<v-flex xs2>
-					            		<span class="body-1">{{ horario.lugar_destino === 'Ciudad' ? horario.ciudad_destino : horario.lugar_destino }}</span>
+					            		<span class="body-1">{{horario.ciudad_destino }}</span><br/>
+					            		<span v-if="horario.ciudad_destino != horario.lugar_destino" class="caption gris--text">{{horario.lugar_destino }}</span>
 					            	</v-flex>
 					            	<v-flex xs4>
 					            		

@@ -429,7 +429,6 @@
 								companyId: companyId,
 								date_salida: fechaEnviar
 							}
-
 							HTTP.post('schedule/find/', data)
 							.then(response => {
 								this.horarios = response.data
