@@ -550,7 +550,7 @@ export default {
     },
     mounted() {
     	//this.$refs.lugares.focus();
-    	this.mboxMap = L.mapbox.map('map', 'mapbox.streets').setView([0, 0], 1);
+    	this.mboxMap = L.mapbox.map('map', 'mapbox.streets').setView([0, 0], 0);
      	//this.mboxMap.scrollWheelZoom.disable();
     },
     methods: {

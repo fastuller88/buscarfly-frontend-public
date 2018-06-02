@@ -2,7 +2,7 @@
 	<div id="horarios" style="width:100%"> 
 		  <v-layout column>
 		    <v-flex xs12>
-		      	<v-card flat hover class="white card-resultado pa-2 pb-3">
+		      	<v-card flat hover class="white card-resultado px-2 pb-2">
 		        	<v-card-title>
 			          <v-layout 
 		                justify-center
@@ -12,7 +12,7 @@
 			          >		
 				          	
 										<!-- ********************** version web ******************** -->
-				          	<v-flex xs12 class="text-xs-left mt-3" style="margin-bottom:-20px;" hidden-xs-only>
+				          	<v-flex xs12 class="text-xs-left mt-1" style="margin-bottom:-20px;" hidden-xs-only>
 						         <v-layout 
 					                row
 					                wrap

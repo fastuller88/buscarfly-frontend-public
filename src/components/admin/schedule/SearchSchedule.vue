@@ -162,15 +162,35 @@
 	        <v-card flat class='section-gray-dark '>
 						<div id='map_search' class='map_search'> </div>
 	           <v-container>
-	            <v-layout column>
-	              <v-divider class='mt-2 mb-3'></v-divider>         	
+	            <v-layout row wrap>
+	            	<v-flex>
+	            		<v-divider class='mt-2 mb-2'></v-divider>         	
+	            	</v-flex>         
 	              <v-flex xs12>
-	                <span class="texto-titulos-filtros body-2">FILTROS</span>                
+	               	<span class="texto-titulos-filtros body-2">TERMINALES</span>             
 	              </v-flex>
 	              <v-flex xs12>
-	                <span class="texto-subtitulos-filtros body-1">Hora de Salida</span>	                
-	              </v-flex>		              
+	                <span class="texto-titulos-filtros body-2">{{placeOriginSelected !=null ? placeOriginSelected.city : ''}}</span>	             
+	              </v-flex>		 	  
 	              <v-flex xs12>
+	                <span class="texto-titulos-filtros body-2">{{placeFinishSelected!=null ? placeFinishSelected.city : ''}}</span>	             
+	              </v-flex>		              
+	              <v-flex>
+	              	 <v-divider class='mt-2 mb-2'></v-divider>            
+	              </v-flex>   
+	              <v-flex xs12>
+	                <span class="texto-titulos-filtros body-2">TIEMPOS</span>                
+	              </v-flex>
+	              <v-flex xs12>
+	                <span class="texto-titulos-filtros body-2">Hora de Salida</span>	                
+	              </v-flex>		 
+	              <v-flex xs6 my-0 py-0>
+	              	<span class="caption">{{tiempoInicioSalida}}</span>
+	              </v-flex>     
+	              <v-flex xs6 my-0 py-0 text-xs-right>
+	              	<span class="caption">{{tiempoFinSalida == "24:00" ? "23:59" : tiempoFinSalida}}</span>
+	              </v-flex>  	                      
+	              <v-flex xs12 my-0 py-0>
 							    <el-slider
 							      v-model="timeDeparture"
 							      range
@@ -180,9 +200,10 @@
 							      :format-tooltip="formatTooltipTime"
 							      >
 							    </el-slider>   
-							     <!-- <v-slider :min="0" :persistent-hint="true" :max="24" v-model="timeDeparture"></v-slider>        -->
 	              </v-flex>	  
-	  <!--             <v-divider class='mt-3'></v-divider>   -->                                              
+	              <v-flex>
+	              	 <v-divider class='mt-2 mb-2'></v-divider>            
+	              </v-flex>                                        
 	            </v-layout>
 	          </v-container>
 	        </v-card>
@@ -298,6 +319,8 @@
 		props: ["lugar_salida", "lugar_llegada"],
 	    data () {
 	    	return {  
+	    	tiempoInicioSalida: "00:00",
+	    	tiempoFinSalida: "23:59",
 	    	placeOriginSelected:null,
 	    	placeFinishSelected:null,
 	    	horarioOriginal: [],
@@ -379,19 +402,38 @@
 	      }    
 	    }, 		
 		methods: {	
+			getPlacesForFilter(){
+				//console.log(this.horarioOriginal)
+				let placesOriginForFilter = _.uniqBy(this.horarioOriginal, function(h){
+    			return h.lugar_origen
+  			});
+
+  			placesOriginForFilter = _.map(placesOriginForFilter, function(o) { return _.pick(o, 'lugar_origen'); });
+
+				let placesFinisForFilter = _.uniqBy(this.horarioOriginal, function(h){
+    			return h.lugar_destino
+  			});
+
+  			placesFinisForFilter = _.map(placesFinisForFilter, function(o) { return _.pick(o, 'lugar_destino'); });
+
+  			console.log(placesFinisForFilter)
+
+
+			},
 			changeTimeDeparture(val){
 				
 				//console.log(this.horariosBus)
 				let format = "HH:mm"
-				let inicio = moment(val[0], "HH").format(format)
-				let fin = moment(val[1] + ":59", "HH:mm").format(format)
+				let inicio = this.tiempoInicioSalida = moment(val[0], "HH").format(format)
+				let fin = this.tiempoFinSalida = val[1] == "24" ? moment("23:59", "HH:mm").format(format) : moment(val[1] + ":59", "HH:mm").format(format)
+				console.log(fin)
 				this.horarios = _.filter(this.horarioOriginal, function(h) 
 					{ 
 						return h.hora_salida >=  inicio && h.hora_salida <=  fin ; 
 					})
 			},			
 			formatTooltipTime(val){
-				return val + ":00 h"
+				return val == "24" ? "23:59" : (val + ":00")
 			},			
       onResize () {
 	      var widthWindows = window.innerWidth;
@@ -402,9 +444,11 @@
       },			
 		   buscar (){
 		   		this.timeDeparture = [0,24]
-		   		console.log(this.seleccionado_lugar_desde)
-          localStorage.setItem('seleccionado_lugar_desde', this.seleccionado_lugar_desde)
-          localStorage.setItem('seleccionado_lugar_hasta', this.seleccionado_lugar_hasta)		   	
+		   		//console.log(this.placeOriginSelected)
+
+          localStorage.setItem('seleccionado_lugar_desde', JSON.stringify(this.placeOriginSelected))
+          localStorage.setItem('seleccionado_lugar_hasta', JSON.stringify(this.placeFinishSelected))		   	
+		   		
 		   		this.isBuscar = true
 
 		   		try{
@@ -429,12 +473,15 @@
 								companyId: companyId,
 								date_salida: fechaEnviar
 							}
+
+							console.log(data)
+
 							HTTP.post('schedule/find/', data)
 							.then(response => {
 								this.horarios = response.data
 								this.horarioOriginal = this.horarios
-								console.log(response.data)
 							  this.agregarGeoemtriasMapa()		 
+							  this.getPlacesForFilter()
 							})
 							.catch(e => {
 								console.log(e)
@@ -473,29 +520,12 @@
 
 			},
 			agregarGeoemtriasMapa(){
-
-					console.log(this.seleccionado_lugar_desde_enviar)
-
-					console.log(this.seleccionado_pais_desde_enviar)
-
-
-			      HTTP.get(`places/${this.seleccionado_lugar_desde_enviar}/${this.seleccionado_pais_desde_enviar}`)
-			      .then(response => {
-
-			        this.latlon_lug_salida = response.data.coordenates
-
-				      HTTP.get(`places/${this.seleccionado_lugar_hasta_enviar}/${this.seleccionado_pais_hasta_enviar}`)
-				      .then(response => {
-				         this.latlon_lug_destino = response.data.coordenates
-
-							var geojson = [
-
-							  {
+							var geojson = [	{
 							    type: 'Feature',
 							    geometry: {
 							      type: 'LineString',
-							      coordinates: [[this.latlon_lug_salida.longitud, this.latlon_lug_salida.latitud],
-							      				[this.latlon_lug_destino.longitud, this.latlon_lug_destino.latitud]
+							      coordinates: [[this.placeOriginSelected.latlng.lng, this.placeOriginSelected.latlng.lat],
+							      				[this.placeFinishSelected.latlng.lng, this.placeFinishSelected.latlng.lat]
 							      				]
 							    },
 							     "properties": {
@@ -504,12 +534,14 @@
 							        "stroke-width": 3
 							      }             
 
-							  },			
+		
+							},
+
 							  {
 							    type: 'Feature',
 							    geometry: {
 							      type: 'Point',
-							      coordinates: [this.latlon_lug_salida.longitud, this.latlon_lug_salida.latitud]
+							      coordinates: [this.placeOriginSelected.latlng.lng, this.placeOriginSelected.latlng.lat]
 							    },
 							    properties: {
 							      'marker-color': '#fd9426',
@@ -521,7 +553,7 @@
 							    type: 'Feature',
 							    geometry: {
 							      type: 'Point',
-							      coordinates: [this.latlon_lug_destino.longitud, this.latlon_lug_destino.latitud]
+							       coordinates: [this.placeFinishSelected.latlng.lng, this.placeFinishSelected.latlng.lat]
 							    },
 							    properties: {
 							      'marker-color': '#fd9426',
@@ -545,17 +577,11 @@
 					            return bounds.extend(coord);
 					        }, new mapboxgl.LngLatBounds(coordinates[0], coordinates[0]));
 
-						   mapSimple.fitBounds([[bounds._ne], [bounds._sw]]);  
+						   mapSimple.fitBounds([[bounds._ne], [bounds._sw]]); 
+
+						   mapSimple.setZoom(mapSimple.getZoom()); 
 				        
-				      })
-				      .catch(e => {
-				       console.log(e)
-				      })    	         
-			        
-			      })
-			      .catch(e => {
-			       console.log(e)
-			      })    	    				
+  	    				
 			},			
 	    log () {
 
@@ -565,15 +591,17 @@
 	    }				
 		},
 		mounted () {
-      mapSimple = L.mapbox.map('map_search', 'mapbox.streets').setView([-2.1,-79], 6);
+      mapSimple = L.mapbox.map('map_search', 'mapbox.streets').setView([0,0], 1);
+
       mapSimple.scrollWheelZoom.disable();			     
       
       if(localStorage.getItem('seleccionado_lugar_desde')){
-        this.seleccionado_lugar_desde = localStorage.getItem('seleccionado_lugar_desde')
-      } 
-              
+      	let origenValue = this.placeOriginSelected = JSON.parse(localStorage.getItem('seleccionado_lugar_desde'));
+        this.seleccionado_lugar_desde = origenValue.value || ''
+      }               
       if(localStorage.getItem('seleccionado_lugar_hasta')){
-        this.seleccionado_lugar_hasta = localStorage.getItem('seleccionado_lugar_hasta')            
+      	let destinoValue = this.placeFinishSelected = JSON.parse(localStorage.getItem('seleccionado_lugar_hasta'));
+        this.seleccionado_lugar_hasta = destinoValue.value || ''
       }       
 		},
 		created (){
@@ -585,7 +613,7 @@
 	    this.$options.interval = setInterval(this.log, 60000)
 			
 			L.mapbox.accessToken = MBOX_ACC_TOKEN;
-			window.scrollTo(0, 0);
+			//window.scrollTo(0, 0);
 
 			const ahora = moment().format("YYYY-MM-DD")
 			this.dateSalida =  new Date()
