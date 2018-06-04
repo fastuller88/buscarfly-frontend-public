@@ -12,7 +12,7 @@
 <!-- 		<el-form :model="datosBusqueda" :rules="rules" ref="ruleForm"> -->
 		<v-layout row wrap class="card-busqueda mb-2">	  		  	  	
 	      <v-flex xs12 hidden-xs-only>
-	        <v-card flat style='background-color:#fafbfc' class='pa-3 elevation-0'>
+	        <v-card flat style='background-color:#fafbfc' class='pa-1 elevation-0'>
 	        <v-layout row wrap>
 						<v-flex xs12 sm3 md3 lg2>
 						    <el-autocomplete
@@ -171,10 +171,20 @@
 	              </v-flex>
 	              <v-flex xs12>
 	                <span class="texto-titulos-filtros body-2">{{placeOriginSelected !=null ? placeOriginSelected.city : ''}}</span>	             
-	              </v-flex>		 	  
+	              </v-flex>	
+	              <v-flex xs12 mb-1 py-0>
+	              	<div v-for="item in salidas" style="max-width: 200px;" class="pr-2">
+	              		<el-checkbox v-model="salidas.length == 1 ? true: item.checked"  @change="filtrarTodo" :disabled="salidas.length == 1 ? true : false"></el-checkbox><span class="caption gris--text"> {{item.lugar_origen}}</span>    
+	              	</div>    	
+	              </v-flex> 		 	              	 	  
 	              <v-flex xs12>
 	                <span class="texto-titulos-filtros body-2">{{placeFinishSelected!=null ? placeFinishSelected.city : ''}}</span>	             
-	              </v-flex>		              
+	              </v-flex>	
+	              <v-flex xs12 mb-1 py-0> 
+	              	<div v-for="item in llegadas" style="max-width: 200px;" class="pr-2">
+	              		<el-checkbox v-model="llegadas.length == 1 ? true: item.checked"  @change="filtrarTodo" :disabled="llegadas.length == 1 ? true : false"></el-checkbox><span class="caption gris--text"> {{item.lugar_destino}}</span>    
+	              	</div> 	              	 	
+	              </v-flex> 		              	              
 	              <v-flex>
 	              	 <v-divider class='mt-2 mb-2'></v-divider>            
 	              </v-flex>   
@@ -319,6 +329,10 @@
 		props: ["lugar_salida", "lugar_llegada"],
 	    data () {
 	    	return {  
+	    	copiaHoraiosFiltrados: null,
+	    	salidas:[],
+	    	llegadas:[],	
+	    	placesOriginForFilter: null, 	
 	    	tiempoInicioSalida: "00:00",
 	    	tiempoFinSalida: "23:59",
 	    	placeOriginSelected:null,
@@ -401,7 +415,54 @@
 	      	this.styleContainerSearch = {"max-width": val}
 	      }    
 	    }, 		
-		methods: {	
+		methods: {
+			filtrarTodo(){
+				this.horarios = []
+				//console.log(this.horarioOriginal)
+			  this.filtrarOrigen()
+				//this.filtrarDestino()
+				//console.log(this.horarios)
+			},	
+      filtrarOrigen() {
+      	let filtroSalidas = _.filter(this.salidas, function(o) { return o.checked; });
+      	if (filtroSalidas.length == 0)
+      		filtroSalidas = _.filter(this.salidas, function(o) { return !o.checked; });
+
+      	let filtroLlegadas = _.filter(this.llegadas, function(o) { return o.checked; });
+      	if (filtroLlegadas.length == 0)
+      		filtroLlegadas = _.filter(this.llegadas, function(o) { return !o.checked; });      
+
+				let horario;
+				let vm = this
+				_.each(filtroSalidas, function(s){
+					_.each(filtroLlegadas, function(l){
+						 horario = _.filter(vm.horarioOriginal, function(h) 
+							{ 
+								return (s.lugar_origen == h.lugar_origen) && (l.lugar_destino == h.lugar_destino);
+							});
+						_.each(horario, function(horario){
+							vm.horarios.push(horario)
+						});
+					});
+				});						
+      },			
+    //   filtrarDestino() {
+    //   	let filtroLlegadas = _.filter(this.llegadas, function(o) { return o.checked; });
+    //   	if (filtroLlegadas.length == 0)
+    //   		filtroLlegadas = _.filter(this.llegadas, function(o) { return !o.checked; });
+				
+				// let horario;
+				// let vm = this
+				// _.each(filtroLlegadas, function(l){
+				// 	horario = _.filter(vm.copiaHoraiosFiltrados, function(h) 
+				// 		{ 
+		
+				// 			return l.lugar_destino == h.lugar_destino
+				// 		})	
+				// 	vm.horarios.push(horario[0])					
+
+				// });									
+    //   },	      
 			getPlacesForFilter(){
 				//console.log(this.horarioOriginal)
 				let placesOriginForFilter = _.uniqBy(this.horarioOriginal, function(h){
@@ -410,13 +471,23 @@
 
   			placesOriginForFilter = _.map(placesOriginForFilter, function(o) { return _.pick(o, 'lugar_origen'); });
 
-				let placesFinisForFilter = _.uniqBy(this.horarioOriginal, function(h){
+  			placesOriginForFilter = _.map(placesOriginForFilter, function(o) { 				
+  				return { lugar_origen: o.lugar_origen, checked: false };			
+  			});
+
+  			this.salidas = placesOriginForFilter
+
+				let placesFinishForFilter = _.uniqBy(this.horarioOriginal, function(h){
     			return h.lugar_destino
   			});
 
-  			placesFinisForFilter = _.map(placesFinisForFilter, function(o) { return _.pick(o, 'lugar_destino'); });
+  			placesFinishForFilter = _.map(placesFinishForFilter, function(o) { 
+  				return { lugar_destino: o.lugar_destino, checked: false };			
+  			});
 
-  			console.log(placesFinisForFilter)
+  			this.llegadas = placesFinishForFilter
+
+  			console.log(placesOriginForFilter)
 
 
 			},
@@ -426,7 +497,6 @@
 				let format = "HH:mm"
 				let inicio = this.tiempoInicioSalida = moment(val[0], "HH").format(format)
 				let fin = this.tiempoFinSalida = val[1] == "24" ? moment("23:59", "HH:mm").format(format) : moment(val[1] + ":59", "HH:mm").format(format)
-				console.log(fin)
 				this.horarios = _.filter(this.horarioOriginal, function(h) 
 					{ 
 						return h.hora_salida >=  inicio && h.hora_salida <=  fin ; 
