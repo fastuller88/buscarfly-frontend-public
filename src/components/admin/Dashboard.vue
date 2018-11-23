@@ -10,7 +10,7 @@
 	        <span class="el-dropdown-link2">Administrador</span>
 	        <el-dropdown-menu slot="dropdown" class="my-2">
 	        	<li class="item px-3">{{company.data.email}}</li>
-	        	<li class="dropdown-divider"></li>
+	        	<li class="item dropdown-divider"></li>
           <div @click="logout">
             <el-dropdown-item>
               <el-button @click="logout" type="text">Salir</el-button>
@@ -167,6 +167,33 @@
 				          </v-card>
 				         </v-flex>			          
 
+				          <v-flex xs12 sm6>
+
+									<v-card to="" class="card-resultado" flat>		
+							      <v-flex xs12 text-xs-left class="negro--text">									
+											<span class="subheading negro--text">Vendedores</span><br/>
+										</v-flex>													
+							      <v-flex xs12 text-xs-center >									
+											<img src="static/img/ilustraciones/undraw_work_time_lhoj.svg" height="100px" />
+										</v-flex>
+		                <v-card-actions>
+		                  <v-spacer></v-spacer>
+		                  <v-btn small  outline color="gris" dark to="/admin/office/new">
+		                  	Nuevo<v-icon class="ml-2">add</v-icon>
+		                  </v-btn>
+		                  <v-btn outline small color="gris" dark to="admin/routes/list-routes">
+		                  	Ver Oficinas<v-icon class="ml-2">list</v-icon>
+		                  </v-btn>
+		                  <!-- <v-btn icon>
+		                    <v-icon>list</v-icon>
+		                  </v-btn> -->
+		                  <!-- <v-btn icon>
+		                    <v-icon>share</v-icon>
+		                  </v-btn> -->
+		                </v-card-actions>
+				          </v-card>
+				          </v-flex>		
+
 		      			<v-flex xs12 sm6>
 									<v-card to="" class="card-resultado" flat>
 							      <v-flex xs12 text-xs-left class="white--text">									
@@ -190,8 +217,7 @@
 				          </v-card>
 				         </v-flex>	
 
-
-
+<!-- 
 				          <v-flex xs12 sm6>
 
 									<v-card to="" class="card-resultado" flat>		
@@ -206,15 +232,9 @@
 		                  <v-btn small outline color="gris" dark to="admin/schedule/search">
 		                  	Editar <v-icon class="ml-2">check</v-icon>
 		                  </v-btn>
-		                  <!-- <v-btn icon>
-		                    <v-icon>list</v-icon>
-		                  </v-btn> -->
-		                  <!-- <v-btn icon>
-		                    <v-icon>share</v-icon>
-		                  </v-btn> -->
 		                </v-card-actions>
 				          </v-card>
-				          </v-flex>			         
+				          </v-flex>			 -->				          	         
 
 				          <v-flex xs12 lg xl3 sm4>
 		
@@ -365,5 +385,6 @@
 	} 
   .item{
     font-family: Helvetica Neue,Helvetica,PingFang SC,Hiragino Sans GB,Microsoft YaHei,SimSun,sans-serif;
+    list-style-type: none;
   } 
 </style>

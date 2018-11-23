@@ -16,7 +16,7 @@
 			<v-flex xs10 d-flex>
 				<div class="texto-segmento-abajo" v-for="(route, index) in journey" v-show="route.pair[1] != undefined">
 						<v-icon>directions_bus</v-icon><br/>
-					<span v-show="route.pair[1] != undefined">{{route.duracion}} h</span>
+					<span v-show="route.pair[1] != undefined">{{route.duracion_horas}}:{{route.duracion_minutos}}h</span>
 				</div>			
 			</v-flex>		
 		</v-layout>

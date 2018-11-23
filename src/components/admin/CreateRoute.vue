@@ -14,16 +14,11 @@
 				<v-slide-y-transition>
 					<v-card  v-show="paso==1" class="transparent" flat>
 				        <v-layout row wrap>
-			        		<v-flex xs12 >	
+			        		<v-flex xs12 mb-4>	
 			        		 	<span class="headline">1. Ruta</span><br/>
 			        		 	<span class="gris--text">Ingresa el lugar de partida, paradas intermedias y lugar de llegada</span>
 			        		</v-flex>
-			      			<v-flex mb-4>
-			      				<span class="caption verde--text negrita">Importante: </span>
-			      				<span class="caption gris--text">Agrega</span>
-										<span class="caption gris--text negrita">únicamente los lugares donde se pueden comprar boletos en tu ruta</span>
-			      				<span class="caption gris--text">.Si, por ejemplo, tienes una ruta Guayaquil - Máncora - Lima, pero ningún pasajero sube en Máncora, solamente crea tu ruta Guayaquil - Lima.</span>
-			      			</v-flex>			        		
+	        		
 				        	<v-flex xs12>
 					      		<v-layout row wrap>				      			
 						      		<v-flex xs12 sm12 md6 lg6>
@@ -109,62 +104,230 @@
 									</v-flex>
 									<v-flex xs12 sm12 md6 lg6 px-2>
 										<div id="map" class="map"></div>
-									</v-flex>										
-									<v-flex xs12 sm12 md12 lg12 text-xs-left mb-5 v-show="stopsList.length > 1">
-										<v-flex px-2>
-											<span class="caption gris--text">Ingresa los tiempos de duración y precios de cada trayecto. Procura ser lo más exacto posible en los tiempos, así tus viajeros podrán planificar mejor su viaje</span>
+									</v-flex>	
+									
+
+									<v-flex xs12 sm12 md12 lg12  mb-3 v-show="stopsList.length > 1"> 
+									<v-form v-model="validHoras" ref="formHoras" lazy-validation>											
+			      			<v-flex mt-3>
+			      				<span class="caption gris--text">Es muy importante que tus pasajeros sepan a donde ir para estar a tiempo en el lugar de partida.</span>
+										<span class="caption gris--text negrita">La dirección que indiques será las que tus pasajeros verán.</span>
+		      				<span class="caption gris--text">No obvies ningún detalle como andén u otros aspectos que facilitaran la ubicación de la estación.</span>										
+			      			</v-flex>												
+											
+												<v-card flat class="azul2 pl-2 pr-4">
+										      <v-timeline
+										        align-top
+										        dense
+										      >																
+										        <v-timeline-item
+										          color="green"
+										          medium
+										          v-for="(item, index) in stopsList"
+
+										          icon="directions_bus"
+										          
+										        >
+										          <v-layout pt-3>
+										            <v-flex xs5>
+										              <strong class="white--text">{{item.value}}</strong>
+										            </v-flex>
+																<v-flex>
+												          <v-text-field
+												           :rules="[rules.required]"
+												            placeholder="Dirección completa del lugar de la salida o parada"
+												            solo
+												          ></v-text-field>														
+																</v-flex>	
+										          </v-layout>
+								        	</v-timeline-item>
+		
+											</v-timeline>
+												</v-card>				
+
+										<v-flex px-2 mt-3>
+											<span class="body gris--text">Ingresa los tiempos de duración y precios de cada trayecto. Procura ser lo más exacto posible en los tiempos, así tus viajeros podrán planificar mejor su viaje.</span>
+											<span class="caption gris--text">Marca solo las casillas de reservable dónde se pueda comprar boletos</span>											
 										</v-flex>
-										<v-form v-model="validHoras" ref="formHoras" lazy-validation>
-											<v-card flat class="azul pl-2 pr-4 py-2" dark v-show="stopsList.length > 1">
+
+										
+											<v-card flat class="azul pl-2 pr-4 py-2">
+												<v-layout row wrap
+													class="mb-1"
+												>
+															<v-flex md2>
+															</v-flex>
+															<v-flex md4 class="text-md-center">
+																<span class="white--text subheading ">Duración</span>
+															</v-flex>
+															<v-flex md2>
+															</v-flex>		
+															<v-flex md2 class="text-md-center">
+																<span class="white--text subheading" v-show="stopsList.length > 2">Tiempo de espera</span>
+															</v-flex>			
+															<v-flex md2>
+															</v-flex>			
+													</v-layout>												
 												<v-layout row wrap
 													v-for="(route, index) in routesList"
 													:key="route._id"
+													v-show="route.tramo_secuencial == true"
 													class="mb-1"
-													align-center justify-center
 												>
-													<v-flex x12 sm12 md6 lg6>
+													<v-flex x12 sm12 md12>
 														<v-layout row wrap
-															align-center justify-center
 														>
-															<v-flex xs4>
-																<span>{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br/>
-																<span class="caption">Lugar: {{route.lugar_origen.name}}</span>
+															<v-flex xs12 sm12 md2>
+																<span class="subheading white--text">{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br/>
+																<span class="caption white--text">Lugar: {{route.lugar_origen.name}}</span>
 															</v-flex>	
-															<v-flex xs2>
-																<v-icon>keyboard_arrow_right</v-icon>
-															</v-flex>	
-															<v-flex xs4>
-																<span>{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br/>
-																<span class="caption">Lugar: {{route.lugar_destino.name}}</span>
-															</v-flex>
-														</v-layout>
-													</v-flex>
-												    <v-flex xs12 sm12 md3 lg3>
+
+												    <v-flex xs12 sm12 md2>
 														<v-text-field
-												          label="Duración"
-												          prepend-icon="timer"
-												          mask="##:##"
-												          value="00:00"
-												          v-model="route.duracion"
+																	class="mt-1"
+																	solo
+																	change="handeChangeTime"
+																  label="Horas"
+																  suffix="hrs"
+												          prepend-inner-icon="timer"
+												          mask="###"
+												          value="000"
+												          v-model="route.duracion_horas"
 												          :rules="[rules.required]"
 												        ></v-text-field>
 												    </v-flex>
-												    <v-flex xs12 sm12 md3 lg3>
+												    <v-flex xs12 sm12 md2>
 														<v-text-field
-												          label="Precio"
-												          prepend-icon="attach_money"
-												          v-model="route.precio"
+																	class="mt-1"
+																	solo
+																  label="Minutos"
+												          prepend-inner-icon="timer"
+												          mask="##"
+												          suffix="min"
+												          value="00"
+												          v-model="route.duracion_minutos"
+												          :rules="[rules.required, rules.minutes]"
+												        ></v-text-field>
+												    </v-flex>			
 
+
+
+															<v-flex xs2>
+																<span class="subheading white--text">{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br/>
+																<span class="caption white--text">Lugar: {{route.lugar_destino.name}}</span>
+															</v-flex>
+
+												    <v-flex xs12 sm12 md2>
+														<v-text-field
+																	v-show="stopsList.length > 2 && route.lugar_destino.value != stopsList[stopsList.length-1].value"
+																	class ="mt-1"
+																	solo
+												          label="Espera"
+												          suffix="min"
+												           prepend-inner-icon="timelapse"
+												          v-model="route.tiempo_espera"
 												          :rules="[rules.required]"
 												        ></v-text-field>
-												    </v-flex>												    
+												    </v-flex>			
+												    <v-flex xs12 sm12 md2>
+													    <v-checkbox
+													    	class="ml-3 width--text"
+													    	color="white"
+													      v-model="route.isreservable"
+													      label="Reservable?"
+													    ></v-checkbox>
+												    </v-flex>
+
+														</v-layout>
+													</v-flex>
+									   													    									    
 												</v-layout>
-											</v-card>					
+											</v-card>			
+
+
+
+
+
+											<v-card flat class="azul2 pl-2 pr-4 py-2 mt-3">
+												<v-layout row wrap
+													v-for="(route, index) in routesList"
+													:key="route._id"
+													v-show="route.tramo_secuencial == false"
+													class="mb-1"
+												>
+													<v-flex x12 sm12 md12>
+														<v-layout row wrap
+														>
+
+																						
+
+															<v-flex xs12 sm12 md2>
+																<span class="subheading white--text">{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br/>
+																<span class="caption white--text">Lugar: {{route.lugar_origen.name}}</span>
+															</v-flex>	
+
+												    <v-flex xs12 sm12 md2>
+														<v-text-field
+																	class="mt-1"
+																	solo
+																  label="Horas"
+																  :readonly="route.tramo_secuencial == false"
+																  suffix="hrs"
+												          prepend-inner-icon="timer"
+												          mask="###"
+												          value="000"
+												          v-model="route.duracion_horas"
+												          :rules="[rules.required]"
+												        ></v-text-field>
+												    </v-flex>
+												    <v-flex xs12 sm12 md2>
+														<v-text-field
+																	class="mt-1"
+																	solo
+																  label="Minutos"
+												          prepend-inner-icon="timer"
+												          :readonly="route.tramo_secuencial == false"
+												          mask="##"
+												          suffix="min"
+												          value="00"
+												          v-model="route.duracion_minutos"
+												          :rules="[rules.required, rules.minutes]"
+												        ></v-text-field>
+												    </v-flex>			
+
+
+
+															<v-flex xs2>
+																<span class="subheading white--text">{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br/>
+																<span class="caption white--text">Lugar: {{route.lugar_destino.name}}</span>
+															</v-flex>
+
+												    <v-flex xs12 sm12 md2>
+														<v-text-field
+
+												    </v-flex>			
+												    <v-flex xs12 sm12 md2>
+													    <v-checkbox
+													    	class="ml-3 width--text"
+													    	color="white"
+													      v-model="route.isreservable"
+												        :readonly="route.lugar_destino.value == stopsList[stopsList.length-1].value && 
+												          					 route.lugar_origen.value == stopsList[0].value"
+													      label="Reservable?"
+													    ></v-checkbox>
+												    </v-flex>
+
+														</v-layout>
+													</v-flex>
+									   													    									    
+												</v-layout>
+											</v-card>														
 										<v-flex xs12 sm12 md6 lg5 text-xs-left>
 											<v-btn block color="fly white--text" @click.native="paso++; getJourney()" :disabled="!validHoras">Continuar</v-btn>			
 										</v-flex>
-									</v-form>
+						</v-form>
 									</v-flex>
+
 								</v-layout> 			
 				        	</v-flex>        	
 						</v-layout>
@@ -197,6 +360,111 @@
 			<v-flex xs12>
 				<v-slide-y-transition>
 					<v-card  v-show="paso==2" class="transparent" flat>
+
+
+
+										<v-flex px-2 mt-3>
+											<span class="body gris--text">Ingresa los tiempos de duración y precios de cada trayecto. Procura ser lo más exacto posible en los tiempos, así tus viajeros podrán planificar mejor su viaje.</span>
+											<span class="caption gris--text">Marca solo las casillas de reservable dónde se pueda comprar boletos</span>											
+										</v-flex>
+										
+											<v-card flat class="azul pl-2 pr-4 py-2">
+												<v-layout row wrap
+													class="mb-1"
+													align-center justify-center
+												>												
+															<v-flex md4>
+															</v-flex>
+															<v-flex md4 class="text-md-center">
+																<span class="white--text subheading ">Duración</span>
+															</v-flex>
+															<v-flex>
+															</v-flex>	
+												</v-layout>
+												<v-layout row wrap
+													v-for="(route, index) in routesList"
+													:key="route._id"
+													class="mb-1"
+													align-center justify-center
+												>
+
+											
+													<v-flex x12 sm12 md4 lg4>
+														<v-layout row wrap
+															align-center justify-center
+														>
+
+															<v-flex xs4>
+																<span class="white--text">{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br/>
+																<span class="caption white--text">Lugar: {{route.lugar_origen.name}}</span>
+															</v-flex>	
+															<v-flex xs2>
+																<v-icon color="white">keyboard_arrow_right</v-icon>
+															</v-flex>	
+															<v-flex xs4>
+																<span class="white--text">{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br/>
+																<span class="caption white--text">Lugar: {{route.lugar_destino.name}}</span>
+															</v-flex>
+														</v-layout>
+													</v-flex>
+												    <v-flex xs12 sm12 md2 lg2>
+														<v-text-field
+																	class="mt-4"
+																	solo
+																  label="Horas"
+												          prepend-inner-icon="timer"
+												          mask="###"
+												          value="000"
+												          v-model="route.duracion_horas"
+												          :rules="[rules.required]"
+												        ></v-text-field>
+												    </v-flex>
+												    <v-flex xs12 sm12 md2 lg2>
+														<v-text-field
+																	class="mt-4"
+																	solo
+																  label="Minutos"
+												          prepend-inner-icon="timer"
+												          mask="##"
+												          value="00"
+												          v-model="route.duracion_minutos"
+												          :rules="[rules.required, rules.minutes]"
+												        ></v-text-field>
+												    </v-flex>												    
+												    <v-flex xs12 sm12 md2 lg2>
+														<v-text-field
+																	class ="mt-4"
+																	solo
+												          label="Precio"
+												           prepend-inner-icon="attach_money"
+												          v-model="route.precio"
+												          :rules="[rules.required]"
+												        ></v-text-field>
+												    </v-flex>			
+												    <v-flex xs12 sm12 md2 lg2>
+													    <v-checkbox
+													    	class="ml-1 width--text"
+													    	color="white"
+													      v-model="route.isreservable"
+													      label="Reservable?"
+													    ></v-checkbox>
+												    </v-flex>													    									    
+												</v-layout>
+											</v-card>	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 				        <v-layout row wrap>
 			        		<v-flex xs12 mb-4>	
 			        		 <span class="headline">2. Horarios</span><br/>
@@ -259,36 +527,35 @@
 												<v-layout>
 													<v-select
 														append-icon="date_range"
-											          	label="Días disponible"
-											          	multiple
-											          	persistent-hint
-											          	v-model="sched.dias"
-											          	:items="daysOfWeek"
-											          	 :rules="[rules.required_list]"
-											        ></v-select>													
-
-										    	</v-layout>
-										    </v-flex>
-										    <v-flex xs12 sm12 md2 lg2 class="px-3">
-										    	<v-layout>
-													<v-select
-								          	label="Tipo"
+								          	label="Días disponibles"
+								          	multiple
 								          	persistent-hint
-								          	v-model="sched.tipo"
-								          	:items="transportTypes"
-														autocomplete
-														dense
-														:search-input.sync="getVehicleTypes"
-														 :rules="[rules.required_list]"
-											     ></v-select>
-											    </v-layout>
-										    </v-flex>
-										    <v-flex xs12 sm12 md1 lg1 style="padding: 10px 10px" text-xs-right>
-										    	<v-btn icon class="mx-0" @click="deleteSchedule(sched)">
-											    	<v-icon color="pink">delete</v-icon>
-											  	</v-btn>
-										    </v-flex>
-									    </v-layout>
+								          	v-model="sched.dias"
+								          	:items="daysOfWeek"
+								          	:rules="[rules.required_list]"
+											     ></v-select>													
+										    	</v-layout>
+										  </v-flex>
+									    <v-flex xs12 sm12 md2 lg2 class="px-3">
+									    	<v-layout>
+												<v-select
+							          	label="Tipo"
+							          	persistent-hint
+							          	v-model="sched.tipo"
+							          	:items="transportTypes"
+													autocomplete
+													dense
+													:search-input.sync="getVehicleTypes"
+													 :rules="[rules.required_list]"
+										     ></v-select>
+										    </v-layout>
+									    </v-flex>
+									    <v-flex xs12 sm12 md1 lg1 style="padding: 10px 10px" text-xs-right>
+									    	<v-btn icon class="mx-0" @click="deleteSchedule(sched)">
+										    	<v-icon color="pink">delete</v-icon>
+										  	</v-btn>
+									    </v-flex>
+								   </v-layout>
 									<!-- </v-flex> -->
 								<!-- </v-layout> -->
 
@@ -378,15 +645,15 @@
 					        </th>
 					        <th><strong>Hora Salida</strong></th>
 					        <th><strong>Hora Llegada</strong></th>
-					        <th><strong>Tipo</strong></th>
+					<!--         <th><strong>Tipo</strong></th> -->
 					      </tr>
 					    </template>
 					    <template slot="items" slot-scope="props">
 					      <tr>
 					        <td class="text-xs-center">{{ daysToStr(props.item.dias) }}</td>
 					        <td class="text-xs-center">{{ props.item.hora_salida }}</td>
-					        <td class="text-xs-center">{{ props.item.hora_salida }}</td>
-					        <td class="text-xs-center">{{ props.item.tipo }}</td>
+					        <td class="text-xs-center">{{ props.item.hora_llegada }}</td>
+<!-- 					        <td class="text-xs-center">{{ props.item.tipo }}</td> -->
 					      </tr>
 					    </template>
 				  	</v-data-table>
@@ -485,7 +752,7 @@ export default {
 		          data: {},
 		        },
 		      },    		
-		      validHoras: true,
+		     validHoras: true,
     			dialog: false,
     			address: '',
         	paso: 1,
@@ -498,7 +765,9 @@ export default {
         	destination: '',
         	rules: {
           		required: (value) => !!value || 'Requerido',
-          		required_list: (value) => value.length > 0 || 'Requerido'                       
+          		required_list: (value) => value.length > 0 || 'Requerido',
+          		minutes: (value) => value < 60 || 'Valor debe ser menor a 60'            
+
         	},
         	transportTypes: ["Estándar"],
 
@@ -526,10 +795,7 @@ export default {
 					"dias": [0, 1, 2, 3, 4, 5, 6, 7],
 					"tipo": "Normal"
 				},
-				daysOfWeek: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'],
-        rules: {
-          required: (value) => !!value || 'Requerido',
-        }				
+				daysOfWeek: ['Todos los días','Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']			
 	    }
     },
     watch: {
@@ -538,7 +804,7 @@ export default {
       	},
       	searchDestination(val) {
         	val && this.filterDestination(val);
-      	}      
+      	}   
     },
     created() {
 
@@ -554,6 +820,9 @@ export default {
      	//this.mboxMap.scrollWheelZoom.disable();
     },
     methods: {
+				handeChangeTime(val){
+					alert("calcular tiempos")
+				},    	
     		handleChangePlace(val){
     			console.log(val)
 					this.form.country.data = val 
@@ -570,8 +839,10 @@ export default {
 						  type: val.type,
 						  value: val.value
             }						
-						this.addStop(addressParse)
-						//this.form.country.label = ""
+						this.addStop(addressParse)  
+						this.$refs.lugares.placesAutocomplete.setVal("");
+						//this.$refs.lugares.placesAutocomplete.destroy()
+
 					}
     		},
     		handleSuggestionsPlaces(e){
@@ -586,6 +857,7 @@ export default {
 			    //e.suggestions.forEach(addMarker);
 			    //findBestZoom();    			
 			    console.log(e)
+
     		},
 			  clear: function () {
 			    //this.$refs.address.clear()
@@ -603,7 +875,7 @@ export default {
             }
             this.addStop(addressParse)
 		    		//this.$refs.address.focus();
-//this.$refs.address.blur();
+						//this.$refs.address.blur();
 		    		this.$refs.address.clear();     
 		    		//this.$refs.address.update("loja");  
 		    		//this.address = ''     
@@ -646,7 +918,8 @@ export default {
       		let value = stop;// && this.newStop.trim();
 					if (!value) return;
 					this.stopsList.push(stop);
-		    	this.updateRoutes();
+		    	let stp = this.updateRoutes();
+		    	//console.log(this.stopsList)
 
       	},
       	updateLocationToMap() {
@@ -726,6 +999,47 @@ export default {
       		this.updateRoutes();
       		
       	},
+      	generateRoutesCrash() {
+
+      		if(this.stopsList.length > 1) {
+
+      			console.log(this.stopsList)
+
+      		
+
+      			this.routesList = [];
+      			console.log("generating route")
+      			
+      			for(let i = 0; i < this.stopsList.length -1; i++) {
+      				console.log("dsdadsa"+i)
+      				const origin = this.stopsList[i]
+      				const dest = this.stopsList[i+1]
+      				let tramo_secuencial = true
+      				let route = {
+      					_id: i,
+      					lugar_origen: origin,
+      					lugar_destino: dest,
+      					tramo: origin.city + ' - ' + dest.city,
+      					tramo_corto: origin.name + ' - ' + dest.name,
+      					tramo_extendido: origin.value + ' - ' + dest.value,
+      					hora_salida: null,
+      					duracion_horas: null,
+      					duracion_minutos: null,
+      					tiempo_espera: null,
+      					duracion: null,
+      					precio: null,
+      					dias: null,
+      					tipo: null,
+      					isreservable: true,
+      					tramo_secuencial: tramo_secuencial,
+      				}
+      				this.routesList.push(route);
+
+      			}
+
+      		}
+
+      	},
       	generateRoutes() {
 
       		if(this.stopsList.length > 1) {
@@ -736,9 +1050,40 @@ export default {
 
       			const cmb = G.combination(indexes, 2);
       			let i = 0;
+      			let j = 0;
+      			let valdestino = null;
+      			let valorigen = null;
+      			let tramo_secuencial = false
+      			let master_path = false
+      			console.log("generating route")
       			for(let pair of cmb) {
+      				console.log("j is" + j)
       				const origin = this.stopsList[pair[0]]
       				const dest = this.stopsList[pair[1]]
+      				tramo_secuencial = true
+      				//console.log(this.routesList)
+      				if(this.routesList.length > 0){
+      					valdestino = this.routesList[j].lugar_destino.value;
+      					valorigen = origin.value;      					
+      					if(valdestino == valorigen){
+      						tramo_secuencial = true;
+      						j = j+1;
+      					}
+      					else {
+      						tramo_secuencial = false;
+      					}
+	      			}
+	      			//TODO: DETERMINANDO EL PAHT MASTER
+	      			console.log(this.routesList.length);
+	      			console.log(this.stopsList.length);   
+
+	      			if (this.routesList.length == this.stopsList.length-1)
+	      				master_path = true
+	      			else master_path = false
+    					   				
+      				
+      			
+      				console.log(tramo_secuencial)
       				let route = {
       					_id: i++,
       					lugar_origen: origin,
@@ -747,18 +1092,24 @@ export default {
       					tramo_corto: origin.name + ' - ' + dest.name,
       					tramo_extendido: origin.value + ' - ' + dest.value,
       					hora_salida: null,
+      					duracion_horas: null,
+      					duracion_minutos: null,
       					duracion: null,
       					precio: null,
       					dias: null,
-      					tipo: null
+      					tipo: null,
+      					isreservable: true,
+      					tiempo_espera: null,
+      					tramo_secuencial: tramo_secuencial,
+      					master_path: master_path
       				}
       				this.routesList.push(route);
-
       			}
+      			console.log(this.routesList)
 
       		}
 
-      	},
+      	},      	
       	updateRoutes(event) {
       		this.routeTextDescription = _.reduce(_.map(this.stopsList, (stop) => {return stop.type == 'city' ? stop.name : stop.city}), 
 		    	(memory, stop, index) => {
@@ -772,14 +1123,19 @@ export default {
       		const stopPairs = _.zip(this.stopsList, _.rest(this.stopsList));
       		let durationMemo = "00:00";
   			this.journey = _.map(stopPairs, (pair) => {
-  				if(pair[1]) {
+  				console.log(pair)
+  				if(pair[1]) { // si existe una par al menos
 	  				const route = _.find(this.routesList, (route) => {
-	  					return route.lugar_origen._id == pair[0]._id && route.lugar_destino._id == pair[1]._id;
+	  					return route.lugar_origen.value == pair[0].value && route.lugar_destino.value == pair[1].value; // retorna la ruta que coicide con los pares
 	  				});
+
+	  				console.log(route)
+						route.duracion = route.duracion_horas + ':' + route.duracion_minutos;
 	  				durationMemo = this.sumOfTimes(durationMemo, route.duracion); 
+	  				//console.log("durationMemo:" + durationMemo );
 	  				return {
 	  					pair: pair,
-	  					duracion: route.duracion,
+	  					duracion: route.duracion_horas + ':' + route.duracion_minutos,
 	  					precio: route.precio,
 	  					cumTime: durationMemo
 	  				};
@@ -938,7 +1294,11 @@ export default {
 	  				// console.log(duration);
 	  				// console.log(this.sumOfTimes(departureTime, duration));
       				
-      				route.dias = sched.dias;
+      				if((_.contains(sched.dias, "Todos los días"))){
+      					route.dias = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
+      				}else{
+      					route.dias = sched.dias;
+      				}
       				route.hora_salida = this.sumOfTimes(departureTime, duration);
       				route.tipo = sched.tipo;
       				route.id = idx;
@@ -956,7 +1316,8 @@ export default {
       		});
 
       		console.log(newRecord);
-      		// console.log(store.state.userId);
+      		console.log(store.state.userId);
+      		console.log(store.state.companyId);
 
       		HTTP.post('routes/new', {
       			userId: store.state.userId, 
@@ -1280,4 +1641,5 @@ export default {
 	.ap-input-icon{
 		right: 8px;
 	}
+
 </style>

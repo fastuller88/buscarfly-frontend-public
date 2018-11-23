@@ -1,0 +1,1299 @@
+<template>
+	<div id="serachSchedule">
+		<Menu class="mb-4"></Menu>	
+		<div class="container-lg">
+		<v-container grid-list-md>
+			<v-layout row wrap>	
+			<v-flex xs12 mb-4>
+				<div class="subhead">
+					<span class="headline">Registra tus oficinas</span><br/>
+					<span class="gris--text subheading">Las oficinas son los espacios físicos donde vendes tus boletos</span><br/>		
+				</div>
+			</v-flex>				
+			<v-flex xs12>
+				<v-slide-y-transition>
+					<v-card  v-show="paso==1" class="transparent" flat>
+				        <v-layout row wrap>
+			        		<v-flex xs12 >	
+			        		 	<span class="headline">1. Ruta</span><br/>
+			        		 	<span class="gris--text">Ingresa el lugar de partida, paradas intermedias y lugar de llegada</span>
+			        		</v-flex>
+			      			<v-flex mb-4>
+			      				<span class="caption verde--text negrita">Importante: </span>
+			      				<span class="caption gris--text">Agrega</span>
+										<span class="caption gris--text negrita">únicamente los lugares donde se pueden comprar boletos en tu ruta</span>
+			      				<span class="caption gris--text">.Si, por ejemplo, tienes una ruta Guayaquil - Máncora - Lima, pero ningún pasajero sube en Máncora, solamente crea tu ruta Guayaquil - Lima.</span>
+			      			</v-flex>			        		
+				        	<v-flex xs12>
+					      		<v-layout row wrap>				      			
+						      		<v-flex xs12 sm12 md6 lg6>
+
+								    	<v-card flat class="pa-4 caja-rutas">
+									    	<v-layout row wrap>
+												<SortableList lockAxis="y" @input="updateRoutes($event)" v-model="stopsList" class="transparent white--text">
+													<v-layout row wrap v-for="(item, index) in stopsList">
+														<SortableItem :index="index" :key="index" :item="item"></SortableItem>
+														<v-flex xs1 text-xs-center>
+															<v-btn icon class="mx-0" @click="removeStop(item)">
+														    	<v-icon small color="grey">close</v-icon>
+														  	</v-btn>
+														</v-flex>
+													</v-layout>
+											    </SortableList>
+												   <!--  seccion del buscador -->
+										      	<v-layout row wrap>
+										      		<v-flex xs12>
+														<section class="stops-list-header transparent">
+															<footer class="header">
+																<v-layout wrap row>
+<!-- 																<v-select class="new-stop input-group--focused"
+																			@input="addStop"
+														          :items="depFilter"
+														          item-text="label"
+														          v-model="newStop"
+														          :placeholder="stopsList.length ==0 ? ' Ciudad o lugar de partida':' Ciudad o lugar de destino'"
+														          autocomplete
+														          max-height="155"
+														          no-data-text="No hay resultados"
+														          prepend-icon="pin_drop"
+														          append-icon="search"
+														          dense
+														          :search-input.sync="searchDeparture"
+														          ref="selectplace"
+															        ></v-select> -->
+																			<v-flex xs12 mt-2>
+																				<v-layout row wrap justify-center justify-space-between>
+																				<v-flex xs1 text-xs-center d-flex>
+																					<v-icon size="12" color="primary">trip_origin</v-icon>
+																				</v-flex>
+																				<v-flex xs11>
+																			  <places
+																			  	ref="lugares"
+																			    v-model="form.country.label"
+																			    :placeholder="stopsList.length ==0 ? ' Terminal, dirección o ciudad de partida':' Terminal, dirección o ciudad de destino'"
+																			    @change="handleChangePlace"
+																			    :options="{apiKey : 'EXAMPLE_GEOCODING_KEY_NOT_VALID', aroundLatLngViaIP : true, language: 'es', appId: 'plPDIG46ZYXW'}"
+																			    @suggestions="handleSuggestionsPlaces"
+																			    >
+																			  </places>
+																			  </v-flex>	
+																			  </v-layout>																
+																			</v-flex>	
+<!-- 																			<v-flex>						        
+															        <v-icon color="primary">pin_drop</v-icon>
+															        <vue-google-autocomplet
+															            ref="address"
+															            @focus="clear"
+															            id="map5"
+															            class="ml-2 new-stop"
+															            style="border: none; padding: 0px; margin: 0px; height: auto; width: 100%; outline: none;"
+															            :placeholder="stopsList.length ==0 ? ' Ciudad o lugar de partida':' Ciudad o lugar de destino'"
+															            types="(cities)"
+															            v-on:placechanged="getAddressData"
+															        >
+															        </vue-google-autocomplete>	
+															        <v-icon color="primary">search</v-icon>
+															        <span class="widget-directions-input-underline"></span>
+															      </v-flex> -->
+															      <v-flex xs12 mt-4>
+															      	<span class="caption verde--text negrita">Importante: </span>
+															      	<span class="caption gris--text">Empieza cada búsqueda con la palabra terminal, estación o aeropuerto <code class="primary--text">(Ej. Terminal Cuenca)</code>. En caso que no exista la ubicación, indica la dirección del lugar de partida o llegada <code class="primary--text">(Ej. Avenida España)</code>. Por último, si no encuentras lo buscado, solo escribe la ciudad <code class="primary--text">(Ej. Cuenca)</code>.</span><br/>
+															      </v-flex>
+												      		</v-layout>
+															</footer>
+														</section>
+													</v-flex>
+												</v-layout>
+											</v-layout>
+										</v-card>
+									</v-flex>
+									<v-flex xs12 sm12 md6 lg6 px-2>
+										<div id="map" class="map"></div>
+									</v-flex>										
+									<v-flex xs12 sm12 md12 lg12 text-xs-left mb-5 v-show="stopsList.length > 1">
+										<v-flex px-2>
+											<span class="caption gris--text">Ingresa los tiempos de duración y precios de cada trayecto. Procura ser lo más exacto posible en los tiempos, así tus viajeros podrán planificar mejor su viaje</span>
+										</v-flex>
+										<v-form v-model="validHoras" ref="formHoras" lazy-validation>
+											<v-card flat class="azul pl-2 pr-4 py-2" dark v-show="stopsList.length > 1">
+												<v-layout row wrap
+													v-for="(route, index) in routesList"
+													:key="route._id"
+													class="mb-1"
+													align-center justify-center
+												>
+													<v-flex x12 sm12 md6 lg6>
+														<v-layout row wrap
+															align-center justify-center
+														>
+															<v-flex xs4>
+																<span>{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br/>
+																<span class="caption">Lugar: {{route.lugar_origen.name}}</span>
+															</v-flex>	
+															<v-flex xs2>
+																<v-icon>keyboard_arrow_right</v-icon>
+															</v-flex>	
+															<v-flex xs4>
+																<span>{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br/>
+																<span class="caption">Lugar: {{route.lugar_destino.name}}</span>
+															</v-flex>
+														</v-layout>
+													</v-flex>
+												    <v-flex xs12 sm12 md2 lg2>
+														<v-text-field
+												          label="Duración"
+												          prepend-icon="timer"
+												          mask="##:##"
+												          value="00:00"
+												          v-model="route.duracion"
+												          :rules="[rules.required]"
+												        ></v-text-field>
+												    </v-flex>
+												    <v-flex xs12 sm12 md2 lg2>
+														<v-text-field
+												          label="Precio"
+												          prepend-icon="attach_money"
+												          v-model="route.precio"
+
+												          :rules="[rules.required]"
+												        ></v-text-field>
+												    </v-flex>			
+												    <v-flex xs12 sm12 md2 lg2>
+													    <v-checkbox
+													    	class="pt-3 ml-1"
+													    	color ="white--text"
+													      v-model="route.isreservable"
+													      label="Reservable?"
+													    ></v-checkbox>
+												    </v-flex>													    									    
+												</v-layout>
+											</v-card>					
+										<v-flex xs12 sm12 md6 lg5 text-xs-left>
+											<v-btn block color="fly white--text" @click.native="paso++; getJourney()" :disabled="!validHoras">Continuar</v-btn>			
+										</v-flex>
+									</v-form>
+									</v-flex>
+								</v-layout> 			
+				        	</v-flex>        	
+						</v-layout>
+					</v-card>		
+				</v-slide-y-transition>					
+			</v-flex>
+
+			<!-- 			Resumen paso 1 -->			
+
+	  		<v-flex  v-show="paso==2" xs6>	
+    		 	<span class="headline">1. Ruta<v-icon medium class="px-2" color="green">check_circle</v-icon></span>
+    		 	<!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
+	  		</v-flex>
+
+	  		<v-flex  v-show="paso==2" xs2>	
+	  		 	<v-btn block flat color="transparent" style="padding:0px; margin:0"  @click.stop="paso--">
+	  		 		<span style="text-transform: lowercase;" class="blue--text body-1">Editar</span>
+	  		 	</v-btn>
+	  		</v-flex>
+
+	  		<v-flex xs8></v-flex>
+
+	  		<v-flex xs12 mb-4 v-show="paso==2" v-if="journey.length > 0">
+	  			<Ruta :journey="journey"></Ruta>
+	  			<hr/>
+	  		</v-flex>
+
+
+			<!-- 			Paso dos (Definnicion de horarios) -->
+			<v-flex xs12>
+				<v-slide-y-transition>
+					<v-card  v-show="paso==2" class="transparent" flat>
+				        <v-layout row wrap>
+			        		<v-flex xs12 mb-4>	
+			        		 <span class="headline">2. Horarios</span><br/>
+			        		 	<span class="gris--text">Defina los horarios de salida de sus unidades de transporte para este trayecto</span>			        		 	
+			        		</v-flex>	
+					    	<v-toolbar flat color="transparent" dense class="mb-3">
+				    			<v-checkbox
+								    primary
+								    hide-details
+								    class="shrink mr-4"
+								    @click.native="toggleAllSchedules"
+								    v-model="selectAllSched"
+								></v-checkbox>
+				    			<v-btn
+					    		  @click.native="createNewSchedule"
+							      color="primary"
+							      class="white--text"
+							    >
+							      Nuevo Registro
+							      <v-icon right dark>add</v-icon>
+							    </v-btn>
+					    		<v-btn
+					    		  :disabled="!selectedSchedules.length > 0"
+					    		  @click.native="copyScheduleRows"
+							      color="primary"
+							      class="white--text"
+							    >
+							      Copiar Fila(s)
+							      <v-icon right dark>content_copy</v-icon>
+							    </v-btn>
+							</v-toolbar>
+
+						    	<!-- <v-layout row wrap> -->
+						  			<!-- <v-flex xs12 sm12 md12 lg12> -->
+								
+										<v-layout row wrap ml-1
+											v-for="(sched, index) in schedules"
+											:key="sched._id"
+										>
+											<v-flex xs12 sm12 md3 lg3 class="px-3">
+												<v-layout>
+													<v-checkbox
+											            primary
+											            hide-details
+											            class="shrink mr-4"
+											            :input-value="sched.selected"
+											            @click="addSelection(sched)"
+											        ></v-checkbox>
+													<v-text-field
+											          label="Hora Salida"
+											          append-icon="timer"
+											          type="time"
+											          suffix="24h"
+											          v-model="sched.hora_salida"
+											           :rules="[rules.required]"
+											        ></v-text-field>
+											    </v-layout>
+										    </v-flex>
+											<v-flex xs12 sm12 md6 lg6 class="px-3">
+												<v-layout>
+													<v-select
+														append-icon="date_range"
+								          	label="Días disponibles"
+								          	multiple
+								          	persistent-hint
+								          	v-model="sched.dias"
+								          	:items="daysOfWeek"
+								          	:rules="[rules.required_list]"
+											     ></v-select>													
+										    	</v-layout>
+										    </v-flex>
+										    <v-flex xs12 sm12 md2 lg2 class="px-3">
+										    	<v-layout>
+													<v-select
+								          	label="Tipo"
+								          	persistent-hint
+								          	v-model="sched.tipo"
+								          	:items="transportTypes"
+														autocomplete
+														dense
+														:search-input.sync="getVehicleTypes"
+														 :rules="[rules.required_list]"
+											     ></v-select>
+											    </v-layout>
+										    </v-flex>
+										    <v-flex xs12 sm12 md1 lg1 style="padding: 10px 10px" text-xs-right>
+										    	<v-btn icon class="mx-0" @click="deleteSchedule(sched)">
+											    	<v-icon color="pink">delete</v-icon>
+											  	</v-btn>
+										    </v-flex>
+									    </v-layout>
+									<!-- </v-flex> -->
+								<!-- </v-layout> -->
+
+
+			        	</v-layout>
+			        	<v-flex xs11 text-xs-left>
+								<v-btn  color="fly white--text" @click.native="paso++;" :disabled="schedules.length == 0">Continuar</v-btn>			
+						</v-flex>
+		      		</v-card>
+		      		
+			    </v-slide-y-transition>
+			  </v-flex>
+			</v-flex>
+
+      		<!-- 			Paso 3 (Resumen) -->
+
+      		<!-- 			Paso tres (Resumen) -->
+<!-- 			<v-flex xs12 v-show="paso==3">
+				<v-slide-y-transition>
+					<v-card class="transparent" flat>
+				        <v-layout row wrap>
+				        	<v-flex xs12 mb-4 text-xs-center>	
+			        		 	<span class="headline gris--text" v-if="stopsList.length > 0">Resumen ruta {{stopsList[0].lugar}} - {{stopsList[stopsList.length-1].lugar}}</span><br/>
+			        		 
+			        		</v-flex>	
+				        </v-layout>
+				    </v-card>
+				</v-slide-y-transition>
+			</v-flex> -->
+
+
+	  		<v-flex xs6 v-show="paso==3">
+	    		<span class="headline">1. Ruta<v-icon medium class="px-2" color="green">check_circle</v-icon></span><br/>
+		 		<!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
+	  		</v-flex>		
+
+      		<v-flex xs2 mb-4 v-show="paso==3">	
+	  		 	<v-btn block flat color="transparent" style="padding:0px; margin:0"  @click.stop="paso=paso-2">
+	  		 		<span style="text-transform: lowercase;" class="blue--text body-1">Editar</span>
+	  		 	</v-btn>
+	  		</v-flex>
+	  		<v-flex xs8 v-show="paso==3">
+	  		</v-flex>
+
+	  		<v-flex xs12 mb-4 v-show="paso==3" v-if="journey.length > 0">
+	  			<Ruta :journey="journey"></Ruta>
+	  		</v-flex>
+
+	  		<!-- <v-flex xs12 mb-4 v-show="paso==3" v-if="journey.length > 0">
+	  			<v-stepper>
+					<v-stepper-header>
+						<template v-for="(route, index) in journey">
+						  <v-stepper-step :step="index+1">{{route.pair[0].lugar}}</v-stepper-step>
+						  <v-divider v-show="route.pair[1] != undefined"></v-divider>
+						  <small v-show="route.pair[1] != undefined"><v-icon>timer</v-icon> {{route.duracion}}</small>
+						  <v-divider v-show="route.pair[1] != undefined"></v-divider>
+					  </template>
+					</v-stepper-header>
+				</v-stepper>
+	  		</v-flex> -->
+
+	  		<v-flex xs6 mb-4 v-show="paso==3">
+	    		 	<span class="headline">2. Horarios<v-icon medium class="px-2" color="green">check_circle</v-icon></span><br/>
+	  		</v-flex>		
+
+      		<v-flex xs2 mb-4 v-show="paso==3">	
+	  		 	<v-btn block flat color="transparent" style="padding:0px; margin:0"  @click.stop="paso--">
+	  		 		<span style="text-transform: lowercase;" class="blue--text body-1">Editar</span>
+	  		 	</v-btn>
+	  		</v-flex>
+	  		<v-flex xs8 v-show="paso==3">
+	  		</v-flex>
+
+  			<v-flex xs12 v-show="paso==3" xs5 mb-4>
+
+	  		 	<template>
+				  	<v-data-table
+					    :items="schedules"
+					    item-key="_id"
+					    class="elevation-1"
+				  	>
+					    <template slot="headers" slot-scope="props">
+					      <tr>
+					        <th>
+					        	<strong>Días Disponible</strong>
+					        	<v-icon small>date_range</v-icon>
+					        </th>
+					        <th><strong>Hora Salida</strong></th>
+					        <th><strong>Hora Llegada</strong></th>
+					        <th><strong>Tipo</strong></th>
+					      </tr>
+					    </template>
+					    <template slot="items" slot-scope="props">
+					      <tr>
+					        <td class="text-xs-center">{{ daysToStr(props.item.dias) }}</td>
+					        <td class="text-xs-center">{{ props.item.hora_salida }}</td>
+					        <td class="text-xs-center">{{ props.item.hora_salida }}</td>
+					        <td class="text-xs-center">{{ props.item.tipo }}</td>
+					      </tr>
+					    </template>
+				  	</v-data-table>
+				</template>
+				<hr/>
+  			</v-flex>
+  			<v-flex xs12>
+  			
+  			</v-flex>
+
+
+  			<v-flex xs12 v-if="paso==3" text-xs-left mb-5>
+  				<v-btn color="fly white--text" @click.native="saveNewRecord()">Guardar ruta {{stopsList[0].city}} - {{stopsList[stopsList.length-1].city}}</v-btn>
+			</v-flex>
+
+ 			</v-layout>
+		</v-container> 
+	</div>
+    <v-dialog v-model="dialog" max-width="290">
+      <v-card>
+        <v-card-title class="headline">Info</v-card-title>
+        <v-card-text>Su nueva ruta ha sido guardada.</v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="fly" flat="flat" @click.native="dialog = false; $router.push('/admin/routes/list-routes')">Aceptar</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>	
+	</div>
+</template>
+
+<script>
+require('../../../../static/css/style.css')
+import Menu from '../Menu'
+import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';
+import store from '../../../store'
+import { ContainerMixin, ElementMixin } from 'vue-slicksort';
+import Ruta from '../schedule/Path'
+import VueGoogleAutocomplete from 'vue-google-autocomplete'
+
+import { _ } from 'underscore';
+import Places from 'vue-places'
+var G = require('generatorics');
+
+
+const SortableList = {
+  mixins: [ContainerMixin],
+  template: `
+  	<v-flex xs12 class="list">
+      <slot />
+    </v-flex>
+  `,
+};
+
+const SortableItem = {
+  mixins: [ElementMixin],
+  props: ['item'],
+  template: `
+  	<v-layout row wrap class="list-item">
+  		<v-flex xs1 pt-4>
+		  	<a><v-icon @click="$emit('removeStop', item)">more_vert</v-icon></a>
+	    </v-flex>
+	  	<v-flex xs11>
+	  	<span class="caption grey--text">{{index == 0 ? 'Lugar de Partida':'Parada'}}</span><br/>
+	  	<span class="body-1 grey--text">{{item.type == 'city' ? item.name : item.city}}</span><br/>
+	  	<small class="grey--text">{{index == 0 ? 'Lugar de salida: ':'Lugar de llegada: '}}</small><small class="grey--text">{{item.name}}</small>
+	  	<hr style=" height: 0px; border: 0;  border-top: 1px solid rgba(0, 0, 0, 0.1); border-bottom: 1px solid rgba(255, 255, 255, 0.3);" class="ma-0 pa-0"></hr>
+		</v-flex>
+    </v-layout>
+  `,
+};
+
+export default {
+	name: 'create-route',
+	components: {
+		SortableItem,
+    SortableList,
+    Ruta,
+    Menu,
+  	VueGoogleAutocomplete,
+  	Places    	
+	},
+	data () {
+    	return {
+		    money: {
+		        decimal: ',',
+		        thousands: '.',
+		        prefix: 'R$ ',
+		        suffix: ' #',
+		        precision: 2,
+		        masked: false /* doesn't work with directive */
+		      },    		
+		      form: {
+		        country: {
+		          label: null,
+		          data: {},
+		        },
+		      },    		
+		      validHoras: true,
+    			dialog: false,
+    			address: '',
+        	paso: 1,
+        	horario: [],
+        	searchDeparture: null,
+        	depFilter: [],
+        	departure: '',
+        	searchDestination: null,
+        	destFilter: [],
+        	destination: '',
+        	rules: {
+          		required: (value) => !!value || 'Requerido',
+          		required_list: (value) => value.length > 0 || 'Requerido'                       
+        	},
+        	transportTypes: ["Estándar"],
+
+        	newStop: null,
+        	stopsList: [],
+
+	      	mboxMap: null,
+	      	stopsLayer: null,
+
+	      	routeTextDescription: null,
+
+	      	routesList: [],
+
+	      	journey: [],
+
+	      	selectedSchedules: [],
+			    schedules: [],
+			    selectAllSched: false,
+			    defaultItem: {
+					"_id": null,
+					"selected": false,
+					"trayecto": null,
+					"hora_salida": null,
+					"isreserva": false,
+					"dias": [0, 1, 2, 3, 4, 5, 6, 7],
+					"tipo": "Normal"
+				},
+				daysOfWeek: ['Todos los días','Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'],
+        rules: {
+          required: (value) => !!value || 'Requerido',
+        }				
+	    }
+    },
+    watch: {
+    	searchDeparture(val) {
+        	val && this.filterDeparture(val);
+      	},
+      	searchDestination(val) {
+        	val && this.filterDestination(val);
+      	}      
+    },
+    created() {
+
+
+			//var geocoder = new google.maps.Geocoder;
+
+    	L.mapbox.accessToken = MBOX_ACC_TOKEN;
+    	this.initialize();
+    },
+    mounted() {
+    	//this.$refs.lugares.focus();
+    	this.mboxMap = L.mapbox.map('map', 'mapbox.streets').setView([0, 0], 0);
+     	//this.mboxMap.scrollWheelZoom.disable();
+    },
+    methods: {
+    		handleChangePlace(val){
+    			console.log(val)
+					this.form.country.data = val 
+					if(val.value){			
+            let addressParse  = { 
+						  administrative: val.administrative,
+						  city: val.type =='city' ? val.name : val.city,
+						  country: val.country,
+						  countryCode: val.countryCode,
+						  county: val.county,
+						  latlng: val.latlng,
+						  name:  val.name,
+						  suburb: val.suburb,
+						  type: val.type,
+						  value: val.value
+            }						
+						this.addStop(addressParse)  
+						this.$refs.lugares.placesAutocomplete.setVal("");
+						//this.$refs.lugares.placesAutocomplete.destroy()
+
+					}
+    		},
+    		handleSuggestionsPlaces(e){
+			   	//markers.forEach(removeMarker);
+			    //markers = [];
+					console.log(e)
+			    if (e.suggestions.length === 0) {
+			      //map.setView(new L.LatLng(0, 0), 1);
+			      return;
+			    }
+
+			    //e.suggestions.forEach(addMarker);
+			    //findBestZoom();    			
+			    console.log(e)
+
+    		},
+			  clear: function () {
+			    //this.$refs.address.clear()
+			    console.log(clear)
+			  },    	
+			  //google
+        getAddressData: function (addressData, placeResultData, id) {
+            this.address = addressData;
+            let addressParse  = { 
+            	country: addressData.country,
+            	coordenates: {latitud:addressData.latitude, longitud: addressData.longitude},
+            	label: addressData.locality + ", " +  addressData.administrative_area_level_1,
+            	tipo_lugar: 'Ciudad',
+            	lugar: addressData.locality
+            }
+            this.addStop(addressParse)
+		    		//this.$refs.address.focus();
+						//this.$refs.address.blur();
+		    		this.$refs.address.clear();     
+		    		//this.$refs.address.update("loja");  
+		    		//this.address = ''     
+
+
+        },    	
+        //antigua busqueda
+      	filterDeparture(place) {
+
+      		this.queryPlaces(place).then(response => {
+      			this.depFilter = _.map(response.data, (place) => {
+      				place['label'] = place.lugar + ', ' + place.country;
+      				return place;
+      			});
+
+      		})
+      		.catch(err => console.log(err));
+
+      	},   
+      	filterDestination(place) {
+        	
+        	this.queryPlaces(place).then(response => {
+      			const filter = _.filter(response.data, (place) => {
+      				console.log(this.departure);
+      				return place.lugar + ', ' + place.country != this.departure;
+      			})
+      			this.depFilter = _.map(filter, (place) => {
+      				return place.lugar + ', ' + place.country;
+      			});
+
+      		})
+      		.catch(err => console.log(err));
+      	},
+      	queryPlaces(place) {
+      		const country = 'Ecuador';
+      		return HTTP.get('places/filter/' + place + '/' + country);
+
+      	},
+      	addStop(stop) {
+      		let value = stop;// && this.newStop.trim();
+					if (!value) return;
+					this.stopsList.push(stop);
+		    	this.updateRoutes();
+
+      	},
+      	updateLocationToMap() {
+      		
+      		if(this.stopsLayer) this.stopsLayer.clearLayers();
+
+      		let geojson = [];
+      		let lastPoint = null;
+
+      		if(this.stopsList.length > 0){
+      			_.each(this.stopsList, (stop) => {
+      				let point = {
+					    type: 'Feature',
+					    geometry: {
+					      type: 'Point',
+					      coordinates: [stop.latlng.lng, stop.latlng.lat]
+					    },
+					    properties: {
+					      'marker-color': '#fd9426',
+					      'marker-size': 'small',
+					      'marker-symbol': 'bus'
+				    	}
+				    };
+				    geojson.push(point);
+				    if(lastPoint && this.stopsList.length > 1) {
+				    	let route = {
+						    type: 'Feature',
+						    geometry: {
+						    	type: 'LineString',
+						      	coordinates: [
+						      		[lastPoint.latlng.lng, lastPoint.latlng.lat],
+				      				[stop.latlng.lng, stop.latlng.lat]
+						      	]
+						    },
+						    properties: {
+						        "stroke": "#fd9426",
+						        "stroke-opacity": 1,
+						        "stroke-width": 3
+						    }             
+						}
+						geojson.push(route);
+
+				    }
+				    lastPoint = stop;
+
+      			});
+
+      			this.stopsLayer = L.mapbox.featureLayer().setGeoJSON(geojson).addTo(this.mboxMap);
+
+      			let coords = [
+      				[this.stopsList[0].latlng.lng, this.stopsList[0].latlng.lat],
+      				[lastPoint.latlng.lng, lastPoint.latlng.lat]
+  				]
+
+	      		let bounds = coords.reduce(function(bounds, coord) {
+	      			return bounds.extend(coord);
+		        }, new mapboxgl.LngLatBounds(coords[0], coords[1]));
+
+			   	this.mboxMap.fitBounds([
+			   		[ bounds._ne ], [ bounds._sw ]
+			   	]);
+	            this.mboxMap.setZoom(this.mboxMap.getZoom());
+
+      			
+				// this.stopsLayer = L.mapbox.featureLayer().setGeoJSON(geojson).addTo(this.mboxMap);
+				// const bounds = L.latLngBounds([geojson[0].geometry.coordinates]);
+				// this.mboxMap.fitBounds(bounds);
+				// console.log(bounds);
+				// this.mboxMap.flyTo({center: geojson[0].geometry.coordinates});
+
+					}else{
+						this.mboxMap = this.mboxMap.setView([0, 0], 1);
+					}
+      	},
+      	removeStop(stop) {
+      		this.stopsList.splice(this.stopsList.indexOf(stop), 1);
+      		this.updateRoutes();
+      		
+      	},
+      	generateRoutes() {
+
+      		if(this.stopsList.length > 1) {
+
+      			const indexes = _.map(this.stopsList, (place, i) => {return i});
+
+      			this.routesList = [];
+
+      			const cmb = G.combination(indexes, 2);
+      			let i = 0;
+      			for(let pair of cmb) {
+      				const origin = this.stopsList[pair[0]]
+      				const dest = this.stopsList[pair[1]]
+      				let route = {
+      					_id: i++,
+      					lugar_origen: origin,
+      					lugar_destino: dest,
+      					tramo: origin.city + ' - ' + dest.city,
+      					tramo_corto: origin.name + ' - ' + dest.name,
+      					tramo_extendido: origin.value + ' - ' + dest.value,
+      					hora_salida: null,
+      					duracion: null,
+      					precio: null,
+      					dias: null,
+      					tipo: null,
+      					isreservable: true
+      				}
+      				this.routesList.push(route);
+
+      			}
+
+      		}
+
+      	},
+      	updateRoutes(event) {
+      		this.routeTextDescription = _.reduce(_.map(this.stopsList, (stop) => {return stop.type == 'city' ? stop.name : stop.city}), 
+		    	(memory, stop, index) => {
+		    	return memory + (index < this.stopsList.length ? ' -> ':'') + stop ;
+		    });
+
+      		this.updateLocationToMap();
+      		this.generateRoutes();
+      	},
+      	getJourney() {
+      		const stopPairs = _.zip(this.stopsList, _.rest(this.stopsList));
+      		let durationMemo = "00:00";
+  			this.journey = _.map(stopPairs, (pair) => {
+  				if(pair[1]) {
+	  				const route = _.find(this.routesList, (route) => {
+	  					return route.lugar_origen._id == pair[0]._id && route.lugar_destino._id == pair[1]._id;
+	  				});
+	  				durationMemo = this.sumOfTimes(durationMemo, route.duracion); 
+	  				return {
+	  					pair: pair,
+	  					duracion: route.duracion,
+	  					precio: route.precio,
+	  					cumTime: durationMemo
+	  				};
+	  			} else {
+	  				return {
+	  					pair: pair,
+	  					duracion: null,
+	  					precio: null
+	  				}
+
+	  			}
+
+  			});
+      	},
+      	// table
+      	initialize() {
+      		this.createNewSchedule();
+      		// this.schedules.push(this.defaultItem);
+      	},
+      	addSelection(sched) {
+      		sched.selected = !sched.selected;
+      		if(sched.selected) {
+      			this.selectedSchedules.push(_.clone(sched));	
+      		} else {
+      			this.selectedSchedules = _.filter(this.selectedSchedules, (item) => { return item._id != sched._id});
+      		}
+      		
+      		
+      	},
+      	toggleAllSchedules() {
+      		if (this.selectedSchedules.length) {
+      			_.each(this.schedules, (item) =>{ item.selected = false; });
+      			this.selectedSchedules = [];
+        	} else {
+        		_.each(this.schedules, (item) =>{ item.selected = true; });
+        		this.selectedSchedules = _.map(this.schedules.slice(), (item) => { return _.clone(item) });
+        	}
+
+      	},
+      	createNewSchedule() {
+      		this.schedules.push({
+				"_id": this.schedules.length,
+				"selected": false,
+				"trayecto": null,
+				"trayecto_corto": null,
+				"trayecto_extendido": null,
+				"hora_salida": null,
+				"isreserva": false,
+				"dias": [],
+				"tipo": "Normal",
+				"horarios": []
+			});
+      	},
+      	copyScheduleRows() {
+      		this.selectAllSched = false;
+      		_.each(this.selectedSchedules, (item) => {
+      			item._id = this.schedules.length;
+      			this.schedules.push(item);	
+      		});
+      		this.cleanSelection();
+      		
+      	},
+      	cleanSelection() {
+      		this.selectedSchedules = [];
+      		_.each(this.schedules, (item) =>{ item.selected = false; });
+      	},
+      	deleteSchedule(schedule) {
+      		let schedList = _.filter(this.schedules, (item) => {return item._id != schedule._id});
+      		this.schedules = _.map(schedList, (item, index) => {
+      			item._id = index;
+      			return item;
+      		});
+      		this.cleanSelection();
+      	},
+      	getVehicleTypes() {
+      		const types = HTTP.get('config/vehicle/types');
+      		// console.log(types);
+      		return types;
+      	},
+      	daysToStr(days) {
+      		return _.reduce(days, (memo, item) => {
+      			return memo + ', ' + item;
+      		});
+
+      	},
+      	sumOfTimes(t1, t2) {
+
+      		let times = [0, 0];
+      		let time_split1 = (t1 || '').split(':');
+  			let time_split2 = (t2 || '').split(':');
+  			time_split1[0] = isNaN(parseInt(time_split1[0])) ? 0:parseInt(time_split1[0]);
+  			time_split1[1] = isNaN(parseInt(time_split1[1])) ? 0:parseInt(time_split1[1]);
+
+  			time_split2[0] = isNaN(parseInt(time_split2[0])) ? 0:parseInt(time_split2[0]);
+  			time_split2[1] = isNaN(parseInt(time_split2[1])) ? 0:parseInt(time_split2[1]);
+
+  			times[0] = time_split1[0] + time_split2[0];
+  			times[1] = time_split1[1] + time_split2[1];
+
+  			if (times[1] >= 60) {
+				const hours = (times[1] / 60) << 0;
+				times[0] += hours;
+				times[1] -= 60 * hours;
+			}
+
+			return ('0' + times[0]).slice(-2) + ':' + ('0' + times[1]).slice(-2);
+
+      	},
+      	saveNewRecord() {
+
+      		// console.log(this.journey);
+      		// console.log(this.routesList);
+      		// console.log(this.schedules);
+
+      		const journeyStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.value}, '');
+      		const journeyCitiesStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.city}, '');
+      		const journeyShortStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.name}, '');
+
+      		const newRecord = _.map(this.schedules, (sched, idx) => {
+
+      			sched.trayecto = journeyCitiesStr;
+
+      			sched.trayecto_extendido = journeyStr;
+
+      			sched.trayecto_corto = journeyShortStr;
+
+      			const departureTime = sched.hora_salida;
+
+      			console.log("hora_salida" + departureTime)
+
+      			const scheduleRoutes = _.map(this.routesList, (route, idx) => {
+
+      				// console.log(route.tramo);
+
+      				const destId = route.lugar_destino._id;
+
+      				let stop = undefined;
+
+  					let stops = this.journey;
+  					while(stops.length > 0) {
+  						// console.log(stops);
+  						if(stops[0].pair[0]._id == route.lugar_origen._id) {
+  							break;
+  						} else {
+  							stop = stops[0];
+  							stops = _.rest(stops);
+  						}
+  					}
+      					
+      				
+
+	  				const duration = stop ? stop.cumTime:'00:00';
+
+	  				//console.log("duration:" + duration)
+
+	  				// console.log(duration);
+	  				// console.log(this.sumOfTimes(departureTime, duration));
+      				
+      				if((_.contains(sched.dias, "Todos los días"))){
+      					route.dias = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
+      				}else{
+      					route.dias = sched.dias;
+      				}
+      				route.hora_salida = this.sumOfTimes(departureTime, duration);
+      				route.tipo = sched.tipo;
+      				route.id = idx;
+
+      				return route;
+      			});
+      			sched.horarios = scheduleRoutes;
+      			sched.trayecto = journeyCitiesStr;
+      			sched.trayecto_corto = journeyShortStr;
+      			sched.trayecto_extendido = journeyStr;
+      			sched.isreserva = false;
+
+      			return _.omit(sched, 'selected', 'dias');
+
+      		});
+
+      		console.log(newRecord);
+      		// console.log(store.state.userId);
+
+      		HTTP.post('routes/new', {
+      			userId: store.state.userId, 
+      			companyId: store.state.companyId,
+      			data: newRecord
+      		}).then((res) => {
+      				console.log(res);
+      				if(res.status==200){
+      					this.dialog = true	
+      				}
+      			})
+      			.catch((err) => {
+      				console.log(err);
+      			});
+      	}
+    }
+}
+
+</script>
+
+<style>
+	.stops-list-header {
+		background: #fff;
+		/*margin: 30px 0 40px 0;*/
+		position: relative;
+		/*box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2), 0 25px 50px 0 rgba(0, 0, 0, 0.1);*/
+	}
+	.stops-list-header input::-webkit-input-placeholder {
+		font-style: italic;
+		font-weight: 300;
+		color: #e6e6e6;
+	}
+
+	.stops-list-header input::-moz-placeholder {
+		font-style: italic;
+		font-weight: 300;
+		color: #e6e6e6;
+	}
+
+	.stops-list-header input::input-placeholder {
+		font-style: italic;
+		font-weight: 300;
+		color: #e6e6e6;
+	}
+
+	.stops-list-header h1 {
+		position: absolute;
+		top: -155px;
+		width: 100%;
+		font-size: 100px;
+		font-weight: 100;
+		text-align: center;
+		color: rgba(175, 47, 47, 0.15);
+		-webkit-text-rendering: optimizeLegibility;
+		-moz-text-rendering: optimizeLegibility;
+		text-rendering: optimizeLegibility;
+	}
+
+	.new-stop {
+		background-color: transparent;
+		position: relative;
+		margin: 0;
+		width: 100%;
+		font-size: 18px;
+		font-family: inherit;
+		font-weight: inherit;
+		line-height: 1.4em;
+		border: 0;
+		color: inherit;
+		padding: 6px;
+/*		border: 1px solid #999;
+		box-shadow: inset 0 -1px 5px 0 rgba(0, 0, 0, 0.2);
+		box-sizing: border-box;*/
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	.new-stop {
+		padding: 10px 16px 0px 16px;
+		border: none;
+/*		background: rgba(0, 0, 0, 0.003);
+		box-shadow: inset 0 -2px 1px rgba(0,0,0,0.03);*/
+	}
+
+	.main {
+		position: relative;
+		z-index: 2;
+		border-top: 1px solid #e6e6e6;
+	}
+
+	label[for='toggle-all'] {
+		display: none;
+	}
+
+	.toggle-all {
+		position: absolute;
+		top: -55px;
+		left: -12px;
+		width: 60px;
+		height: 34px;
+		text-align: center;
+		border: none; /* Mobile Safari */
+	}
+
+	.toggle-all:before {
+		content: '❯';
+		font-size: 22px;
+		color: #e6e6e6;
+		padding: 10px 27px 10px 27px;
+	}
+
+	.toggle-all:checked:before {
+		color: #737373;
+	}
+
+	.stops-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.stops-list li {
+		position: relative;
+		font-size: 24px;
+		border-bottom: 1px solid #ededed;
+	}
+
+	.stops-list li:last-child {
+		border-bottom: none;
+	}
+
+/*
+	.stops-list li.editing {
+		border-bottom: none;
+		padding: 0;
+	}
+
+	.stops-list li.editing .edit {
+		display: block;
+		width: 506px;
+		padding: 12px 16px;
+		margin: 0 0 0 43px;
+	}*/
+
+	.stops-list li.editing .view {
+		display: none;
+	}
+
+	.stops-list li .toggle {
+		text-align: center;
+		width: 40px;
+		/* auto, since non-WebKit browsers doesn't support input styling */
+		height: auto;
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		margin: auto 0;
+		border: none; /* Mobile Safari */
+		-webkit-appearance: none;
+		appearance: none;
+	}
+
+	.stops-list li .toggle:after {
+		content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="-10 -18 100 135"><circle cx="50" cy="50" r="50" fill="none" stroke="#ededed" stroke-width="3"/></svg>');
+	}
+
+	.stops-list li .toggle:checked:after {
+		content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="-10 -18 100 135"><circle cx="50" cy="50" r="50" fill="none" stroke="#bddad5" stroke-width="3"/><path fill="#5dc2af" d="M72 25L42 71 27 56l-4 4 20 20 34-52z"/></svg>');
+	}
+
+	.stops-list li label {
+		word-break: break-all;
+		padding: 15px 60px 15px 15px;
+		margin-left: 45px;
+		display: block;
+		line-height: 1.2;
+		transition: color 0.4s;
+	}
+
+/*	.stops-list li.completed label {
+		color: #d9d9d9;
+		text-decoration: line-through;
+	}*/
+
+	.stops-list li .destroy {
+		display: none;
+		position: absolute;
+		top: 0;
+		right: 10px;
+		bottom: 0;
+		width: 40px;
+		height: 40px;
+		margin: auto 0;
+		font-size: 30px;
+		color: #cc9a9a;
+		margin-bottom: 11px;
+		transition: color 0.2s ease-out;
+	}
+
+	.stops-list li .destroy:hover {
+		color: #af5b5e;
+	}
+
+	.stops-list li .destroy:after {
+		content: '×';
+	}
+
+	.stops-list li:hover .destroy {
+		display: block;
+	}
+
+	.stops-list li .edit {
+		display: none;
+	}
+
+	.stops-list li.editing:last-child {
+		margin-bottom: -1px;
+	}
+
+	/*
+	Hack to remove background from Mobile Safari.
+	Can't use it globally since it destroys checkboxes in Firefox
+	*/
+	@media screen and (-webkit-min-device-pixel-ratio:0) {
+		.toggle-all,
+		.stops-list li .toggle {
+			background: none;
+		}
+
+		.stops-list li .toggle {
+			height: 40px;
+		}
+
+		.toggle-all {
+			-webkit-transform: rotate(90deg);
+			transform: rotate(90deg);
+			-webkit-appearance: none;
+			appearance: none;
+		}
+	}
+
+
+	[v-cloak] { display: none; }
+
+
+	.section-gray-dark{
+		background-color : #f8f8f8;
+		background-image : linear-gradient(#fff, #f7f7f7);
+		border : 1px solid #d3d3d3;
+		box-shadow: 0 -85px 50px rgba(0,0,0,0.025);		
+	}
+
+	#map {
+	  width: 100% !important;
+	  /*height: 100vh;*/
+	  height: 350px ! important;
+	}
+	 .negrita{
+	 	font-weight: bold;
+	 }	
+	.caja-rutas{
+	 	border-style: solid;
+	 	border-width: 1px;
+	 	border-color: rgba(0,0,0,.2) ! important;
+	 	border-radius: 3px;
+	 	box-shadow: inset 0 0 5px rgba(27,31,35,0.05);
+	}		
+	.subhead{
+		padding-bottom: 16px;
+		border-bottom: 1px #e1e4e8 solid;
+	} 
+	hr{
+    display: block;
+    height: 1px;
+    border: 0;
+    border-top: 1px solid #e1e4e8;
+    margin: 1em 0;
+    padding: 0;
+    margin-top: 18px 
+	}
+	.tactile-searchbox-input{
+		height: 24px !important;
+		line-height: 24px;
+		vertical-align:top;
+
+	}
+	.widget-directions-input-underline{
+		position:absolute;
+		z-index:2;
+		bottom: -1px;
+		height:5px;
+		border:none;
+		border-bottom: 2px solid #431195;
+		left:30px;
+		right: 30px;
+	}
+	.place::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
+	    color: red;
+	    opacity: 1; /* Firefox */
+	}	
+	.ap-input{
+		border-top: none;
+		border-left: none;
+		border-right: none;
+		font-size: 16px ! important;
+		border-width: 1.5px; 
+		border-bottom-style: solid;
+		border-color: #431195;
+		padding: 0px;
+		border-radius:0px !important;		
+	}
+
+	.ap-input::-webkit-input-placeholder {
+		font-weight: 400 ! important;
+		font-size: 16px ! important;
+		font-style: normal ! important;
+		color: grey ! important;
+	}
+
+
+	.ap-input-icon{
+		right: 8px;
+	}
+
+</style>

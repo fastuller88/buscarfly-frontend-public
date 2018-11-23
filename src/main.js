@@ -15,7 +15,10 @@ import moment from 'moment'
 import VueI18n from 'vue-i18n'
 Vue.use(VueI18n)
 
-import '../node_modules/vuetify/dist/vuetify.min.css'
+import 'vuetify/dist/vuetify.min.css' // Ensure you are using css-loader
+
+
+
 import '../static/theme-purple/index.css'
 import 'vue-material-design-icons/styles.css'
 

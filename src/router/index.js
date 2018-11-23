@@ -73,10 +73,22 @@ const routerOptions = [
     }     
   },  
   {
+    path: '/admin/office/new',
+    component: 'admin/office/NewOffice',
+    beforeEnter (to, from, next) {
+      if (localStorage.getItem('userId')) {
+        next()
+      } else {
+        next('/account/login')
+      }
+    }     
+  },   
+  {
     path: '/admin/routes/list-routes',
     component: 'admin/route/ListRoutesCompany',
     beforeEnter (to, from, next) {
       if (localStorage.getItem('userId')) {
+        //alert(localStorage.getItem('userId'))
         next()
       } else {
         next('/account/login')

@@ -48,7 +48,10 @@
 						</v-flex>			
 						<v-flex xs2>
 							<h3 class="gris--text">Precio</h3>
-						</v-flex>																			
+						</v-flex>		
+						<v-flex xs2>
+							<h3 class="gris--text">Tramo reservable</h3>
+						</v-flex>																								
 					</v-layout>						
 				</v-flex>				
 				<v-flex xs12>			
@@ -62,7 +65,10 @@
 						</v-flex>			
 						<v-flex xs2 class="body-2 gris--text">
 							{{horario.precio}}
-						</v-flex>																			
+						</v-flex>				
+						<v-flex xs2 class="body-2 gris--text">
+							{{horario.isreservable  === true ? 'Es posible reservar' : 'No es posible reservar'}} 
+						</v-flex>																						
 					</v-layout>	
 				</v-flex>		
 				<v-flex xs12 mt-4>			

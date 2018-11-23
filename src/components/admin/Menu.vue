@@ -29,7 +29,7 @@
         </div>
         <el-dropdown-menu slot="dropdown" class="my-2">
           <li class="item px-3">{{userEmail}}</li>
-          <li class="dropdown-divider"></li>
+          <li class="item dropdown-divider"></li>
           <div @click="logout">
             <el-dropdown-item>
               <el-button @click="logout" type="text">Salir</el-button>
@@ -55,6 +55,7 @@
 
   .el-dropdown-menu__item{
     font-family: Helvetica Neue,Helvetica,PingFang SC,Hiragino Sans GB,Microsoft YaHei,SimSun,sans-serif;
+    list-style-type: none;
   }
   .avatar-logo{
     border-radius: 3px;
@@ -65,12 +66,17 @@
   }
   .item{
     font-family: Helvetica Neue,Helvetica,PingFang SC,Hiragino Sans GB,Microsoft YaHei,SimSun,sans-serif;
+    list-style-type: none;
   }   
   .dropdown-divider{
     height: 1px;
     margin: 8px 1px;
     background-color: #e1e4e8;
   } 
+  li{
+
+  }
+
 
 </style>
 
