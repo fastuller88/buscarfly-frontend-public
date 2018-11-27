@@ -1,4 +1,4 @@
-v<template>
+<template>
  <div id="home">
   <section>
     <div id="fondo" v-bind:style="[styleSearch]" class="hidden-xs-only">
