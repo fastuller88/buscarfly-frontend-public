@@ -1393,7 +1393,7 @@ export default {
 
       		const newRecord = _.map(this.schedules, (sched, idx) => {
 
-      			console.log(sched)
+      			//console.log(sched)
 
       			sched.trayecto = journeyCitiesStr;
 
@@ -1401,9 +1401,9 @@ export default {
 
       			sched.trayecto_corto = journeyShortStr;
 
-      			let departureTime = sched.hora_salida;
+      			//let departureTime = ;
 
-      			console.log("hora salida " + departureTime)
+      			//console.log("hora salida " + departureTime)
 
       			const scheduleRoutes = _.map(this.routesList, (route, idx) => {
 
@@ -1439,13 +1439,25 @@ export default {
       					route.dias = sched.dias;
       				}
       				
-      				const duration = route.tiempo_acumulado_salida;
+      				let duration = route.tiempo_acumulado_salida;
 
-      				console.log("hora_salida: " + this.sumOfTimes(departureTime, duration))
+      				//console.log("hora_salida: " + this.sumOfTimes(departureTime, duration))
 
-      				route.hora_salida = this.sumOfTimes(departureTime, duration);
+      				let hora_salida = this.sumOfTimes(sched.hora_salida, duration);
+
+      				//console.log('anres ' + route.hora_salida)
+
+      				route.hora_salida = this.sumOfTimes(sched.hora_salida, duration);
+
+      				console.log('saluda ' + route.hora_salida)
+
+      				console.log(route)
+
+
       				route.tipo = sched.tipo;
       				route.id = idx;
+
+      				
 
       				return route;
       			});
@@ -1476,7 +1488,7 @@ export default {
       		}).then((res) => {
       				console.log(res);
       				if(res.status==200){
-      					this.dialog = true	
+      					//this.dialog = true	
       				}
       			})
       			.catch((err) => {
