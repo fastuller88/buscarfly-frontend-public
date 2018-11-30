@@ -729,7 +729,7 @@
 				</v-flex>
 
   			<v-flex xs12 v-if="paso==4" text-xs-left mb-5>
-  				<v-btn color="fly white--text" @click.native="saveNewRecord()">Guardar ruta {{stopsList[0].city}} - {{stopsList[stopsList.length-1].city}}</v-btn>
+  				<v-btn color="fly white--text" @click.native="createSchedule()">Guardar ruta {{stopsList[0].city}} - {{stopsList[stopsList.length-1].city}}</v-btn>
 			</v-flex>
 
  			</v-layout>
@@ -1158,7 +1158,7 @@ export default {
       					tramo: origin.city + ' - ' + dest.city,
       					tramo_corto: origin.name + ' - ' + dest.name,
       					tramo_extendido: origin.value + ' - ' + dest.value,
-      					hora_salida: null,
+      					hora_salida: "00:00",
       					duracion_horas: 0,
       					duracion_minutos: 0,
       					tiempo_espera: 0,
@@ -1359,26 +1359,57 @@ export default {
 
       	},
       	sumOfTimes(t1, t2) {
+	      		let times = [0, 0];
+	      		let time_split1 = (t1 || '').split(':');
+		  			let time_split2 = (t2 || '').split(':');
+		  			time_split1[0] = isNaN(parseInt(time_split1[0])) ? 0:parseInt(time_split1[0]);
+		  			time_split1[1] = isNaN(parseInt(time_split1[1])) ? 0:parseInt(time_split1[1]);
 
-      		let times = [0, 0];
-      		let time_split1 = (t1 || '').split(':');
-  			let time_split2 = (t2 || '').split(':');
-  			time_split1[0] = isNaN(parseInt(time_split1[0])) ? 0:parseInt(time_split1[0]);
-  			time_split1[1] = isNaN(parseInt(time_split1[1])) ? 0:parseInt(time_split1[1]);
+		  			time_split2[0] = isNaN(parseInt(time_split2[0])) ? 0:parseInt(time_split2[0]);
+		  			time_split2[1] = isNaN(parseInt(time_split2[1])) ? 0:parseInt(time_split2[1]);
 
-  			time_split2[0] = isNaN(parseInt(time_split2[0])) ? 0:parseInt(time_split2[0]);
-  			time_split2[1] = isNaN(parseInt(time_split2[1])) ? 0:parseInt(time_split2[1]);
+		  			times[0] = time_split1[0] + time_split2[0];
+		  			times[1] = time_split1[1] + time_split2[1];
 
-  			times[0] = time_split1[0] + time_split2[0];
-  			times[1] = time_split1[1] + time_split2[1];
+		  			if (times[1] >= 60) {
+							const hours = (times[1] / 60) << 0;
+							times[0] += hours;
+							times[1] -= 60 * hours;
+						}
+						return ('0' + times[0]).slice(-2) + ':' + ('0' + times[1]).slice(-2);		      	
 
-  			if (times[1] >= 60) {
-				const hours = (times[1] / 60) << 0;
-				times[0] += hours;
-				times[1] -= 60 * hours;
-			}
+      	},
+      	updateTimeDeparture(route, schedule){
 
-			return ('0' + times[0]).slice(-2) + ':' + ('0' + times[1]).slice(-2);
+
+      	},
+      	createSchedule(){
+	      	var horarios = [];
+	      	//var ruta = undefined;
+	      	
+	      	//TODO
+	      	
+
+
+	      	for(let i=0; i< this.schedules.length; i++){
+	      		var rutas = [];
+	      		for(let j=0; j < this.routesList.length; j++){
+	      			//this.routesList[j].hora_salida =  this.sumOfTimes(this.schedules[i].hora_salida, this.routesList[j].tiempo_acumulado_salida);
+	      			console.log("iii"+i)
+	      			console.log("jjj"+j)
+	      			let ruta = this.routesList[j];
+	      			ruta.hora_salida =  this.schedules[i].hora_salida;
+	      			this.schedules[i].horarios.push(ruta);
+	      		}
+	      	
+	      		//console.log("asignacion")
+	      		//this.schedules[i].horarios = rutas;
+
+	      		//setTimeout(function(){ alert("Hello"); }, 6000);
+	      		//break
+      		}
+
+	      	console.log(this.schedules)
 
       	},
       	saveNewRecord() {
@@ -1391,95 +1422,61 @@ export default {
       		const journeyCitiesStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.city}, '');
       		const journeyShortStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.name}, '');
 
+
+      	
       		const newRecord = _.map(this.schedules, (sched, idx) => {
-
-      			//console.log(sched)
-
       			sched.trayecto = journeyCitiesStr;
-
+      			var i = 0
       			sched.trayecto_extendido = journeyStr;
-
       			sched.trayecto_corto = journeyShortStr;
 
-      			//let departureTime = ;
+      			console.log(this.routesList)
 
-      			//console.log("hora salida " + departureTime)
-
-      			const scheduleRoutes = _.map(this.routesList, (route, idx) => {
-
-      				// console.log(route.tramo);
-
-      				const destId = route.lugar_destino._id;
-
-      				let stop = undefined;
-
-	  					let stops = this.journey;
-	  					while(stops.length > 0) {
-	  						// console.log(stops);
-	  						if(stops[0].pair[0]._id == route.lugar_origen._id) {
-	  							break;
-	  						} else {
-	  							stop = stops[0];
-	  							stops = _.rest(stops);
-	  						}
-	  					}
-	      					
-	      				
-
-	  				//const duration = stop ? stop.cumTime:'00:00';
-
-	  				//console.log("duration:" + duration)
-
-	  				// console.log(duration);
-	  				// console.log(this.sumOfTimes(departureTime, duration));
-      				
-      				if((_.contains(sched.dias, "Todos los días"))){
-      					route.dias = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
-      				}else{
-      					route.dias = sched.dias;
-      				}
-      				
-      				let duration = route.tiempo_acumulado_salida;
-
-      				//console.log("hora_salida: " + this.sumOfTimes(departureTime, duration))
-
-      				let hora_salida = this.sumOfTimes(sched.hora_salida, duration);
-
-      				//console.log('anres ' + route.hora_salida)
-
-      				route.hora_salida = this.sumOfTimes(sched.hora_salida, duration);
-
-      				console.log('saluda ' + route.hora_salida)
-
-      				console.log(route)
+      			let scheduleRoutes = _.map(this.routesList, (route, idx) => {
+      					i = i+1;
+      					console.log("-------------"+i)
+		    				const destId = route.lugar_destino._id;
+		    				/*
+		    				let stop = undefined;
+		  					let stops = this.journey;
+		  						while(stops.length > 0) {
+		  						// console.log(stops);
+		  						if(stops[0].pair[0]._id == route.lugar_origen._id) {
+		  							break;
+		  						} else {
+		  							stop = stops[0];
+		  							stops = _.rest(stops);
+		  						}
+		  					}*/
 
 
-      				route.tipo = sched.tipo;
-      				route.id = idx;
+		    				if((_.contains(sched.dias, "Todos los días"))){
+		    					route.dias = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
+		    				}else{
+		    					route.dias = sched.dias;
+		    				}
+		    				
+		    				let duration = route.tiempo_acumulado_salida;
+		    				route.tipo = sched.tipo;
+		    				route.id = idx;
+		    				//FIXME EL TIEMPO NO SE CALCULA Y YA RETORNA LA RUTA
 
-      				
+		    				let hrs = this.sumOfTimes(sched.hora_salida, duration)
+		    				console.log(hrs)
+		    				route.hora_salida = "jejejejeje"+hrs;   
+		    				console.log(route);
+		    				return route;     
+		
 
-      				return route;
       			});
-
-
-
-
-
-
       			sched.horarios = scheduleRoutes;
       			sched.trayecto = journeyCitiesStr;
       			sched.trayecto_corto = journeyShortStr;
       			sched.trayecto_extendido = journeyStr;
       			sched.isreserva = false;
-
       			return _.omit(sched, 'selected', 'dias');
 
       		});
-
-      		//console.log(newRecord);
-      		//console.log(store.state.userId);
-      		//console.log(store.state.companyId);
 
       		HTTP.post('routes/new', {
       			userId: store.state.userId, 
