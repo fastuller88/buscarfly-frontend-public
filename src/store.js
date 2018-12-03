@@ -108,7 +108,7 @@ export default new Vuex.Store({
         logo: logo,
         userEmail: userEmail    
       })
-      router.replace('/admin')
+      //router.replace('/admin')
     },
     logout ({commit}) {
       console.log("Vamos a salir")

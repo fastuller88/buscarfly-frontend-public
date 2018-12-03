@@ -55,6 +55,7 @@ const routerOptions = [
     component: 'admin/CreateRoute',
     beforeEnter (to, from, next) {
       if (localStorage.getItem('userId')) {
+        //alert('dsadsa')
         next()
       } else {
         next('/account/login')
