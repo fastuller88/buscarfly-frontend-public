@@ -729,7 +729,7 @@
 				</v-flex>
 
   			<v-flex xs12 v-if="paso==4" text-xs-left mb-5>
-  				<v-btn color="fly white--text" @click.native="createSchedule()">Guardar ruta {{stopsList[0].city}} - {{stopsList[stopsList.length-1].city}}</v-btn>
+  				<v-btn color="fly white--text" @click.native="saveNewRecord()">Guardar ruta {{stopsList[0].city}} - {{stopsList[stopsList.length-1].city}}</v-btn>
 			</v-flex>
 
  			</v-layout>
@@ -837,6 +837,7 @@ export default {
 
         	newStop: null,
         	stopsList: [],
+        	timesRoutes: [],
 
 	      	mboxMap: null,
 	      	stopsLayer: null,
@@ -1379,63 +1380,58 @@ export default {
 						return ('0' + times[0]).slice(-2) + ':' + ('0' + times[1]).slice(-2);		      	
 
       	},
-      	updateTimeDeparture(route, schedule){
-
-
+      	updateTimeDeparture(departureTime){
+      		const listaRutas = this.routesList;
+      		const addTimes = this.sumOfTimes;
+      		return new Promise(function(resolve, reject) {
+	      		const routesUpdated = [];
+	      		let nums = []
+	      		for(let i=0; i < listaRutas.length; i++){
+	      			let hora = addTimes(departureTime, listaRutas[i].tiempo_acumulado_salida);
+	      			let actualRoute = {	
+	      													dias: listaRutas[i].dias,
+	      													duracion: listaRutas[i].duration,
+	      													hora_salida: hora,
+	      													isreservable: listaRutas[i].isreservable,
+	      													lugar_destino: listaRutas[i].lugar_destino,
+	      													lugar_origen: listaRutas[i].lugar_origen,
+	      													precio: listaRutas[i].precio,
+	      												};
+	      			routesUpdated.push(actualRoute);
+	      		 	//nums.push(actualRoute.hora_salida);
+	      		  if(i==listaRutas.length-1){	      		  	
+	      				resolve(routesUpdated)  
+	      		  }
+	      		}    
+		
+	      	});
       	},
       	createSchedule(){
+      		const listaRutas = this.routesList;
 	      	var horarios = [];
-	      	//var ruta = undefined;
-	      	
-	      	//TODO
-	      	
-
-
 	      	for(let i=0; i< this.schedules.length; i++){
-	      		var rutas = [];
-	      		for(let j=0; j < this.routesList.length; j++){
-	      			//this.routesList[j].hora_salida =  this.sumOfTimes(this.schedules[i].hora_salida, this.routesList[j].tiempo_acumulado_salida);
-	      			console.log("iii"+i)
-	      			console.log("jjj"+j)
-	      			let ruta = this.routesList[j];
-	      			ruta.hora_salida =  this.schedules[i].hora_salida;
-	      			this.schedules[i].horarios.push(ruta);
-	      		}
-	      	
-	      		//console.log("asignacion")
-	      		//this.schedules[i].horarios = rutas;
-
-	      		//setTimeout(function(){ alert("Hello"); }, 6000);
-	      		//break
-      		}
-
+	      		console.log(i)
+	      		this.updateTimeDeparture(this.schedules[i].hora_salida).then(function(routesUpdated){
+		   				console.log(routesUpdated)
+	      			this.schedules[i].horarios.push(routesUpdated);
+	      		});
+	      		//break;
+	      	}
 	      	console.log(this.schedules)
 
       	},
       	saveNewRecord() {
-
-      		// console.log(this.journey);
-      		// console.log(this.routesList);
-      		// console.log(this.schedules);
-
       		const journeyStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.value}, '');
       		const journeyCitiesStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.city}, '');
       		const journeyShortStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.name}, '');
-
-
-      	
       		const newRecord = _.map(this.schedules, (sched, idx) => {
       			sched.trayecto = journeyCitiesStr;
-      			var i = 0
       			sched.trayecto_extendido = journeyStr;
       			sched.trayecto_corto = journeyShortStr;
-
-      			console.log(this.routesList)
-
       			let scheduleRoutes = _.map(this.routesList, (route, idx) => {
-      					i = i+1;
-      					console.log("-------------"+i)
-		    				const destId = route.lugar_destino._id;
+      					//i = i+1;
+      					//console.log("-------------"+i)
+		    				//const destId = route.lugar_destino._id;
 		    				/*
 		    				let stop = undefined;
 		  					let stops = this.journey;
@@ -1449,7 +1445,6 @@ export default {
 		  						}
 		  					}*/
 
-
 		    				if((_.contains(sched.dias, "Todos los días"))){
 		    					route.dias = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
 		    				}else{
@@ -1459,15 +1454,29 @@ export default {
 		    				let duration = route.tiempo_acumulado_salida;
 		    				route.tipo = sched.tipo;
 		    				route.id = idx;
-		    				//FIXME EL TIEMPO NO SE CALCULA Y YA RETORNA LA RUTA
-
 		    				let hrs = this.sumOfTimes(sched.hora_salida, duration)
-		    				console.log(hrs)
-		    				route.hora_salida = "jejejejeje"+hrs;   
-		    				console.log(route);
-		    				return route;     
-		
 
+			    			let actualRoute = {	
+			    													id: route.id,
+			    													dias: route.dias,
+			    													duracion: route.duration,
+			    													duracion_horas: route.duracion_horas,
+			    													duracion_minutos: route.duracion_minutos,
+			    													hora_salida: hrs,
+			    													isreservable: route.isreservable,
+			    													lugar_destino: route.lugar_destino,
+			    													lugar_origen: route.lugar_origen,
+			    													precio: route.precio,
+			    													tiempo_acumulado_salida: route.tiempo_acumulado_salida,
+			    													tiempo_espera: route.tiempo_espera,
+			    													tipo: route.tipo,
+			    													tramo: route.tramo,
+			    													tramo_corto: route.tramo_corto,
+			    													tramo_extendido: route.tramo_extendido,
+			    													tramo_secuencial: route.tramo_secuencial
+			    												};
+		    				return actualRoute;     
+		
       			});
       			sched.horarios = scheduleRoutes;
       			sched.trayecto = journeyCitiesStr;
@@ -1485,7 +1494,7 @@ export default {
       		}).then((res) => {
       				console.log(res);
       				if(res.status==200){
-      					//this.dialog = true	
+      					this.dialog = true	
       				}
       			})
       			.catch((err) => {
