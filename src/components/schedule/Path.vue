@@ -35,7 +35,7 @@
 	    },
 	    mounted(){
 	    }
-	  }
+	  };
 </script>
 <style scoped>
 
