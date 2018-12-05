@@ -58,11 +58,24 @@
 															        ></v-select> -->
 																			<v-flex xs12 mt-2>
 																				<v-layout row wrap justify-center justify-space-between>
-																				<v-flex xs1 text-xs-center d-flex>
-																					<v-icon size="12" color="primary">trip_origin</v-icon>
-																				</v-flex>
 																				<v-flex xs11>
-																			  <places
+		 																			<v-select class="new-stop input-group--focused"
+																					@input="handleChangePlace"
+																          :items="depFilter"
+																          item-text="value"
+																          v-model="lugarParada"
+																          :placeholder="stopsList.length ==0 ? ' Terminal, dirección o ciudad de partida':' Terminal, dirección o ciudad de destino'"
+																          autocomplete
+																          max-height="155"
+																          no-data-text="Sin resultados"
+																          prepend-icon="trip_origin"
+																          clearable
+																          dense
+																          :search-input.sync="searchDeparture"
+																          ref="selectplace"
+																	        ></v-select> 
+
+<!-- 																				<places
 																			  	ref="lugares"
 																			    v-model="form.country.label"
 																			    :placeholder="stopsList.length ==0 ? ' Terminal, dirección o ciudad de partida':' Terminal, dirección o ciudad de destino'"
@@ -70,7 +83,7 @@
 																			    :options="{apiKey : 'EXAMPLE_GEOCODING_KEY_NOT_VALID', aroundLatLngViaIP : true, language: 'es', appId: 'plPDIG46ZYXW'}"
 																			    @suggestions="handleSuggestionsPlaces"
 																			    >
-																			  </places>
+																			  </places> -->
 																			  </v-flex>	
 																			  </v-layout>																
 																			</v-flex>	
@@ -818,6 +831,8 @@ export default {
 		      },    		
 		     validHoras: true,
     			dialog: false,
+    			isLoading: false,
+    			placesCompany: [],
     			address: '',
         	paso: 1,
         	horario: [],
@@ -834,7 +849,7 @@ export default {
 
         	},
         	transportTypes: ["Estándar"],
-
+        	lugarParada: null,
         	newStop: null,
         	stopsList: [],
         	timesRoutes: [],
@@ -863,7 +878,7 @@ export default {
 				daysOfWeek: ['Todos los días','Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']			
 	    }
     },
-    watch: {
+    watch: {   	
     	searchDeparture(val) {
         	val && this.filterDeparture(val);
       	},
@@ -960,26 +975,34 @@ export default {
 					this.calculateTimeDeparture();
 
 				},     	
-    		handleChangePlace(val){
-    			//console.log(val)
-					this.form.country.data = val 
-					if(val.value){			
-            let addressParse  = { 
-						  administrative: val.administrative,
-						  city: val.type =='city' ? val.name : val.city,
-						  country: val.country,
-						  countryCode: val.countryCode,
-						  county: val.county,
-						  latlng: val.latlng,
-						  name:  val.name,
-						  suburb: val.suburb,
-						  type: val.type,
-						  value: val.value
-            }						
-						this.addStop(addressParse)  
-						this.$refs.lugares.placesAutocomplete.setVal("");
-						//this.$refs.lugares.placesAutocomplete.destroy()
+    		handleChangePlace(lugar){
+    			if(lugar){
 
+	    			let parada = _.find(this.depFilter, parada =>{
+	    				return parada.value == lugar;
+	    			});
+						let val = parada; 
+						if(val.value){			
+	            let addressParse  = { 
+							  administrative: val.administrative,
+							  city: val.type =='city' ? val.name : val.city,
+							  country: val.country,
+							  countryCode: val.countryCode,
+							  county: val.county,
+							  latlng: val.latlng,
+							  name:  val.name,
+							  suburb: val.suburb,
+							  type: val.type,
+							  value: val.value
+	            }						
+							this.addStop(addressParse) 
+							this.lugarParada = ""
+							this.depFilter = []
+
+							//this.$refs.lugares.placesAutocomplete.setVal("");
+							//this.$refs.lugares.placesAutocomplete.destroy()
+
+						}
 					}
     		},
     		handleSuggestionsPlaces(e){
@@ -1021,36 +1044,29 @@ export default {
         },    	
         //antigua busqueda
       	filterDeparture(place) {
-
       		this.queryPlaces(place).then(response => {
-      			this.depFilter = _.map(response.data, (place) => {
-      				place['label'] = place.lugar + ', ' + place.country;
-      				return place;
-      			});
+						var lugares = response.data[0].places;
+						//console.log(lugares);
+		        var results = place ? lugares.filter(this.createFilter(place)) : lugares;		
+		        this.depFilter = results;
+		        //console.log(results)
 
       		})
       		.catch(err => console.log(err));
 
       	},   
-      	filterDestination(place) {
-        	
-        	this.queryPlaces(place).then(response => {
-      			const filter = _.filter(response.data, (place) => {
-      				console.log(this.departure);
-      				return place.lugar + ', ' + place.country != this.departure;
-      			})
-      			this.depFilter = _.map(filter, (place) => {
-      				return place.lugar + ', ' + place.country;
-      			});
-
-      		})
-      		.catch(err => console.log(err));
-      	},
       	queryPlaces(place) {
-      		const country = 'Ecuador';
-      		return HTTP.get('places/filter/' + place + '/' + country);
+      		//const country = 'Ecuador';
+      		//return HTTP.get('places/filter/' + place + '/' + country);
+      		return HTTP.get('company/places/filter/'+place+'/'+localStorage.getItem('companyId'));
+
 
       	},
+				createFilter(queryString) {
+					return (lugar) => {
+				  		return (lugar.value.toLowerCase().indexOf(queryString.toLowerCase()) > -1);
+					};
+				},	      	
       	addStop(stop) {
       		let value = stop;// && this.newStop.trim();
 					if (!value) return;
