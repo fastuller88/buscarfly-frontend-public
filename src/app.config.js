@@ -31,3 +31,9 @@ export const HTTP = axios.create({
 })
 
 export const MBOX_ACC_TOKEN = 'EXAMPLE_MAPBOX_TOKEN_NOT_VALID';
+
+export const PLACES_ALGOLIA_TOKEN = 'EXAMPLE_GEOCODING_KEY_NOT_VALID';
+
+export const PLACES_ALGOLIA_API_ID = 'plPDIG46ZYXW';
+
+
