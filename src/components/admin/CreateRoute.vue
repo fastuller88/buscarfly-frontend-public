@@ -4,6 +4,24 @@
 		<div class="container-lg">
 		<v-container grid-list-md>
 			<v-layout row wrap>	
+			<v-dialog v-model="dialogPlaces" fullscreen hide-overlay transition="dialog-bottom-transition">				
+				<v-btn slot="activator" color="primary" dark>Open Dialog</v-btn>
+      	<v-card max-width="400px">
+	        <v-toolbar dark color="primary">
+	          <v-btn icon dark @click="dialogPlaces = false">
+	            <v-icon>close</v-icon>
+	          </v-btn>
+	          <v-toolbar-title>Agregar nueva parada</v-toolbar-title>
+	          <v-spacer></v-spacer>
+	          <v-toolbar-items>
+	            <v-btn dark flat @click="dialog = false">Save</v-btn>
+	          </v-toolbar-items>
+	        </v-toolbar>      		
+        	<v-card-text>				
+						<NewPlace></NewPlace>		
+					</v-card-text>
+				</v-card>
+			</v-dialog>
 			<v-flex xs12 mb-4>
 				<div class="subhead">
 					<span class="headline">Crear nueva ruta</span><br/>
@@ -17,6 +35,7 @@
 			        		<v-flex xs12 mb-4>	
 			        		 	<span class="headline">1. Ruta</span><br/>
 			        		 	<span class="gris--text">Ingresa el lugar de partida, paradas intermedias y lugar de llegada</span>
+											        		 	
 			        		</v-flex>
 	        		
 				        	<v-flex xs12>
@@ -768,10 +787,11 @@ import { HTTP, MBOX_ACC_TOKEN } from '../../app.config';
 import store from '../../store'
 import { ContainerMixin, ElementMixin } from 'vue-slicksort';
 import Ruta from './schedule/Path'
+import NewPlace from './route/NewPlace'
 import VueGoogleAutocomplete from 'vue-google-autocomplete'
 
 import { _ } from 'underscore';
-import Places from 'vue-places'
+//import Places from 'vue-places'
 var G = require('generatorics');
 const math = require('mathjs')
 
@@ -809,9 +829,10 @@ export default {
 		SortableItem,
     SortableList,
     Ruta,
+    NewPlace,
     Menu,
   	VueGoogleAutocomplete,
-  	Places    	
+  	//Places    	
 	},
 	data () {
     	return {
@@ -829,8 +850,8 @@ export default {
 		          data: {},
 		        },
 		      },    		
-		     validHoras: true,
-    			dialog: false,
+		      validHoras: true,
+    			dialogPlaces: false,
     			isLoading: false,
     			placesCompany: [],
     			address: '',
@@ -1798,9 +1819,10 @@ export default {
 		left:30px;
 		right: 30px;
 	}
-	.place::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
+	/*
+	.place::placeholder 
 	    color: red;
-	    opacity: 1; /* Firefox */
+	    opacity: 1;
 	}	
 	.ap-input{
 		border-top: none;
@@ -1825,5 +1847,5 @@ export default {
 	.ap-input-icon{
 		right: 8px;
 	}
-
+*/
 </style>
