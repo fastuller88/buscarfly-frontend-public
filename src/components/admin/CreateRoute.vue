@@ -44,12 +44,11 @@
 																<v-layout wrap row>
 																			<v-flex xs12 mt-2>
 																				<v-layout row wrap justify-center justify-space-between>
-																
 		 																			<v-select
 		 																			outline
 																					@input="handleChangePlace"
 																          :items="depFilter"
-																          item-text="value"
+																          item-text="name"
 																          v-model="lugarParada"
 																          :label="stopsList.length ==0 ? 'Terminal, dirección o ciudad de partida':' Terminal, dirección o ciudad de destino'"
 																          autocomplete

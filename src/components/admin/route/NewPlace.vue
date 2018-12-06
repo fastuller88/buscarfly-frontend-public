@@ -24,7 +24,7 @@
 							<v-layout wrap row>
 								<v-flex xs12>
 									<span class="title">Dirección</span><br/>
-									<span class="title grey--text">{{place.name}}</span><br/>
+									<span class="title grey--text">{{place.value}}</span><br/>
 <!-- 				          <v-text-field
 				          	readonly
 				          	height="10px"
@@ -36,7 +36,7 @@
 								<v-flex xs12>
 					        <v-select
 					          :items="itemsTipoParadas"
-					          v-model="place.typeStation"
+					          v-model="place.type"
 					          label="Tipo"
 					          outline
 					          :rules="[rules.required]"
@@ -95,9 +95,10 @@
 		      mboxMapNewPlace: null,
 		      descripcion: null,
 		      estacion: null,
-		      itemsTipoParadas: ['Terminal Terrestre', 'Oficina'],
+		      itemsTipoParadas: ['Terminal Terrestre', 'Oficina', 'Aeropuerto'],
 		      isVisible: false,
 		      isValid: false,
+		      totalName: '',
         	rules: {
           		required: (value) => !!value || 'Requerido',
         	},		      
@@ -106,7 +107,7 @@
 	    computed: {
 	      formIsValid () {
 	        return (
-          	this.place.typeStation &&
+          	this.place.type &&
           	this.place.nameStation 
 	        )
 	      }
@@ -134,11 +135,29 @@
     		submit(){
     			console.log(this.place)
     			//let prefix = this.place.street == '' : 
-    			this.place.name = this.place.typeStation + ' ' + this.place.nameStation
+    			let name = this.place.nameStation;
+    			name = name.replace('Terminal', '').replace('Terrestre', '').replace('Aeropuerto','').replace('Oficina','').replace('Estacion','');
+    			name = name.replace('terminal', '').replace('terrestre', '').replace('aeropuerto','').replace('oficina','').replace('estacion','');
+    			name = name.replace('estación', '').replace('Estación', '');
+    			this.place.nameStation = name.trim()
+    			this.place.name = this.place.type + ' ' +name.trim();
+    			this.place.label = this.place.name + ', '+ this.place.county+ ', ' + this.place.country;
+    			//const valPlacae =  this.place.value;
+    			this.place.value = this.place.name + ', ' + this.totalName;
+      		HTTP.post('places/new', {
+      			companyId: store.state.companyId,
+      			place: this.place
+      		}).then((res) => {
+      				console.log(res);
+      			})
+      			.catch((err) => {
+      				console.log(err);
+      			});    			
+
 
     		},  	
     		handleChangePlace(val){
-    			//console.log(val)
+    			console.log(val)
 					if(val.latlng){
 						this.form.data = val 
 						this.place = {}
@@ -189,9 +208,7 @@
 				           + ', ' +  direccion.address.state 
 				           + ', ' +direccion.address.country;
 
-	            let totalName =  direccion.address.road ? direccion.address.road  + ', ' + name : name; 
-
-
+	            this.totalName =  direccion.address.road ? direccion.address.road  + ', ' + name : name; 
 	            let datos = {
 		           city:direccion.address.city,
 		           administrative:direccion.address.state,
@@ -199,9 +216,10 @@
 		           county: direccion.address.county,
 		           postcode: direccion.address.postcode,
 		           street: direccion.address.road,
-		           name:totalName,
-				       value: name,
-				       typeStation: '',
+		           name: this.totalName,
+				       value: '',
+				       label: '',
+				       type: '',
 				       nameStation: '',
 		           latlng: latlng,
 		           description:'',
