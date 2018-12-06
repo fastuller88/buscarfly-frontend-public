@@ -13,7 +13,7 @@
 			  </places>
 			</v-flex>
 			<v-flex md12>
-				<span class="subheading">Ubica tu terminal u oficina haciendo click en el mapa</span>
+				<span class="caption gris--text">Ubica el lugar haciendo click en el mapa</span>
 			</v-flex>			
 			<v-flex xs12>
 				<div id="mapNewPlace"></div>						
@@ -62,8 +62,6 @@
 								</v-flex>																												
 							</v-layout>
 							<v-card-actions>
-								<v-btn color="red" dark>Cancel</v-btn>
-								 <v-spacer></v-spacer>
 								<v-btn color="fly white--text"  @click="submit" :disabled="!formIsValid">Guardar</v-btn>
 							</v-card-actions>						
 						</v-container>
@@ -223,12 +221,17 @@
 
 </script>
 
-<style scoped>
+<style>
 
 	#mapNewPlace {
 	  width: 100% !important;
 	  /*height: 100vh;*/
 	  height: 350px ! important;
 	}
-
+	.ap-dropdown-menu ap-with-places{
+		z-index: 10000	! important;
+	}
+	.leaflet-bottom, .leaflet-top{
+		z-index: 20 ! important;
+	}
 </style>

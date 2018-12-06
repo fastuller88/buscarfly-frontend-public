@@ -1,27 +1,9 @@
 <template>
 	<div id="serachSchedule">
-		<Menu class="mb-4"></Menu>	
+		<Menu class="mb-3"></Menu>	
 		<div class="container-lg">
 		<v-container grid-list-md>
 			<v-layout row wrap>	
-			<v-dialog v-model="dialogPlaces" fullscreen hide-overlay transition="dialog-bottom-transition">				
-				<v-btn slot="activator" color="primary" dark>Open Dialog</v-btn>
-      	<v-card max-width="400px">
-	        <v-toolbar dark color="primary">
-	          <v-btn icon dark @click="dialogPlaces = false">
-	            <v-icon>close</v-icon>
-	          </v-btn>
-	          <v-toolbar-title>Agregar nueva parada</v-toolbar-title>
-	          <v-spacer></v-spacer>
-	          <v-toolbar-items>
-	            <v-btn dark flat @click="dialog = false">Save</v-btn>
-	          </v-toolbar-items>
-	        </v-toolbar>      		
-        	<v-card-text>				
-						<NewPlace></NewPlace>		
-					</v-card-text>
-				</v-card>
-			</v-dialog>
 			<v-flex xs12 mb-4>
 				<div class="subhead">
 					<span class="headline">Crear nueva ruta</span><br/>
@@ -60,72 +42,43 @@
 														<section class="stops-list-header transparent">
 															<footer class="header">
 																<v-layout wrap row>
-<!-- 																<v-select class="new-stop input-group--focused"
-																			@input="addStop"
-														          :items="depFilter"
-														          item-text="label"
-														          v-model="newStop"
-														          :placeholder="stopsList.length ==0 ? ' Ciudad o lugar de partida':' Ciudad o lugar de destino'"
-														          autocomplete
-														          max-height="155"
-														          no-data-text="No hay resultados"
-														          prepend-icon="pin_drop"
-														          append-icon="search"
-														          dense
-														          :search-input.sync="searchDeparture"
-														          ref="selectplace"
-															        ></v-select> -->
 																			<v-flex xs12 mt-2>
 																				<v-layout row wrap justify-center justify-space-between>
-																				<v-flex xs11>
-		 																			<v-select class="new-stop input-group--focused"
+																
+		 																			<v-select
+		 																			outline
 																					@input="handleChangePlace"
 																          :items="depFilter"
 																          item-text="value"
 																          v-model="lugarParada"
-																          :placeholder="stopsList.length ==0 ? ' Terminal, dirección o ciudad de partida':' Terminal, dirección o ciudad de destino'"
+																          :label="stopsList.length ==0 ? 'Terminal, dirección o ciudad de partida':' Terminal, dirección o ciudad de destino'"
 																          autocomplete
-																          max-height="155"
-																          no-data-text="Sin resultados"
-																          prepend-icon="trip_origin"
+																          hide-no-data
+																         
+																          prepend-inner-icon="trip_origin"
 																          clearable
-																          dense
+																          
 																          :search-input.sync="searchDeparture"
 																          ref="selectplace"
 																	        ></v-select> 
-
-<!-- 																				<places
-																			  	ref="lugares"
-																			    v-model="form.country.label"
-																			    :placeholder="stopsList.length ==0 ? ' Terminal, dirección o ciudad de partida':' Terminal, dirección o ciudad de destino'"
-																			    @change="handleChangePlace"
-																			    :options="{apiKey : 'EXAMPLE_GEOCODING_KEY_NOT_VALID', aroundLatLngViaIP : true, language: 'es', appId: 'plPDIG46ZYXW'}"
-																			    @suggestions="handleSuggestionsPlaces"
-																			    >
-																			  </places> -->
-																			  </v-flex>	
+																				  <v-tooltip bottom class="mt-2 pl-3">
+																			     <v-icon
+																			     		color="primary"
+																			     		slot="activator"
+																			        large
+																			        @click="dialogPlaces = !dialogPlaces"
+																			      >
+																			        add_location
+																			      </v-icon>		
+																		      	<span>Agregar nuevo lugar</span>
+																		      </v-tooltip>
+																		    </v-tooltip>																			      																	  	
 																			  </v-layout>																
 																			</v-flex>	
-<!-- 																			<v-flex>						        
-															        <v-icon color="primary">pin_drop</v-icon>
-															        <vue-google-autocomplet
-															            ref="address"
-															            @focus="clear"
-															            id="map5"
-															            class="ml-2 new-stop"
-															            style="border: none; padding: 0px; margin: 0px; height: auto; width: 100%; outline: none;"
-															            :placeholder="stopsList.length ==0 ? ' Ciudad o lugar de partida':' Ciudad o lugar de destino'"
-															            types="(cities)"
-															            v-on:placechanged="getAddressData"
-															        >
-															        </vue-google-autocomplete>	
-															        <v-icon color="primary">search</v-icon>
-															        <span class="widget-directions-input-underline"></span>
-															      </v-flex> -->
-															      <v-flex xs12 mt-4>
+<!-- 															      <v-flex xs12 mt-4>
 															      	<span class="caption verde--text negrita">Importante: </span>
 															      	<span class="caption gris--text">Empieza cada búsqueda con la palabra terminal, estación o aeropuerto <code class="primary--text">(Ej. Terminal Cuenca)</code>. En caso que no exista la ubicación, indica la dirección del lugar de partida o llegada <code class="primary--text">(Ej. Avenida España)</code>. Por último, si no encuentras lo buscado, solo escribe la ciudad <code class="primary--text">(Ej. Cuenca)</code>.</span><br/>
-															      </v-flex>
+															      </v-flex> -->
 												      		</v-layout>
 															</footer>
 														</section>
@@ -135,7 +88,19 @@
 										</v-card>
 									</v-flex>
 									<v-flex xs12 sm12 md6 lg6 px-2>
-										<div id="map" class="map"></div>
+										<div id="map" class="map" v-show="!dialogPlaces"></div>
+						      	<v-card v-if="dialogPlaces">
+							        <v-toolbar dark color="primary">
+							          <v-btn icon dark @click="dialogPlaces = false">
+							            <v-icon>close</v-icon>
+							          </v-btn>
+							          <v-toolbar-title>Agregar nueva parada</v-toolbar-title>
+							          <v-spacer></v-spacer>
+							        </v-toolbar>      		
+						        	<v-card-text>				
+												<NewPlace></NewPlace>		
+											</v-card-text>
+										</v-card>										
 									</v-flex>	
 									
 									<!-- El siguiente bloque no se mostrara nunca, solo para ejemplo  -->
@@ -851,6 +816,7 @@ export default {
 		        },
 		      },    		
 		      validHoras: true,
+		      dialog: false,
     			dialogPlaces: false,
     			isLoading: false,
     			placesCompany: [],
@@ -1539,7 +1505,7 @@ export default {
       			});
       	}
     }
-}
+};
 
 </script>
 
