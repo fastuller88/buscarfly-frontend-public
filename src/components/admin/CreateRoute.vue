@@ -44,22 +44,47 @@
 																<v-layout wrap row>
 																			<v-flex xs12 mt-2>
 																				<v-layout row wrap justify-center justify-space-between>
-		 																			<v-select
+		 																			<v-autocomplete
 		 																			outline
 																					@input="handleChangePlace"
 																          :items="depFilter"
-																          item-text="name"
+																          item-text="label"
 																          v-model="lugarParada"
 																          :label="stopsList.length ==0 ? 'Terminal, dirección o ciudad de partida':' Terminal, dirección o ciudad de destino'"
-																          autocomplete
-																          hide-no-data
-																         
+																		      hide-details
+																		      hide-selected																          
 																          prepend-inner-icon="trip_origin"
 																          clearable
-																          
 																          :search-input.sync="searchDeparture"
 																          ref="selectplace"
-																	        ></v-select> 
+																	        >
+																		      <template slot="no-data">
+																		        <v-list-tile>
+																		          <v-list-tile-title>
+																		            Sin resultados
+																		          </v-list-tile-title>
+																		        </v-list-tile>
+																		      </template>																	        
+																			      <template
+																			        slot="item"
+																			        slot-scope="{ item, tile }"
+																			      >
+																			        <v-list-tile-avatar
+																			          color="indigo"
+																			          class="headline font-weight-light white--text"
+																			        >
+																			          {{ item.county ?  item.county.charAt(0)  : ''}}
+																			        </v-list-tile-avatar>
+																			        <v-list-tile-content>
+																			          <v-list-tile-title v-text="item.name"></v-list-tile-title>
+																			          <v-list-tile-sub-title v-text="item.county +', '+ item.country"></v-list-tile-sub-title>
+																			        </v-list-tile-content>
+																			        <v-list-tile-action>
+																			          <v-icon>mdi-coin</v-icon>
+																			        </v-list-tile-action>
+																			      </template>
+
+																	        </v-autocomplete> 
 																				  <v-tooltip bottom class="mt-2 pl-3">
 																			     <v-icon
 																			     		color="primary"
@@ -97,7 +122,7 @@
 							          <v-spacer></v-spacer>
 							        </v-toolbar>      		
 						        	<v-card-text>				
-												<NewPlace></NewPlace>		
+												<NewPlace @newPlaceAdded="updatePlace($event)"></NewPlace>		
 											</v-card-text>
 										</v-card>										
 									</v-flex>	
@@ -848,7 +873,7 @@ export default {
 	      	routesList: [],
 
 	      	journey: [],
-
+	      	placesList: [],
 	      	selectedSchedules: [],
 			    schedules: [],
 			    selectAllSched: false,
@@ -882,9 +907,24 @@ export default {
     mounted() {
     	//this.$refs.lugares.focus();
     	this.mboxMap = L.mapbox.map('map', 'mapbox.streets').setView([0, 0], 1);
+      HTTP.get('company/places/'+localStorage.getItem('companyId'))
+      .then(response => {
+      	//console.log(response)
+				this.placesList = response.data;
+      })
+      .catch(e => {
+        console.log(e)
+      }) 
+
      	//this.mboxMap.scrollWheelZoom.disable();
     },
     methods: {
+    		updatePlace(place){
+    			this.dialogPlaces = false;
+    			//console.log(place);
+    			this.afterPlaceAdded(place);
+
+    		},
     	  calculateTimeDeparture(){
 					let paradas =  this.stopsList;
 					let rutas = this.routesList;
@@ -962,8 +1002,8 @@ export default {
 
 				},     	
     		handleChangePlace(lugar){
+    			//console.log(lugar)
     			if(lugar){
-
 	    			let parada = _.find(this.depFilter, parada =>{
 	    				return parada.value == lugar;
 	    			});
@@ -971,7 +1011,7 @@ export default {
 						if(val.value){			
 	            let addressParse  = { 
 							  administrative: val.administrative,
-							  city: val.type =='city' ? val.name : val.city,
+							  city: val.city ? val.city : val.county,
 							  country: val.country,
 							  countryCode: val.countryCode,
 							  county: val.county,
@@ -981,6 +1021,7 @@ export default {
 							  type: val.type,
 							  value: val.value
 	            }						
+
 							this.addStop(addressParse) 
 							this.lugarParada = ""
 							this.depFilter = []
@@ -991,6 +1032,24 @@ export default {
 						}
 					}
     		},
+    		afterPlaceAdded(lugar){
+    					let val = lugar;
+	            let addressParse  = { 
+							  administrative: val.administrative,
+							  city: val.city ? val.city : val.county,
+							  country: val.country,
+							  countryCode: val.countryCode,
+							  county: val.county,
+							  latlng: val.latlng,
+							  name:  val.name,
+							  suburb: val.suburb,
+							  type: val.type,
+							  value: val.value
+							 }
+							this.addStop(addressParse) 
+							this.lugarParada = ""
+							this.depFilter = []
+    		},    		
     		handleSuggestionsPlaces(e){
 			   	//markers.forEach(removeMarker);
 			    //markers = [];
@@ -1030,21 +1089,15 @@ export default {
         },    	
         //antigua busqueda
       	filterDeparture(place) {
-      		this.queryPlaces(place).then(response => {
-						var lugares = response.data[0].places;
-						//console.log(lugares);
+						var lugares = this.placesList;
 		        var results = place ? lugares.filter(this.createFilter(place)) : lugares;		
 		        this.depFilter = results;
-		        //console.log(results)
-
-      		})
-      		.catch(err => console.log(err));
 
       	},   
       	queryPlaces(place) {
       		//const country = 'Ecuador';
       		//return HTTP.get('places/filter/' + place + '/' + country);
-      		return HTTP.get('company/places/filter/'+place+'/'+localStorage.getItem('companyId'));
+      		//return HTTP.get('/lomodeboa/company/places/'+localStorage.getItem('companyId'));
 
 
       	},
@@ -1139,7 +1192,7 @@ export default {
       		
       	},
       	generateRoutesCrash() {
-
+      		console.log(this.stopsList)
       		if(this.stopsList.length > 1) {
 
       			console.log(this.stopsList)
@@ -1181,9 +1234,7 @@ export default {
 
       	},
       	generateRoutes() {
-
-      		if(this.stopsList.length > 1) {
-
+      		if(this.stopsList.length != 0) {
       			const indexes = _.map(this.stopsList, (place, i) => {return i});
 
       			this.routesList = [];

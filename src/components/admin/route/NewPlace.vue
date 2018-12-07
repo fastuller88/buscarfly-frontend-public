@@ -108,7 +108,8 @@
 	      formIsValid () {
 	        return (
           	this.place.type &&
-          	this.place.nameStation 
+          	this.place.nameStation &&
+          	this.place.description
 	        )
 	      }
 	    },	    
@@ -133,7 +134,7 @@
 			    }
     		},	  
     		submit(){
-    			console.log(this.place)
+    			//console.log(this.place)
     			//let prefix = this.place.street == '' : 
     			let name = this.place.nameStation;
     			name = name.replace('Terminal', '').replace('Terrestre', '').replace('Aeropuerto','').replace('Oficina','').replace('Estacion','');
@@ -144,11 +145,13 @@
     			this.place.label = this.place.name + ', '+ this.place.county+ ', ' + this.place.country;
     			//const valPlacae =  this.place.value;
     			this.place.value = this.place.name + ', ' + this.totalName;
+      		console.log("antes")
       		HTTP.post('places/new', {
       			companyId: store.state.companyId,
       			place: this.place
       		}).then((res) => {
       				console.log(res);
+      				this.$emit("newPlaceAdded", this.place);
       			})
       			.catch((err) => {
       				console.log(err);
@@ -191,10 +194,10 @@
       		let bounds = coords.reduce(function(bounds, coord) {
 	      			return bounds.extend(coord);
 		        }, new mapboxgl.LngLatBounds(coords[0], coords[1]));
-      		console.log(zoom)
+      		//console.log(zoom)
 			   	if(zoom){
 			   		this.mboxMapNewPlace.fitBounds([[ bounds._ne ], [ bounds._sw ]]);
-	        	this.mboxMapNewPlace.setZoom(this.mboxMapNewPlace.getZoom());
+	        	this.mboxMapNewPlace.setZoom(this.mboxMapNewPlace.getZoom() - 2);
 	        }
       	},    	
 	      obtenerDireccion(latlng){
@@ -225,7 +228,7 @@
 		           description:'',
 	           	}
 
-	           	console.log(datos)
+	           	//console.log(datos)
 	           	//this.form.label = datos.value;
 	           	this.place = datos;
 
