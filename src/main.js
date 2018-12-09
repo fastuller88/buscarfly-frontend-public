@@ -80,8 +80,15 @@ Vue.use(Vuetify, {
     negro: '#24292e',
     azul2: '#0366d6',
     gris2: '#586069',
-    amarillo: '#f1e05a'
-    
+    amarillo: '#f1e05a',
+    applecore: '#77c9d4',
+    marine : '#57bc90',
+    forest: '#14351a',
+    sleekgrey: '#a5a5af',
+    applecore2:'#dcc7aa',
+    citrus:'#f7c331',
+    blueberry:'#6b7a8f',
+    sand:'f4decb'
   }
 })
 

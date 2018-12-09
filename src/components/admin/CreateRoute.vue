@@ -1,16 +1,22 @@
 <template>
 	<div id="serachSchedule">
-		<Menu class="mb-3"></Menu>	
+		<Menu></Menu>		
 		<div class="container-lg">
 		<v-container grid-list-md>
 			<v-layout row wrap>	
-			<v-flex xs12 mb-4>
-				<div class="subhead">
+			<v-flex xs12 mb-3>
+<!-- 				<div class="subhead">
 					<span class="headline">Crear nueva ruta</span><br/>
 					<span class="gris--text subheading">Una ruta contiene todas las paradas y frecuencias de tu trayecto</span><br/>		
-				</div>
+				</div> -->
+			 <v-progress-linear
+			      color="primary"
+			      height="12"
+			      :value="100/totalPasos * (paso-1)"
+			    ></v-progress-linear>						
 			</v-flex>				
-			<v-flex xs12>
+			<v-flex>
+				
 				<v-slide-y-transition>
 					<v-card  v-show="paso==1" class="transparent" flat>
 				        <v-layout row wrap>
@@ -60,6 +66,10 @@
 																          :search-input.sync="searchDeparture"
 																          ref="selectplace"
 																	        ></v-select> 
+
+
+
+
 																				  <v-tooltip bottom class="mt-2 pl-3">
 																			     <v-icon
 																			     		color="primary"
@@ -111,7 +121,7 @@
 		      				<span class="caption gris--text">No obvies ningún detalle como andén u otros aspectos que facilitaran la ubicación de la estación.</span>										
 			      			</v-flex >												
 											
-												<v-card flat class="azul2 pl-2 pr-4"  v-show="stopsList.length > 10000">
+												<v-card flat class="forest pl-2 pr-4"  v-show="stopsList.length > 10000">
 										      <v-timeline
 										        align-top
 										        dense
@@ -142,12 +152,11 @@
 												</v-card>				
 
 										<v-flex px-2 mt-3>
-											<span class="body gris--text">Ingresa los tiempos de duración y precios de cada trayecto. Procura ser lo más exacto posible en los tiempos, así tus viajeros podrán planificar mejor su viaje.</span>
-											<span class="body gris--text">Marca solo las casillas de reservable dónde se pueda comprar boletos y aboradar el transporte</span>											
+											<span class="title gris--text">Duraciones</span>									
 										</v-flex>
 
 										
-											<v-card flat class="azul pl-2 pr-4 py-2">
+											<v-card flat class="citrus pl-2 pr-4 py-2">
 												<v-layout row wrap
 													class="mb-1"
 												>
@@ -161,7 +170,19 @@
 															<v-flex md2 class="text-md-center">
 																<span class="white--text subheading" v-show="stopsList.length > 2">Tiempo de espera</span>
 															</v-flex>			
-															<v-flex md2>
+															<v-flex md2 class="text-md-center">
+																<span class="white--text subheading">Reservable
+														   </span>		
+														    <v-tooltip bottom
+														    >
+														      <v-icon
+														      class="ml-3 "
+														        slot="activator"
+														        color="white"
+														        dark
+														      >info</v-icon>
+														      <span>Marca las casillas donde se puedan comprar con anticipación</span>
+														    </v-tooltip>															   													
 															</v-flex>			
 													</v-layout>												
 												<v-layout row wrap
@@ -228,12 +249,13 @@
 												        ></v-text-field>
 												    </v-flex>			
 												    <v-flex xs12 sm12 md2>
-													    <v-checkbox
-													    	class="ml-3 width--text"
+												    	<v-switch  v-model="route.isreservable" color="fly" dark label="" class="ml-5"></v-switch>
+<!-- 													    <v-checkbox
+													    	class="ml-3 withe--text"
 													    	color="white"
 													      v-model="route.isreservable"
-													      label="Reservable?"
-													    ></v-checkbox>
+													      label="Reservable"
+													    ></v-checkbox> -->
 												    </v-flex>
 
 														</v-layout>
@@ -246,9 +268,9 @@
 
 
 
-											<v-card flat class="grey darken-1 pl-2 pr-4 py-2 mt-3" v-show="stopsList.length > 2">
+											<v-card flat class="sand pl-2 pr-4 py-2 mt-3" v-show="stopsList.length > 2">
 													<v-flex xs12 mb-3 class="text-xs-center">
-														<span class="subheading white--text">Rutas entre los distintos tramos</span>
+														<span v-show="stopsList.length > 3" class="subheading white--text">Rutas entre los distintos tramos</span>
 													</v-flex>												
 												<v-layout row wrap
 													v-for="(route, index) in routesList"
@@ -306,25 +328,27 @@
 
 												    </v-flex>			
 												    <v-flex xs12 sm12 md2>
-													    <v-checkbox
-													    	class="ml-3 width--text"
-													    	color="white"
+													    <v-switch
+
+
+													    	class="ml-5 width--text"
+													    	color="fly"
 													      v-model="route.isreservable"
 												        v-show="route.lugar_destino.value !== stopsList[stopsList.length-1].value || 
 												          					 route.lugar_origen.value !== stopsList[0].value"													      
 												        :readonly="route.lugar_destino.value == stopsList[stopsList.length-1].value && 
 												          					 route.lugar_origen.value == stopsList[0].value"
-													      label="Reservable?"
-													    ></v-checkbox>
+													      label=""
+													    ></v-switch>
 														    <v-tooltip bottom
 														    	
 																	v-show="route.lugar_destino.value == stopsList[stopsList.length-1].value && 
 												          					 route.lugar_origen.value == stopsList[0].value"
 														    >
 														      <v-icon
-														      class="ml-3 pt-3"
+														      class="ml-5 pt-3"
 														        slot="activator"
-														        color="green"
+														        color="white"
 														        dark
 														      >info</v-icon>
 														      <span>Ruta principal</span>
@@ -350,9 +374,11 @@
 			</v-flex>
 
 			<!-- 			Resumen paso 1 -->			
-
+				<v-flex xs6>
+					
+				</v-flex>
 	  		<v-flex  v-show="paso==2" xs6>	
-    		 	<span class="headline">1. Ruta<v-icon medium class="px-2" color="green">check_circle</v-icon></span>
+    		 	<span class="headline">1. Ruta<v-icon large class="px-2" color="verde">check_circle</v-icon></span>
     		 	<!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
 	  		</v-flex>
 
@@ -381,7 +407,7 @@
 			        		 	<span class="gris--text">Defina los precios de cada tramo de su ruta</span>			        		 	
 			        		</v-flex>	
 										
-											<v-card flat class="green pl-2 pr-4 py-2">
+											<v-card flat class="applecore2 pl-2 pr-4 py-2">
 												<v-layout row wrap
 													v-for="(route, index) in routesList"
 													:key="route._id"
@@ -444,7 +470,7 @@
 
 
 	  		<v-flex xs6 v-show="paso==3">
-	    		<span class="headline">1. Ruta<v-icon medium class="px-2" color="green">check_circle</v-icon></span><br/>
+	    		<span class="headline">1. Ruta<v-icon large class="px-2" color="verde">check_circle</v-icon></span><br/>
 		 		<!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
 	  		</v-flex>		
 
@@ -461,7 +487,7 @@
 	  		</v-flex>
 
 	  		<v-flex xs6 mb-2 v-show="paso==3">
-	    		 	<span class="headline">2. Precios<v-icon medium class="px-2" color="green">check_circle</v-icon></span><br/>
+	    		 	<span class="headline">2. Precios<v-icon large class="px-2" color="verde">check_circle</v-icon></span><br/>
 	  		</v-flex>		
 
       		<v-flex xs2 mb-2 v-show="paso==3">	
@@ -473,8 +499,6 @@
 	  		</v-flex>
 
   			<v-flex xs12 v-show="paso==3" xs5 mb-4>
-
-				        <v-layout row wrap>
 				        	<v-flex xs12>
 
 						  		 	<template>
@@ -509,37 +533,12 @@
 				        	</v-flex>
 			        		<v-flex xs12 mb-4 mt-3>	
 			        		 <span class="headline">3. Horarios</span><br/>
-			        		 	<span class="gris--text">Defina los horarios de salida de sus unidades de transporte desde </span><span class="negrita">stopsList[0].value</span><span></span>		        		 	
-			        		</v-flex>	
-					    	<v-toolbar flat color="transparent" dense class="mb-3">
-				    			<v-checkbox
-								    primary
-								    hide-details
-								    class="shrink mr-4"
-								    @click.native="toggleAllSchedules"
-								    v-model="selectAllSched"
-								></v-checkbox>
-				    			<v-btn
-					    		  @click.native="createNewSchedule"
-							      color="primary"
-							      class="white--text"
-							    >
-							      Nuevo Registro
-							      <v-icon right dark>add</v-icon>
-							    </v-btn>
-					    		<v-btn
-					    		  :disabled="!selectedSchedules.length > 0"
-					    		  @click.native="copyScheduleRows"
-							      color="primary"
-							      class="white--text"
-							    >
-							      Copiar Fila(s)
-							      <v-icon right dark>content_copy</v-icon>
-							    </v-btn>
-							</v-toolbar>
+			        		 	<span class="gris--text">Defina los horarios de salida de sus unidades de transporte desde </span><span class="negrita">{{stopsList[0].name}}</span><span></span>		        		 	
+			        		</v-flex>
 
-						    	<!-- <v-layout row wrap> -->
-						  			<!-- <v-flex xs12 sm12 md12 lg12> -->
+
+								<v-card color="blueberry" dark class="px-2 pt-5">
+
 								
 										<v-layout row wrap ml-1
 											v-for="(sched, index) in schedules"
@@ -547,13 +546,13 @@
 										>
 											<v-flex xs12 sm12 md3 lg3 class="px-3">
 												<v-layout>
-													<v-checkbox
-											            primary
+<!-- 													<v-checkbox
+											            color="white"
 											            hide-details
 											            class="shrink mr-4"
 											            :input-value="sched.selected"
 											            @click="addSelection(sched)"
-											        ></v-checkbox>
+											        ></v-checkbox> -->
 													<v-text-field
 											          label="Hora Salida"
 											          append-icon="timer"
@@ -564,7 +563,7 @@
 											        ></v-text-field>
 											    </v-layout>
 										    </v-flex>
-											<v-flex xs12 sm12 md6 lg6 class="px-3">
+											<v-flex xs12 sm12 md8 lg8 class="px-3">
 												<v-layout>
 													<v-select
 														append-icon="date_range"
@@ -577,7 +576,7 @@
 											     ></v-select>													
 										    	</v-layout>
 										  </v-flex>
-									    <v-flex xs12 sm12 md2 lg2 class="px-3">
+<!-- 									    <v-flex xs12 sm12 md2 lg2 class="px-3">
 									    	<v-layout>
 												<v-select
 							          	label="Tipo"
@@ -590,21 +589,54 @@
 													 :rules="[rules.required_list]"
 										     ></v-select>
 										    </v-layout>
-									    </v-flex>
+									    </v-flex> -->
 									    <v-flex xs12 sm12 md1 lg1 style="padding: 10px 10px" text-xs-right>
 									    	<v-btn icon class="mx-0" @click="deleteSchedule(sched)">
 										    	<v-icon color="pink">delete</v-icon>
 										  	</v-btn>
 									    </v-flex>
 								   </v-layout>
-									<!-- </v-flex> -->
-								<!-- </v-layout> -->
-			        	<v-flex xs11 text-xs-left>
+
+
+					    	<v-toolbar flat color="transparent" dense class="mb-3 mt-4">
+<!-- 				    			<v-checkbox
+								    color="white"
+								    hide-details
+								    class="shrink mr-4"
+								    @click.native="toggleAllSchedules"
+								    v-model="selectAllSched"
+								></v-checkbox> -->
+				    			<v-btn
+
+				    				fab medium dark
+					    		  @click.native="createNewSchedule"
+							      color="white"
+							      small
+							      class="white--text mb-4"
+							    >
+							      <v-icon color="blueberry">add</v-icon>
+							    </v-btn>
+<!-- 					    		<v-btn
+					    			small
+					    		  :disabled="!selectedSchedules.length > 0"
+					    		  @click.native="copyScheduleRows"
+							      color="forest"
+							      class="white--text"
+							    >
+							      Copiar Fila(s)
+							      <v-icon right dark>content_copy</v-icon>
+							    </v-btn> -->
+							</v-toolbar>
+
+
+
+								</v-card>	
+			        	<v-flex xs11 text-xs-left mt-5 pt-5>
 									<v-btn  color="fly white--text" @click.native="paso++;" :disabled="schedules.length == 0">Continuar</v-btn>			
 								</v-flex>
 
-			        	</v-layout>
 
+						</v-flex>
 
 
 
@@ -615,7 +647,7 @@
 
 
 	  		<v-flex xs6 v-show="paso==4">
-	    		<span class="headline">1. Ruta<v-icon medium class="px-2" color="green">check_circle</v-icon></span><br/>
+	    		<span class="headline">1. Ruta<v-icon large class="px-2" color="verde">check_circle</v-icon></span><br/>
 		 		<!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
 	  		</v-flex>		
 
@@ -632,7 +664,7 @@
 	  		</v-flex>
 
 	  		<v-flex xs6 mb-2 v-show="paso==4">
-	    		 	<span class="headline">2. Precios<v-icon medium class="px-2" color="green">check_circle</v-icon></span><br/>
+	    		 	<span class="headline">2. Precios<v-icon large class="px-2" color="verde">check_circle</v-icon></span><br/>
 	  		</v-flex>		
 
       		<v-flex xs2 mb-2 v-show="paso==4">	
@@ -681,7 +713,7 @@
 				       </v-flex>	  		
 
 	  		<v-flex xs6 v-show="paso==4">
-	    		<span class="headline">3. Horarios<v-icon medium class="px-2" color="green">check_circle</v-icon></span><br/>
+	    		<span class="headline">3. Horarios<v-icon large class="px-2" color="verde">check_circle</v-icon></span><br/>
 		 		<!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
 	  		</v-flex>		
       		<v-flex xs2 mb-4 v-show="paso==4">	
@@ -814,6 +846,7 @@ export default {
 		          data: {},
 		        },
 		      },    		
+		      porcentaje: 10,
 		      validHoras: true,
 		      dialog: false,
     			dialogPlaces: false,
@@ -842,7 +875,7 @@ export default {
 
 	      	mboxMap: null,
 	      	stopsLayer: null,
-
+	      	totalPasos: 3,
 	      	routeTextDescription: null,
 
 	      	routesList: [],
@@ -1296,6 +1329,7 @@ export default {
       		// this.schedules.push(this.defaultItem);
       	},
       	addSelection(sched) {
+      		console.log(sched)
       		sched.selected = !sched.selected;
       		if(sched.selected) {
       			this.selectedSchedules.push(_.clone(sched));	
