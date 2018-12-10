@@ -156,7 +156,7 @@
 										</v-flex>
 
 										
-											<v-card flat class="citrus pl-2 pr-4 py-2">
+											<v-card flat class="citrus pl-2 pr-4 py-3 px-4">
 												<v-layout row wrap
 													class="mb-1"
 												>
@@ -195,7 +195,7 @@
 														<v-layout row wrap
 														>
 															<v-flex xs12 sm12 md2>
-																<span class="subheading white--text">{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br/>
+																<span class="subheading negrita white--text">{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br/>
 																<span class="caption white--text">Lugar: {{route.lugar_origen.name}}</span>
 															</v-flex>	
 
@@ -230,8 +230,8 @@
 
 
 
-															<v-flex xs2>
-																<span class="subheading white--text">{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br/>
+															<v-flex xs2 pl-4>
+																<span class="subheading negrita white--text">{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br/>
 																<span class="caption white--text">Lugar: {{route.lugar_destino.name}}</span>
 															</v-flex>
 
@@ -268,7 +268,7 @@
 
 
 
-											<v-card flat class="sand pl-2 pr-4 py-2 mt-3" v-show="stopsList.length > 2">
+											<v-card flat class="sand py-3 mt-3 px-4" v-show="stopsList.length > 2">
 													<v-flex xs12 mb-3 class="text-xs-center">
 														<span v-show="stopsList.length > 3" class="subheading white--text">Rutas entre los distintos tramos</span>
 													</v-flex>												
@@ -283,7 +283,7 @@
 														<v-layout row wrap
 														>
 															<v-flex xs12 sm12 md2>
-																<span class="subheading white--text">{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br/>
+																<span class="subheading negrita white--text">{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br/>
 																<span class="caption white--text">Lugar: {{route.lugar_origen.name}}</span>
 															</v-flex>	
 
@@ -318,8 +318,8 @@
 
 
 
-															<v-flex xs2>
-																<span class="subheading white--text">{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br/>
+															<v-flex xs2 pl-4>
+																<span class="subheading negrita white--text">{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br/>
 																<span class="caption white--text">Lugar: {{route.lugar_destino.name}}</span>
 															</v-flex>
 
@@ -360,8 +360,8 @@
 									   													    									    
 												</v-layout>
 											</v-card>														
-										<v-flex xs12 sm12 md6 lg5 text-xs-left>
-											<v-btn block color="fly white--text" @click.native="paso++; getJourney()" :disabled="!validHoras">Continuar</v-btn>			
+										<v-flex xs12 sm12 md6 lg5 text-xs-left mt-3>
+											<v-btn large block color="buscar white--text" @click.native="paso++; getJourney()" :disabled="!validHoras">Continuar</v-btn>			
 										</v-flex>
 						</v-form>
 									</v-flex>
@@ -407,7 +407,7 @@
 			        		 	<span class="gris--text">Defina los precios de cada tramo de su ruta</span>			        		 	
 			        		</v-flex>	
 										
-											<v-card flat class="turquoise pl-2 pr-4 py-2">
+											<v-card flat class="turquoise px-5 py-3">
 												<v-layout row wrap
 													v-for="(route, index) in routesList"
 													:key="route._id"
@@ -415,14 +415,14 @@
 													align-center justify-center
 												>
 														<v-flex xs2>
-															<span class="white--text">{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br/>
+															<span class="subheading negrita white--text">{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br/>
 															<span class="caption white--text">Lugar: {{route.lugar_origen.name}}</span>
 														</v-flex>	
 														<v-flex xs1>
 															<v-icon color="white">keyboard_arrow_right</v-icon>
 														</v-flex>	
-														<v-flex xs2>
-															<span class="white--text">{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br/>
+														<v-flex xs3>
+															<span class="white--text subheading negrita">{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br/>
 															<span class="caption white--text">Lugar: {{route.lugar_destino.name}}</span>
 														</v-flex>
 								    
@@ -436,15 +436,15 @@
 												          :rules="[rules.required]"
 												        ></v-text-field>
 												    </v-flex>			
-												    <v-flex xs12 sm12 md5>
+												    <v-flex xs12 sm12 md2>
 
 												    </v-flex>													    									    
 												</v-layout>
 											</v-card>	
 
 
-			        	<v-flex xs11 text-xs-left>
-								<v-btn  color="fly white--text" @click.native="paso++;" :disabled="schedules.length == 0">Continuar</v-btn>			
+			        	<v-flex xs12 sm12 md6 lg5 text-xs-left mt-3>
+								<v-btn block large color="buscar white--text" @click.native="paso++;" :disabled="schedules.length == 0">Continuar</v-btn>			
 						</v-flex>
 		      		</v-card>
 		      		
@@ -598,7 +598,7 @@
 								   </v-layout>
 
 
-					    	<v-toolbar flat color="transparent" dense class="mb-3 mt-4">
+					    	<v-toolbar flat color="transparent" dense class="mt-4 pb-2">
 <!-- 				    			<v-checkbox
 								    color="white"
 								    hide-details
@@ -612,7 +612,7 @@
 					    		  @click.native="createNewSchedule"
 							      color="white"
 							      small
-							      class="white--text mb-4"
+							      class="white--text"
 							    >
 							      <v-icon color="sea">add</v-icon>
 							    </v-btn>
@@ -631,8 +631,8 @@
 
 
 								</v-card>	
-			        	<v-flex xs11 text-xs-left mt-5 pt-5>
-									<v-btn  color="fly white--text" @click.native="paso++;" :disabled="schedules.length == 0">Continuar</v-btn>			
+			        	<v-flex xs12 sm12 md6 lg5 text-xs-left mt-3>
+									<v-btn block large color="buscar white--text" @click.native="paso++;" :disabled="schedules.length == 0">Continuar</v-btn>			
 								</v-flex>
 
 
@@ -729,6 +729,7 @@
 										    :items="schedules"
 										    item-key="_id"
 										    class="elevation-1"
+										    hide-actions
 									  	>
 										    <template slot="headers" slot-scope="props">
 										      <tr>
@@ -755,9 +756,8 @@
 					</v-flex>
 
 				</v-flex>
-
-  			<v-flex xs12 v-if="paso==4" text-xs-left mb-5>
-  				<v-btn color="fly white--text" @click.native="saveNewRecord()">Guardar ruta {{stopsList[0].city}} - {{stopsList[stopsList.length-1].city}}</v-btn>
+				<v-flex v-if="paso==4" xs12 sm12 md6 lg5 text-xs-left mt-3>
+  				<v-btn large block color="buscar white--text" @click.native="saveNewRecord()">Guardar ruta {{stopsList[0].city}} - {{stopsList[stopsList.length-1].city}}</v-btn>
 			</v-flex>
 
  			</v-layout>
