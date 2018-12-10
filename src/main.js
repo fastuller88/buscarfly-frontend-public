@@ -88,7 +88,10 @@ Vue.use(Vuetify, {
     applecore2:'#dcc7aa',
     citrus:'#f7c331',
     blueberry:'#6b7a8f',
-    sand:'f4decb'
+    sand:'#f4decb',
+    carbon:'#a9a9a9',
+    turquoise:'#a1be95',
+    sea:'#92aac7'
   }
 })
 

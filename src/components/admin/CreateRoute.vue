@@ -10,7 +10,7 @@
 					<span class="gris--text subheading">Una ruta contiene todas las paradas y frecuencias de tu trayecto</span><br/>		
 				</div> -->
 			 <v-progress-linear
-			      color="primary"
+			      color="citrus"
 			      height="12"
 			      :value="100/totalPasos * (paso-1)"
 			    ></v-progress-linear>						
@@ -378,7 +378,7 @@
 					
 				</v-flex>
 	  		<v-flex  v-show="paso==2" xs6>	
-    		 	<span class="headline">1. Ruta<v-icon large class="px-2" color="verde">check_circle</v-icon></span>
+    		 	<span class="headline">1. Ruta<v-icon large class="px-2" color="turquoise">check_circle</v-icon></span>
     		 	<!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
 	  		</v-flex>
 
@@ -407,7 +407,7 @@
 			        		 	<span class="gris--text">Defina los precios de cada tramo de su ruta</span>			        		 	
 			        		</v-flex>	
 										
-											<v-card flat class="applecore2 pl-2 pr-4 py-2">
+											<v-card flat class="turquoise pl-2 pr-4 py-2">
 												<v-layout row wrap
 													v-for="(route, index) in routesList"
 													:key="route._id"
@@ -470,7 +470,7 @@
 
 
 	  		<v-flex xs6 v-show="paso==3">
-	    		<span class="headline">1. Ruta<v-icon large class="px-2" color="verde">check_circle</v-icon></span><br/>
+	    		<span class="headline">1. Ruta<v-icon large class="px-2" color="turquoise">check_circle</v-icon></span><br/>
 		 		<!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
 	  		</v-flex>		
 
@@ -487,7 +487,7 @@
 	  		</v-flex>
 
 	  		<v-flex xs6 mb-2 v-show="paso==3">
-	    		 	<span class="headline">2. Precios<v-icon large class="px-2" color="verde">check_circle</v-icon></span><br/>
+	    		 	<span class="headline">2. Precios<v-icon large class="px-2" color="turquoise">check_circle</v-icon></span><br/>
 	  		</v-flex>		
 
       		<v-flex xs2 mb-2 v-show="paso==3">	
@@ -533,11 +533,11 @@
 				        	</v-flex>
 			        		<v-flex xs12 mb-4 mt-3>	
 			        		 <span class="headline">3. Horarios</span><br/>
-			        		 	<span class="gris--text">Defina los horarios de salida de sus unidades de transporte desde </span><span class="negrita">{{stopsList[0].name}}</span><span></span>		        		 	
+			        		 	<span class="gris--text">Defina los horarios de salida de sus unidades de transporte desde </span><span class="negrita">{{stopsList.length > 0 ? stopsList[0].name : ''}}</span><span></span>		        		 	
 			        		</v-flex>
 
 
-								<v-card color="blueberry" dark class="px-2 pt-5">
+								<v-card color="sea" dark class="px-2 pt-5">
 
 								
 										<v-layout row wrap ml-1
@@ -614,7 +614,7 @@
 							      small
 							      class="white--text mb-4"
 							    >
-							      <v-icon color="blueberry">add</v-icon>
+							      <v-icon color="sea">add</v-icon>
 							    </v-btn>
 <!-- 					    		<v-btn
 					    			small
@@ -647,7 +647,7 @@
 
 
 	  		<v-flex xs6 v-show="paso==4">
-	    		<span class="headline">1. Ruta<v-icon large class="px-2" color="verde">check_circle</v-icon></span><br/>
+	    		<span class="headline">1. Ruta<v-icon large class="px-2" color="turquoise">check_circle</v-icon></span><br/>
 		 		<!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
 	  		</v-flex>		
 
@@ -664,7 +664,7 @@
 	  		</v-flex>
 
 	  		<v-flex xs6 mb-2 v-show="paso==4">
-	    		 	<span class="headline">2. Precios<v-icon large class="px-2" color="verde">check_circle</v-icon></span><br/>
+	    		 	<span class="headline">2. Precios<v-icon large class="px-2" color="turquoise">check_circle</v-icon></span><br/>
 	  		</v-flex>		
 
       		<v-flex xs2 mb-2 v-show="paso==4">	
@@ -713,7 +713,7 @@
 				       </v-flex>	  		
 
 	  		<v-flex xs6 v-show="paso==4">
-	    		<span class="headline">3. Horarios<v-icon large class="px-2" color="verde">check_circle</v-icon></span><br/>
+	    		<span class="headline">3. Horarios<v-icon large class="px-2" color="turquoise">check_circle</v-icon></span><br/>
 		 		<!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
 	  		</v-flex>		
       		<v-flex xs2 mb-4 v-show="paso==4">	
