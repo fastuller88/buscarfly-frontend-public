@@ -10,7 +10,7 @@
 					<span class="gris--text subheading">Una ruta contiene todas las paradas y frecuencias de tu trayecto</span><br/>		
 				</div> -->
 			 <v-progress-linear
-			      color="citrus"
+			      color="primary"
 			      height="12"
 			      :value="100/totalPasos * (paso-1)"
 			    ></v-progress-linear>						
