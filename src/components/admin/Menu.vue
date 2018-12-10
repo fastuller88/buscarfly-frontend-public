@@ -100,5 +100,5 @@
         this.session = this.$store.getters.isAuthenticated
       }      
     }
-  }
+  };
 </script>
