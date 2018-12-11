@@ -5,7 +5,10 @@
 				<div class="texto-segmento subheading" v-for="(route, index) in journey" v-show="route.pair[1] != undefined || index > journey.length-2">
 						<span>{{route.pair[0].city}}</span><br/>
 						<span v-if="route.pair[0].city!= route.pair[0].name" class="caption gris--text">{{route.pair[0].name}}</span>
-						<span v-else class="caption gris--text">Ciudad</span>
+						<span v-else class="caption gris--text">Ciudad</span><br/>
+						<v-icon class="mt-2" v-if="index > 0 && index < journey.length - 1">timelapse</v-icon>
+						<span v-if="index > 0 && index < journey.length - 1" class="subheading gris--text">{{journey[index-1].tiempo_espera}} min</span><br/>
+						<br/>
 				</div>
 			</v-flex>
 			<v-flex xs10>

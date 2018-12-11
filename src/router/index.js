@@ -95,7 +95,19 @@ const routerOptions = [
         next('/account/login')
       }
     }     
-  },   
+  },  
+  {
+    path: '/admin/units/list-unit',
+    component: 'admin/units/ListUnits',
+    beforeEnter (to, from, next) {
+      if (localStorage.getItem('userId')) {
+        //alert(localStorage.getItem('userId'))
+        next()
+      } else {
+        next('/account/login')
+      }
+    }     
+  },    
   { 
     path: '/timeout', 
     component: 'Timeout' 

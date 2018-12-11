@@ -20,9 +20,9 @@
 	      </el-dropdown>			
 			</v-toolbar>
 		</div>
-			<v-layout row wrap class="container-lg mx-auto">
-	  	<v-flex xs12 sm12 md5 lg4 text-text-center>
-	  		<v-card class="white elevation-0 pt-3">
+			<v-layout row wrap class="container-lg" align-content-center align-content-space-between justify-center>
+	  	<v-flex xs12 sm12 md5 lg4>
+	  		<v-card class="white elevation-0 pt-3" max-width="350">
 		      <v-flex
 		        xs12
 		        text-xs-center
@@ -112,133 +112,131 @@
 		
 	  		</v-card>
 	  	</v-flex>
-	  	<v-flex xs12 sm12 md7 lg8>
+	  	<v-flex xs12 sm12 md7 lg8 pl-5>
 	  		<v-card flat>
-
-		    	<v-container fluid grid-list-lg>
-		      		<v-layout row wrap justify-left>
-
-				          <v-flex xs12 sm6>
-
-									<v-card to="" class="card-resultado" flat>		
-							      <v-flex xs12 text-xs-left class="white--text">									
-											<span class="subheading negro--text">Boletería</span>
-										</v-flex>													
-							      <v-flex xs12 text-xs-center >									
-											<img src="static/img/ilustraciones/undraw_select_13cv.svg" height="100px" />
-										</v-flex>
-		                <v-card-actions>
-		                  <v-spacer></v-spacer>
-		                  <v-btn small outline color="gris" dark to="admin/schedule/search">
-		                  	Vender<v-icon class="ml-2">check</v-icon>
-		                  </v-btn>
-		                  <!-- <v-btn icon>
-		                    <v-icon>list</v-icon>
-		                  </v-btn> -->
-		                  <!-- <v-btn icon>
-		                    <v-icon>share</v-icon>
-		                  </v-btn> -->
-		                </v-card-actions>
+		    	<v-container fluid grid-list-lg >
+		      		<v-layout wrap>
+		      			<v-flex xs12 mb-3>
+									<v-card to="" hover color="applecore"  max-width="600">		
+										 <v-layout row wrap py-2 px-4>
+								      <v-flex xs2 text-xs-left>									
+												<img src="static/img/ilustraciones/undraw_map_primary.svg" height="80px" />
+											</v-flex>										
+								      <v-flex xs10 text-xs-left class="white--text" pl-5>		
+								      	 <v-layout row wrap>			
+								      	 	<v-flex xs12 text-xs-left>													
+														<span class="headline negro--text ml-2">Rutas</span><br/>
+			     								</v-flex>
+			     								<v-flex xs12 text-xs-left>		
+					                  <v-btn small  outline color="negro" dark to="admin/routes/new">
+					                  	Nueva<v-icon class="ml-2">add</v-icon>
+					                  </v-btn>
+					                  <v-btn outline small color="negro" dark to="admin/routes/list-routes">
+					                  	Mis Rutas<v-icon class="ml-2">list</v-icon>
+					                  </v-btn>				     									
+			     								</v-flex>	
+			     							</v-layout>	
+											</v-flex>									
+			                 </v-layout>              		               
 				          </v-card>
-				          </v-flex>
-		      			<v-flex xs12 sm6>
-									<v-card to="" class="card-resultado" flat>		
-							      <v-flex xs12 text-xs-left class="white--text">									
-											<span class="subheading negro--text">Rutas</span>
-										</v-flex>									
-							      <v-flex xs12 text-xs-center>									
-											<img src="static/img/ilustraciones/undraw_map_primary.svg" height="100px" />
-										</v-flex>
-		                <v-card-actions>
-		                  <v-spacer></v-spacer>
-		                  <v-btn small  outline color="gris" dark to="admin/routes/new">
-		                  	Nueva<v-icon class="ml-2">add</v-icon>
-		                  </v-btn>
-		                  <v-btn outline small color="gris" dark to="admin/routes/list-routes">
-		                  	Mis Rutas<v-icon class="ml-2">list</v-icon>
-		                  </v-btn>	                  
-		                  <!-- <v-btn icon>
-		                    <v-icon>list</v-icon>
-		                  </v-btn> -->
-		                  <!-- <v-btn icon>
-		                    <v-icon>share</v-icon>
-		                  </v-btn> -->
-		                </v-card-actions>
+				         </v-flex>			
+
+				          <v-flex xs12 mb-3>
+
+									<v-card to="" hover color="citrus"  max-width="600">		
+										 <v-layout row wrap py-2 px-4>
+								      <v-flex xs2 text-xs-left>									
+												<img src="static/img/ilustraciones/undraw_maker_launch_crhe.svg" height="80px" />
+											</v-flex>										
+								      <v-flex xs10 text-xs-left class="white--text" pl-5>		
+								      	 <v-layout row wrap>			
+								      	 	<v-flex xs12 text-xs-left>													
+														<span class="headline negro--text ml-2">Unidades de Transporte</span><br/>
+			     								</v-flex>
+			     								<v-flex xs12 text-xs-left>		
+					                  <v-btn small  outline color="negro" dark to="/admin/units/list-unit">
+					                  	Nueva<v-icon class="ml-2">add</v-icon>
+					                  </v-btn>			     									
+			     								</v-flex>	
+			     							</v-layout>	
+											</v-flex>									
+			                 </v-layout>              		               
 				          </v-card>
-				         </v-flex>			          
+				          </v-flex>	
 
-				          <v-flex xs12 sm6>
 
-									<v-card to="" class="card-resultado" flat>		
-							      <v-flex xs12 text-xs-left class="negro--text">									
-											<span class="subheading negro--text">Vendedores</span><br/>
-										</v-flex>													
-							      <v-flex xs12 text-xs-center >									
-											<img src="static/img/ilustraciones/undraw_work_time_lhoj.svg" height="100px" />
-										</v-flex>
-		                <v-card-actions>
-		                  <v-spacer></v-spacer>
-		                  <v-btn small  outline color="gris" dark to="/admin/office/new">
-		                  	Nuevo<v-icon class="ml-2">add</v-icon>
-		                  </v-btn>
-		                  <v-btn outline small color="gris" dark to="admin/routes/list-routes">
-		                  	Ver Oficinas<v-icon class="ml-2">list</v-icon>
-		                  </v-btn>
-		                  <!-- <v-btn icon>
-		                    <v-icon>list</v-icon>
-		                  </v-btn> -->
-		                  <!-- <v-btn icon>
-		                    <v-icon>share</v-icon>
-		                  </v-btn> -->
-		                </v-card-actions>
+
+				          <v-flex xs12 mb-3>
+
+									<v-card to="" hover color="turquoise"  max-width="600">		
+										 <v-layout row wrap py-2 px-4>
+								      <v-flex xs2 text-xs-left>									
+												<img src="static/img/ilustraciones/undraw_schedule_pnbk.svg" height="80px" />
+											</v-flex>										
+								      <v-flex xs10 text-xs-left class="white--text" pl-5>		
+								      	 <v-layout row wrap>			
+								      	 	<v-flex xs12 text-xs-left>													
+														<span class="headline negro--text ml-2">Asiganación de salidas</span><br/>
+			     								</v-flex>
+			     								<v-flex xs12 text-xs-left>		
+					                  <v-btn small  outline color="negro" dark to="admin/routes/new">
+					                  	Empezar<v-icon class="ml-2">add</v-icon>
+					                  </v-btn>			     									
+			     								</v-flex>	
+			     							</v-layout>	
+											</v-flex>									
+			                 </v-layout>              		               
 				          </v-card>
-				          </v-flex>		
+				          </v-flex>	
 
-		      			<v-flex xs12 sm6>
-									<v-card to="" class="card-resultado" flat>
-							      <v-flex xs12 text-xs-left class="white--text">									
-											<span class="subheading negro--text">Reportes</span>
-										</v-flex>														
-							      <v-flex xs12 text-xs-center>									
-											<img src="static/img/ilustraciones/undraw_statistics_ctoq.svg" height="100px" />
-										</v-flex>
-		                <v-card-actions>
-		                  <v-spacer></v-spacer>
-		                  <v-btn outline small color="gris" dark to="admin/routes/new">
-		                  	Ver<v-icon  class="ml-2">remove_red_eye</v-icon>
-		                  </v-btn>	                  
-		                  <!-- <v-btn icon>
-		                    <v-icon>list</v-icon>
-		                  </v-btn> -->
-		                  <!-- <v-btn icon>
-		                    <v-icon>share</v-icon>
-		                  </v-btn> -->
-		                </v-card-actions>
+
+
+
+				          <v-flex xs12 mb-3>
+
+									<v-card to="" hover color="sea"  max-width="600">		
+										 <v-layout row wrap py-2 px-4>
+								      <v-flex xs2 text-xs-left>									
+												<img src="static/img/ilustraciones/undraw_team_ih79.svg" height="80px" />
+											</v-flex>										
+								      <v-flex xs10 text-xs-left class="white--text" pl-5>		
+								      	 <v-layout row wrap>			
+								      	 	<v-flex xs12 text-xs-left>													
+														<span class="headline negro--text ml-2">Vendedores de boletos</span><br/>
+			     								</v-flex>
+			     								<v-flex xs12 text-xs-left>		
+					                  <v-btn small  outline color="negro" dark to="admin/routes/new">
+					                  	Empezar<v-icon class="ml-2">add</v-icon>
+					                  </v-btn>			     									
+			     								</v-flex>	
+			     							</v-layout>	
+											</v-flex>									
+			                 </v-layout>              		               
 				          </v-card>
-				         </v-flex>	
+				          </v-flex>	
 
-<!-- 
-				          <v-flex xs12 sm6>
-
-									<v-card to="" class="card-resultado" flat>		
-							      <v-flex xs12 text-xs-left class="negro--text">									
-											<span class="subheading negro--text">Datos Empresa</span>
-										</v-flex>													
-							      <v-flex xs12 text-xs-center >									
-											<img src="static/img/ilustraciones/undraw_control_panel2.svg" height="100px" />
-										</v-flex>
-		                <v-card-actions>
-		                  <v-spacer></v-spacer>
-		                  <v-btn small outline color="gris" dark to="admin/schedule/search">
-		                  	Editar <v-icon class="ml-2">check</v-icon>
-		                  </v-btn>
-		                </v-card-actions>
+								 <v-flex xs12 mb-3>
+									<v-card to="" hover color="buscar"  max-width="600">		
+										 <v-layout row wrap py-2 px-4>
+								      <v-flex xs2 text-xs-left>									
+												<img src="static/img/ilustraciones/undraw_printing_invoices_5r4r.svg" height="80px" />
+											</v-flex>										
+								      <v-flex xs10 text-xs-left class="white--text" pl-5>		
+								      	 <v-layout row wrap>			
+								      	 	<v-flex xs12 text-xs-left>													
+														<span class="headline negro--text ml-2">Boletería</span><br/>
+			     								</v-flex>
+			     								<v-flex xs12 text-xs-left>		
+					                  <v-btn small outline   color="negro" dark to="admin/schedule/search">
+					                  	Vender<v-icon class="ml-2">check</v-icon>
+					                  </v-btn>		     									
+			     								</v-flex>	
+			     							</v-layout>	
+											</v-flex>									
+			                 </v-layout>              		               
 				          </v-card>
-				          </v-flex>			 -->				          	         
+				          </v-flex>	
 
-				          <v-flex xs12 lg xl3 sm4>
-		
-				          </v-flex>
 					</v-layout>
 				</v-container>	
 			</v-card>			
@@ -372,12 +370,7 @@
   .el-dropdown-menu__item{
     font-family: Helvetica Neue,Helvetica,PingFang SC,Hiragino Sans GB,Microsoft YaHei,SimSun,sans-serif;
   }  
-	 .card-resultado{
-	 	border-style: solid ! important;
-	 	border-width: 1px ! important;
-	 	border-color: rgba(0,0,0,.2) ! important;
-	 	border-radius: 5px ! important;
-	 }
+
 	.dropdown-divider{
 		height: 1px;
 		margin: 8px 1px;

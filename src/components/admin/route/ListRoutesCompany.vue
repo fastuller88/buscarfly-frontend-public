@@ -102,6 +102,7 @@
 	  	}
 	  },
 	 	methods: {	
+ 	 		
 			querySearch (queryString, cb) {
 				var t = this.trayectos;
 

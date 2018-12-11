@@ -90,3 +90,9 @@
   font-weight: bold ! important;
 }
 
+.card-resultado{
+border-style: solid ! important;
+border-width: 1px ! important;
+border-color: rgba(0,0,0,.2) ! important;
+border-radius: 5px ! important;
+}

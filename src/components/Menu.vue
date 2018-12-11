@@ -5,6 +5,7 @@
   && $route.path != '/admin/schedule/search'
   && $route.path != '/admin'
   && $route.path != '/admin/routes/list-routes'
+  && $route.path != '/admin/units/list-unit'
   "
   >
     <div class="head">

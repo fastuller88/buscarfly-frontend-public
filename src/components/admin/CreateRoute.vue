@@ -82,8 +82,8 @@
 																			          {{ item.county ?  item.county.charAt(0)  : ''}}
 																			        </v-list-tile-avatar>
 																			        <v-list-tile-content>
-																			          <v-list-tile-title v-text="item.name"></v-list-tile-title>
-																			          <v-list-tile-sub-title v-text="item.county +', '+ item.country"></v-list-tile-sub-title>
+																			          <v-list-tile-title v-text="item.county"></v-list-tile-title>
+																			          <v-list-tile-sub-title v-text="item.name +', '+ item.country"></v-list-tile-sub-title>
 																			        </v-list-tile-content>
 																			        <v-list-tile-action>
 																			          <v-icon>mdi-coin</v-icon>
@@ -232,6 +232,7 @@
 																  label="Horas"
 																  suffix="hrs"
 												          prepend-inner-icon="timer"
+												          @blur="route.duracion_horas = minutesFormat(route.duracion_horas)"
 												          mask="###"
 												          value="000"
 												          v-model="route.duracion_horas"
@@ -248,13 +249,11 @@
 												          mask="##"
 												          suffix="min"
 												          value="00"
+												          @blur="route.duracion_minutos = minutesFormat(route.duracion_minutos)"
 												          v-model="route.duracion_minutos"
 												          :rules="[rules.required, rules.minutes]"
 												        ></v-text-field>
 												    </v-flex>			
-
-
-
 															<v-flex xs2 pl-4>
 																<span class="subheading negrita white--text">{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br/>
 																<span class="caption white--text">Lugar: {{route.lugar_destino.name}}</span>
@@ -268,6 +267,7 @@
 												          label="Espera"
 												          @change="handeChangeTime"
 												          suffix="min"
+												          @blur="route.tiempo_espera = minutesFormat(route.tiempo_espera)"
 												           prepend-inner-icon="timelapse"
 												          v-model="route.tiempo_espera"
 												          :rules="[rules.required]"
@@ -332,6 +332,7 @@
 												          prepend-inner-icon="timer"
 												          :disabled="route.tramo_secuencial == false"
 												          mask="##"
+												          
 												          suffix="min"
 												          value="00"
 												          v-model="route.duracion_minutos"
@@ -453,6 +454,8 @@
 									    
 													    <v-flex xs12 sm12 md2>
 															<v-text-field
+																		@keypress="stripTheGarbage($event)" 
+																		@blur="route.precio=formatDollars(route.precio)"
 																		class ="mt-3"
 																		solo
 													          label="Precio"
@@ -960,7 +963,10 @@ export default {
 				daysOfWeek: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'],
 				iconDays: 'check_box_outline_blank',
 	    }
-    },
+    }, 
+		filters: {
+
+		},       
     computed: {  	
 
     },
@@ -995,6 +1001,43 @@ export default {
      	//this.mboxMap.scrollWheelZoom.disable();
     },
     methods: {
+			  minutesFormat(value) {
+			  	const num =  ('0' + value).slice(-2);
+			  	return num
+			  },    	
+	    	formatDollars(price) {
+		      if (price != '') {
+		        var num = price;
+		        
+		        num = Number(num);
+		                
+		        var countDecimals = function (value) {
+		          if(Math.floor(value) === value) return 0;
+		          return value.toString().split(".")[1].length || 0; 
+		        }
+		        
+		        var decimal = countDecimals(num);
+		        
+		        if (decimal < 2) {
+		          num = num.toFixed(2)
+		        }
+		        
+		        if (decimal > 2) {
+		          num = num.toFixed(decimal)
+		        }
+		        
+		        if (parseInt(num) < 1) {
+		          num = "." + String(num).split(".")[1];
+		        }
+
+		         return num;
+		      }
+		    },	
+		    stripTheGarbage(e) {
+		      if (e.keyCode < 48 && e.keyCode !== 46 || e.keyCode > 59) {
+		        e.preventDefault()
+		      }
+		    },    	
     		updateListDays(sched){
     			this.iconDays = this.icon(sched);
     		},
@@ -1434,21 +1477,26 @@ export default {
       		const stopPairs = _.zip(this.stopsList, _.rest(this.stopsList));
       		let durationMemo = "00:00";
   			this.journey = _.map(stopPairs, (pair) => {
-  				console.log(pair)
+  				//console.log(pair)
   				if(pair[1]) { // si existe una par al menos
 	  				const route = _.find(this.routesList, (route) => {
 	  					return route.lugar_origen.value == pair[0].value && route.lugar_destino.value == pair[1].value; // retorna la ruta que coicide con los pares
 	  				});
 
-	  				console.log(route)
+	  				
 						route.duracion = route.duracion_horas + ':' + route.duracion_minutos;
 	  				durationMemo = this.sumOfTimes(durationMemo, route.duracion); 
 	  				//console.log("durationMemo:" + durationMemo );
+	  				
+	  				console.log("ruta")
+	  				console.log(route)
+	  				//console.log(pair)
 	  				return {
 	  					pair: pair,
 	  					duracion: route.duracion_horas + ':' + route.duracion_minutos,
 	  					precio: route.precio,
-	  					cumTime: durationMemo
+	  					cumTime: durationMemo,
+	  					tiempo_espera: route.tiempo_espera
 	  				};
 	  			} else {
 	  				return {
