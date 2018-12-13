@@ -143,7 +143,6 @@
 
 
 				          <v-flex xs12 mb-3>
-
 									<v-card to="" hover color="turquoise"  max-width="600">		
 										 <v-layout row wrap py-2 px-4>
 								      <v-flex xs2 text-xs-left>									
@@ -156,10 +155,10 @@
 			     								</v-flex>
 			     								<v-flex xs12 text-xs-left>		
 					                  <v-btn small  outline color="negro" dark to="admin/template/list-templates">
-					                  	Crear Plantilla<v-icon class="ml-2">add</v-icon>
+					                  	Mis Plantillas<v-icon class="ml-2">list</v-icon>
 					                  </v-btn>		
 					                  <v-btn small  outline color="negro" dark to="admin/routes/new">
-					                  	Disribuir Horarios<v-icon class="ml-2">calendar_today</v-icon>
+					                  	Horarios<v-icon class="ml-2">calendar_today</v-icon>
 					                  </v-btn>						                  	     									
 			     								</v-flex>	
 			     							</v-layout>	
