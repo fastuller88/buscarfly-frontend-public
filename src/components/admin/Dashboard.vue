@@ -3,7 +3,7 @@
   	<div class="negro"  style="justify-content: center">
 			<v-toolbar flat class="negro mb-3 container-lg" dark>			
 				<v-toolbar-title class="ma-0 pa-0">
-					<span class="logo">buscarfly</span>
+					<span class="logo">RRutas</span>
 				</v-toolbar-title>		
 				<v-spacer></v-spacer>
 	      <el-dropdown>
