@@ -141,8 +141,33 @@
 				          </v-card>
 				         </v-flex>			
 
-				          <v-flex xs12 mb-3>
 
+				          <v-flex xs12 mb-3>
+									<v-card to="" hover color="turquoise"  max-width="600">		
+										 <v-layout row wrap py-2 px-4>
+								      <v-flex xs2 text-xs-left>									
+												<img src="static/img/ilustraciones/undraw_schedule_pnbk.svg" height="80px" />
+											</v-flex>										
+								      <v-flex xs10 text-xs-left class="white--text" pl-5>		
+								      	 <v-layout row wrap>			
+								      	 	<v-flex xs12 text-xs-left>													
+														<span class="headline negro--text ml-2">Horarios</span><br/>
+			     								</v-flex>
+			     								<v-flex xs12 text-xs-left>		
+					                  <v-btn small  outline color="negro" dark to="admin/template/list-templates">
+					                  	Mis Plantillas<v-icon class="ml-2">list</v-icon>
+					                  </v-btn>		
+					                  <v-btn small  outline color="negro" dark to="admin/routes/new">
+					                  	Horarios<v-icon class="ml-2">calendar_today</v-icon>
+					                  </v-btn>						                  	     									
+			     								</v-flex>	
+			     							</v-layout>	
+											</v-flex>									
+			                 </v-layout>              		               
+				          </v-card>
+				          </v-flex>	
+
+				          <v-flex xs12 mb-3>
 									<v-card to="" hover color="citrus"  max-width="600">		
 										 <v-layout row wrap py-2 px-4>
 								      <v-flex xs2 text-xs-left>									
@@ -155,7 +180,7 @@
 			     								</v-flex>
 			     								<v-flex xs12 text-xs-left>		
 					                  <v-btn small  outline color="negro" dark to="/admin/units/list-unit">
-					                  	Nueva<v-icon class="ml-2">add</v-icon>
+					                  	Mis Unidades<v-icon class="ml-2">list</v-icon>
 					                  </v-btn>			     									
 			     								</v-flex>	
 			     							</v-layout>	
@@ -165,29 +190,6 @@
 				          </v-flex>	
 
 
-
-				          <v-flex xs12 mb-3>
-
-									<v-card to="" hover color="turquoise"  max-width="600">		
-										 <v-layout row wrap py-2 px-4>
-								      <v-flex xs2 text-xs-left>									
-												<img src="static/img/ilustraciones/undraw_schedule_pnbk.svg" height="80px" />
-											</v-flex>										
-								      <v-flex xs10 text-xs-left class="white--text" pl-5>		
-								      	 <v-layout row wrap>			
-								      	 	<v-flex xs12 text-xs-left>													
-														<span class="headline negro--text ml-2">Asiganación de salidas</span><br/>
-			     								</v-flex>
-			     								<v-flex xs12 text-xs-left>		
-					                  <v-btn small  outline color="negro" dark to="admin/routes/new">
-					                  	Empezar<v-icon class="ml-2">add</v-icon>
-					                  </v-btn>			     									
-			     								</v-flex>	
-			     							</v-layout>	
-											</v-flex>									
-			                 </v-layout>              		               
-				          </v-card>
-				          </v-flex>	
 
 
 

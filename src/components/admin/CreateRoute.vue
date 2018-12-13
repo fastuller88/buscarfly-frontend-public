@@ -223,7 +223,6 @@
 																<span class="subheading negrita white--text">{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br/>
 																<span class="caption white--text">Lugar: {{route.lugar_origen.name}}</span>
 															</v-flex>	
-
 												    <v-flex xs12 sm12 md2>
 														<v-text-field
 																	class="mt-1"

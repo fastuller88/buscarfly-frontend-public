@@ -108,6 +108,30 @@ const routerOptions = [
       }
     }     
   },    
+  {
+    path: '/admin/template/list-templates',
+    component: 'admin/template/ListTemplates',
+    beforeEnter (to, from, next) {
+      if (localStorage.getItem('userId')) {
+        //alert(localStorage.getItem('userId'))
+        next()
+      } else {
+        next('/account/login')
+      }
+    }     
+  },  
+  {
+    path: '/admin/template/new-template',
+    component: 'admin/template/NewTemplate',
+    beforeEnter (to, from, next) {
+      if (localStorage.getItem('userId')) {
+        //alert(localStorage.getItem('userId'))
+        next()
+      } else {
+        next('/account/login')
+      }
+    }     
+  },   
   { 
     path: '/timeout', 
     component: 'Timeout' 
