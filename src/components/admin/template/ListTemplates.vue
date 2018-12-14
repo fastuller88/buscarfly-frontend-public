@@ -19,11 +19,12 @@
 			      v-model="searchInput"
 			      size='medium'
 			      style="width:100%"
+
 			      clearable
 			    ></el-input>
 				</v-flex>
 				<v-flex xs2 text-xs-left pl-5>
-					<span class="negro--text subheading highlighted">Plantillas</span><span class="ml-1 counter">{{listUnitys.length}}</span>
+					<span class="negro--text subheading highlighted">Plantillas</span><span class="ml-1 counter">{{listData.length}}</span>
 				</v-flex>	
 				<v-flex xs3 ma-0 pa-0 text-xs-right>
 	       	 <v-btn medium to="new-template" color="primary">Nueva Plantilla</v-btn>		
@@ -31,72 +32,13 @@
 				<v-flex xs12 mb-3>
 					<v-divider></v-divider>
 				</v-flex>
-				<v-flex xs12 v-show="isVisbleNew">
- 					<v-card flat class="card-resultado pa-3">
-						<v-layout row wrap>
-							<v-flex xs12 text-xs-left selected="false">
-								<v-chip :color="backgroundChip" text-color="white">{{form.number == '' ? '###' : form.number}}</v-chip>
-							</v-flex>
-							<v-flex xs2>
-								<v-text-field
-		            label="N° Unidad"
-		            v-model="form.number"
-		            :rules="[rules.required, rules.numero_unico]"
-		            outline							
-								></v-text-field>
-							</v-flex>
-							<v-flex xs5>
-								<v-text-field
-		            label="Nombre propietario"
-		            v-model="form.owner"
-		            :rules="[rules.required]"
-		            outline							
-								></v-text-field>
-							</v-flex>		
-							<v-flex xs2>
-				        <v-select
-				          :items="items"
-				          v-model="form.floor"
-				          :rules="[rules.required]"
-				          label="Pisos"
-				          outline
-				        ></v-select>
-							</v-flex>	
-							<v-flex xs3>
-								<v-text-field
-								v-model="seatsFloorOne"
-								mask="###"
-		            label="Cantidad de asientos 1er piso"
-		            :rules="[rules.required]"
-		            outline							
-								></v-text-field>
-							</v-flex xs2>	
-							<v-flex xs9>
-							</v-flex>				
-							<v-flex xs3 v-if="form.floor == 'Dos'">
-								<v-text-field
-								v-model="seatsFloorSecond"
-								mask="###"
-		            label="Cantidad de asientos 2do piso"
-		            :rules="[rules.required]"
-		            outline							
-								></v-text-field>
-							</v-flex>																													
-						</v-layout>
-		        <v-card-actions>
-		        	<v-spacer></v-spacer>
-		          <v-btn  color="gris3"  @click="cancel()">Cancelar</v-btn>
-		          <v-btn class="white--text" color="buscar" @click="submit" :disabled="!isValid">Guardar</v-btn>
-		        </v-card-actions>
-		      </v-card>			
-				</v-flex>
-
  				<v-flex xs12 mt-3>
 				  <v-data-table
 				    :headers="headers"
-				    :items="listUnitys"
+				    :items="listData"
 				    hide-actions
 				    class="elevation-1"
+				    item-key="name"
 				  >
 			    <template slot="no-data">
 			      <v-layout
@@ -105,6 +47,7 @@
 			        align-center
 			        row wrap
 			        class="box-no-result"
+			       
 			      >	
 								<v-flex xs6 text-xs-center>
 									<span class="title gris--text">Ninguna unidad de transporte encontrada</span>   					
@@ -112,28 +55,60 @@
 			      </v-layout> 
 			    </template>				  
 				    <template slot="items" slot-scope="props">
-				      <tr>
+				      <tr @click="props.expanded = !props.expanded">
 				        <td class="text-xs-center">
-				        	<v-chip :color="props.item.color" text-color="white">{{props.item.number}}</v-chip>
+				        	<span text-color="white">{{props.item.name}}</span>
 				        </td>
-								 <td>{{props.item.owner }}</td>				        
+								 <td>{{props.item.tours.length}}</td>				        
 				        <td class="text-xs-left">{{ props.item.floor}}</td>
-				        <td class="text-xs-center">
-				        	<span v-for="(seat, index) in props.item.seats">{{seat.number}} </span>
-				        </td>
 				        <td class="text-xs-right">
-				        	<v-btn color="transparent" flat small @click="props.expanded = !props.expanded">
-				        		<v-icon small class="px-2" color="gris2">edit</v-icon><span class="gris2--text caption">editar</span>
-				        	</v-btn>
-				        	<v-btn color="transparent" flat small @click="deleteUnity(props.item)">
-				        		<v-icon small class="px-2" color="gris2">delete</v-icon><span class="gris2--text caption">elimiar</span>
-				        	</v-btn>				
+			
 				        </td>        
 				      </tr>
 				    </template>
-				    <template slot="expand" slot-scope="props">
-				      <v-card flat>
-				        <v-card-text>Peek-a-boo!</v-card-text>
+				    <template slot="expand" slot-scope="props" clas="xs12">
+				      <v-card flat class="pa-5 transparent">					      	
+									  <v-data-table
+									    :headers="headersSub"
+									    :items="props.item.tours"
+									    hide-actions
+									    class="card-resultado"
+									    item-key="name"
+									  >
+								    <template slot="no-data">
+								      <v-layout
+								        my-3
+								        justify-center
+								        align-center
+								        row wrap
+								        class="box-no-result"
+								       
+								      >	
+													<v-flex xs6 text-xs-center>
+														<span class="title gris--text">Ninguna unidad de transporte encontrada</span>   					
+													</v-flex>                              
+								      </v-layout> 
+								    </template>				  
+									    <template slot="items" slot-scope="props">
+									      <tr @click="props.expanded = !props.expanded">
+									      	<td>{{props.item.departure}}</td>		
+									        <td>
+									        	<span text-color="white">{{props.item.name}}</span>
+									        </td>
+													<td>{{props.item.lead}} min</td>				        
+									        <td class="text-xs-left">{{ props.item.overbooking == false ? 'No' : 'Sí'}}</td>       
+									      </tr>
+									    </template>
+									  </v-data-table>
+									 <v-card-actions mt-3>
+									 	 <v-spacer></v-spacer>
+					        	<v-btn color="transparent" flat small @click="">
+					        		<v-icon small class="px-2" color="gris2">edit</v-icon><span class="gris2--text caption">editar</span>
+					        	</v-btn>
+					        	<v-btn color="transparent" flat small @click="deleteUnity(props.item)">
+					        		<v-icon small class="px-2" color="gris2">delete</v-icon><span class="gris2--text caption">elimiar</span>
+					        	</v-btn>					
+					        </v-card-actions>						  
 				      </v-card>
 				    </template>
 				  </v-data-table>
@@ -185,25 +160,35 @@
 	    		},
 	    		seatsFloorOne:'',
 	    		seatsFloorSecond:'',
-	    		listUnitys: [],
+	    		listData: [],
 	        headers: [
 	          {
-	            text: 'Número Unidad',
+	            text: 'Nombre Plantilla',
 	            align: 'center',
 	            sortable: true,
-	            value: 'number'
+	            value: 'name'
 	          },
-	          { text: 'Nombre Propietario', value: 'owner', align: 'left' },
-	          { text: 'Pisos', value: 'floor', align: 'left' },
-	          { text: 'Número de asientos', value: 'carbs', align: 'center', sortable: false },
-	          { text: '', value: '', align: 'left' }
+	          { text: 'Número de tours', value: '', align: 'left', sortable: false },
+	          { text: '', value: '', align: 'left',  sortable: false },
+	          { text: '', value: '', align: 'left',  sortable: false },
 	        ],
+	        headersSub: [
+	          {
+	            text: 'Hora salida',
+	            align: 'left',
+	            sortable: true,
+	            value: 'departure'
+	          },
+	          { text: 'Ruta', value: 'name', align: 'left', sortable: true },
+	          { text: 'Aticipación', value: 'lead', align: 'left',  sortable: false  },
+	          { text: 'Overbooking', value: 'overbooking', align: 'left',  sortable: false  }
+	        ],	        
         	rules: {
           		required: (value) => !!value || 'Requerido',
 		          numero_unico: (v) => this.existeNumero(v) || 'Ya existe este número'
         	},
 	    		dialog:false,
-	    		listUnitysOriginal: [],
+	    		listDataOriginal: [],
 	    		searchInput: '',
 	    		toDelete: '',
 	    		companyId: null,
@@ -227,13 +212,13 @@
 	  watch: {
 
 	  	searchInput(val){
-	  		let result = _.filter(this.listUnitysOriginal, 
+	  		let result = _.filter(this.listDataOriginal, 
 	  			function(o) 
 	  				{ 
-	  					return o.owner.toLowerCase().indexOf(val.toLowerCase()) > -1 || String(o.number).indexOf(String(val)) > -1  
+	  					return o.name.toLowerCase().indexOf(val.toLowerCase()) > -1  
 	  				}
 	  			);
-				this.listUnitys = result;
+				this.listData = result;
 	  	}
 	  },
 	 	methods: {	
@@ -242,7 +227,7 @@
 				this.resetValues();
 	 		},
 	 		existeNumero(v){
-	 		let result = _.find(this.listUnitysOriginal, (r)=>{return r.number == v});
+	 		let result = _.find(this.listDataOriginal, (r)=>{return r.number == v});
 	 		let r = result ? true : false;
 	 		return !r 
 	 		},
@@ -322,8 +307,8 @@
 				HTTP.get(`company/find/${this.companyId}`)
 				.then(response => {
 					let company = response.data
-					this.listUnitys = company.transports;
-					this.listUnitysOriginal = this.listUnitys;
+					this.listData = company.templates;
+					this.listDataOriginal = this.listData;
 				})
 				.catch(e => {
 					console.log(e)

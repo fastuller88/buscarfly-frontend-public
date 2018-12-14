@@ -43,18 +43,19 @@
 						          append-icon="timer"
 						          type="time"
 						          suffix="24h"
-						          v-model="tour.overbooking"
+						          v-model="tour.departure"
 						           :rules="[rules.required]"
 						        ></v-text-field>
 								    </v-flex>
 								    <v-flex md4>
 											<v-autocomplete
-							          :items="depFilter"
-							          item-text="label"
-							          v-model="route"
-							          label="Ruta"														          
-							          clearable
-							          ref="selectplace"
+												@input="handleChangeRoute(tour)"
+												:rules="[rules.required]"
+							          :items="listRoutes"
+							          v-model="tour.name"
+							          item-text="name"
+							          label="Ruta ..."															          
+							          clearable							         
 								       >
 									      <template slot="no-data">
 									        <v-list-tile>
@@ -71,11 +72,12 @@
 										          color="indigo"
 										          class="headline font-weight-light white--text"
 										        >
-										          {{ item.county ?  item.county.charAt(0)  : ''}}
+										          {{ item.name ?  item.name.charAt(0)  : ''}}
 										        </v-list-tile-avatar>
 										        <v-list-tile-content>
-										          <v-list-tile-title v-text="item.county"></v-list-tile-title>
-										          <v-list-tile-sub-title v-text="item.name +', '+ item.country"></v-list-tile-sub-title>
+										          <v-list-tile-title v-text="item.name"></v-list-tile-title>
+										          <v-list-tile-sub-title v-text="item.trayecto"></v-list-tile-sub-title>
+										          <v-list-tile-sub-title class="caption" v-text="item.trayecto_corto"></v-list-tile-sub-title>
 										        </v-list-tile-content>
 										        <v-list-tile-action>
 										          <v-icon>mdi-coin</v-icon>
@@ -84,12 +86,7 @@
 						          </v-autocomplete> 
 										</v-flex>
 
-
-
-
-
-
-								    <v-flex xs12 md2 class="px-3">
+								    <v-flex xs12 md3 class="px-3">
 										<v-text-field
 
 												  label="Anticipación"
@@ -127,15 +124,24 @@
 						</v-flex>
 		        <v-card-actions>
 		        	<v-spacer></v-spacer>
-		          <v-btn large class="white--text" color="buscar" @click="submit" :disabled="!isValid">Guardar</v-btn>
+		          <v-btn large class="white--text" color="buscar" @click="submit" :disabled="template.tours.length < 1">Guardar</v-btn>
 		        </v-card-actions>
 		      </v-card>			
 				</v-flex>
-
  				
 			</v-layout>
 		</v-container>
 	</div>
+    <v-dialog v-model="dialog" max-width="290">
+      <v-card>
+        <v-card-title class="headline">Info</v-card-title>
+        <v-card-text>Su nueva plantilla ha sido guardada.</v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="fly" flat="flat" @click.native="dialog = false; $router.push('/admin/template/list-templates')">Aceptar</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>		
 </div>
 </template>
 
@@ -164,7 +170,12 @@
 	    		template: {name: '', active: true, tours: []},
 	    		validTemplate: false,
 	    		depFilter: [],
-	    		route: ''
+	    		route: '',
+	    		listRoutes: [],
+	    		routeFilter: [],
+	    		searchRoute: '',
+	    		routeActual: '',
+	    		routeSelected: '',
 
 	    	}
 	  },
@@ -177,11 +188,32 @@
 	      }
 	    },		  
 	  watch: {
-	  	searchInput(val){
-
-	  	}
+    	searchRoute(val) {
+        	val && this.filterRoute(val);
+      },
 	  },
 	 	methods: {	
+  		handleChangeRoute(tour){
+  			this.routeFilter = this.listRoutes;
+  			if(tour){
+    			this.routeSelected = _.find(this.listRoutes, routem =>{
+    				return routem.name == tour.name;
+
+    			});		
+				}	
+				this.template.tours[tour._id].route = this.routeSelected;
+  		},	 		
+    	filterRoute(route) {
+    			//console.log(this.listRoutes)
+					let routes = this.listRoutes;
+	        let results = route ? routes.filter(this.createFilter(route)) : routes;		
+	        this.routeFilter = results;
+    	}, 	 		
+			createFilter(queryString) {
+				return (route) => {
+					return (route.trayecto.toLowerCase().indexOf(queryString.toLowerCase()) > -1);
+				};
+			},	    	
 			deleteTour(tour){
     		let tourList = _.filter(this.template.tours, (item) => {return item._id != tour._id});
     		let recofTourList = _.map(tourList, (item, index) => {
@@ -191,25 +223,41 @@
     		this.template.tours = recofTourList;
 			}, 		
 	 		submit(){
+ 			  if (this.$refs.formTemplate.validate()) {
+	 			this.template.name = this.template.name.toUpperCase();
+	 			let data = {
+					companyId: this.companyId,
+					templates: this.template
+    		}
+				this.isVisbleNew = false;
+
+	    		HTTP.post('admin/template/new', data).then((res) => {
+	    				if(res.status==200){
+	    					this.dialog = true;
+	    				}
+	    			})
+	    			.catch((err) => {
+	    				console.log(err);
+	    			});   			  	
+ 			  }
 
 	 		},
 	 		putNewTour(){
 	 			let newTour = {
 	 					_id: this.template.tours.length,
-		 				route: [],
+	 					departure: '',
 		 				overbooking: false,
-		 				lead: 60
+		 				lead: 60,
+		 				name: '',
+		 				route: [],		 				
 	 			}
 	 			this.template.tours.push(newTour);
-
 	 		},
-
     	cargarCompany(){
 				HTTP.get(`company/find/${this.companyId}`)
 				.then(response => {
 					let company = response.data
-					this.listUnitys = company.transports;
-					this.listUnitysOriginal = this.listUnitys;
+					this.listRoutes = company.routes;
 				})
 				.catch(e => {
 					console.log(e)
@@ -219,9 +267,8 @@
 	  },
 	  created(){
 			this.companyId = localStorage.getItem('companyId')	  	
-			this.cargarCompany();
 			this.putNewTour();
-			
+			this.cargarCompany();
 	  },
 	  mouted(){
 	  	
