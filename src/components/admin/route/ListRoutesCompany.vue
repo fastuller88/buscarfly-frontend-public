@@ -141,7 +141,7 @@
 				.then(response => {
 					let company = response.data
 					console.log(company)
-					let trayectos = _.groupBy(company.unidades, 'trayecto_corto');
+					let trayectos = _.groupBy(company.routes, 'trayecto_corto');
 					this.trayectos = _.sortBy(trayectos, [function(t) { return t[0].trayecto; }]);
 					this.trayectosOriginal = this.trayectos	  	
 				})
@@ -158,7 +158,7 @@
 	  mouted(){
 	  	
 	  }	
-	}
+	};
 </script>
 
 <style>

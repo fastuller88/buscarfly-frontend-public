@@ -6,6 +6,8 @@
   && $route.path != '/admin'
   && $route.path != '/admin/routes/list-routes'
   && $route.path != '/admin/units/list-unit'
+  && $route.path != '/admin/template/list-templates'
+  && $route.path != '/admin/template/new-template'
   "
   >
     <div class="head">
