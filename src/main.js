@@ -63,11 +63,12 @@ const i18n = new VueI18n({
 
 Vue.use(Vuetify, {
   theme: {
-    primary: '#431195', 
+    primaryold: '#431195', 
+    primary: '#007eff', 
   	secondary: '#79589F',
   	accent: '#6b6bbe',
   	// error: '#ff595e',
-    error: 'fd9426',
+    error: '#ff595e',
   	info: '#408FEC',
   	success: '#50514F',
   	warning: '#307eb5',
@@ -91,7 +92,9 @@ Vue.use(Vuetify, {
     sand:'#eab364',
     carbon:'#a9a9a9',
     turquoise:'#acbd78',
-    sea:'#92aac7'
+    sea:'#92aac7',
+    greygit:'#f6f8fa',
+    bluego:'#132968'
   }
 })
 

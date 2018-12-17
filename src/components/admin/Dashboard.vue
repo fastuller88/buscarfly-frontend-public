@@ -1,7 +1,8 @@
 <template>
-  	<div id="dashboard">
-  	<div class="negro"  style="justify-content: center">
-			<v-toolbar flat class="negro mb-3 container-lg" dark>			
+  	<div id="dashboard" class="greygit">
+<!--   		<Menu></Menu>		 -->
+   	<div class="negro"  style="justify-content: center">
+			<v-toolbar flat class="negro mb-3" dark>			
 				<v-toolbar-title class="ma-0 pa-0">
 					<span class="logo">RRutas</span>
 				</v-toolbar-title>		
@@ -21,8 +22,8 @@
 			</v-toolbar>
 		</div>
 			<v-layout row wrap class="container-lg" align-content-center align-content-space-between justify-center>
-	  	<v-flex xs12 sm12 md5 lg4>
-	  		<v-card class="white elevation-0 pt-3" max-width="350">
+	  	<v-flex xs12 sm12 md5 lg4 mt-3 hidden-xs-only>
+	  		<v-card class="white pa-4" max-width="370">
 		      <v-flex
 		        xs12
 		        text-xs-center
@@ -112,12 +113,12 @@
 		
 	  		</v-card>
 	  	</v-flex>
-	  	<v-flex xs12 sm12 md7 lg8 pl-5>
-	  		<v-card flat>
+	  	<v-flex xs12 sm12 md7 lg8>
+	  		<v-card flat color="greygit">
 		    	<v-container fluid grid-list-lg >
 		      		<v-layout wrap>
 		      			<v-flex xs12 mb-3>
-									<v-card to="" hover color="applecore"  max-width="600">		
+									<v-card to="" hover color="carbon"  max-width="600">		
 										 <v-layout row wrap py-2 px-4>
 								      <v-flex xs2 text-xs-left>									
 												<img src="static/img/ilustraciones/undraw_map_primary.svg" height="80px" />
@@ -125,7 +126,7 @@
 								      <v-flex xs10 text-xs-left class="white--text" pl-5>		
 								      	 <v-layout row wrap>			
 								      	 	<v-flex xs12 text-xs-left>													
-														<span class="headline negro--text ml-2">Rutas</span><br/>
+														<span class="headline negro--text ml-2 highlighted">Rutas</span><br/>
 			     								</v-flex>
 			     								<v-flex xs12 text-xs-left>		
 					                  <v-btn small  outline color="negro" dark to="admin/routes/new">
@@ -141,34 +142,8 @@
 				          </v-card>
 				         </v-flex>			
 
-
 				          <v-flex xs12 mb-3>
-									<v-card to="" hover color="turquoise"  max-width="600">		
-										 <v-layout row wrap py-2 px-4>
-								      <v-flex xs2 text-xs-left>									
-												<img src="static/img/ilustraciones/undraw_schedule_pnbk.svg" height="80px" />
-											</v-flex>										
-								      <v-flex xs10 text-xs-left class="white--text" pl-5>		
-								      	 <v-layout row wrap>			
-								      	 	<v-flex xs12 text-xs-left>													
-														<span class="headline negro--text ml-2">Horarios</span><br/>
-			     								</v-flex>
-			     								<v-flex xs12 text-xs-left>		
-					                  <v-btn small  outline color="negro" dark to="admin/template/list-templates">
-					                  	Mis Plantillas<v-icon class="ml-2">list</v-icon>
-					                  </v-btn>		
-					                  <v-btn small  outline color="negro" dark to="admin/routes/new">
-					                  	Horarios<v-icon class="ml-2">calendar_today</v-icon>
-					                  </v-btn>						                  	     									
-			     								</v-flex>	
-			     							</v-layout>	
-											</v-flex>									
-			                 </v-layout>              		               
-				          </v-card>
-				          </v-flex>	
-
-				          <v-flex xs12 mb-3>
-									<v-card to="" hover color="citrus"  max-width="600">		
+									<v-card to="" hover color="applecore2"  max-width="600">		
 										 <v-layout row wrap py-2 px-4>
 								      <v-flex xs2 text-xs-left>									
 												<img src="static/img/ilustraciones/undraw_maker_launch_crhe.svg" height="80px" />
@@ -176,7 +151,7 @@
 								      <v-flex xs10 text-xs-left class="white--text" pl-5>		
 								      	 <v-layout row wrap>			
 								      	 	<v-flex xs12 text-xs-left>													
-														<span class="headline negro--text ml-2">Unidades de Transporte</span><br/>
+														<span class="headline negro--text ml-2 highlighted">Unidades de transporte</span><br/>
 			     								</v-flex>
 			     								<v-flex xs12 text-xs-left>		
 					                  <v-btn small  outline color="negro" dark to="/admin/units/list-unit">
@@ -189,6 +164,59 @@
 				          </v-card>
 				          </v-flex>	
 
+				          <v-flex xs12 mb-3>
+									<v-card to="" hover color="turquoise"  max-width="600">		
+										 <v-layout row wrap py-2 px-4>
+								      <v-flex xs2 text-xs-left>									
+												<img src="static/img/ilustraciones/undraw_wallet_aym5.svg" height="80px" />
+											</v-flex>										
+								      <v-flex xs10 text-xs-left class="white--text" pl-5>		
+								      	 <v-layout row wrap>			
+								      	 	<v-flex xs12 text-xs-left>													
+														<span class="headline negro--text ml-2 highlighted">Precios</span><br/>
+			     								</v-flex>
+			     								<v-flex xs12 text-xs-left>		
+					                  <v-btn small  outline color="negro" dark to="admin/price/list-prices">
+					                  	Mis Precios<v-icon class="ml-2">list</v-icon>
+					                  </v-btn>		
+							                  	     									
+			     								</v-flex>	
+			     							</v-layout>	
+											</v-flex>									
+			                 </v-layout>              		               
+				          </v-card>
+				          </v-flex>				
+
+
+				          <v-flex xs12 mb-3>
+									<v-card to="" hover color="marine"  max-width="600">		
+										 <v-layout row wrap py-2 px-4>
+								      <v-flex xs2 text-xs-left>									
+												<img src="static/img/ilustraciones/undraw_schedule_pnbk.svg" height="80px" />
+											</v-flex>										
+								      <v-flex xs10 text-xs-left class="white--text" pl-5>		
+								      	 <v-layout row wrap>			
+								      	 	<v-flex xs12 text-xs-left>													
+														<span class="headline negro--text ml-2 highlighted">Horarios</span><br/>
+			     								</v-flex>
+			     								<v-flex xs12 text-xs-left>		
+					                  <v-btn small  outline color="negro" dark to="admin/template/list-templates">
+					                  	Mis plantillas<v-icon class="ml-2">list</v-icon>
+					                  </v-btn>
+			                  		<v-btn small  outline color="negro" dark to="admin/time-table">
+					                  	Horarios<v-icon class="ml-2">calendar_today</v-icon>
+					                  </v-btn>						                  							                  	     									
+			     								</v-flex>	
+
+			     							</v-layout>	
+											</v-flex>									
+			                 </v-layout>              		               
+				          </v-card>
+				          </v-flex>	
+
+	          
+
+
 
 
 
@@ -196,7 +224,7 @@
 
 				          <v-flex xs12 mb-3>
 
-									<v-card to="" hover color="sea"  max-width="600">		
+									<v-card to="" hover color="applecore"  max-width="600">		
 										 <v-layout row wrap py-2 px-4>
 								      <v-flex xs2 text-xs-left>									
 												<img src="static/img/ilustraciones/undraw_team_ih79.svg" height="80px" />
@@ -204,12 +232,15 @@
 								      <v-flex xs10 text-xs-left class="white--text" pl-5>		
 								      	 <v-layout row wrap>			
 								      	 	<v-flex xs12 text-xs-left>													
-														<span class="headline negro--text ml-2">Vendedores de boletos</span><br/>
+														<span class="headline negro--text ml-2 highlighted">Usuarios</span><br/>
 			     								</v-flex>
 			     								<v-flex xs12 text-xs-left>		
 					                  <v-btn small  outline color="negro" dark to="admin/routes/new">
-					                  	Empezar<v-icon class="ml-2">add</v-icon>
-					                  </v-btn>			     									
+					                  	Ventanilla<v-icon class="ml-2">add</v-icon>
+					                  </v-btn>		
+					                  <v-btn small  outline color="negro" dark to="admin/routes/new">
+					                  	AGENCIAS<v-icon class="ml-2">add</v-icon>
+					                  </v-btn>					                  	     									
 			     								</v-flex>	
 			     							</v-layout>	
 											</v-flex>									
@@ -218,7 +249,7 @@
 				          </v-flex>	
 
 								 <v-flex xs12 mb-3>
-									<v-card to="" hover color="buscar"  max-width="600">		
+									<v-card to="" hover color="citrus"  max-width="600">		
 										 <v-layout row wrap py-2 px-4>
 								      <v-flex xs2 text-xs-left>									
 												<img src="static/img/ilustraciones/undraw_printing_invoices_5r4r.svg" height="80px" />
@@ -226,7 +257,7 @@
 								      <v-flex xs10 text-xs-left class="white--text" pl-5>		
 								      	 <v-layout row wrap>			
 								      	 	<v-flex xs12 text-xs-left>													
-														<span class="headline negro--text ml-2">Boletería</span><br/>
+														<span class="headline negro--text ml-2 highlighted">Boletería</span><br/>
 			     								</v-flex>
 			     								<v-flex xs12 text-xs-left>		
 					                  <v-btn small outline   color="negro" dark to="admin/schedule/search">
@@ -255,8 +286,12 @@
   require('../../../static/css/style.css')
 	import store from '../../store'
   import { APIENDPOINT, URLWEB, HTTP } from '../../app.config';
+  import Menu from './Menu'
   export default {
   	name: 'dashboard',
+		components: {
+	    Menu,
+		},  	
   	data () {
   		return {
   			isUpdateCompany: false,

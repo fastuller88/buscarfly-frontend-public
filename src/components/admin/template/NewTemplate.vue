@@ -17,11 +17,15 @@
 					<v-divider></v-divider>
 				</v-flex>
 				<v-flex xs12>
- 					<v-card flat class="card-resultado pa-3">
+ 					<v-card flat class="card-resultado greygit pa-2">
  						<v-form v-model="validTemplate" ref="formTemplate" lazy-validation class="pa-3">		
 						<v-layout row wrap>
-							<v-flex xs12 md4 text-xs-left selected="false" mt-2>							
+							<v-flex xs12 md12 text-xs-left selected="false" mt-2>		
+								<span class="gris--text">Escribe un nombre con el que identificaras a tu plantilla, por ejemplo: Día regular, etc.</span>			
+							</v-flex>
+							<v-flex xs12 md3 text-xs-left selected="false" mt-2>							
 								<v-text-field
+								 single-line
 		            label="Nombre"
 		            v-model="template.name"
 		            :rules="[rules.required]"
@@ -30,25 +34,53 @@
 							</v-flex>
 							<v-flex xs12 mb-3>
 								<v-divider></v-divider>
-							</v-flex>							
-							<v-flex md8></v-flex>							
-							<v-flex xs12>
+							</v-flex>		
+							<v-flex xs12 md12 text-xs-left selected="false" mt-1 mb-2>		
+								<span class="gris--text">Agrega todas las salidas que pertenecen a esta plantilla. El campo anticipación <v-icon color="primary">timelapse</v-icon> som los minutos con aticipación que se puede comprar boletos por internet. En los horarios de alta demanda puedes activar overbooking para vernder más boeltos de los disponibles.</span>			
+							</v-flex>
+							
+							<v-flex xs12 sm12 md2>
+								<span class="highlighted"> <v-icon small color="primary">timer</v-icon> Hora salida</span>
+							</v-flex>	 									
+							<v-flex xs12 sm12 md3>
+								<span class="highlighted"><v-icon small color="primary">timeline</v-icon> Ruta</span>
+							</v-flex>	 
+							<v-flex xs12 sm12 md3>
+								<span class="highlighted"><v-icon small color="primary">attach_money</v-icon> Precio</span>
+							</v-flex>	 
+							<v-flex xs12 sm12 md2>
+								<span class="highlighted"><v-icon small color="primary">timelapse</v-icon> Anticipación</span>
+							</v-flex>	 
+							<v-flex xs12 sm12 md1>
+								<span class="highlighted">Ov.</span>
+							</v-flex>	 
+							<v-flex xs12 sm12 md1>
+								
+							</v-flex>	 
+							<v-flex xs12 mt-2>
+
 								<v-layout row wrap
 									v-for="(tour, index) in template.tours"
 									:key="tour._id"
 								>
- 									<v-flex xs12 sm12 md2 class="px-3">
+
+ 									 									 									 									
+
+ 									<v-flex xs12 sm12 md2>
 										<v-text-field
+											single-line
+											outline
 						          label="Hora Salida"
-						          append-icon="timer"
 						          type="time"
 						          suffix="24h"
 						          v-model="tour.departure"
 						           :rules="[rules.required]"
 						        ></v-text-field>
 								    </v-flex>
-								    <v-flex md4>
+								    <v-flex md3>
 											<v-autocomplete
+											 	single-line
+												outline
 												@input="handleChangeRoute(tour)"
 												:rules="[rules.required]"
 							          :items="listRoutes"
@@ -85,20 +117,59 @@
 										      </template>
 						          </v-autocomplete> 
 										</v-flex>
-
-								    <v-flex xs12 md3 class="px-3">
+								    <v-flex md3>
+											<v-autocomplete
+											 	single-line
+												outline
+												@input="handleChangeRoute(tour)"
+												:rules="[rules.required]"
+							          :items="listRoutes"
+							          v-model="tour.name"
+							          item-text="name"
+							          label="Ruta ..."															          
+							          clearable							         
+								       >
+									      <template slot="no-data">
+									        <v-list-tile>
+									          <v-list-tile-title>
+									            Sin resultados
+									          </v-list-tile-title>
+									        </v-list-tile>
+									      </template>																	        
+										      <template
+										        slot="item"
+										        slot-scope="{ item, tile }"
+										      >
+										        <v-list-tile-avatar
+										          color="indigo"
+										          class="headline font-weight-light white--text"
+										        >
+										          {{ item.name ?  item.name.charAt(0)  : ''}}
+										        </v-list-tile-avatar>
+										        <v-list-tile-content>
+										          <v-list-tile-title v-text="item.name"></v-list-tile-title>
+										          <v-list-tile-sub-title v-text="item.trayecto"></v-list-tile-sub-title>
+										          <v-list-tile-sub-title class="caption" v-text="item.trayecto_corto"></v-list-tile-sub-title>
+										        </v-list-tile-content>
+										        <v-list-tile-action>
+										          <v-icon>mdi-coin</v-icon>
+										        </v-list-tile-action>
+										      </template>
+						          </v-autocomplete> 
+										</v-flex>										
+								    <v-flex xs12 md2>
 										<v-text-field
-
+													single-line
+													outline
 												  label="Anticipación"
-								          prepend-inner-icon="timer"
 								          mask="###"
 								          suffix="min"
 								          v-model="tour.lead"
 								          :rules="[rules.required]"
 								        ></v-text-field>
 								    </v-flex>	
-								    <v-flex>
-											<v-switch  v-model="tour.overbooking" color="fly"  label="Overbooking" class="ml-2"></v-switch>								    	
+								    <v-flex xs1>
+											<v-switch  v-model="tour.overbooking" color="fly"  label="Ov." class="ml-2"></v-switch>								    	
 								    </v-flex>										    
 									    <v-flex xs12 sm12 md1 lg1 style="padding: 10px 10px" text-xs-right>
 									    	<v-btn icon class="mx-0" @click="deleteTour(tour)">
@@ -111,7 +182,7 @@
 						</v-layout>
 	    			<v-btn
 	    				fab 
-	    				medium
+	    				small
 		    		  @click.native="putNewTour()"
 				      color="primary"
 				      class="white--text mt-3"
@@ -124,7 +195,7 @@
 						</v-flex>
 		        <v-card-actions>
 		        	<v-spacer></v-spacer>
-		          <v-btn large class="white--text" color="buscar" @click="submit" :disabled="template.tours.length < 1">Guardar</v-btn>
+		          <v-btn  class="white--text" color="buscar" @click="submit" :disabled="template.tours.length < 1">Guardar</v-btn>
 		        </v-card-actions>
 		      </v-card>			
 				</v-flex>

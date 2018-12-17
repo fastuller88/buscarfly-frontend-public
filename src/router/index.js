@@ -131,7 +131,43 @@ const routerOptions = [
         next('/account/login')
       }
     }     
-  },   
+  }, 
+  {
+    path: '/admin/time-table',
+    component: 'admin/timetable/TimeTable',
+    beforeEnter (to, from, next) {
+      if (localStorage.getItem('userId')) {
+        //alert(localStorage.getItem('userId'))
+        next()
+      } else {
+        next('/account/login')
+      }
+    }     
+  },    
+  {
+    path: '/admin/price/list-prices',
+    component: 'admin/price/ListPrices',
+    beforeEnter (to, from, next) {
+      if (localStorage.getItem('userId')) {
+        //alert(localStorage.getItem('userId'))
+        next()
+      } else {
+        next('/account/login')
+      }
+    }     
+  }, 
+  {
+    path: '/admin/price/new-price',
+    component: 'admin/price/NewPrice',
+    beforeEnter (to, from, next) {
+      if (localStorage.getItem('userId')) {
+        //alert(localStorage.getItem('userId'))
+        next()
+      } else {
+        next('/account/login')
+      }
+    }     
+  },       
   { 
     path: '/timeout', 
     component: 'Timeout' 

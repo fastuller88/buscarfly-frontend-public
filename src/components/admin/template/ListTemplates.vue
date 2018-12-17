@@ -1,5 +1,5 @@
 <template>
-	<div id="listUnityCompany">
+	<div id="listTemplateCompany">
 		<Menu class="mb-4"></Menu>
 		<div class="container-lg">	
 		<v-container grid-list-md>
@@ -32,88 +32,10 @@
 				<v-flex xs12 mb-3>
 					<v-divider></v-divider>
 				</v-flex>
- 				<v-flex xs12 mt-3>
-				  <v-data-table
-				    :headers="headers"
-				    :items="listData"
-				    hide-actions
-				    class="elevation-1"
-				    item-key="name"
-				  >
-			    <template slot="no-data">
-			      <v-layout
-			        my-3
-			        justify-center
-			        align-center
-			        row wrap
-			        class="box-no-result"
-			       
-			      >	
-								<v-flex xs6 text-xs-center>
-									<span class="title gris--text">Ninguna unidad de transporte encontrada</span>   					
-								</v-flex>                              
-			      </v-layout> 
-			    </template>				  
-				    <template slot="items" slot-scope="props">
-				      <tr @click="props.expanded = !props.expanded">
-				        <td class="text-xs-center">
-				        	<span text-color="white">{{props.item.name}}</span>
-				        </td>
-								 <td>{{props.item.tours.length}}</td>				        
-				        <td class="text-xs-left">{{ props.item.floor}}</td>
-				        <td class="text-xs-right">
-			
-				        </td>        
-				      </tr>
-				    </template>
-				    <template slot="expand" slot-scope="props" clas="xs12">
-				      <v-card flat class="pa-5 transparent">					      	
-									  <v-data-table
-									    :headers="headersSub"
-									    :items="props.item.tours"
-									    hide-actions
-									    class="card-resultado"
-									    item-key="name"
-									  >
-								    <template slot="no-data">
-								      <v-layout
-								        my-3
-								        justify-center
-								        align-center
-								        row wrap
-								        class="box-no-result"
-								       
-								      >	
-													<v-flex xs6 text-xs-center>
-														<span class="title gris--text">Ninguna unidad de transporte encontrada</span>   					
-													</v-flex>                              
-								      </v-layout> 
-								    </template>				  
-									    <template slot="items" slot-scope="props">
-									      <tr @click="props.expanded = !props.expanded">
-									      	<td>{{props.item.departure}}</td>		
-									        <td>
-									        	<span text-color="white">{{props.item.name}}</span>
-									        </td>
-													<td>{{props.item.lead}} min</td>				        
-									        <td class="text-xs-left">{{ props.item.overbooking == false ? 'No' : 'Sí'}}</td>       
-									      </tr>
-									    </template>
-									  </v-data-table>
-									 <v-card-actions mt-3>
-									 	 <v-spacer></v-spacer>
-					        	<v-btn color="transparent" flat small @click="">
-					        		<v-icon small class="px-2" color="gris2">edit</v-icon><span class="gris2--text caption">editar</span>
-					        	</v-btn>
-					        	<v-btn color="transparent" flat small @click="deleteUnity(props.item)">
-					        		<v-icon small class="px-2" color="gris2">delete</v-icon><span class="gris2--text caption">elimiar</span>
-					        	</v-btn>					
-					        </v-card-actions>						  
-				      </v-card>
-				    </template>
-				  </v-data-table>
-				</v-flex>
- 				
+
+				<v-flex xs12 v-for="template in listData" :key="template.name">
+					<ViewCardTemplate :data="template" @delete="deleteElement($event)"></ViewCardTemplate> 
+				</v-flex>					 				
 			</v-layout>
 		</v-container>
 	</div>
@@ -134,8 +56,8 @@
 <script>
   require('../../../../static/css/style.css')
   var _ = require('lodash');
-	//import ViewCardRoute from './ViewCardRoute'  
 	import Menu from '../Menu'
+	import ViewCardTemplate from './ViewCardTemplate'
 	import axios from 'axios';
 	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';	
 	import store from '../../../store'
@@ -143,6 +65,7 @@
 		name: 'list-unity-company',
 		components: {
 	    Menu,
+	    ViewCardTemplate
 	    //ViewCardRoute	
 		},
 		data () {
@@ -172,17 +95,7 @@
 	          { text: '', value: '', align: 'left',  sortable: false },
 	          { text: '', value: '', align: 'left',  sortable: false },
 	        ],
-	        headersSub: [
-	          {
-	            text: 'Hora salida',
-	            align: 'left',
-	            sortable: true,
-	            value: 'departure'
-	          },
-	          { text: 'Ruta', value: 'name', align: 'left', sortable: true },
-	          { text: 'Aticipación', value: 'lead', align: 'left',  sortable: false  },
-	          { text: 'Overbooking', value: 'overbooking', align: 'left',  sortable: false  }
-	        ],	        
+        
         	rules: {
           		required: (value) => !!value || 'Requerido',
 		          numero_unico: (v) => this.existeNumero(v) || 'Ya existe este número'
@@ -222,6 +135,9 @@
 	  	}
 	  },
 	 	methods: {	
+	 		deleteElement(){
+
+	 		},
 	 		cancel(){
 				this.isVisbleNew = false;
 				this.resetValues();

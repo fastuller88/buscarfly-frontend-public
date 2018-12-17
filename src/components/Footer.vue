@@ -7,6 +7,11 @@
     && $route.path != '/account/reset'
     && $route.path != '/admin/schedule/search'
     && $route.path != '/admin/routes/list-routes'
+    && $route.path != '/admin/units/list-unit'
+    && $route.path != '/admin/template/list-templates'
+    && $route.path != '/admin/template/new-template'    
+    && $route.path != '/admin/price/list-prices'
+    && $route.path != '/admin/price/new-price'  
     " >
     <v-container  grid-list-gl fluid fill-height class="footer">
       <v-layout 

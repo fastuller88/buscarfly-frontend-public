@@ -8,6 +8,8 @@
   && $route.path != '/admin/units/list-unit'
   && $route.path != '/admin/template/list-templates'
   && $route.path != '/admin/template/new-template'
+  && $route.path != '/admin/price/list-prices'
+  && $route.path != '/admin/price/new-price'  
   "
   >
     <div class="head">

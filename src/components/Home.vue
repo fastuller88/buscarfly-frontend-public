@@ -177,7 +177,7 @@
       </v-layout>
     </v-container>         
   </section>    -->
-  <section class="color-caja-infocom">
+  <section class="bluego">
     <v-container  grid-list-gl style="min-height:500px" fluid fill-height>
       <v-layout row wrap align-center justify-center>
         <v-flex xs12 sm12 md12>

@@ -1,6 +1,7 @@
 <template>
   <div id="menuAdmin" class="negro">
-      <v-toolbar  flat class="negro container-lg" dark>    
+<!--       <v-toolbar  flat class="negro container-lg" dark>     -->    
+      <v-toolbar  flat class="negro" dark>    
         <v-toolbar-items class="hidden-sm-and-down ma-0 pa-0 text-xs-left">
           <BuscarflyIcon size="65px" fillColor="white"></BuscarflyIcon>
           <v-btn flat @click="$router.push('/admin')">Inicio</v-btn>          

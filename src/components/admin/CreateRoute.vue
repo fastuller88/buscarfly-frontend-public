@@ -5,15 +5,15 @@
 		<v-container grid-list-md>
 			<v-layout row wrap>	
 			<v-flex xs12 mb-3>
-<!-- 				<div class="subhead">
+				<div class="subhead">
 					<span class="headline">Crear nueva ruta</span><br/>
-					<span class="gris--text subheading">Una ruta contiene todas las paradas y frecuencias de tu trayecto</span><br/>		
-				</div> -->
-			 <v-progress-linear
+					<span class="gris--text subheading">Una ruta contiene todas las paradas de tu ruta</span><br/>		
+				</div>
+<!-- 			 <v-progress-linear
 			      color="primary"
 			      height="12"
 			      :value="100/totalPasos * (paso-1)"
-			    ></v-progress-linear>						
+			    ></v-progress-linear>			 -->			
 			</v-flex>				
 			<v-flex>
 				
