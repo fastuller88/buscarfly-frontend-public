@@ -1,15 +1,15 @@
 <template>
 	<div id="viewCardTemplate">
-			<v-layout 
+			<v-layout
         justify-center
         align-center
         row
         wrap
         mt-1
-			 >	
+			 >
 				<v-flex xs11 mb-1>
-					<span class="headline negro--text">{{data.name}}</span><code class="ml-3">{{data.active == true ? 'activo' : 'desactivo'}}</code><br/>													
-				</v-flex>			
+					<span class="headline negro--text">{{data.name}}</span><code class="ml-3">{{data.active == true ? 'activo' : 'desactivo'}}</code><br/>
+				</v-flex>
 				<v-flex xs1 text-xs-right>
 	       	<v-btn class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
 	         		<v-icon color="negro">{{ isVisibleDetalles ?  'keyboard_arrow_up' : 'keyboard_arrow_down'  }}</v-icon>
@@ -17,7 +17,7 @@
 				</v-flex>
 				<v-flex xs12 mt-0>
 			      <span  class="counter-tramos">{{data.tours.length}}</span>
- 						<span class="mr-3 highlighted gris--text">Horarios</span>	    
+ 						<span class="mr-3 highlighted gris--text">Horarios</span>
 				</v-flex>
 				<v-layout
         justify-center
@@ -26,9 +26,9 @@
         wrap
         pa-0
         ma-0
-				v-if="isVisibleDetalles">				
-				<v-flex xs12 mt-4>			
-						<v-card flat class="pa-5 card-resultado" color="greygit">					      	
+				v-if="isVisibleDetalles">
+				<v-flex xs12 mt-4>
+						<v-card flat class="pa-5 card-resultado" color="greygit">
 									  <v-data-table
 									    :headers="headersSub"
 									    :items="data.tours"
@@ -43,40 +43,40 @@
 								        align-center
 								        row wrap
 								        class="box-no-result"
-								       
-								      >	
+
+								      >
 													<v-flex xs6 text-xs-center>
-														<span class="title gris--text">Ninguna unidad de transporte encontrada</span>   					
-													</v-flex>                              
-								      </v-layout> 
-								    </template>				  
+														<span class="title gris--text">Ninguna unidad de transporte encontrada</span>
+													</v-flex>
+								      </v-layout>
+								    </template>
 									    <template slot="items" slot-scope="props">
 									      <tr @click="props.expanded = !props.expanded">
-									      	<td>{{props.item.departure}}</td>		
+									      	<td>{{props.item.departure}}</td>
 									        <td>
 									        	<span text-color="white">{{props.item.name}}</span>
 									        </td>
-													<td>{{props.item.lead}} min</td>				        
-									        <td class="text-xs-left">{{ props.item.overbooking == false ? 'No' : 'Sí'}}</td>       
+													<td>{{props.item.lead}} min</td>
+									        <td class="text-xs-left">{{ props.item.overbooking == false ? 'No' : 'Sí'}}</td>
 									      </tr>
 									    </template>
-									  </v-data-table>					  
-				      </v-card>																						
-					
-				</v-flex>				
-				
+									  </v-data-table>
+				      </v-card>
+
+				</v-flex>
 
 
-					 
+
+
 			<v-flex xs12 text-xs-right>
 	       	<v-btn small  @click.native="isVisibleDetalles = !isVisibleDetalles">
 	         		<v-icon small color="negro" class="mr-1">edit</v-icon ><span class="negro--text">Editar</span>
-	       	</v-btn>						
+	       	</v-btn>
 	       	<v-btn small  @click.native="eliminar">
 	         		<v-icon small color="negro" class="mr-1">delete</v-icon><span class="negro--text">ELiminar</span>
-	       	</v-btn>				
-			</v-flex>					
-			</v-layout>	
+	       	</v-btn>
+			</v-flex>
+			</v-layout>
 
 				<v-flex xs12 mt-3 pa-0 >
 					<v-divider></v-divider>
@@ -87,7 +87,7 @@
 
 <script>
   require('../../../../static/css/style.css');
-	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';	 
+	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';
 	import store from '../../../store'
 
   var _ = require('lodash');
@@ -96,7 +96,7 @@
 		components: {
 
 		},
-		props: ['data'],   
+		props: ['data'],
 		data () {
 	    	return {
 	    		dialog:false,
@@ -111,21 +111,21 @@
 	          { text: 'Ruta', value: 'name', align: 'left', sortable: true },
 	          { text: 'Aticipación', value: 'lead', align: 'left',  sortable: false  },
 	          { text: 'Overbooking', value: 'overbooking', align: 'left',  sortable: false  }
-	        ],	
+	        ],
 	    	}
 	  },
     methods: {
 
     	eliminar(){
-				this.$emit("delete", this.data[0].data);  		
+				this.$emit("delete", this.data[0].data);
     	}
 
     },
 
 
 	  created(){
-   	  	
-	  }	
+
+	  }
 	};
 </script>
 

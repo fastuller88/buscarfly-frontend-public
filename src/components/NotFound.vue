@@ -5,5 +5,5 @@
 			    <span class="display-1">404 - Not Found</span>
         </v-layout>
       </v-container>
-    </v-content>			  
+    </v-content>
 </template>

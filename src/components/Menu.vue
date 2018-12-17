@@ -1,5 +1,5 @@
 <template>
-  <div id="menu" 
+  <div id="menu"
   v-if="
   $route.path != '/admin/routes/new'
   && $route.path != '/admin/schedule/search'
@@ -9,7 +9,7 @@
   && $route.path != '/admin/template/list-templates'
   && $route.path != '/admin/template/new-template'
   && $route.path != '/admin/price/list-prices'
-  && $route.path != '/admin/price/new-price'  
+  && $route.path != '/admin/price/new-price'
   "
   >
     <div class="head">
@@ -19,12 +19,12 @@
       app
       disable-resize-watcher
     >
-        <v-layout wrap justify-space-between align-center>  
-          <v-flex class="caja-logo-navigation" text-xs-center> 
-        </v-flex>  
-        </v-layout>   
+        <v-layout wrap justify-space-between align-center>
+          <v-flex class="caja-logo-navigation" text-xs-center>
+        </v-flex>
+        </v-layout>
       <v-list dense>
-     
+
         <v-list-tile @click="$router.push('/')">
           <v-list-tile-content>
             <v-list-tile-title class="body-2 gris--text">Buscarfly</v-list-tile-title>
@@ -34,54 +34,54 @@
           <v-list-tile-content>
             <v-list-tile-title class="body-2 gris--text">¿Eres una empresa de transporte?</v-list-tile-title>
           </v-list-tile-content>
-        </v-list-tile>        
+        </v-list-tile>
         <v-list-tile @click="">
           <v-list-tile-content>
             <v-list-tile-title class="body-2 gris--text">Idioma</v-list-tile-title>
           </v-list-tile-content>
         </v-list-tile>
       </v-list>
-    </v-navigation-drawer>      
-      <v-toolbar height="75px" 
-      style="margin:auto; background-color:transparent" 
+    </v-navigation-drawer>
+      <v-toolbar height="75px"
+      style="margin:auto; background-color:transparent"
       class="elevation-0 pr-2"
       v-if="$route.path != '/account/login' && $route.path != '/account/reset-password'
       && $route.path != '/account/reset'
-      "      
-      >      
+      "
+      >
         <v-toolbar-title>
-          <v-layout wrap justify-space-between align-center>  
+          <v-layout wrap justify-space-between align-center>
           <!-- Para dispositivos moviles          -->
             <v-flex ma-0 pa-0 hidden-sm-and-up><a v-if="$route.path == '/' || $route.path == '/about-us'" class="caja-logo-pequeno" href="/">
               <span class="logo-small">buscarfly</span></a>
-            </v-flex>  
+            </v-flex>
             <v-flex style="margin:auto" hidden-xs-only><a v-if="$route.path == '/' || $route.path == '/about-us'" class="caja-logo2" href="/">
               <span class="logo">buscarfly</span>
             </a>
-            </v-flex>   
+            </v-flex>
             <a v-if="!($route.path == '/' || $route.path == '/about-us')" class="caja-logo2" href="/">
               <span class="logonegativo">buscarfly</span>
-            </a>  
-          </v-layout>          
+            </a>
+          </v-layout>
         </v-toolbar-title>
-        <v-spacer></v-spacer> 
+        <v-spacer></v-spacer>
 
 
           <v-flex hidden-sm-and-up class="text-xs-right">
-            <v-toolbar-side-icon  color="white" @click.stop="drawer = !drawer"></v-toolbar-side-icon>   
-          </v-flex>  
+            <v-toolbar-side-icon  color="white" @click.stop="drawer = !drawer"></v-toolbar-side-icon>
+          </v-flex>
 
 
 
-        <v-flex hidden-xs-only class="text-xs-right" 
-        v-if="$route.path != '/booking'  && $route.path != '/timeout' 
-        && $route.path != '/account/login' 
+        <v-flex hidden-xs-only class="text-xs-right"
+        v-if="$route.path != '/booking'  && $route.path != '/timeout'
+        && $route.path != '/account/login'
         && $route.path != '/account/reset-password'
-        && $route.path != '/account/reset'        
+        && $route.path != '/account/reset'
         "
         >
-          <div class="menu" >   
-            <el-dropdown class="ml-3" 
+          <div class="menu" >
+            <el-dropdown class="ml-3"
             v-if="$route.path != '/admin'
               && $route.path != '/admin/routes/new'
               && $route.path != '/admin/schedule/search'
@@ -99,12 +99,12 @@
                        <v-flex xs10 style="line-height: normal !important">
                           <span class="body-2 highlighted">Vende boletos</span> <br/>
                           <br/><span class="caption">Administra tu flota de transporte <br/> y empieza a vender boletos por internet</span>
-                       </v-flex> 
+                       </v-flex>
                      </a>
                      <v-flex xs2 class="text-xs-center"> <a href="/infocom">
                          <img height="70px" :src="url+'static/img/ilustraciones/undraw_make_it_rain.svg'"></img></a>
-                     </v-flex>                    
-                  </v-layout>                 
+                     </v-flex>
+                  </v-layout>
               </el-dropdown-item>
               <a href="/account/login">
                 <el-dropdown-item>
@@ -114,7 +114,7 @@
               </el-dropdown-menu>
             </el-dropdown>
 
-            <el-dropdown class="ml-3 mr-3"  @command="cambiarIdioma" 
+            <el-dropdown class="ml-3 mr-3"  @command="cambiarIdioma"
               v-if="$route.path != '/admin'
                 && $route.path != '/admin/routes/new'
                 && $route.path != '/admin/schedule/search'
@@ -127,20 +127,20 @@
                 <el-dropdown-item :command="idioma[2].nombre">{{idioma[2].nombre}}</el-dropdown-item>
               </el-dropdown-menu>
             </el-dropdown>
-          </div>  
-        </v-flex>                
+          </div>
+        </v-flex>
       </v-toolbar>
     </div>
   </div v-if="$route.path == '/admin'">
 
-</template>    
+</template>
 
 <style scoped>
   a{
     text-decoration-line: none;
     color:#606266;
-    
-  } 
+
+  }
   .highlighted {
     font-weight: bold;
     font-size: 100;
@@ -152,7 +152,7 @@
     font-weight: bold;
     font-style: italic;
     color: white;
-  }  
+  }
   .logo-small{
     font-family: 'Montserrat', sans-serif;
     font-size: 30px;
@@ -160,7 +160,7 @@
     font-weight: bold;
     font-style: italic;
     color: white;
-  }    
+  }
   .logonegativo{
     font-family: 'Montserrat', sans-serif;
     font-size: 34px;
@@ -168,7 +168,7 @@
     font-weight: bold;
     font-style: italic;
     color: #431195
-  }    
+  }
   .caja-logo{
     background:#431195;
     padding:7px;
@@ -183,11 +183,11 @@
     border-radius:4px;
     color:#303641;
     margin: auto;
-  }  
+  }
   .caja-logo-pequeno{
     background:transparent;
     padding-right: 10px
-  }    
+  }
   .menu{
     border-radius: 4px 4px 4px 4px ! important;
     margin: 0 auto ! important;
@@ -207,7 +207,7 @@
   }
   .el-icon-arrow-down {
     font-size: 14px;
-  }  
+  }
 
   .el-dropdown-menu__item{
     font-family: Helvetica Neue,Helvetica,PingFang SC,Hiragino Sans GB,Microsoft YaHei,SimSun,sans-serif;
@@ -215,7 +215,7 @@
   .caja-logo-navigation{
     background-color: #ff595e;
     height: 100px;
-  }  
+  }
 
 </style>
 
@@ -224,8 +224,8 @@
   import { URLWEB } from '../app.config';
   import store from '../store'
 
-  export default {  
-    data () {   
+  export default {
+    data () {
       return {
         url: URLWEB,
         drawer: false,
@@ -247,7 +247,7 @@
         this.session = this.$store.getters.isAuthenticated
         console.log("Salir")
       }
-    },    
+    },
 
     created() {
       console.log(this.$store.getters.isAuthenticated)

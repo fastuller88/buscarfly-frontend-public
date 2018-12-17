@@ -10,8 +10,8 @@
 		       >
 		       		<v-flex xs12 mt-5 mb-4 class="text-xs-center">
 		       			<span class="blockquote display-1">Aviso de privacidad</span>
-		       		</v-flex>			       
-		       		<v-flex xs12>   			
+		       		</v-flex>
+		       		<v-flex xs12>
 		       			<blockquote class="blockquote mb-5 pr-4">
 									El sitio web de Buscarfly es gestionado por la sociedad Buscarfly S.A. actuamos como responsable en lo que se refiere a la política de protección de datos y tiene su sede operativa en Cuenca, Ecuador.
 									La protección de sus datos personales es de esencial importancia para nosotros. A continuación, detallaremos las disposiciones que cumplimos en aras de la protección de los datos personales de nuestros usuarios. Usando nuestros sitios web y/u ofertas, estará aceptando dichas disposiciones. <br/><br/>
@@ -30,7 +30,7 @@
 										•	elaborar estadísticas agregadas sobre los canales de acceso, el uso de los sitios web y el paso a los sitios web de nuestros socios.
 
 									</span>
-		       			
+
 									<br/><br/>
 									<span class="subheading">2. Datos provistos por el usuario</span><br/>
 									<span class="body-1">
@@ -58,16 +58,16 @@
 
 		       			</blockquote>
 
-		       		</v-flex> 			       				
+		       		</v-flex>
 		       </v-layout>
 		      </v-container>
-	   	</section>  	   		  	
+	   	</section>
 	 </div>
 </template>
 
 <script>
 
-  export default {  
+  export default {
     data () {},
    }
 
@@ -85,7 +85,7 @@
 	  font-weight: bold;
 	  line-height: 56px !important;
 	  letter-spacing: -0.8px !important;
-	} 
+	}
 	 /*color: #484848 !important;*/
 	.steps-box{
 		max-width:75%;
@@ -109,7 +109,7 @@
 		font-weight: 600 !important;
 		font-family: Circular,-apple-system,BlinkMacSystemFont,Roboto,Helvetica Neue,sans-serif !important;
 		text-align: left;
-  }	  
+  }
   .title-why-h2 {
 		font-size: 40px;
 		line-height: 24px;
@@ -118,15 +118,15 @@
 		font-weight: 600 !important;
 		font-family: Circular,-apple-system,BlinkMacSystemFont,Roboto,Helvetica Neue,sans-serif !important;
 		text-align: left;
-  }	
+  }
   a{
     text-decoration-line: none;
   }
   .color-caja-infocom{
     background-color: #4264fb!important
-  } 
+  }
   .blockquote{
-  	text-align: justify; 
+  	text-align: justify;
   }
 </style>
 

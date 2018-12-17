@@ -1,62 +1,62 @@
 <template>
 	<div id="listUnityCompany">
 		<Menu class="mb-4"></Menu>
-		<div class="container-lg">	
+		<div class="container-lg">
 		<v-container grid-list-md>
-			<v-layout row wrap 
+			<v-layout row wrap
         justify-center
         align-center
-			>	
+			>
 				<v-flex xs12 mb-3>
 					<div class="subhead">
 						<span class="headline">Nueva plantilla</span><br/>
 						<span class="gris--text subheading">Una plantilla contiene los horarios y rutas de tus salidas. Las plantillas ayudan a configurar más rápidamente el calendario</span><br/>
 					</div>
-				</v-flex>	
+				</v-flex>
 				<v-flex xs12 mb-3>
 					<v-divider></v-divider>
 				</v-flex>
 				<v-flex xs12>
  					<v-card flat class="card-resultado greygit pa-2">
- 						<v-form v-model="validTemplate" ref="formTemplate" lazy-validation class="pa-3">		
+ 						<v-form v-model="validTemplate" ref="formTemplate" lazy-validation class="pa-3">
 						<v-layout row wrap>
-							<v-flex xs12 md12 text-xs-left selected="false" mt-2>		
-								<span class="gris--text">Escribe un nombre con el que identificaras a tu plantilla, por ejemplo: Día regular, etc.</span>			
+							<v-flex xs12 md12 text-xs-left selected="false" mt-2>
+								<span class="gris--text">Escribe un nombre con el que identificaras a tu plantilla, por ejemplo: Día regular, etc.</span>
 							</v-flex>
-							<v-flex xs12 md3 text-xs-left selected="false" mt-2>							
+							<v-flex xs12 md3 text-xs-left selected="false" mt-2>
 								<v-text-field
 								 single-line
 		            label="Nombre"
 		            v-model="template.name"
 		            :rules="[rules.required]"
-		            outline							
+		            outline
 								></v-text-field>
 							</v-flex>
 							<v-flex xs12 mb-3>
 								<v-divider></v-divider>
-							</v-flex>		
-							<v-flex xs12 md12 text-xs-left selected="false" mt-1 mb-2>		
-								<span class="gris--text">Agrega todas las salidas que pertenecen a esta plantilla. El campo anticipación <v-icon color="primary">timelapse</v-icon> som los minutos con aticipación que se puede comprar boletos por internet. En los horarios de alta demanda puedes activar overbooking para vernder más boeltos de los disponibles.</span>			
 							</v-flex>
-							
+							<v-flex xs12 md12 text-xs-left selected="false" mt-1 mb-2>
+								<span class="gris--text">Agrega todas las salidas que pertenecen a esta plantilla. El campo anticipación <v-icon color="primary">timelapse</v-icon> som los minutos con aticipación que se puede comprar boletos por internet. En los horarios de alta demanda puedes activar overbooking para vernder más boeltos de los disponibles.</span>
+							</v-flex>
+
 							<v-flex xs12 sm12 md2>
 								<span class="highlighted"> <v-icon small color="primary">timer</v-icon> Hora salida</span>
-							</v-flex>	 									
+							</v-flex>
 							<v-flex xs12 sm12 md3>
 								<span class="highlighted"><v-icon small color="primary">timeline</v-icon> Ruta</span>
-							</v-flex>	 
+							</v-flex>
 							<v-flex xs12 sm12 md3>
 								<span class="highlighted"><v-icon small color="primary">attach_money</v-icon> Precio</span>
-							</v-flex>	 
+							</v-flex>
 							<v-flex xs12 sm12 md2>
 								<span class="highlighted"><v-icon small color="primary">timelapse</v-icon> Anticipación</span>
-							</v-flex>	 
+							</v-flex>
 							<v-flex xs12 sm12 md1>
 								<span class="highlighted">Ov.</span>
-							</v-flex>	 
+							</v-flex>
 							<v-flex xs12 sm12 md1>
-								
-							</v-flex>	 
+
+							</v-flex>
 							<v-flex xs12 mt-2>
 
 								<v-layout row wrap
@@ -64,7 +64,7 @@
 									:key="tour._id"
 								>
 
- 									 									 									 									
+
 
  									<v-flex xs12 sm12 md2>
 										<v-text-field
@@ -86,8 +86,8 @@
 							          :items="listRoutes"
 							          v-model="tour.name"
 							          item-text="name"
-							          label="Ruta ..."															          
-							          clearable							         
+							          label="Ruta ..."
+							          clearable
 								       >
 									      <template slot="no-data">
 									        <v-list-tile>
@@ -95,7 +95,7 @@
 									            Sin resultados
 									          </v-list-tile-title>
 									        </v-list-tile>
-									      </template>																	        
+									      </template>
 										      <template
 										        slot="item"
 										        slot-scope="{ item, tile }"
@@ -115,7 +115,7 @@
 										          <v-icon>mdi-coin</v-icon>
 										        </v-list-tile-action>
 										      </template>
-						          </v-autocomplete> 
+						          </v-autocomplete>
 										</v-flex>
 								    <v-flex md3>
 											<v-autocomplete
@@ -126,8 +126,8 @@
 							          :items="listRoutes"
 							          v-model="tour.name"
 							          item-text="name"
-							          label="Ruta ..."															          
-							          clearable							         
+							          label="Ruta ..."
+							          clearable
 								       >
 									      <template slot="no-data">
 									        <v-list-tile>
@@ -135,7 +135,7 @@
 									            Sin resultados
 									          </v-list-tile-title>
 									        </v-list-tile>
-									      </template>																	        
+									      </template>
 										      <template
 										        slot="item"
 										        slot-scope="{ item, tile }"
@@ -155,8 +155,8 @@
 										          <v-icon>mdi-coin</v-icon>
 										        </v-list-tile-action>
 										      </template>
-						          </v-autocomplete> 
-										</v-flex>										
+						          </v-autocomplete>
+										</v-flex>
 								    <v-flex xs12 md2>
 										<v-text-field
 													single-line
@@ -167,28 +167,28 @@
 								          v-model="tour.lead"
 								          :rules="[rules.required]"
 								        ></v-text-field>
-								    </v-flex>	
+								    </v-flex>
 								    <v-flex xs1>
-											<v-switch  v-model="tour.overbooking" color="fly"  label="Ov." class="ml-2"></v-switch>								    	
-								    </v-flex>										    
+											<v-switch  v-model="tour.overbooking" color="fly"  label="Ov." class="ml-2"></v-switch>
+								    </v-flex>
 									    <v-flex xs12 sm12 md1 lg1 style="padding: 10px 10px" text-xs-right>
 									    	<v-btn icon class="mx-0" @click="deleteTour(tour)">
 										    	<v-icon color="pink">delete</v-icon>
 										  	</v-btn>
-									    </v-flex>								    
+									    </v-flex>
 									</v-layout>
 							</v-flex>
-						
+
 						</v-layout>
 	    			<v-btn
-	    				fab 
+	    				fab
 	    				small
 		    		  @click.native="putNewTour()"
 				      color="primary"
 				      class="white--text mt-3"
 				    >
 				      <v-icon color="white">add</v-icon>
-				    </v-btn>					    					
+				    </v-btn>
 						</v-form>
 						<v-flex xs12 my-3>
 							<v-divider></v-divider>
@@ -197,9 +197,9 @@
 		        	<v-spacer></v-spacer>
 		          <v-btn  class="white--text" color="buscar" @click="submit" :disabled="template.tours.length < 1">Guardar</v-btn>
 		        </v-card-actions>
-		      </v-card>			
+		      </v-card>
 				</v-flex>
- 				
+
 			</v-layout>
 		</v-container>
 	</div>
@@ -212,23 +212,23 @@
           <v-btn color="fly" flat="flat" @click.native="dialog = false; $router.push('/admin/template/list-templates')">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
-    </v-dialog>		
+    </v-dialog>
 </div>
 </template>
 
 <script>
   require('../../../../static/css/style.css')
   var _ = require('lodash');
-	//import ViewCardRoute from './ViewCardRoute'  
+	//import ViewCardRoute from './ViewCardRoute'
 	import Menu from '../Menu'
 	import axios from 'axios';
-	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';	
+	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';
 	import store from '../../../store'
 	export default {
 		name: 'list-unity-company',
 		components: {
 	    Menu,
-	    //ViewCardRoute	
+	    //ViewCardRoute
 		},
 		data () {
 	    	return {
@@ -252,39 +252,39 @@
 	  },
 		  filters: {
 
-		  },	  
+		  },
 	    computed: {
 	      isValid () {
 	       return true
 	      }
-	    },		  
+	    },
 	  watch: {
     	searchRoute(val) {
         	val && this.filterRoute(val);
       },
 	  },
-	 	methods: {	
+	 	methods: {
   		handleChangeRoute(tour){
   			this.routeFilter = this.listRoutes;
   			if(tour){
     			this.routeSelected = _.find(this.listRoutes, routem =>{
     				return routem.name == tour.name;
 
-    			});		
-				}	
+    			});
+				}
 				this.template.tours[tour._id].route = this.routeSelected;
-  		},	 		
+  		},
     	filterRoute(route) {
     			//console.log(this.listRoutes)
 					let routes = this.listRoutes;
-	        let results = route ? routes.filter(this.createFilter(route)) : routes;		
+	        let results = route ? routes.filter(this.createFilter(route)) : routes;
 	        this.routeFilter = results;
-    	}, 	 		
+    	},
 			createFilter(queryString) {
 				return (route) => {
 					return (route.trayecto.toLowerCase().indexOf(queryString.toLowerCase()) > -1);
 				};
-			},	    	
+			},
 			deleteTour(tour){
     		let tourList = _.filter(this.template.tours, (item) => {return item._id != tour._id});
     		let recofTourList = _.map(tourList, (item, index) => {
@@ -292,7 +292,7 @@
     			return item;
     		});
     		this.template.tours = recofTourList;
-			}, 		
+			},
 	 		submit(){
  			  if (this.$refs.formTemplate.validate()) {
 	 			this.template.name = this.template.name.toUpperCase();
@@ -309,7 +309,7 @@
 	    			})
 	    			.catch((err) => {
 	    				console.log(err);
-	    			});   			  	
+	    			});
  			  }
 
 	 		},
@@ -320,7 +320,7 @@
 		 				overbooking: false,
 		 				lead: 60,
 		 				name: '',
-		 				route: [],		 				
+		 				route: [],
 	 			}
 	 			this.template.tours.push(newTour);
 	 		},
@@ -332,21 +332,21 @@
 				})
 				.catch(e => {
 					console.log(e)
-				})		     		
+				})
 
-    	}		    								 	  	
+    	}
 	  },
 	  created(){
-			this.companyId = localStorage.getItem('companyId')	  	
+			this.companyId = localStorage.getItem('companyId')
 			this.putNewTour();
 			this.cargarCompany();
 	  },
 	  mouted(){
-	  	
-	  }	
+
+	  }
 	}
 </script>
 
 <style>
-	
+
 </style>

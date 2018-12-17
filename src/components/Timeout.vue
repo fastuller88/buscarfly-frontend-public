@@ -12,8 +12,8 @@
 			        			<span class="title-why-h2">El tiempo de espera ha terminado</span><br/><br/>
                     <span class="title grey--text">Es posible que tu boleto aún este disponible. Haz click en el botón para volver a intentarlo</span><br/><br/>
 			        			<v-btn large @click="$router.replace('/')"  block color="fly white--text mt-3">Volver a buscar</v-btn>
-			        	</v-flex>			        	
-			        </v-layout>              	
+			        	</v-flex>
+			        </v-layout>
             </v-card>
           </v-flex>
         </v-layout>
@@ -30,5 +30,5 @@
     font-weight: 600 !important;
     font-family: Circular,-apple-system,BlinkMacSystemFont,Roboto,Helvetica Neue,sans-serif !important;
     text-align: left;
-  }   
+  }
 </style>

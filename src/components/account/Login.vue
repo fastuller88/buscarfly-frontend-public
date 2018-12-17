@@ -4,7 +4,7 @@
     <div class="text-xs-center mb-2 mt-5">
        <BuscarflyIcon size="120px" fillColor="#431195"></BuscarflyIcon><br/>
         <span class="headline">Inicia sesión en Buscarfly como transportista</span>
-    </div>   
+    </div>
     <v-form>
       <v-card class="ma-2 white pa-1">
         <v-progress-linear v-show="isVisibleProgress" :indeterminate="true"></v-progress-linear>
@@ -24,7 +24,7 @@
                   label="Contraseña"
                   :append-icon="e1 ? 'visibility' : 'visibility_off'"
                   :append-icon-cb="() => (e1 = !e1)"
-                  :type="e1 ? 'password' : 'text'"   
+                  :type="e1 ? 'password' : 'text'"
                   v-model="loginDetails.password"
                   v-on:keyup="keymonitor"
                 ></v-text-field>
@@ -33,49 +33,49 @@
                   <span class="priamry--text caption">
                     ¿Olvidaste la contraseña?
                   </span>
-                 </router-link> 
-                 </div>                
-              </v-flex>             
+                 </router-link>
+                 </div>
+              </v-flex>
               <v-flex class="text-xs-center" xs12 sm12>
                 <v-btn  block class="btn-buscar white--text"  @click="onLoginButtonClick">Entrar</v-btn>
-              </v-flex>                                                          
+              </v-flex>
             </v-layout>
-          </v-container> 
-      </v-card>  
+          </v-container>
+      </v-card>
       <v-card class="ma-2 mt-0 elevation-1">
         <v-container class="pb-0 pt-0" style="max-width: 800px;" fluid grid-list-md >
             <v-layout justify-center row wrap ml-3 mr-3>
               <v-flex class="pa-3 text-xs-center" xs12 sm12>
-                ¿Eres nuevo en Buscarfly? 
+                ¿Eres nuevo en Buscarfly?
                 <router-link to="/account/signup" active-class="active">
                   <span class="body-2">
                     Crea tu cuenta
                   </span>
-                 </router-link> 
-              </v-flex>          
+                 </router-link>
+              </v-flex>
             </v-layout>
-          </v-container> 
-      </v-card>      
+          </v-container>
+      </v-card>
     </v-form>
-    <v-alert 
-    outline 
-    class="ma-3 text-xs-center" 
-    color="error" 
-    icon="warning" 
-    value="true" 
+    <v-alert
+    outline
+    class="ma-3 text-xs-center"
+    color="error"
+    icon="warning"
+    value="true"
     v-if="error"
     transition="scale-transition"
     >
       Usuario o Contraseña incorrecto
-    </v-alert>  
-  </div>      
+    </v-alert>
+  </div>
 </template>
 
 <script>
   import BuscarflyIcon from "../../../static/img/icons/buscarfly.vue"
   import axios from 'axios';
   import { HTTP } from '../../app.config';
-  
+
 var config = {
   headers: {'X-My-Custom-Header': 'Header-Value'}
 };
@@ -83,7 +83,7 @@ var config = {
   export default {
     components: {
       BuscarflyIcon,
-    },     
+    },
     data () {
       return {
         isVisibleProgress: false,
@@ -97,7 +97,7 @@ var config = {
       }
     },
     methods: {
-        onLoginButtonClick() {  
+        onLoginButtonClick() {
           this.isVisibleProgress = true;
           const formData = {
             email: this.loginDetails.email.trim(),
@@ -113,14 +113,14 @@ var config = {
                this.error = !this.$store.getters.isAuthenticated;
                this.isVisibleProgress = false;
             })
-            //this.error = !this.$store.getters.isAuthenticated; 
+            //this.error = !this.$store.getters.isAuthenticated;
           }
         },
         keymonitor: function(event) {
           if(event.key == "Enter")
             this.onLoginButtonClick();
-       }        
-    }  
+       }
+    }
   }
 </script>
 
@@ -134,5 +134,5 @@ var config = {
     color: #fff ! important;
     background-color: #28a745 ! important;
     background-image: linear-gradient(-180deg, #ff595e 0%, #e64a4e 90%) ! important;
-  }  
+  }
 </style>

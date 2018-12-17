@@ -1,4 +1,4 @@
-<template>	      
+<template>
 		      <v-card class="elevation-0 card-resumen">
 		        <v-card-title primary-title>
 		          <div>
@@ -14,7 +14,7 @@
 			        	</v-flex>
 		        		<v-flex d-felx xs6 text-xs-right>
 			        		<span class="subheading">{{horario.nombre_cooperativa}}</span>
-			        	</v-flex>			        	
+			        	</v-flex>
 			        	<v-flex xs12 mt-2>
 			        		<span class="subheading">{{fechaSalidaConvert}}</span>
 			        	</v-flex>
@@ -22,7 +22,7 @@
 			        		<span class="title">{{horario.hora_salida}} - </span><span class="title">{{horario.hora_llegada}}</span>
 			        	</v-flex>
 			      </v-layout>
-		        </div>			
+		        </div>
 		        <div class="card-resumen-inside">
 		        	<v-layout row wrap>
 		        		<v-flex xs9 class="caja-valores">
@@ -36,18 +36,18 @@
 		        		</v-flex>
 		        		<v-flex xs3 class="text-xs-right caja-valores">
 		        			<span class="caption">{{$n(horario.valor_servicio, 'currency') }}</span><br /><br />
-		        		</v-flex>		        		
+		        		</v-flex>
 
 		        		<v-flex xs9 class="caja-valores">
 		        			<span class="subheading negrita">Total <span class="caption">(inclido impuestos)</span></span>
 		        		</v-flex>
 		        		<v-flex xs3 class="text-xs-right caja-valores">
 		        			<span class="subheading negrita">{{$n (valorPagar, 'currency') }}</span>
-		        		</v-flex>		        		
+		        		</v-flex>
 		        	</v-layout>
-		        </div>		        
-		      </v-card>	    
-</template>			    
+		        </div>
+		      </v-card>
+</template>
 
 <script>
 	import moment from 'moment'
@@ -55,12 +55,12 @@
 
   export default {
     components: {
-    
-    },  
-    props: ['horario'],    	
-    data () {  	
+
+    },
+    props: ['horario'],
+    data () {
       return {
-      	lenguaje:'es', 
+      	lenguaje:'es',
       	url: URLWEB + 'static/img/logo_companies/',
       }
     },
@@ -76,16 +76,16 @@
 	    fechaSalidaConvert: function(){
 	    	//console.log("fecha  "+this.horario.fecha_salida)
 	    	// const fecha = moment(this.horario.fecha_salida).format('DD-MM-YYYY');
-	    	// 
+	    	//
 	    	//console.log("fecha  "+this.horario.fecha_salida)
-	
+
 	    	return moment(this.horario.fecha_salida, 'YYYY-MM-DD').format('ddd D MMM');
-	    }	    
+	    }
 	  },
 	  mounted:function () {
 	  		moment.locale(this.lenguaje);
-	  }    
-  }	
+	  }
+  }
 </script>
 
 <style scoped>
@@ -101,12 +101,12 @@
 		margin-right: 20px;
 		padding: 10px;
 		margin-bottom: 20px
-	}	
+	}
 	 .negrita{
 	 	font-weight: bold;
-	 }	
+	 }
 	.caja-valores{
 		height:25px;
-	}	 
+	}
 </style>
 

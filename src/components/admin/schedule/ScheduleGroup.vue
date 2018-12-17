@@ -3,8 +3,8 @@
 		  <v-layout column>
 		    <v-flex v-for="horario in horarios" xs12>
 		    	<ScheduleCard :adultos="adultos" :horario="horario" :fechaSalida="fechaSalida"></ScheduleCard>
-			</v-flex>	    	    	    	       	
-		  </v-layout>	          
+			</v-flex>
+		  </v-layout>
 	</div>
 </template>
 

@@ -5,40 +5,40 @@ import store from '../store'
 Vue.use(Router)
 
 const routerOptions = [
-  { 
-  	path: '/', 
+  {
+  	path: '/',
 	component:'Home'
-	
+
   },
-  { 
-  	path: '/about', 
-  	component: 'we/About' 
+  {
+  	path: '/about',
+  	component: 'we/About'
   },
-  { 
-    path: '/infocom', 
-    component: 'InfoCompanies' 
-  },   
-  { 
-    path: '/companies', 
-    component: 'Companies' 
+  {
+    path: '/infocom',
+    component: 'InfoCompanies'
   },
-  { 
-    path: '/booking', 
-    component: 'booking/Booking' 
-  },      
-  { 
-    path: '/about-us', 
-    component: 'we/AboutUs' 
-  },    
-  { 
-    path: '/terms', 
-    component: 'we/Terms' 
-  },    
-  { 
+  {
+    path: '/companies',
+    component: 'Companies'
+  },
+  {
+    path: '/booking',
+    component: 'booking/Booking'
+  },
+  {
+    path: '/about-us',
+    component: 'we/AboutUs'
+  },
+  {
+    path: '/terms',
+    component: 'we/Terms'
+  },
+  {
     path: '/search/origen/:lugar_desde/destino/:lugar_destino/fsalida/:fecha_salida/'+
-    'isvuelta/:isvuelta/fvuelta/:fecha_vuelta/adultos/:adultos/manana/:ismanana/tarde/:istarde/noche/:isnoche', 
+    'isvuelta/:isvuelta/fvuelta/:fecha_vuelta/adultos/:adultos/manana/:ismanana/tarde/:istarde/noche/:isnoche',
     component: 'ResultadoBusqueda'
-  },  
+  },
   {
     path: '/admin',
     component: 'admin/Dashboard',
@@ -48,7 +48,7 @@ const routerOptions = [
       } else {
         next('/account/login')
       }
-    }    
+    }
   },
   {
     path: '/admin/routes/new',
@@ -60,7 +60,7 @@ const routerOptions = [
       } else {
         next('/account/login')
       }
-    }     
+    }
   },
   {
     path: '/admin/schedule/search',
@@ -71,8 +71,8 @@ const routerOptions = [
       } else {
         next('/account/login')
       }
-    }     
-  },  
+    }
+  },
   {
     path: '/admin/office/new',
     component: 'admin/office/NewOffice',
@@ -82,8 +82,8 @@ const routerOptions = [
       } else {
         next('/account/login')
       }
-    }     
-  },   
+    }
+  },
   {
     path: '/admin/routes/list-routes',
     component: 'admin/route/ListRoutesCompany',
@@ -94,8 +94,8 @@ const routerOptions = [
       } else {
         next('/account/login')
       }
-    }     
-  },  
+    }
+  },
   {
     path: '/admin/units/list-unit',
     component: 'admin/units/ListUnits',
@@ -106,8 +106,8 @@ const routerOptions = [
       } else {
         next('/account/login')
       }
-    }     
-  },    
+    }
+  },
   {
     path: '/admin/template/list-templates',
     component: 'admin/template/ListTemplates',
@@ -118,8 +118,8 @@ const routerOptions = [
       } else {
         next('/account/login')
       }
-    }     
-  },  
+    }
+  },
   {
     path: '/admin/template/new-template',
     component: 'admin/template/NewTemplate',
@@ -130,8 +130,8 @@ const routerOptions = [
       } else {
         next('/account/login')
       }
-    }     
-  }, 
+    }
+  },
   {
     path: '/admin/time-table',
     component: 'admin/timetable/TimeTable',
@@ -142,8 +142,8 @@ const routerOptions = [
       } else {
         next('/account/login')
       }
-    }     
-  },    
+    }
+  },
   {
     path: '/admin/price/list-prices',
     component: 'admin/price/ListPrices',
@@ -154,8 +154,8 @@ const routerOptions = [
       } else {
         next('/account/login')
       }
-    }     
-  }, 
+    }
+  },
   {
     path: '/admin/price/new-price',
     component: 'admin/price/NewPrice',
@@ -166,28 +166,28 @@ const routerOptions = [
       } else {
         next('/account/login')
       }
-    }     
-  },       
-  { 
-    path: '/timeout', 
-    component: 'Timeout' 
+    }
+  },
+  {
+    path: '/timeout',
+    component: 'Timeout'
   },
   {
     path: '/account/signup',
     component: 'account/Signup'
 
-  },  
+  },
   {
     path: '/account/login',
     component: 'account/Login'
-  },   
+  },
   {
     path: '/account/reset-password',
     component: 'account/ResetPassword'
-  },   
+  },
   {
     path: '/account/reset',
-    component:'account/ConfirmReset',  
+    component:'account/ConfirmReset',
     beforeEnter (to, from, next) {
       //to.params.token para tomar el token de la url
       if (to.query.token) {
@@ -195,12 +195,12 @@ const routerOptions = [
       } else {
         next('/account/login')
       }
-    }   
-  },       
-  { 
-  	path: '*', 
-  	component: 'NotFound' 
-  },  
+    }
+  },
+  {
+  	path: '*',
+  	component: 'NotFound'
+  },
 ]
 
 
@@ -208,7 +208,7 @@ const routerOptions = [
 const routes = routerOptions.map(route => {
   return {
     ...route,
-    component: () => import(`@/components/${route.component}.vue`),    
+    component: () => import(`@/components/${route.component}.vue`),
   }
 })
 

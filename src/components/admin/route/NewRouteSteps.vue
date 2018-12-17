@@ -1,9 +1,9 @@
 <template>
   <div id="menuAdmin" class="negro">
-      <v-toolbar  flat class="negro container-lg" dark>    
+      <v-toolbar  flat class="negro container-lg" dark>
         <v-toolbar-items class="hidden-sm-and-down ma-0 pa-0 text-xs-left">
           <BuscarflyIcon size="65px" fillColor="white"></BuscarflyIcon>
-          <v-btn flat @click="$router.push('/admin')">Inicio</v-btn>          
+          <v-btn flat @click="$router.push('/admin')">Inicio</v-btn>
           <v-btn flat @click="$router.push('/admin/schedule/search')">Boletría</v-btn>
           <v-menu :nudge-width="100">
               <v-btn flat slot="activator">Rutas</v-btn>
@@ -13,13 +13,13 @@
               </v-list-tile>
               <v-list-tile @click="$router.push('/admin/routes/list-routes')">
                 <v-list-tile-title>Mis Rutas</v-list-tile-title>
-              </v-list-tile>              
+              </v-list-tile>
             </v-list>
-          </v-menu>   
+          </v-menu>
           <v-btn flat>Estadísticas</v-btn>
-          <v-btn flat>Cartera</v-btn>   
-               
-        </v-toolbar-items>                   
+          <v-btn flat>Cartera</v-btn>
+
+        </v-toolbar-items>
         <v-spacer></v-spacer>
 <!--       <h1 v-show="horario.logo" class="title gris--text mb-0">{{ horario.cooperativa }}</h1> -->
         <el-dropdown class="ma-0 pa-0">
@@ -36,13 +36,13 @@
             </el-dropdown-item>
         </div>
         </el-dropdown-menu>
-        </el-dropdown>        
-      </v-toolbar>    
+        </el-dropdown>
+      </v-toolbar>
   </div>
-</template>    
+</template>
 
 <style>
-  
+
 /*  @import '../../../static/css/style.css'*/
 
   .el-dropdown-link {
@@ -51,7 +51,7 @@
   }
   .el-icon-arrow-down {
     font-size: 14px;
-  }  
+  }
 
   .el-dropdown-menu__item{
     font-family: Helvetica Neue,Helvetica,PingFang SC,Hiragino Sans GB,Microsoft YaHei,SimSun,sans-serif;
@@ -67,12 +67,12 @@
   .item{
     font-family: Helvetica Neue,Helvetica,PingFang SC,Hiragino Sans GB,Microsoft YaHei,SimSun,sans-serif;
     list-style-type: none;
-  }   
+  }
   .dropdown-divider{
     height: 1px;
     margin: 8px 1px;
     background-color: #e1e4e8;
-  } 
+  }
   li{
 
   }
@@ -88,17 +88,17 @@
   export default {
     components: {
       BuscarflyIcon,
-    },    
+    },
     data: () => ({
       logo: "../../../upload/" + localStorage.getItem('logo'),
       isLogo: true,
-      userEmail: localStorage.getItem('userEmail')   
+      userEmail: localStorage.getItem('userEmail')
     }),
     methods: {
       logout(){
         this.$store.dispatch('logout')
         this.session = this.$store.getters.isAuthenticated
-      }      
+      }
     }
   }
 </script>

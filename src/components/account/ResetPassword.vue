@@ -3,7 +3,7 @@
     <div class="text-xs-center mb-4 mt-5">
           <BuscarflyIcon size="120px" fillColor="#431195"></BuscarflyIcon><br/>
           <span class="headline" >Restablecer tu contraseña</span>
-    </div>   
+    </div>
     <v-form v-model="valid" ref="form" lazy-validation>
       <v-card class="ma-2">
         <v-container style="max-width: 400px;" fluid grid-list-md >
@@ -17,8 +17,8 @@
             <v-flex xs12>
               <v-text-field v-show="false"
               ></v-text-field>
-             <v-flex></v-flex> 
-            </v-flex>               
+             <v-flex></v-flex>
+            </v-flex>
             <v-flex xs12>
               <v-text-field
                 label="Correo electrónico"
@@ -26,31 +26,31 @@
                 :rules="[rules.required, rules.email]"
                 v-on:keyup="keymonitor"
               ></v-text-field>
-             <v-flex></v-flex> 
-            </v-flex>          
+             <v-flex></v-flex>
+            </v-flex>
               <v-flex class="text-xs-center" xs12 sm12>
-                <v-btn block 
-                color="btn-buscar large white--text" 
+                <v-btn block
+                color="btn-buscar large white--text"
                 @click="submit"
                 :disabled="!valid"
                 >enviar</v-btn>
-              </v-flex>                                                          
+              </v-flex>
             </v-layout>
-          </v-container> 
-      </v-card>     
+          </v-container>
+      </v-card>
     </v-form>
-    <v-alert 
-    outline 
-    class="ma-3 text-xs-center" 
-    color="error" 
-    icon="warning" 
-    value="true" 
+    <v-alert
+    outline
+    class="ma-3 text-xs-center"
+    color="error"
+    icon="warning"
+    value="true"
     v-if="error"
     transition="scale-transition"
     >
       Es necesario un correo electrónico válido
-    </v-alert>     
-  
+    </v-alert>
+
   <v-layout row justify-center>
     <v-dialog persistent v-model="dialog" max-width="290">
       <v-card>
@@ -63,7 +63,7 @@
       </v-card>
     </v-dialog>
   </v-layout>
-  </div>       
+  </div>
 </template>
 
 <script>
@@ -74,13 +74,13 @@
   export default {
     components: {
       BuscarflyIcon,
-    },    
+    },
     data () {
       return {
         dialog: false,
         error: false,
-        valid: true,        
-        alert: false, 
+        valid: true,
+        alert: false,
         email: null,
         rules: {
           required: (value) => !!value || 'Requerido',
@@ -88,13 +88,13 @@
             const pattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
             return pattern.test(value) || 'Correo electrónico inválido'
           }
-        }        
+        }
         }
     },
     methods: {
-        submit() {  
+        submit() {
           if (this.email){
-            if (this.$refs.form.validate()) {             
+            if (this.$refs.form.validate()) {
               HTTP.get('user/auth/reset_password/'+this.email)
                 .then(response => {
                   if(response.data.message === 'ok'){
@@ -107,7 +107,7 @@
                 .catch(e => {
                   console.log(e)
                   this.validacion_email = false;
-                })             
+                })
 
 
             }
@@ -120,8 +120,8 @@
         keymonitor: function(event) {
           if(event.key == "Enter")
             this.submit();
-       }            
-    }  
+       }
+    }
   }
 </script>
 
@@ -130,5 +130,5 @@
     color: #fff;
     background-color: #28a745;
     background-image: linear-gradient(-180deg, #ff595e 0%, #e64a4e 90%);
-  } 
+  }
 </style>

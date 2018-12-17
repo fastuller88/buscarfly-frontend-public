@@ -5,10 +5,10 @@
         <v-toolbar-title>
           <v-layout pa-2  wrap justify-space-between>
             <img style="height:60px" src="static/img/logo5.jpeg"></img>
-            <a class="caja-logo2" href="/"><span class="logo">Buscarfly</span></a>      
+            <a class="caja-logo2" href="/"><span class="logo">Buscarfly</span></a>
           </v-layout>
         </v-toolbar-title>
-        <v-spacer></v-spacer> 
+        <v-spacer></v-spacer>
         <a class="body-2 primary--text" href="/infocom">Eres una empresa de transporte?</a>
     <v-menu
       offset-y
@@ -17,19 +17,19 @@
     >
       <v-btn fab flat slot="activator"><v-icon color=primary>flag</v-icon></v-btn>
       <v-card>
-      <v-card-title primary-title class="subheading highlighted layout justify-center">Entrar             
+      <v-card-title primary-title class="subheading highlighted layout justify-center">Entrar
       </v-card-title>
       </v-card>
-    </v-menu> 
+    </v-menu>
     <v-menu
       offset-y
       :close-on-content-click="false"
       :nudge-width="300"
-      
+
     >
       <v-btn fab flat slot="activator"><v-icon color=primary>face</v-icon></v-btn>
       <v-card>
-      <v-card-title primary-title class="subheading highlighted layout justify-center">Entrar             
+      <v-card-title primary-title class="subheading highlighted layout justify-center">Entrar
       </v-card-title>
         <v-divider></v-divider>
         <v-list>
@@ -52,17 +52,17 @@
           <v-btn color="primary" flat @click="menu = false">Save</v-btn>
         </v-card-actions>
       </v-card>
-    </v-menu>                 
+    </v-menu>
       </v-toolbar>
     </div>
   </div>
-</template>    
+</template>
 
 <style scoped>
 
   a{
     text-decoration-line: none;
-  } 
+  }
   .highlighted {
     font-weight: bold;
     font-size: 100;
@@ -73,7 +73,7 @@
     letter-spacing: -.07em;
     font-weight: bold;
     font-style: normal;
-  }  
+  }
   .caja-logo{
     background:#431195;
     padding:7px;
@@ -89,7 +89,7 @@
     color:#303641;
     margin: auto;
 
-  }  
+  }
 
 </style>
 

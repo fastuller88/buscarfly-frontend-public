@@ -7,11 +7,11 @@
 <style>
 	.seat{
 		background-color: transparent;
-	}	
+	}
 	.el-notification__title{
 		font-family: 'Roboto', sans-serif !important;
 		font-size: 16px !important;
-		font-weight: 700 ! important;		
+		font-weight: 700 ! important;
 	}
 
 	.el-notification__content	{
@@ -28,13 +28,13 @@
 
   import { HTTP } from '../../app.config';
 
-  export default { 
+  export default {
   		props: {
   			// isOcupado: {default: false, type: Boolean},
   			isCompleto: {default: false, type: Boolean},
   			data: {type: Object},
   			fechaSalida: {type: String}
-  			},    	
+  			},
 		data () {
 			return {
 			  e6: 1,
@@ -46,24 +46,24 @@
 			  idBooking: ''
 			}
 		},
-		methods: {	
+		methods: {
 			// Funcion para cambiar el estado del asiento
 		   change (){
 
 	   		const formData = {
 				  id_horario : this.data.horario,
-				  fecha_salida : this.fechaSalida, 
-				  numero_asiento  : this.data.numero,  
+				  fecha_salida : this.fechaSalida,
+				  numero_asiento  : this.data.numero,
 				  tramo: this.data.tramo,
-				  id_booking: this.idBooking 			   			
-	   		}		   	
+				  id_booking: this.idBooking
+	   		}
 		   	//ver si uncheck
 		   	if(this.positionColor==0 && !this.data.isOcupado){
 		   		if(!this.isCompleto){
 			   		this.positionColor+=1;
-			   		this.color = this.colorsTransition[this.positionColor]	
+			   		this.color = this.colorsTransition[this.positionColor]
 			   		this.$emit("updateCounterSeat", true);
-	          
+
 			   		// Marcar tramo en la base de datos
 	          HTTP.post('virtualtransport/booking', formData)
 	          .then(response => {
@@ -72,7 +72,7 @@
 	          })
 	          .catch(e => {
 	           	console.log(e)
-	          })  
+	          })
 
 		   		}else {
 
@@ -89,7 +89,7 @@
 
 		   	} else if(this.positionColor > 0 && !this.isOcupado){
 			   		this.positionColor=0;
-			   		this.color = this.colorsTransition[this.positionColor]	
+			   		this.color = this.colorsTransition[this.positionColor]
 			   		this.$emit("updateCounterSeat", false);
 	          HTTP.post('virtualtransport/unbooking', formData)
 	          .then(response => {
@@ -98,13 +98,13 @@
 	          })
 	          .catch(e => {
 	           	console.log(e)
-	          }) 			   		
-		   	}		   	
+	          })
+		   	}
 
-			}		   
+			}
 		},
     mounted(){
-    			 this.idBooking = this.$route.query.id	
-    	}			
+    			 this.idBooking = this.$route.query.id
+    	}
   }
 </script>

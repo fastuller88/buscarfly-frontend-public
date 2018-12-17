@@ -5,19 +5,19 @@
     max-width: 1012px;
     margin-right: auto;
     margin-left: auto;
-  }  
+  }
   .container-xl{
     max-width: 1100px;
     margin-right: auto;
     margin-left: auto;
-  }    
+  }
   .texto-subtitulos-filtros{
     display: block;
     color: #596981;
     line-height: 1.4;
     text-align: left;
     margin-top: 10px;
-  } 
+  }
   .texto-titulos-filtros{
     color: #333;
     margin-top: 10px;
@@ -25,7 +25,7 @@
   .texto-opciones-filtros{
     color: #9B9FA2;
     margin-top: 10px;
-  } 
+  }
   .box-no-result{
     padding: 32px;
     text-align: center;
@@ -40,7 +40,7 @@
   border-radius: 3px;
   border: 1px solid #e1e4e8;
 
- }    
+ }
 
  .counter{
   display:inline-block;
@@ -50,7 +50,7 @@
   line-height:1;
   color:#586069;
   background-color: rgba(27,31,35,0.08);
-  border-radius:20px;  
+  border-radius:20px;
  }
 
 .counter-paradas{
@@ -61,7 +61,7 @@
   line-height:1;
   color:white;
   background-color: #701516;
-  border-radius:20px;  
+  border-radius:20px;
  }
 
  .counter-tramos{
@@ -72,7 +72,7 @@
   line-height:1;
   color:white;
   background-color: #178600;
-  border-radius:20px;  
+  border-radius:20px;
  }
 
  .counter-horarios{
@@ -83,7 +83,7 @@
   line-height:1;
   color:white;
   background-color: #3572A5;
-  border-radius:20px;  
+  border-radius:20px;
  }
 
 .highlighted {

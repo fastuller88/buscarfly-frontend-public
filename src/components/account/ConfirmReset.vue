@@ -12,12 +12,12 @@
   c0,0,7.1,13.7,0,20.5l-71.9,68c-5.1,2.1-8.8,0.8-10.3-0.2c0.1,0.1,0.1,0.1,0.2,0.2l-0.2-0.2c-0.9-0.5-1.1-0.9-0.5-0.5l-107.9-99.6
   C350,155.5,350.1,146.1,350.1,146.1z M360.1,192.1l91.1,84.7c6,6.4,0,10.7,0,10.7L356.8,377c0,0-6.7,5.2-6.7-7.1v-175
   C350.1,194.9,350.6,183.3,360.1,192.1z M553.7,384.8c0,0-12.7,53.1-57.7,64.9c0,0-3.8,1.5-17.5,3.1l-119.2-0.2c-9.9,1-9.2-10-9.2-10
-  v-23c0,0-0.8-8,6.4-13.7l105.7-97.4c10.5-11.7,18.2-5.7,18.2-5.7l70,66.5C550.4,369.4,557.5,375.5,553.7,384.8z" fill="#431195" storke="none" fill-rule="evenodd"/>  
+  v-23c0,0-0.8-8,6.4-13.7l105.7-97.4c10.5-11.7,18.2-5.7,18.2-5.7l70,66.5C550.4,369.4,557.5,375.5,553.7,384.8z" fill="#431195" storke="none" fill-rule="evenodd"/>
 </svg>
-</p>    
+</p>
     <div class="text-xs-center mb-4">
           <span class="title" >Restablecer contraseña</span>
-    </div>   
+    </div>
     <v-card class="mt-3 ma-2">
       <v-form v-model="valid" ref="form" lazy-validation>
         <v-container style="max-width: 400px;" fluid grid-list-md >
@@ -30,10 +30,10 @@
                 :append-icon="e1 ? 'visibility' : 'visibility_off'"
                  hint="Mínimo 8 caracteres"
                 :append-icon-cb="() => (e1 = !e1)"
-                :type="e1 ? 'password' : 'text'" 
-                :counter="16"           
+                :type="e1 ? 'password' : 'text'"
+                :counter="16"
               ></v-text-field>
-            </v-flex> 
+            </v-flex>
             <v-flex xs12 sm12>
               <v-text-field
                 label="Repetir contraseña"
@@ -42,33 +42,33 @@
                 :append-icon="e2 ? 'visibility' : 'visibility_off'"
                  hint="Mínimo 8 caracteres"
                 :append-icon-cb="() => (e2 = !e2)"
-                :type="e2 ? 'password' : 'text'" 
-                :counter="16"           
+                :type="e2 ? 'password' : 'text'"
+                :counter="16"
               ></v-text-field>
-            </v-flex> 
+            </v-flex>
             <v-flex xs12 sm6></v-flex>
             <v-flex xs12>
-              <v-alert 
-              outline 
-              class="ma-3 text-xs-center" 
-              color="error" 
-              icon="warning" 
-              value="true" 
+              <v-alert
+              outline
+              class="ma-3 text-xs-center"
+              color="error"
+              icon="warning"
+              value="true"
               v-if="error"
               transition="scale-transition"
               >
                 {{mensaje}}
-              </v-alert>               
-            </v-flex>                
+              </v-alert>
+            </v-flex>
             <v-flex  class="text-xs-left" xs12>
-              <v-btn 
+              <v-btn
               block
-              color="btn-buscar large white--text" 
+              color="btn-buscar large white--text"
               @click="submit"
               >
                 Enviar
               </v-btn>
-            </v-flex> 
+            </v-flex>
             <v-flex  class="text-xs-center" xs12>
                 <router-link to="/account/login" active-class="active">
                   <span class="priamry--text body-2">
@@ -76,11 +76,11 @@
                   </span>
                  </router-link>
 
-            </v-flex>                                                    
+            </v-flex>
           </v-layout>
         </v-container>
-      </v-form>      
-    </v-card>    
+      </v-form>
+    </v-card>
     <v-layout row justify-center>
       <v-dialog persistent v-model="dialog" max-width="290">
         <v-card>
@@ -92,8 +92,8 @@
           </v-card-actions>
         </v-card>
       </v-dialog>
-    </v-layout>    
-  </div>       
+    </v-layout>
+  </div>
 </template>
 
 <script>
@@ -114,11 +114,11 @@
         valid: true,
         registro:{
           clave_repetir: ''
-        },  
+        },
 
         error: null,
         errors: [],
-        mensaje:'',                                     
+        mensaje:'',
         rules: {
           required: (value) => !!value || 'Requerido',
           email: (value) => {
@@ -136,20 +136,20 @@
       }
     },
     methods: {
-      submit(){     
-         if (this.$refs.form.validate()) { 
+      submit(){
+         if (this.$refs.form.validate()) {
           const formData = {
             password: this.registro.clave_repetir,
             token: this.token
-          }        
+          }
           HTTP.post('/user/auth/reset', formData)
             .then(response => {
-              this.mensaje = response.data.message; 
+              this.mensaje = response.data.message;
               if (response.data.message === "ok"){
-                this.mensaje = response.data.message; 
+                this.mensaje = response.data.message;
                 this.error = false;
                 this.dialog = true;
-              } 
+              }
               else {
                 this.error = true;
               }
@@ -157,19 +157,19 @@
             .catch(e => {
               console.log(this.errors)
               this.validacion_email = false;
-            }) 
+            })
 
-          
+
           }
       },
       clear () {
         this.$refs.form.reset();
         this.error = false;
-      }      
+      }
     },
     created(){
       this.token = this.$route.query.token;
-    }    
+    }
   }
 </script>
 
@@ -181,6 +181,6 @@ a {
   color: #fff;
   background-color: #28a745;
   background-image: linear-gradient(-180deg, #ff595e 0%, #e64a4e 90%);
-} 
+}
 
 </style>

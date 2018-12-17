@@ -1,11 +1,11 @@
 <template>
 	<el-form :model="pasajeros" :rules="rules" ref="ruleForm">
 			<v-layout row wrap >
-	   		<v-flex xs12 mb-3>	
+	   		<v-flex xs12 mb-3>
 	   			<span class="body-2" v-if="isMain"> <v-icon small color="fly">person</v-icon> Pasajero Principal</span>
 	   			<span class="body-2" v-if="!isMain"> <v-icon small color="fly">person</v-icon> Pasajero {{numero}}</span>
 	   		</v-flex>
-				<v-flex xs12 md6>	
+				<v-flex xs12 md6>
 					<span class="body-1">Nombres</span>
 					<el-form-item prop="nombre">
 						<el-input
@@ -15,7 +15,7 @@
 						</el-input>
 					</el-form-item>
 				</v-flex>
-				<v-flex xs12 md6>	
+				<v-flex xs12 md6>
 					<span class="body-1">Apellidos</span>
 					<el-form-item prop="apellido">
 						<el-input
@@ -24,20 +24,20 @@
 						  >
 						</el-input>
 					</el-form-item>
-				</v-flex>										
-			
-				<v-flex xs12 md6 v-if="isMain">	
-					<v-flex xs12><span class="body-1">Email</span></v-flex>		
-						<el-form-item prop="email">	
+				</v-flex>
+
+				<v-flex xs12 md6 v-if="isMain">
+					<v-flex xs12><span class="body-1">Email</span></v-flex>
+						<el-form-item prop="email">
 							<el-input
 							  v-model="pasajeros.email"
 							  clearable
 							  >
-							</el-input>	
+							</el-input>
 						</el-form-item>
-				</v-flex>	
-				<v-flex xs12 md6 v-if="isMain">	
-						<span class="body-1">País de residencia</span>		
+				</v-flex>
+				<v-flex xs12 md6 v-if="isMain">
+						<span class="body-1">País de residencia</span>
 						<el-form-item prop="pais">
 							<el-select v-model="pasajeros.pais"  filterable remote  :remote-method="remoteMethod" :loading="loading" placeholder="" style="width:100%; margin-top:2px">
 							    <el-option
@@ -49,7 +49,7 @@
 						   </el-select>
 						</el-form-item>
 				</v-flex>
-				<v-flex xs12 md6>	
+				<v-flex xs12 md6>
 					<span class="body-1">Tipo identificación</span>
 						<el-form-item prop="tipo_identificacion">
 						  <el-select v-model="pasajeros.tipo_identificacion" placeholder="" style="width:100%; margin-top:2px">
@@ -61,24 +61,24 @@
 						    </el-option>
 						  </el-select>
 						</el-form-item>
-				</v-flex>										
-			
-				<v-flex xs12 md6>	
-					<v-flex xs12><span class="body-1">Número identifiación</span></v-flex>		
-						<el-form-item prop="identifiacion">	
+				</v-flex>
+
+				<v-flex xs12 md6>
+					<v-flex xs12><span class="body-1">Número identifiación</span></v-flex>
+						<el-form-item prop="identifiacion">
 							<el-input
 							  v-model="pasajeros.identifiacion"
 							  clearable
 							  >
-							</el-input>	
+							</el-input>
 						</el-form-item>
-				</v-flex>					
+				</v-flex>
 			</v-layout>
-		</el-form>	
+		</el-form>
 </template>
 
 <script>
-  
+
   import axios from 'axios';
 
   export default {
@@ -105,13 +105,13 @@
 			 	],
 				pais: [
 			   	{ required: true, message: 'Requerido', trigger: 'blur, change' }
-			 	],	
+			 	],
 				identifiacion: [
 			   	{ required: true, message: 'Requerido', trigger: 'blur' }
-			 	],			
+			 	],
 				tipo_identificacion: [
 			   	{ required: true, message: 'Requerido', trigger: 'blur, change' }
-			 	],				 		 			 				 
+			 	],
 
 			},
        	options: [{
@@ -126,7 +126,7 @@
 	        }],
         value: '',
 		  countries: [],
-		  loading: false,	 	
+		  loading: false,
 		 }
 	},
 	methods: {
@@ -142,7 +142,7 @@
 	        });
 
 	      return this.isComponentValid
-      },		
+      },
       getPassanger(){
       	return this.pasajeros
       },
@@ -150,7 +150,7 @@
 	   		var vm = this;
 	        if (query !== '') {
 	          this.loading = true;
-	          
+
 				axios.get('https://restcountries.eu/rest/v2/name/' + query)
 				  .then(function (response) {
 				  		vm.loading = false;
@@ -159,12 +159,12 @@
 				  })
 				  .catch(function (error) {
 				    console.log(error);
-				  });	         
+				  });
 
 	        } else {
 	          this.options4 = [];
 	        }
-	    }      
+	    }
 	}
 }
 </script>
@@ -173,11 +173,11 @@
 	.el-scrollbar__view {
 				font-family: 'Roboto', sans-serif !important;
 				font-size: 14px !important;
-				font-weight: 400;			
+				font-weight: 400;
 		}
 	.el-select-dropdown__empty{
 				font-family: 'Roboto', sans-serif !important;
 				font-size: 14px !important;
-				font-weight: 400;			
-		}	
+				font-weight: 400;
+		}
 </style>

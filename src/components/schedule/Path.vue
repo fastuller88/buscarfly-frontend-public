@@ -7,28 +7,28 @@
 				</div>
 			</v-flex>
 			<v-flex xs10>
-				<div>	
+				<div>
 					<ul>
 					  <li v-for="(route, index) in journey" v-show="route.pair[1] != undefined || index == journey.length-1"></li>
-					</ul>	
-				</div>			
-			</v-flex>		
+					</ul>
+				</div>
+			</v-flex>
 			<v-flex xs10 d-flex>
 				<div class="texto-segmento-abajo" v-for="(route, index) in journey" v-show="route.pair[1] != undefined">
 						<v-icon>directions_bus</v-icon><br/>
 					<span v-show="route.pair[1] != undefined">{{route.duracion_horas}}:{{route.duracion_minutos}}h</span>
-				</div>			
-			</v-flex>		
+				</div>
+			</v-flex>
 		</v-layout>
 	</div>
 </template>
 
 <script scoped>
-	export default {    
-		components: {	 
+	export default {
+		components: {
 		},
 		props: ["journey"],
-	    data () { 
+	    data () {
 	    	return {
 
 	    	}
@@ -65,7 +65,7 @@
 		border-radius: 50%;
 		background-color: #f7a600;
 		border-color: #f7a600;
-		right: -5px;		
+		right: -5px;
 		text-align: center;
 	}	*/
 
@@ -112,7 +112,7 @@ li::before {
   color: white;
   background: #fd9426;
   border-radius: 50%;
-  content: ""; 
+  content: "";
   height: 1em;
   left: -1em;
   line-height: 2em;
@@ -152,12 +152,12 @@ ul.highlight-active li.active::before {
 }
 
 ul.roman li::before {
-  content: counter(stepCount, upper-roman); 
+  content: counter(stepCount, upper-roman);
 }
 
 ul.triangle li::before {
-  width: 0; 
-  height: 0; 
+  width: 0;
+  height: 0;
   border-radius: 0;
   border-left: 1em solid white;
   border-right: 1em solid white;
@@ -169,7 +169,7 @@ ul.triangle li::before {
 ul.triangle li:first-child::before {
   left: 0;
 }
-  
+
 ul.triangle li.active ~ li::before {
   border-bottom-color: lightblue;
 }

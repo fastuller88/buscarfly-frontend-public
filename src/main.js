@@ -63,8 +63,8 @@ const i18n = new VueI18n({
 
 Vue.use(Vuetify, {
   theme: {
-    primaryold: '#431195', 
-    primary: '#007eff', 
+    primaryold: '#431195',
+    primary: '#007eff',
   	secondary: '#79589F',
   	accent: '#6b6bbe',
   	// error: '#ff595e',
@@ -76,7 +76,7 @@ Vue.use(Vuetify, {
     gris3:'#eaeaea',
     buscar: '#ff595e',
     verde: '#007D83',
-    fly: '#fd9426',    
+    fly: '#fd9426',
     azul: '#007eff',
     negro: '#24292e',
     azul2: '#0366d6',
@@ -102,7 +102,7 @@ Vue.config.productionTip = false
 
 
 
-router.beforeEach(function (to, from, next) { 
+router.beforeEach(function (to, from, next) {
   window.scrollTo(0, 0);
   next();
 });

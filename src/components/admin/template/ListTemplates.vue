@@ -1,21 +1,21 @@
 <template>
 	<div id="listTemplateCompany">
 		<Menu class="mb-4"></Menu>
-		<div class="container-lg">	
+		<div class="container-lg">
 		<v-container grid-list-md>
-			<v-layout row wrap 
+			<v-layout row wrap
         justify-center
         align-center
-			>	
+			>
 				<v-flex xs12 mb-3>
 					<div class="subhead">
 						<span class="headline">Plantillas de Horarios</span><br/>
 						<span class="gris--text subheading">Listado de plantillas de horarios de salida</span><br/>
 					</div>
-				</v-flex>	
+				</v-flex>
 				<v-flex xs7>
-			    <el-input 
-			      placeholder="Buscar plantilla..."    
+			    <el-input
+			      placeholder="Buscar plantilla..."
 			      v-model="searchInput"
 			      size='medium'
 			      style="width:100%"
@@ -25,17 +25,17 @@
 				</v-flex>
 				<v-flex xs2 text-xs-left pl-5>
 					<span class="negro--text subheading highlighted">Plantillas</span><span class="ml-1 counter">{{listData.length}}</span>
-				</v-flex>	
+				</v-flex>
 				<v-flex xs3 ma-0 pa-0 text-xs-right>
-	       	 <v-btn medium to="new-template" color="primary">Nueva Plantilla</v-btn>		
+	       	 <v-btn medium to="new-template" color="primary">Nueva Plantilla</v-btn>
 				</v-flex>
 				<v-flex xs12 mb-3>
 					<v-divider></v-divider>
 				</v-flex>
 
 				<v-flex xs12 v-for="template in listData" :key="template.name">
-					<ViewCardTemplate :data="template" @delete="deleteElement($event)"></ViewCardTemplate> 
-				</v-flex>					 				
+					<ViewCardTemplate :data="template" @delete="deleteElement($event)"></ViewCardTemplate>
+				</v-flex>
 			</v-layout>
 		</v-container>
 	</div>
@@ -49,7 +49,7 @@
           <v-btn color="fly" flat="flat" @click.native="confirmDelete">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
-    </v-dialog>		
+    </v-dialog>
 </div>
 </template>
 
@@ -59,14 +59,14 @@
 	import Menu from '../Menu'
 	import ViewCardTemplate from './ViewCardTemplate'
 	import axios from 'axios';
-	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';	
+	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';
 	import store from '../../../store'
 	export default {
 		name: 'list-unity-company',
 		components: {
 	    Menu,
 	    ViewCardTemplate
-	    //ViewCardRoute	
+	    //ViewCardRoute
 		},
 		data () {
 	    	return {
@@ -95,7 +95,7 @@
 	          { text: '', value: '', align: 'left',  sortable: false },
 	          { text: '', value: '', align: 'left',  sortable: false },
 	        ],
-        
+
         	rules: {
           		required: (value) => !!value || 'Requerido',
 		          numero_unico: (v) => this.existeNumero(v) || 'Ya existe este número'
@@ -109,7 +109,7 @@
 	  },
 		  filters: {
 
-		  },	  
+		  },
 	    computed: {
 	      isValid () {
 	        return (
@@ -121,20 +121,20 @@
           	(this.seatsFloorSecond || this.form.floor == 'Uno')
 	        )
 	      }
-	    },		  
+	    },
 	  watch: {
 
 	  	searchInput(val){
-	  		let result = _.filter(this.listDataOriginal, 
-	  			function(o) 
-	  				{ 
-	  					return o.name.toLowerCase().indexOf(val.toLowerCase()) > -1  
+	  		let result = _.filter(this.listDataOriginal,
+	  			function(o)
+	  				{
+	  					return o.name.toLowerCase().indexOf(val.toLowerCase()) > -1
 	  				}
 	  			);
 				this.listData = result;
 	  	}
 	  },
-	 	methods: {	
+	 	methods: {
 	 		deleteElement(){
 
 	 		},
@@ -145,12 +145,12 @@
 	 		existeNumero(v){
 	 		let result = _.find(this.listDataOriginal, (r)=>{return r.number == v});
 	 		let r = result ? true : false;
-	 		return !r 
+	 		return !r
 	 		},
 	    toUppercase: function(v) {
 	    	//console.log(v)
 	     this.form.owner = this.form.owner.toUpperCase();
-	    },	 		
+	    },
 			resetValues(){
 	    	this.form = {
 	    	  	number:'',
@@ -158,10 +158,10 @@
 	    	  	floor: 'Uno',
 	    	  	color: '',
 	    	  	seats: []
-	    		};	
+	    		};
 	    		this.seatsFloorOne = "";
-	    		this.seatsFloorSecond = "";			
-			},	 		
+	    		this.seatsFloorSecond = "";
+			},
 	 		submit(){
 
 	 			let seatsOne = {floor: 'Uno', number: this.seatsFloorOne}
@@ -184,7 +184,7 @@
     			})
     			.catch((err) => {
     				console.log(err);
-    			});  
+    			});
 	 		},
 	 		newUnity(){
 	 			this.resetValues();
@@ -198,26 +198,26 @@
       },
       getRandom () {
         this.form.color = this.backgroundChip = this.color[this.getRandomInt(0,this.color.length)]
-      },  	 			
+      },
     	deleteUnity(unity){
     		console.log(unity)
     		this.toDelete = unity
     		this.dialog = true
-   		
-    	},	
+
+    	},
     	confirmDelete(){
       		HTTP.post('admin/transport/delete', {
-      			transport: this.toDelete, 
+      			transport: this.toDelete,
       			companyId: this.companyId,
       		}).then((res) => {
       				if(res.status==200){
-      					this.dialog = false	
+      					this.dialog = false
       					this.cargarCompany()
       				}
       			})
       			.catch((err) => {
       				console.log(err);
-      			});    		
+      			});
     	},
     	cargarCompany(){
 				HTTP.get(`company/find/${this.companyId}`)
@@ -228,20 +228,20 @@
 				})
 				.catch(e => {
 					console.log(e)
-				})		     		
+				})
 
-    	}		    								 	  	
+    	}
 	  },
 	  created(){
-			this.companyId = localStorage.getItem('companyId')	  	
+			this.companyId = localStorage.getItem('companyId')
 			this.cargarCompany()
 	  },
 	  mouted(){
-	  	
-	  }	
+
+	  }
 	}
 </script>
 
 <style>
-	
+
 </style>

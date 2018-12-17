@@ -1,21 +1,21 @@
 <template>
 	<div id="listUnityCompany">
 		<Menu class="mb-4"></Menu>
-		<div class="container-lg">	
+		<div class="container-lg">
 		<v-container grid-list-md>
-			<v-layout row wrap 
+			<v-layout row wrap
         justify-center
         align-center
-			>	
+			>
 				<v-flex xs12 mb-3>
 					<div class="subhead">
 						<span class="headline">Unidades</span><br/>
 						<span class="gris--text subheading">Listado de unidades de transporte que has ingresado</span><br/>
 					</div>
-				</v-flex>	
+				</v-flex>
 				<v-flex xs7>
-			    <el-input 
-			      placeholder="Buscar unidad..."    
+			    <el-input
+			      placeholder="Buscar unidad..."
 			      v-model="searchInput"
 			      size='medium'
 			      style="width:100%"
@@ -24,9 +24,9 @@
 				</v-flex>
 				<v-flex xs2 text-xs-left pl-5>
 					<span class="negro--text subheading highlighted">Unidades</span><span class="ml-1 counter">{{listUnitys.length}}</span>
-				</v-flex>	
+				</v-flex>
 				<v-flex xs3 ma-0 pa-0 text-xs-right>
-	       	 <v-btn medium @click="newUnity" color="primary">Nueva Unidad</v-btn>		
+	       	 <v-btn medium @click="newUnity" color="primary">Nueva Unidad</v-btn>
 				</v-flex>
 				<v-flex xs12 mb-3>
 					<v-divider></v-divider>
@@ -42,7 +42,7 @@
 		            label="N° Unidad"
 		            v-model="form.number"
 		            :rules="[rules.required, rules.numero_unico]"
-		            outline							
+		            outline
 								></v-text-field>
 							</v-flex>
 							<v-flex xs5>
@@ -50,9 +50,9 @@
 		            label="Nombre propietario"
 		            v-model="form.owner"
 		            :rules="[rules.required]"
-		            outline							
+		            outline
 								></v-text-field>
-							</v-flex>		
+							</v-flex>
 							<v-flex xs2>
 				        <v-select
 				          :items="items"
@@ -61,34 +61,34 @@
 				          label="Pisos"
 				          outline
 				        ></v-select>
-							</v-flex>	
+							</v-flex>
 							<v-flex xs3>
 								<v-text-field
 								v-model="seatsFloorOne"
 								mask="###"
 		            label="Cantidad de asientos 1er piso"
 		            :rules="[rules.required]"
-		            outline							
+		            outline
 								></v-text-field>
-							</v-flex xs2>	
+							</v-flex xs2>
 							<v-flex xs9>
-							</v-flex>				
+							</v-flex>
 							<v-flex xs3 v-if="form.floor == 'Dos'">
 								<v-text-field
 								v-model="seatsFloorSecond"
 								mask="###"
 		            label="Cantidad de asientos 2do piso"
 		            :rules="[rules.required]"
-		            outline							
+		            outline
 								></v-text-field>
-							</v-flex>																													
+							</v-flex>
 						</v-layout>
 		        <v-card-actions>
 		        	<v-spacer></v-spacer>
 		          <v-btn  color="gris3"  @click="cancel()">Cancelar</v-btn>
 		          <v-btn class="white--text" color="buscar" @click="submit" :disabled="!isValid">Guardar</v-btn>
 		        </v-card-actions>
-		      </v-card>			
+		      </v-card>
 				</v-flex>
 
  				<v-flex xs12 mt-3>
@@ -105,18 +105,18 @@
 			        align-center
 			        row wrap
 			        class="box-no-result"
-			      >	
+			      >
 								<v-flex xs6 text-xs-center>
-									<span class="title gris--text">Ninguna unidad de transporte encontrada</span>   					
-								</v-flex>                              
-			      </v-layout> 
-			    </template>				  
+									<span class="title gris--text">Ninguna unidad de transporte encontrada</span>
+								</v-flex>
+			      </v-layout>
+			    </template>
 				    <template slot="items" slot-scope="props">
 				      <tr>
 				        <td class="text-xs-center">
 				        	<v-chip :color="props.item.color" text-color="white">{{props.item.number}}</v-chip>
 				        </td>
-								 <td>{{props.item.owner }}</td>				        
+								 <td>{{props.item.owner }}</td>
 				        <td class="text-xs-left">{{ props.item.floor}}</td>
 				        <td class="text-xs-center">
 				        	<span v-for="(seat, index) in props.item.seats">{{seat.number}} </span>
@@ -127,8 +127,8 @@
 				        	</v-btn>
 				        	<v-btn color="transparent" flat small @click="deleteUnity(props.item)">
 				        		<v-icon small class="px-2" color="gris2">delete</v-icon><span class="gris2--text caption">elimiar</span>
-				        	</v-btn>				
-				        </td>        
+				        	</v-btn>
+				        </td>
 				      </tr>
 				    </template>
 				    <template slot="expand" slot-scope="props">
@@ -138,7 +138,7 @@
 				    </template>
 				  </v-data-table>
 				</v-flex>
- 				
+
 			</v-layout>
 		</v-container>
 	</div>
@@ -152,23 +152,23 @@
           <v-btn color="fly" flat="flat" @click.native="confirmDelete">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
-    </v-dialog>		
+    </v-dialog>
 </div>
 </template>
 
 <script>
   require('../../../../static/css/style.css')
   var _ = require('lodash');
-	//import ViewCardRoute from './ViewCardRoute'  
+	//import ViewCardRoute from './ViewCardRoute'
 	import Menu from '../Menu'
 	import axios from 'axios';
-	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';	
+	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';
 	import store from '../../../store'
 	export default {
 		name: 'list-unity-company',
 		components: {
 	    Menu,
-	    //ViewCardRoute	
+	    //ViewCardRoute
 		},
 		data () {
 	    	return {
@@ -211,7 +211,7 @@
 	  },
 		  filters: {
 
-		  },	  
+		  },
 	    computed: {
 	      isValid () {
 	        return (
@@ -223,20 +223,20 @@
           	(this.seatsFloorSecond || this.form.floor == 'Uno')
 	        )
 	      }
-	    },		  
+	    },
 	  watch: {
 
 	  	searchInput(val){
-	  		let result = _.filter(this.listUnitysOriginal, 
-	  			function(o) 
-	  				{ 
-	  					return o.owner.toLowerCase().indexOf(val.toLowerCase()) > -1 || String(o.number).indexOf(String(val)) > -1  
+	  		let result = _.filter(this.listUnitysOriginal,
+	  			function(o)
+	  				{
+	  					return o.owner.toLowerCase().indexOf(val.toLowerCase()) > -1 || String(o.number).indexOf(String(val)) > -1
 	  				}
 	  			);
 				this.listUnitys = result;
 	  	}
 	  },
-	 	methods: {	
+	 	methods: {
 	 		cancel(){
 				this.isVisbleNew = false;
 				this.resetValues();
@@ -244,12 +244,12 @@
 	 		existeNumero(v){
 	 		let result = _.find(this.listUnitysOriginal, (r)=>{return r.number == v});
 	 		let r = result ? true : false;
-	 		return !r 
+	 		return !r
 	 		},
 	    toUppercase: function(v) {
 	    	//console.log(v)
 	     this.form.owner = this.form.owner.toUpperCase();
-	    },	 		
+	    },
 			resetValues(){
 	    	this.form = {
 	    	  	number:'',
@@ -257,10 +257,10 @@
 	    	  	floor: 'Uno',
 	    	  	color: '',
 	    	  	seats: []
-	    		};	
+	    		};
 	    		this.seatsFloorOne = "";
-	    		this.seatsFloorSecond = "";			
-			},	 		
+	    		this.seatsFloorSecond = "";
+			},
 	 		submit(){
 
 	 			let seatsOne = {floor: 'Uno', number: this.seatsFloorOne}
@@ -283,7 +283,7 @@
     			})
     			.catch((err) => {
     				console.log(err);
-    			});  
+    			});
 	 		},
 	 		newUnity(){
 	 			this.resetValues();
@@ -297,26 +297,26 @@
       },
       getRandom () {
         this.form.color = this.backgroundChip = this.color[this.getRandomInt(0,this.color.length)]
-      },  	 			
+      },
     	deleteUnity(unity){
     		console.log(unity)
     		this.toDelete = unity
     		this.dialog = true
-   		
-    	},	
+
+    	},
     	confirmDelete(){
       		HTTP.post('admin/transport/delete', {
-      			transport: this.toDelete, 
+      			transport: this.toDelete,
       			companyId: this.companyId,
       		}).then((res) => {
       				if(res.status==200){
-      					this.dialog = false	
+      					this.dialog = false
       					this.cargarCompany()
       				}
       			})
       			.catch((err) => {
       				console.log(err);
-      			});    		
+      			});
     	},
     	cargarCompany(){
 				HTTP.get(`company/find/${this.companyId}`)
@@ -327,20 +327,20 @@
 				})
 				.catch(e => {
 					console.log(e)
-				})		     		
+				})
 
-    	}		    								 	  	
+    	}
 	  },
 	  created(){
-			this.companyId = localStorage.getItem('companyId')	  	
+			this.companyId = localStorage.getItem('companyId')
 			this.cargarCompany()
 	  },
 	  mouted(){
-	  	
-	  }	
+
+	  }
 	}
 </script>
 
 <style>
-	
+
 </style>

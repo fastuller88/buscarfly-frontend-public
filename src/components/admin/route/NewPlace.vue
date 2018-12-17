@@ -14,10 +14,10 @@
 			</v-flex>
 			<v-flex md12>
 				<span class="caption gris--text">Ubica el lugar haciendo click en el mapa</span>
-			</v-flex>			
+			</v-flex>
 			<v-flex xs12>
-				<div id="mapNewPlace"></div>						
-			</v-flex>		
+				<div id="mapNewPlace"></div>
+			</v-flex>
 			<v-flex sm12 v-show="isVisible">
 				<v-form ref="formPlaces" @submit.prevent="submit">
 					 <v-container grid-list-xs fluid>
@@ -31,8 +31,8 @@
 				          	outline
 				          	label="Dirección"
 				          	v-model="place.name"
-				          ></v-text-field>	 -->				
-								</v-flex>	
+				          ></v-text-field>	 -->
+								</v-flex>
 								<v-flex xs12>
 					        <v-select
 					          :items="itemsTipoParadas"
@@ -40,8 +40,8 @@
 					          label="Tipo"
 					          outline
 					          :rules="[rules.required]"
-					        ></v-select>			
-								</v-flex>	
+					        ></v-select>
+								</v-flex>
 								<v-flex xs12>
 				          <v-text-field
 				          	outline
@@ -49,8 +49,8 @@
 				          	placeholder="Ej. Quitumbe"
 				          	v-model="place.nameStation"
 				          	:rules="[rules.required]"
-				          ></v-text-field>						
-								</v-flex>	
+				          ></v-text-field>
+								</v-flex>
 								<v-flex xs12>
 				          <v-text-field
 				          	outline
@@ -58,17 +58,17 @@
 				          	placeholder="Ej. Directamente en el terminal, andenes del 10 al 15"
 				          	v-model="place.description"
 				          	:rules="[rules.required]"
-				          ></v-text-field>						
-								</v-flex>																												
+				          ></v-text-field>
+								</v-flex>
 							</v-layout>
 							<v-card-actions>
 								<v-btn color="fly white--text"  @click="submit" :disabled="!formIsValid">Guardar</v-btn>
-							</v-card-actions>						
+							</v-card-actions>
 						</v-container>
 				</v-form>
-			</v-flex>				
-		</v-card>		
-	</div>		
+			</v-flex>
+		</v-card>
+	</div>
 </template>
 
 <script>
@@ -76,21 +76,21 @@
 	import { HTTP, MBOX_ACC_TOKEN, PLACES_ALGOLIA_TOKEN, PLACES_ALGOLIA_API_ID } from '../../../app.config';
 	import store from '../../../store'
 	import { _ } from 'underscore';
-	import Places from 'vue-places'	
+	import Places from 'vue-places'
 	import LeafletGeocoder from 'leaflet-control-geocoder';
 
-	export default {    
-		components: {	 
-			Places  
+	export default {
+		components: {
+			Places
 		},
 		props: [],
-	    data () { 
+	    data () {
 	    	return {
 	    		place:{},
 		      form: {
 		          label: null,
 		          data: {},
-		      }, 	    		
+		      },
 		      optionsPlaces: {apiKey : PLACES_ALGOLIA_TOKEN, aroundLatLngViaIP : true, language: 'es', appId: PLACES_ALGOLIA_API_ID},
 		      mboxMapNewPlace: null,
 		      descripcion: null,
@@ -101,7 +101,7 @@
 		      totalName: '',
         	rules: {
           		required: (value) => !!value || 'Requerido',
-        	},		      
+        	},
 	    	}
 	    },
 	    computed: {
@@ -112,13 +112,13 @@
           	this.place.description
 	        )
 	      }
-	    },	    
+	    },
 	    mounted(){
 	    	this.mboxMapNewPlace = L.mapbox.map('mapNewPlace', 'mapbox.streets').setView([0, 0], 1);
 	    	this.mboxMapNewPlace.on('click', e => (this.changeMarker(e)));
 	    },
 	    created(){
-	    	L.mapbox.accessToken = MBOX_ACC_TOKEN;	
+	    	L.mapbox.accessToken = MBOX_ACC_TOKEN;
 
 	    },
 	    methods:{
@@ -132,10 +132,10 @@
 			    if (e.suggestions.length === 0) {
 			      return;
 			    }
-    		},	  
+    		},
     		submit(){
     			//console.log(this.place)
-    			//let prefix = this.place.street == '' : 
+    			//let prefix = this.place.street == '' :
     			let name = this.place.nameStation;
     			name = name.replace('Terminal', '').replace('Terrestre', '').replace('Aeropuerto','').replace('Oficina','').replace('Estacion','');
     			name = name.replace('terminal', '').replace('terrestre', '').replace('aeropuerto','').replace('oficina','').replace('estacion','');
@@ -155,19 +155,19 @@
       			})
       			.catch((err) => {
       				console.log(err);
-      			});    			
+      			});
 
 
-    		},  	
+    		},
     		handleChangePlace(val){
     			console.log(val)
 					if(val.latlng){
-						this.form.data = val 
+						this.form.data = val
 						this.place = {}
 						this.updateLocationToMap(false, val);
 					}
 
-    		},    
+    		},
       	updateLocationToMap(addPoint = true, stop, zoom=true) {
       		if(this.estacion) this.estacion.clearLayers();
       		let geojson = [];
@@ -182,12 +182,12 @@
 				      'marker-size': 'small',
 				      'marker-symbol': 'bus'
 			    	}
-			    };      		
+			    };
 				  geojson.push(point);
-    			
+
     			if(addPoint)
     				this.estacion = L.mapbox.featureLayer().setGeoJSON(geojson).addTo(this.mboxMapNewPlace);
-    			
+
     			let coords = [
     				[stop.latlng.lng, stop.latlng.lat],[stop.latlng.lng, stop.latlng.lat]
 					];
@@ -199,7 +199,7 @@
 			   		this.mboxMapNewPlace.fitBounds([[ bounds._ne ], [ bounds._sw ]]);
 	        	this.mboxMapNewPlace.setZoom(this.mboxMapNewPlace.getZoom() - 2);
 	        }
-      	},    	
+      	},
 	      obtenerDireccion(latlng){
 	        L.Control.Geocoder.nominatim().reverse(L.latLng(latlng.lat, latlng.lng), 18, (street) =>  {
 
@@ -208,10 +208,10 @@
 	            //var calle = direccion.road;
 
 	            let name = direccion.address.county
-				           + ', ' +  direccion.address.state 
+				           + ', ' +  direccion.address.state
 				           + ', ' +direccion.address.country;
 
-	            this.totalName =  direccion.address.road ? direccion.address.road  + ', ' + name : name; 
+	            this.totalName =  direccion.address.road ? direccion.address.road  + ', ' + name : name;
 	            let datos = {
 		           city:direccion.address.city,
 		           administrative:direccion.address.state,
@@ -232,10 +232,10 @@
 	           	//this.form.label = datos.value;
 	           	this.place = datos;
 
-	           
 
-	          });     
-	      },       				
+
+	          });
+	      },
 	    }
 	  };
 
