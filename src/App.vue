@@ -1,8 +1,8 @@
 <template>
    	<v-app class="white">
-   		<app_menu></app_menu>
+   		<!-- <app_menu></app_menu> -->
    		<router-view/>
-   		<app_footer></app_footer>
+   		<!-- <app_footer></app_footer> -->
 	</v-app>
 </template>
 

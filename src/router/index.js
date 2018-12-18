@@ -169,6 +169,18 @@ const routerOptions = [
     }
   },
   {
+    path: '/admin/route/:route',
+    component: 'admin/route/tabs/RouteTab',
+    beforeEnter (to, from, next) {
+      if (localStorage.getItem('userId')) {
+        //alert(localStorage.getItem('userId'))
+        next()
+      } else {
+        next('/account/login')
+      }
+    }
+  },  
+  {
     path: '/timeout',
     component: 'Timeout'
   },
