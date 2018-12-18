@@ -4,36 +4,41 @@
 	  		<div>
 					<v-layout row wrap
 						pt-4
-					>	
+					>
 						<v-flex xs12>
-							<span class="primaryold--text headline">{{data.name}}</span><br/>
+							<router-link  to="/admin/routes/list-routes">
+							 <a class="headline">Mis Rutas / </a>
+							</router-link>
+							<router-link  to="#">
+							 <a class="headline">{{data.name}}</a><br/>
+							</router-link>
 							<span class="body-1">{{data.trayecto}}</span><br/>
 							<span class="caption grey--text">{{data.trayecto_corto}}</span>
 						</v-flex>
-						<v-flex xs12 pt-4>
-						  <v-tabs  
-						  grow 
+						<v-flex xs12 pt-2>
+						  <v-tabs
+						  grow
 						  color="greygit"
 						  v-model="activeted"
 						  >
-						   <v-tab>
-									<span class="negro--text body-1"><v-icon small color="primary">timeline</v-icon> Ruta</span>
+						   <v-tab  @click="goto('/admin/route/'+data.name+'/')">
+									<span class="negro--text body-1"><v-icon small color="primary">timeline</v-icon> Trayectos</span>
+						    </v-tab>
+						   <v-tab @click="goto('/admin/route/'+data.name+'/prices')">
+								<span class="negro--text body-1"><v-icon small color="primary">attach_money</v-icon> Precios</span>
 						    </v-tab>
 						   <v-tab>
-								<span class="negro--text body-1"><v-icon small color="primary">attach_money</v-icon> Precios</span>
-						    </v-tab>	
-						   <v-tab>
 								<span class="negro--text body-1"><v-icon small color="primary">calendar_today</v-icon> Templates</span>
-						    </v-tab>						    
+						    </v-tab>
 						   <v-tab>
 								<span class="negro--text body-1"><v-icon small color="primary">calendar_today</v-icon> Horarios</span>
-						    </v-tab>						    					    
-						  </v-tabs>					  					
+						    </v-tab>
+						  </v-tabs>
 						</v-flex>
 					</v-layout>
-		
-				</div>				
-			</div>  		
+
+				</div>
+			</div>
    	</div>
 </template>
 
@@ -54,8 +59,8 @@
 	    	}
 	  },
 	  methods:{
-	  	goto(){
-
+	  	goto(link){
+	  		this.$router.push(link)
 	  	},
 	  },
 	};
@@ -69,13 +74,11 @@
 		float: left;
 		padding: 7px 15px 8px;
 		color: #586069;
-	}	
+	}
 	.reponav-item.selected{
 		background-color:#fff;
 		border-color: #e36209 #e1e4e8 transparent;
 		color:#24292e;
 	}
-	a {
-		text-decoration: none;
-	}
+
 </style>

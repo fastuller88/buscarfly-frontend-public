@@ -3,70 +3,60 @@
 		<Menu></Menu>
 		<MenuTabs class="mb-4" :data="data" :active="0"></MenuTabs>
 		<div class="container-lg">
-
-				<v-flex xs12 mt-0>
-<!-- 			      <span  class="counter-paradas">{{data.trayecto.split('-').length -2}}</span>
+				<v-flex xs12 mt-0 v-if="data.tracks">
+ 			      <span  class="counter-paradas">{{data.trayecto.split('-').length -2}}</span>
 						<span class="mr-3 highlighted gris--text">{{data.trayecto.split('-').length -2 === 1 ? 'Parada': 'Paradas'}}</span>
-
-
 			      <span  class="counter-tramos">{{data.tracks.length}}</span>
-						<span class="mr-3 highlighted gris--text">{{data.tracks.length === 1 ? 'Tramo' : 'Tramos'}}</span>	 -->				
+						<span class="mr-3 highlighted gris--text">{{data.tracks.length === 1 ? 'Trayecto' : 'Trayecto'}}</span>
 				</v-flex>
 				<v-flex xs12 mt-3>
-
- 					<v-card flat class="card-resultado pa-3">
-
-
-				<v-layout
-        justify-center
-        align-center
-        row
-        wrap
-        pa-0
-        ma-0
-				>
-				<v-flex xs12 mt-4>
-					<v-layout row wrap>
-						<v-flex xs5 class="body-2">
-							<h3 class="gris--text">Tramos</h3>
-						</v-flex>
-						<v-flex xs2>
-							<h3 class="gris--text">Tiempo (hrs)</h3>
-						</v-flex>
-						<v-flex xs2>
-							<h3 class="gris--text">Precio</h3>
-						</v-flex>
-					</v-layout>
-				</v-flex>
-				<v-flex xs12>
-					<v-layout row wrap v-for="horario in data.tracks" :key="horario._id">
-						<v-flex xs5 class="body-2 gris--text">
-							<span>{{horario.tramo}}</span><br/>
-							<small v-if="horario.tramo != horario.tramo_corto">{{horario.tramo_corto}}</small>
-						</v-flex>
-						<v-flex xs2 class="body-2 gris--text">
-							<span>{{horario.duracion_horas}}:{{horario.duracion_minutos}}</span><br/>
-						</v-flex>
-
-						<v-flex xs2 class="body-2 gris--text">
-							{{horario.isreservable  === true ? 'Es posible reservar' : 'No es posible reservar'}}
-						</v-flex>
-					</v-layout>
-				</v-flex>
-
-			</v-layout>
-
-				<v-flex xs12 mt-3 pa-0 >
-					<v-divider></v-divider>
-				</v-flex>
-			</v-layout>
-
-
-
+ 					<v-card flat class="card-resultado px-5">
+							<v-layout
+				        row
+				        wrap
+							>
+								<v-flex xs12 mt-5 my-2>
+									<v-layout row wrap>
+										<v-flex xs7>
+										</v-flex>
+										<v-flex xs3 text-xs-center>
+											<h4 class="negro--text"><v-icon small color="primary">access_time</v-icon> Tiempo (hrs)</h4>
+										</v-flex>
+										<v-flex text-xs-center>
+											<h4 class="negro--text"><v-icon small color="primary">timer</v-icon> Espera(min)</h4>
+										</v-flex>
+									</v-layout>
+								</v-flex>
+								<v-flex xs12 mb-5>
+									<v-layout row wrap v-for="horario in data.tracks" :key="horario._id" 	align-center justify-center py-2>
+											<v-flex xs3>
+												<span class="title">{{horario.lugar_origen.city}}</span><br/>
+												<span class="caption">{{horario.lugar_origen.name}}</span>
+											</v-flex>
+											<v-flex xs1>
+												<v-icon color="primary">keyboard_arrow_right</v-icon>
+											</v-flex>
+											<v-flex xs3 pl-4>
+												<span class="title">{{horario.lugar_destino.city}}</span><br/>
+												<span class="caption">{{horario.lugar_destino.name}}</span>
+											</v-flex>
+											<v-flex xs3 text-xs-center>
+												<span class="title">{{horario.duracion_horas}}:{{horario.duracion_minutos}}</span><br/>
+											</v-flex xs2>
+											<v-flex pl-2 text-xs-center>
+												<span class="title">{{horario.tiempo_espera}}</span><br/>
+											</v-flex>
+											<v-flex xs12 mb-3>
+												<v-divider></v-divider>
+											</v-flex>
+									</v-layout>
+								</v-flex>
+							</v-layout>
+						</v-layout>
  					</v-card>
- 				</v-flex>			
+ 				</v-flex>
 		</div>
-	</div>	
+	</div>
 </template>
 
 <script>

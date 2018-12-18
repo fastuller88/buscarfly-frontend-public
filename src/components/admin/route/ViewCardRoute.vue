@@ -11,7 +11,7 @@
 					<!-- <el-button class="headline negro--text" type="text">{{trayecto[0].name}}</el-button> -->
 					<router-link  :to="link">
 					 <a class="headline negro--text">{{trayecto[0].trayecto}}</a><code class="ml-3">{{trayecto[0].name}}</code><br/>
-					</router-link>					
+					</router-link>
 
 
 					<span class="caption gris--text" v-if="trayecto[0].trayecto != trayecto[0].trayecto_corto">{{trayecto[0].trayecto_corto}}</span>
@@ -154,11 +154,5 @@
 	fill: #767676;
 	margin-right: 13px
 }
-
-
-a:hover {
-  text-decoration: underline;
-}
-
 
 </style>

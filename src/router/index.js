@@ -179,6 +179,42 @@ const routerOptions = [
         next('/account/login')
       }
     }
+  },
+  {
+    path: '/admin/route/:route/prices',
+    component: 'admin/route/tabs/PriceTab',
+    beforeEnter (to, from, next) {
+      if (localStorage.getItem('userId')) {
+        //alert(localStorage.getItem('userId'))
+        next()
+      } else {
+        next('/account/login')
+      }
+    }
+  },
+  {
+    path: '/admin/route/:route/prices/:id',
+    component: 'admin/route/tabs/ViewPriceTab',
+    beforeEnter (to, from, next) {
+      if (localStorage.getItem('userId')) {
+        //alert(localStorage.getItem('userId'))
+        next()
+      } else {
+        next('/account/login')
+      }
+    }
+  },
+  {
+    path: '/admin/route/:route/prices/new',
+    component: 'admin/route/tabs/NewPriceTab',
+    beforeEnter (to, from, next) {
+      if (localStorage.getItem('userId')) {
+        //alert(localStorage.getItem('userId'))
+        next()
+      } else {
+        next('/account/login')
+      }
+    }
   },  
   {
     path: '/timeout',

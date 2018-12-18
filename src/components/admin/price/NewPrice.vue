@@ -17,8 +17,6 @@
 				<v-flex xs12 mb-3>
 					<v-divider></v-divider>
 				</v-flex>
-
-
 				<v-flex xs12  mb-4>
  					<v-card flat class="card-resultado pa-3">
 						<v-layout row wrap>
@@ -28,16 +26,6 @@
 							<v-flex xs12 text-xs-left selected="false">
 								<v-chip color="primaryold" text-color="white">{{fullName}}</v-chip>
 							</v-flex>
-							<v-flex xs12 md3 text-xs-left selected="false" mt-2>
-								<v-text-field
-								 single-line
-		            label="Nombre"
-		            v-model="priceName"
-		            :rules="[rules.required]"
-		            outline
-								></v-text-field>
-							</v-flex>
-
 					    <v-flex md12>
 								<v-autocomplete
 								 	single-line
@@ -78,19 +66,26 @@
 							      </template>
 			          </v-autocomplete>
 							</v-flex>
-
+							<v-flex xs12 md3 text-xs-left selected="false">
+								<v-text-field
+								 single-line
+		            label="Nombre"
+		            v-model="priceName"
+		            :rules="[rules.required]"
+		            outline
+								></v-text-field>
+							</v-flex>
 							<v-flex xs12>
 								<v-card color="greygit px-5 pt-3" v-if="this.routeSelected.name">
 												<v-flex xs12 md12 text-xs-left mb-5>
 													<span class="gris--text subheading">Estos son los tramos de tu ruta. Activa haciendo click en <code>vender boletos en esta ruta</code> para cofigurar los diferentes precios</span>
 												</v-flex>
 
-
-																<v-layout row wrap
-																	v-for="(track, index) in listTrackPrices"
-																	:key="track._id"
-																	align-center justify-center
-																>
+													<v-layout row wrap
+														v-for="(track, index) in listTrackPrices"
+														:key="track._id"
+														align-center justify-center
+													>
 
 														<v-flex xs12 mb-4>
 																<v-layout row 	align-center justify-center wrap >
@@ -240,7 +235,7 @@
         <v-card-text>Su nueva grupo de precios ha sido guardada.</v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="fly" flat="flat" @click.native="dialog = false; $router.push('/admin/price/list-prices')">Aceptar</v-btn>
+          <v-btn color="fly" flat="flat" @click.native="goto">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -322,6 +317,10 @@
 	  	}
 	  },
 	 	methods: {
+	 			goto(){
+					this.dialog = false; 
+					this.$router.push(`/admin/route/${this.routeSelected.name}/prices`);
+	 			},
 	 			handleActiveChanel(type){
 	 				//console.log(type)
 	 				type.types.adult = "0.00";

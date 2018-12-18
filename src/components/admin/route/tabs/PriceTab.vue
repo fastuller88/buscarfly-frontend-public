@@ -1,0 +1,97 @@
+<template>
+	<div id="PriceTab">
+		<Menu></Menu>
+		<MenuTabs class="mb-4" :data="data" :active="1"></MenuTabs>
+		<div class="container-lg">
+			<v-layout
+	      row
+	      wrap
+	      justify-center align-center
+			>
+				<v-flex mt-0 v-if="data.tracks">
+						<span v-if="data.tracks[0].prices"  class="counter-horarios">{{data.tracks[0].prices.length}}</span>
+						<div v-else>
+							<span class="counter-horarios mr-1">0</span><span class="mr-3 highlighted gris--text">Modelos de precios</span>
+						</div>
+						<span v-if="data.tracks[0].prices"  class="mr-3 highlighted gris--text">{{data.tracks[0].length === 1 ? 'Modelos de precios' : 'Modelo de precios'}}</span>
+				</v-flex>
+				<v-spacer></v-spacer>
+				<v-btn :to="'/admin/route/'+data.name+'/prices/new'" class="justify-end" color="primaryold white--text" small>Nuevo modelo de precios</v-btn>
+
+			</v-layout>
+				<v-flex xs12 mt-3>
+ 					<v-card flat class="card-resultado px-5 py-5">
+							<v-layout
+				        row
+				        wrap
+							>
+								<v-flex xs12 mb-5 v-if="data.tracks">
+									<v-layout  row wrap v-for="price in data.tracks[0].prices"	align-center justify-center py-2>
+										<v-flex xs12>
+											<router-link  :to="'/admin/route/'+data.name+'/prices/'+price._id">
+											 <a class="texto-subtitulos-filtros">{{price.name}}</a>
+											</router-link>
+										</v-flex>
+										<v-flex xs12 mb-3>
+											<v-divider></v-divider>
+										</v-flex>
+									</v-layout>
+								</v-flex>
+							</v-layout>
+						</v-layout>
+ 					</v-card>
+ 				</v-flex>
+		</div>
+	</div>
+</template>
+
+<script>
+  require('../../../../../static/css/style.css')
+	import { _ } from 'underscore';
+	import Menu from '../../Menu'
+	import MenuTabs from './MenuTabs'
+	import axios from 'axios';
+	import { HTTP, MBOX_ACC_TOKEN } from '../../../../app.config';
+	import store from '../../../../store'
+	export default {
+		name: 'price-tab-company',
+		components: {
+	    MenuTabs,
+	    Menu
+
+		},
+		data () {
+	    	return {
+	    		data: [],
+	    		route: ''
+	    	}
+	  },
+	  filters: {
+
+	  },
+    computed: {
+    },
+	  watch: {
+	  },
+	 	methods: {
+    	cargarCompany(){
+				HTTP.get(`admin/find/route/${this.companyId}/${this.route}`)
+				.then(response => {
+					let result = response.data
+					this.data = result.data[0];
+				})
+				.catch(e => {
+					console.log(e)
+				})
+
+    	}
+	  },
+	  created(){
+	  	this.route = this.$route.params.route
+			this.companyId = localStorage.getItem('companyId')
+			this.cargarCompany()
+	  },
+	  mouted(){
+	  }
+	};
+</script>
