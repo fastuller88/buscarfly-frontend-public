@@ -8,8 +8,8 @@
         justify-center
         align-center
 			>
-				<v-flex xs12 mb-3>
-					<div class="subhead">
+				<v-flex xs12 mb-2>
+					<div>
 						<span class="headline">Nuevo modelo de precios</span><br/>
 						<span class="gris--text subheading">Agrea nuevos modelo de precios</span><br/>
 					</div>
@@ -21,11 +21,12 @@
  					<v-card flat class="card-resultado pa-3">
 						<v-layout row wrap>
 							<v-flex xs12 md12 text-xs-left mt-1 mb-2>
-								<span class="gris--text">Agrega todos los precios que pertenecen a esta plantilla. Puedes crear diferentes grupos de precios por la misma ruta.</span>
+								<v-icon small color="primary">timeline</v-icon><span class="highlighted subheading"> Selecciona la ruta</span>
+<!-- 								<span class="gris--text">Agrega todos los precios que pertenecen a esta plantilla. Puedes crear diferentes grupos de precios por la misma ruta.</span> -->
 							</v-flex>
-							<v-flex xs12 text-xs-left selected="false">
+<!-- 							<v-flex xs12 text-xs-left selected="false">
 								<v-chip color="primaryold" text-color="white">{{fullName}}</v-chip>
-							</v-flex>
+							</v-flex> -->
 					    <v-flex md12>
 								<v-autocomplete
 								 	single-line
@@ -66,7 +67,7 @@
 							      </template>
 			          </v-autocomplete>
 							</v-flex>
-							<v-flex xs12 md3 text-xs-left selected="false">
+<!-- 							<v-flex xs12 md3 text-xs-left selected="false">
 								<v-text-field
 								 single-line
 		            label="Nombre"
@@ -207,18 +208,16 @@
 																	</v-flex>
 													</v-flex>
 																</v-layout>
-
-
-
 								</v-card>
-							</v-flex>
+							</v-flex> -->
 
 
 						</v-layout>
 		        <v-card-actions class="mt-2">
 		        	<v-spacer></v-spacer>
-		          <v-btn  color="gris3"  @click="cancel()">Cancelar</v-btn>
-		          <v-btn class="white--text" color="buscar" @click="submit" :disabled="!isValid">Guardar</v-btn>
+<!-- 		          <v-btn  color="gris3"  @click="cancel()">Cancelar</v-btn>
+		          <v-btn class="white--text" color="buscar" @click="submit" :disabled="!isValid">Guardar</v-btn> -->
+		          <v-btn class="white--text" color="buscar" @click="$router.push('/admin/route/'+rutaSelectedCombo+'/prices/new')" :disabled="!rutaSelectedCombo.length>0">Continuar</v-btn>
 		        </v-card-actions>
 		      </v-card>
 				</v-flex>
@@ -281,7 +280,7 @@
 	    	 	listRoutes: [],
 	    	 	validPrice: false,
 	    	 	routeSelected: [],
-	    	 	rutaSelectedCombo: 'CODIGO-RUTA',
+	    	 	rutaSelectedCombo: '',
 	    	 	listTrackPrices:[],
 	    	 	prices:{
 	    	 		_id: '',

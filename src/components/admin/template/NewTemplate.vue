@@ -7,8 +7,8 @@
         justify-center
         align-center
 			>
-				<v-flex xs12 mb-3>
-					<div class="subhead">
+				<v-flex xs12 mb-2>
+					<div>
 						<span class="headline">Nueva plantilla</span><br/>
 						<span class="gris--text subheading">Una plantilla contiene los horarios y rutas de tus salidas. Las plantillas ayudan a configurar más rápidamente el calendario</span><br/>
 					</div>
@@ -80,11 +80,12 @@
 								    <v-flex md3>
 											<v-autocomplete
 											 	single-line
+											 	@input="handleChangeRoute(tour)"
 												outline
-												@input="handleChangeRoute(tour)"
 												:rules="[rules.required]"
 							          :items="listRoutes"
-							          v-model="tour.name"
+							          return-object
+							          v-model="tour.route"
 							          item-text="name"
 							          label="Ruta ..."
 							          clearable
@@ -121,12 +122,13 @@
 											<v-autocomplete
 											 	single-line
 												outline
-												@input="handleChangeRoute(tour)"
+												return-object
 												:rules="[rules.required]"
-							          :items="listRoutes"
-							          v-model="tour.name"
+							          :items="getPrices(tour)"
+							          v-model="tour.prices"
+							          :disabled = "tour.name == ''"
 							          item-text="name"
-							          label="Ruta ..."
+							          label="Precio ..."
 							          clearable
 								       >
 									      <template slot="no-data">
@@ -216,7 +218,7 @@
 </div>
 </template>
 
-<script>
+<script scoped>
   require('../../../../static/css/style.css')
   var _ = require('lodash');
 	//import ViewCardRoute from './ViewCardRoute'
@@ -247,6 +249,8 @@
 	    		searchRoute: '',
 	    		routeActual: '',
 	    		routeSelected: '',
+	    		priceSelected: '',
+	    		listPrices:[],
 
 	    	}
 	  },
@@ -265,14 +269,17 @@
 	  },
 	 	methods: {
   		handleChangeRoute(tour){
-  			this.routeFilter = this.listRoutes;
-  			if(tour){
-    			this.routeSelected = _.find(this.listRoutes, routem =>{
-    				return routem.name == tour.name;
-
-    			});
-				}
-				this.template.tours[tour._id].route = this.routeSelected;
+  			this.listPrices = [];
+				//this.getPrices(tour)
+  		},
+  		handleChangePrice(tour){
+  			//this.template.tours[tour._id].prices = this.priceSelected;
+  		},
+  		getPrices(tour){
+  			//this.listPrices = this.template.tours[tour._id].routes.tracks[0].prices;
+  			console.log(tour)
+  			if(tour.route.tracks)
+  			 return tour.route.tracks[0].prices
   		},
     	filterRoute(route) {
     			//console.log(this.listRoutes)
@@ -296,11 +303,14 @@
 	 		submit(){
  			  if (this.$refs.formTemplate.validate()) {
 	 			this.template.name = this.template.name.toUpperCase();
+
 	 			let data = {
 					companyId: this.companyId,
 					templates: this.template
     		}
 				this.isVisbleNew = false;
+
+				console.log(this.template)
 
 	    		HTTP.post('admin/template/new', data).then((res) => {
 	    				if(res.status==200){
@@ -319,9 +329,10 @@
 	 					departure: '',
 		 				overbooking: false,
 		 				lead: 60,
-		 				name: '',
 		 				route: [],
+		 				prices: []
 	 			}
+
 	 			this.template.tours.push(newTour);
 	 		},
     	cargarCompany(){
@@ -334,7 +345,7 @@
 					console.log(e)
 				})
 
-    	}
+    	},
 	  },
 	  created(){
 			this.companyId = localStorage.getItem('companyId')
@@ -347,6 +358,6 @@
 	}
 </script>
 
-<style>
+<style scoped>
 
 </style>

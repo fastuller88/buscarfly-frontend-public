@@ -23,7 +23,7 @@
 	       	</v-btn> -->
 	       	<v-btn small flat  @click.native="eliminar">
 	         		<v-icon  small color="red" class="mr-1">delete</v-icon><span class="negro--text">ELiminar</span>
-	       	</v-btn>	       	
+	       	</v-btn>
 				</v-flex>
 				<v-flex xs12 mt-0>
 			      <span  class="counter-paradas">{{trayecto[0].trayecto.split('-').length -2}}</span>
@@ -90,50 +90,47 @@
 </template>
 
 <script>
-  require('../../../../static/css/style.css');
-	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';
-	import store from '../../../store'
+  import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config'
+import store from '../../../store'
+require('../../../../static/css/style.css')
 
-  var _ = require('lodash');
-	export default {
-		name: 'view-card-route',
-		components: {
+var _ = require('lodash')
+export default {
+  name: 'view-card-route',
+  components: {
 
-		},
-		props: ['trayecto'],
-		data () {
+},
+  props: ['trayecto'],
+  data () {
 	    	return {
-	    		dialog:false,
+	    		dialog: false,
 	    		isVisibleDetalles: false,
-	    		daysOfWeek: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'],
+	    		daysOfWeek: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
 	    	}
 	  },
 	  computed: {
-	  	link: function(){
-	  		return "/admin/route/" + this.trayecto[0].name
+	  	link: function () {
+	  		return '/admin/route/' + this.trayecto[0].name
 	  	}
 	  },
     methods: {
-    	verificarSiExiste(dayOfWeek, ArrayDaysOfWek){
-
-				let respuesta = false
-				_.forEach(ArrayDaysOfWek, function(value) {
-				  if(value == dayOfWeek)
-				  	respuesta = true
-				});
+    	verificarSiExiste (dayOfWeek, ArrayDaysOfWek) {
+      let respuesta = false
+      _.forEach(ArrayDaysOfWek, function (value) {
+				  if (value == dayOfWeek)				  	{ respuesta = true }
+  })
 	      return respuesta
     	},
-    	eliminar(){
-				this.$emit("delete", this.trayecto[0].trayecto);
-    	}
+    	eliminar () {
+      this.$emit('delete', this.trayecto[0].trayecto)
+    }
 
     },
 
-
-	  created(){
+	  created () {
 
 	  }
-	};
+}
 </script>
 
 <style scoped>

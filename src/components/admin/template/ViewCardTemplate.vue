@@ -54,7 +54,7 @@
 									      <tr @click="props.expanded = !props.expanded">
 									      	<td>{{props.item.departure}}</td>
 									        <td>
-									        	<span text-color="white">{{props.item.name}}</span>
+									        	<span text-color="white">{{props.item.route.name}}</span>
 									        </td>
 													<td>{{props.item.lead}} min</td>
 									        <td class="text-xs-left">{{ props.item.overbooking == false ? 'No' : 'Sí'}}</td>

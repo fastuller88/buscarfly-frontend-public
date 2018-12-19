@@ -24,10 +24,22 @@
 			</v-layout>
 				<v-flex xs12 text-xs-left>
 					<v-chip color="fly" text-color="white">{{fullName}}</v-chip>
+			    <v-tooltip bottom
+			    >
+			      <v-icon
+			        slot="activator"
+			        color="green"
+			        dark
+			      >info</v-icon>
+			      <span>Código auto generado</span>
+			    </v-tooltip>
 				</v-flex>
 				<v-flex xs12 mt-3>
  					<v-card flat class="card-resultado px-4 py-3">
 						<v-layout row wrap>
+							<v-flex xs12 md12 text-xs-left mt-1>
+								<span class="highlighted subheading">Nombre del grupo de precios</span>
+							</v-flex>
 							<v-flex xs12 md4 text-xs-left selected="false">
 								<v-text-field
 								 single-line
@@ -253,7 +265,7 @@
 	    	 		types: []
 	    	 	},
 	    		dialog:false,
-	    		priceName: 'EJEMPLO NOMBRE PRECIO',
+	    		priceName: '',
 	    		priceDefault:[],
 	    		trayectos:[],
 	    		trayectosOriginal: [],
