@@ -18,26 +18,27 @@
 					<span class="caption gris--text" v-else>Sin terminales</span>
 				</v-flex>
 				<v-flex xs1 text-xs-right>
-	       	<v-btn class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
+<!-- 	       	<v-btn class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
 	         		<v-icon color="negro">{{ isVisibleDetalles ?  'keyboard_arrow_up' : 'keyboard_arrow_down'  }}</v-icon>
-	       	</v-btn>
+	       	</v-btn> -->
+	       	<v-btn small flat  @click.native="eliminar">
+	         		<v-icon  small color="red" class="mr-1">delete</v-icon><span class="negro--text">ELiminar</span>
+	       	</v-btn>	       	
 				</v-flex>
 				<v-flex xs12 mt-0>
 			      <span  class="counter-paradas">{{trayecto[0].trayecto.split('-').length -2}}</span>
-						<span class="mr-3 highlighted gris--text">{{trayecto[0].trayecto.split('-').length -2 === 1 ? 'Parada': 'Paradas'}}</span>
+						<span class="mr-3">{{trayecto[0].trayecto.split('-').length -2 === 1 ? 'Parada': 'Paradas'}}</span>
 
 
 			      <span  class="counter-tramos">{{trayecto[0].tracks.length}}</span>
-						<span class="mr-3 highlighted gris--text">{{trayecto[0].tracks.length === 1 ? 'Tramo' : 'Tramos'}}</span>
-
-						<span v-if="trayecto[0].tracks[0].prices"  class="counter-horarios">{{trayecto[0].tracks[0].prices.length}}</span>
-						<span v-if="trayecto[0].tracks[0].prices"  class="mr-3 highlighted gris--text">{{trayecto[0].tracks.length === 1 ? 'Modelos de precios' : 'Modelo de precios'}}</span>
-
-
-
+						<span class="mr-3">{{trayecto[0].tracks.length === 1 ? 'Tramo' : 'Tramos'}}</span>
+					<span v-if="trayecto[0].tracks[0].prices"  class="counter-horarios">{{trayecto[0].tracks[0].prices.length}}</span>
+					<router-link  :to="'/admin/route/'+trayecto[0].name+'/prices'">
+						<span v-if="trayecto[0].tracks[0].prices"  class="mr-3">{{trayecto[0].tracks.length === 1 ? 'Modelos de precios' : 'Modelo de precios'}}</span>
+					</router-link>
 
 				</v-flex>
-				<v-layout
+<!-- 				<v-layout
         justify-center
         align-center
         row
@@ -79,7 +80,7 @@
 	         		<v-icon small color="negro" class="mr-1">delete</v-icon><span class="negro--text">ELiminar</span>
 	       	</v-btn>
 			</v-flex>
-			</v-layout>
+			</v-layout> -->
 
 				<v-flex xs12 mt-3 pa-0 >
 					<v-divider></v-divider>

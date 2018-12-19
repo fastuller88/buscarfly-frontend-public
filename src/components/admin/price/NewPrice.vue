@@ -451,7 +451,7 @@
 					let pri = {
 		    	 		_id: idx,
 		    	 		name: this.priceName,
-		    	 		isBooking: false,
+		    	 		isbooking: false,
 		    	 		currency: 'USD',
 		    	 		types: [
 			    	 		{name: 'default', active:true, description:'Ventanilla', types:{adult : "0.00", child: "0.00", senior: "0.00", special: "0.00"}},

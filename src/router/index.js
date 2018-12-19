@@ -193,7 +193,7 @@ const routerOptions = [
     }
   },
   {
-    path: '/admin/route/:route/prices/:id',
+    path: '/admin/route/:route/price/:id',
     component: 'admin/route/tabs/ViewPriceTab',
     beforeEnter (to, from, next) {
       if (localStorage.getItem('userId')) {
@@ -215,7 +215,7 @@ const routerOptions = [
         next('/account/login')
       }
     }
-  },  
+  },
   {
     path: '/timeout',
     component: 'Timeout'

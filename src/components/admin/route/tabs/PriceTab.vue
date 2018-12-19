@@ -26,11 +26,15 @@
 				        wrap
 							>
 								<v-flex xs12 mb-5 v-if="data.tracks">
-									<v-layout  row wrap v-for="price in data.tracks[0].prices"	align-center justify-center py-2>
+									<v-layout  row wrap v-for="price, index in data.tracks[0].prices"	align-center justify-center py-2>
 										<v-flex xs12>
-											<router-link  :to="'/admin/route/'+data.name+'/prices/'+price._id">
-											 <a class="texto-subtitulos-filtros">{{price.name}}</a>
+											<router-link  :to="'/admin/route/'+data.name+'/price/'+price._id">
+											 <a class="title">{{price.name}}</a>
 											</router-link>
+										</v-flex>
+										<v-flex xs12 mt-1 v-if="data.tracks">
+												<span v-if="data.tracks[0].prices"  class="counter-reservas">{{calculateTrayectos(index)}}</span>
+												<span v-if="data.tracks[0].prices"  class="mr-3 highlighted gris--text">{{calculateTrayectos(index) === 1 ? 'Trayecto para venta' : 'Trayectos para ventas'}}</span>
 										</v-flex>
 										<v-flex xs12 mb-3>
 											<v-divider></v-divider>
@@ -45,7 +49,7 @@
 	</div>
 </template>
 
-<script>
+<script scoped>
   require('../../../../../static/css/style.css')
 	import { _ } from 'underscore';
 	import Menu from '../../Menu'
@@ -63,7 +67,7 @@
 		data () {
 	    	return {
 	    		data: [],
-	    		route: ''
+	    		cantidadTrayectos: [],
 	    	}
 	  },
 	  filters: {
@@ -74,6 +78,12 @@
 	  watch: {
 	  },
 	 	methods: {
+			calculateTrayectos(index){
+				let pricesBookeabled = _.filter(this.data.tracks, (track)=>{
+					if(track.prices[index].isbooking) return track
+				});
+				return pricesBookeabled.length;
+			},
     	cargarCompany(){
 				HTTP.get(`admin/find/route/${this.companyId}/${this.route}`)
 				.then(response => {

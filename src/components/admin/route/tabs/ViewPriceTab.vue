@@ -167,7 +167,7 @@
 	</div>
 </template>
 
-<script>
+<script scoped>
   require('../../../../../static/css/style.css')
 	import { _ } from 'underscore';
 	import Menu from '../../Menu'
@@ -212,6 +212,8 @@
     	cargarCompany(){
 				HTTP.get(`admin/find/route/${this.companyId}/${this.route}`)
 				.then(response => {
+
+					console.log(response.data)
 					let result = response.data
 					this.data = result.data[0];
 

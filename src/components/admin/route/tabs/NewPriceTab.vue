@@ -1,14 +1,17 @@
 <template>
 	<div id="NewPriceTab">
 		<Menu></Menu>
-		<MenuTabs class="mb-4" :data="dataMenu" :active="1"></MenuTabs>
+		<MenuTabs class="mb-4" :data="data" :active="1"></MenuTabs>
 		<div class="container-lg">
+		<v-container grid-list-md>
+			<v-form v-model="validPrice" ref="formPrices" lazy-validation>
 			<v-layout
 	      row
 	      wrap
 	      justify-center align-center
 			>
-				<v-flex mt-0 v-if="data.tracks">
+
+<!-- 				<v-flex mt-0 v-if="data.tracks">
 						<span v-if="data.tracks[0].prices"  class="counter-horarios">{{data.tracks[0].prices.length}}</span>
 						<div v-else>
 							<span class="counter-horarios mr-1">0</span><span class="mr-3 highlighted gris--text">Modelos de precios</span>
@@ -17,58 +20,15 @@
 				</v-flex>
 				<v-spacer></v-spacer>
 				<v-btn to="/admin/price/new-price" class="justify-end" color="primaryold white--text" small>Nuevo modelo de precios</v-btn>
-
+ -->
 			</v-layout>
+				<v-flex xs12 text-xs-left>
+					<v-chip color="fly" text-color="white">{{fullName}}</v-chip>
+				</v-flex>
 				<v-flex xs12 mt-3>
- 					<v-card flat class="card-resultado px-5 py-5">
+ 					<v-card flat class="card-resultado px-4 py-3">
 						<v-layout row wrap>
-							<v-flex xs12 md12 text-xs-left mt-1 mb-2>
-								<span class="gris--text">Agrega todos los precios que pertenecen a esta plantilla. Puedes crear diferentes grupos de precios por la misma ruta.</span>
-							</v-flex>
-							<v-flex xs12 text-xs-left selected="false">
-								<v-chip color="primaryold" text-color="white">{{fullName}}</v-chip>
-							</v-flex>
-					    <v-flex md12>
-								<v-autocomplete
-								 	single-line
-									outline
-									@input="handleChangeRoute"
-									:rules="[rules.required]"
-				          :items="listRoutes"
-				          v-model="rutaSelectedCombo"
-				          item-text="name"
-				          label="Ruta ..."
-				          clearable
-					       >
-						      <template slot="no-data">
-						        <v-list-tile>
-						          <v-list-tile-title>
-						            Sin resultados
-						          </v-list-tile-title>
-						        </v-list-tile>
-						      </template>
-							      <template
-							        slot="item"
-							        slot-scope="{ item, tile }"
-							      >
-							        <v-list-tile-avatar
-							          color="indigo"
-							          class="headline font-weight-light white--text"
-							        >
-							          {{ item.name ?  item.name.charAt(0)  : ''}}
-							        </v-list-tile-avatar>
-							        <v-list-tile-content>
-							          <v-list-tile-title v-text="item.name"></v-list-tile-title>
-							          <v-list-tile-sub-title v-text="item.trayecto"></v-list-tile-sub-title>
-							          <v-list-tile-sub-title class="caption" v-text="item.trayecto_corto"></v-list-tile-sub-title>
-							        </v-list-tile-content>
-							        <v-list-tile-action>
-							          <v-icon>mdi-coin</v-icon>
-							        </v-list-tile-action>
-							      </template>
-			          </v-autocomplete>
-							</v-flex>
-							<v-flex xs12 md3 text-xs-left selected="false">
+							<v-flex xs12 md4 text-xs-left selected="false">
 								<v-text-field
 								 single-line
 		            label="Nombre"
@@ -219,16 +179,29 @@
 						</v-layout>
 		        <v-card-actions class="mt-2">
 		        	<v-spacer></v-spacer>
-		          <v-btn  color="gris3"  @click="cancel()">Cancelar</v-btn>
+		       <!--    <v-btn  color="gris3"  @click="cancel()">Cancelar</v-btn> -->
 		          <v-btn class="white--text" color="buscar" @click="submit" :disabled="!isValid">Guardar</v-btn>
 		        </v-card-actions>
  					</v-card>
- 				</v-flex>
+
+ 		</v-flex>
+ 	</v-form>
+	</v-container>
 		</div>
+    <v-dialog v-model="dialog" max-width="290">
+      <v-card>
+        <v-card-title class="headline">Info</v-card-title>
+        <v-card-text>Su nueva grupo de precios ha sido guardada.</v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="fly" flat="flat" @click.native="goto">Aceptar</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
 	</div>
 </template>
 
-<script>
+<script scoped>
   require('../../../../../static/css/style.css')
 	import { _ } from 'underscore';
 	import Menu from '../../Menu'
@@ -245,6 +218,7 @@
 		},
 		data () {
 	    	return {
+	    		dataMenu:[],
 	    		data: [],
 	    		route: '',
 	    		isVisbleNew: false,
@@ -279,7 +253,7 @@
 	    	 		types: []
 	    	 	},
 	    		dialog:false,
-	    		priceName: 'PRECIO REGULAR',
+	    		priceName: 'EJEMPLO NOMBRE PRECIO',
 	    		priceDefault:[],
 	    		trayectos:[],
 	    		trayectosOriginal: [],
@@ -351,14 +325,8 @@
 	      }
 	    },
   		handleChangeRoute(){
-  			this.routeFilter = this.listRoutes;
-  			if(this.rutaSelectedCombo){
-    			this.routeSelected = _.find(this.listRoutes, routem =>{
-    				return routem.name == this.rutaSelectedCombo;
-
-
-    			});
-				}
+  			this.rutaSelectedCombo = this.data.name
+				this.routeSelected = this.data
 				this.resetValues();
 				this.putNewTypesPrice();
 				console.log(this.routeSelected.name)
@@ -439,7 +407,7 @@
 					let pri = {
 		    	 		_id: idx,
 		    	 		name: this.priceName,
-		    	 		isBooking: false,
+		    	 		isbooking: false,
 		    	 		currency: 'USD',
 		    	 		types: [
 			    	 		{name: 'default', active:true, description:'Ventanilla', types:{adult : "0.00", child: "0.00", senior: "0.00", special: "0.00"}},
@@ -475,12 +443,12 @@
       			});
     	},
     	cargarCompany(){
-				HTTP.get(`company/find/${this.companyId}`)
+				HTTP.get(`admin/find/route/${this.companyId}/${this.route}`)
 				.then(response => {
-					let company = response.data
-					console.log(company)
-					this.listRoutes = company.routes;
-					this.dataMenu = company.routes;
+					let result = response.data
+					this.data = result.data[0];
+					this.handleChangeRoute();
+					console.log(this.data)
 				})
 				.catch(e => {
 					console.log(e)
@@ -490,9 +458,8 @@
 	  },
 	  created(){
 	  	this.route = this.$route.params.route
-
 			this.companyId = localStorage.getItem('companyId')
-			//this.cargarCompany()
+			this.cargarCompany()
 	  },
 	  mouted(){
 	  }
