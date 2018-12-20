@@ -125,10 +125,10 @@
 </style>
 
 <script>
+  import facebookIco from 'vue-material-design-icons/facebook-box.vue'
+  import instagramIco from 'vue-material-design-icons/instagram.vue'
+  import twitterIco from 'vue-material-design-icons/twitter.vue'
   require('../../static/css/style.css')
-  import facebookIco from "vue-material-design-icons/facebook-box.vue"
-  import instagramIco from "vue-material-design-icons/instagram.vue"
-  import twitterIco from "vue-material-design-icons/twitter.vue"
   export default {
     components: {
       facebookIco,

@@ -1508,7 +1508,6 @@ export default {
 
   			});
       	},
-      	// table
       	initialize() {
       		this.createNewSchedule();
       		// this.schedules.push(this.defaultItem);
@@ -1521,8 +1520,6 @@ export default {
       		} else {
       			this.selectedSchedules = _.filter(this.selectedSchedules, (item) => { return item._id != sched._id});
       		}
-
-
       	},
       	toggleAllSchedules() {
       		if (this.selectedSchedules.length) {
@@ -1532,7 +1529,6 @@ export default {
         		_.each(this.schedules, (item) =>{ item.selected = true; });
         		this.selectedSchedules = _.map(this.schedules.slice(), (item) => { return _.clone(item) });
         	}
-
       	},
       	createNewSchedule() {
       		this.schedules.push({

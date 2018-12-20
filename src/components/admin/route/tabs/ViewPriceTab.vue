@@ -176,7 +176,7 @@
 	import { HTTP, MBOX_ACC_TOKEN } from '../../../../app.config';
 	import store from '../../../../store'
 	export default {
-		name: 'view-price-tab-company',
+		name:'view-price-tab-company',
 		components: {
 	    MenuTabs,
 	    Menu
@@ -276,6 +276,6 @@
 			this.cargarCompany()
 	  },
 	  mouted(){
-	  }
+		}
 	};
 </script>
