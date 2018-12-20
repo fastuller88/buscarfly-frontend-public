@@ -60,21 +60,21 @@
 </template>
 
 <script>
-  require('../../../../../static/css/style.css')
-	import { _ } from 'underscore';
-	import Menu from '../../Menu'
-	import MenuTabs from './MenuTabs'
-	import axios from 'axios';
-	import { HTTP, MBOX_ACC_TOKEN } from '../../../../app.config';
-	import store from '../../../../store'
-	export default {
-		name: 'route-tb-company',
-		components: {
+import { _ } from 'underscore'
+import Menu from '../../Menu'
+import MenuTabs from './MenuTabs'
+import axios from 'axios'
+import { HTTP, MBOX_ACC_TOKEN } from '../../../../app.config'
+import store from '../../../../store'
+require('../../../../../static/css/style.css')
+export default {
+  name: 'route-tb-company',
+  components: {
 	    MenuTabs,
 	    Menu
 
-		},
-		data () {
+  },
+  data () {
 	    	return {
 	    		data: [],
 	    		route: ''
@@ -83,29 +83,28 @@
 	  filters: {
 
 	  },
-    computed: {
-    },
+  computed: {
+  },
 	  watch: {
 	  },
 	 	methods: {
-    	cargarCompany(){
-				HTTP.get(`admin/find/route/${this.companyId}/${this.route}`)
-				.then(response => {
-					let result = response.data
-					this.data = result.data[0];
-				})
-				.catch(e => {
-					console.log(e)
-				})
-
+    	cargarCompany () {
+      HTTP.get(`admin/find/route/${this.companyId}/${this.route}`)
+          .then(response => {
+            let result = response.data
+            this.data = result.data[0]
+          })
+          .catch(e => {
+            console.log(e)
+          })
     	}
 	  },
-	  created(){
+	  created () {
 	  	this.route = this.$route.params.route
-			this.companyId = localStorage.getItem('companyId')
-			this.cargarCompany()
+    this.companyId = localStorage.getItem('companyId')
+    this.cargarCompany()
 	  },
-	  mouted(){
+	  mouted () {
 	  }
-	};
+}
 </script>

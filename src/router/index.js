@@ -7,7 +7,7 @@ Vue.use(Router)
 const routerOptions = [
   {
   	path: '/',
-	component:'Home'
+    component: 'Home'
 
   },
   {
@@ -35,7 +35,7 @@ const routerOptions = [
     component: 'we/Terms'
   },
   {
-    path: '/search/origen/:lugar_desde/destino/:lugar_destino/fsalida/:fecha_salida/'+
+    path: '/search/origen/:lugar_desde/destino/:lugar_destino/fsalida/:fecha_salida/' +
     'isvuelta/:isvuelta/fvuelta/:fecha_vuelta/adultos/:adultos/manana/:ismanana/tarde/:istarde/noche/:isnoche',
     component: 'ResultadoBusqueda'
   },
@@ -55,7 +55,7 @@ const routerOptions = [
     component: 'admin/CreateRoute',
     beforeEnter (to, from, next) {
       if (localStorage.getItem('userId')) {
-        //alert('dsadsa')
+        // alert('dsadsa')
         next()
       } else {
         next('/account/login')
@@ -89,7 +89,7 @@ const routerOptions = [
     component: 'admin/route/ListRoutesCompany',
     beforeEnter (to, from, next) {
       if (localStorage.getItem('userId')) {
-        //alert(localStorage.getItem('userId'))
+        // alert(localStorage.getItem('userId'))
         next()
       } else {
         next('/account/login')
@@ -101,7 +101,7 @@ const routerOptions = [
     component: 'admin/units/ListUnits',
     beforeEnter (to, from, next) {
       if (localStorage.getItem('userId')) {
-        //alert(localStorage.getItem('userId'))
+        // alert(localStorage.getItem('userId'))
         next()
       } else {
         next('/account/login')
@@ -113,7 +113,7 @@ const routerOptions = [
     component: 'admin/template/ListTemplates',
     beforeEnter (to, from, next) {
       if (localStorage.getItem('userId')) {
-        //alert(localStorage.getItem('userId'))
+        // alert(localStorage.getItem('userId'))
         next()
       } else {
         next('/account/login')
@@ -125,7 +125,7 @@ const routerOptions = [
     component: 'admin/template/NewTemplate',
     beforeEnter (to, from, next) {
       if (localStorage.getItem('userId')) {
-        //alert(localStorage.getItem('userId'))
+        // alert(localStorage.getItem('userId'))
         next()
       } else {
         next('/account/login')
@@ -137,7 +137,7 @@ const routerOptions = [
     component: 'admin/timetable/TimeTable',
     beforeEnter (to, from, next) {
       if (localStorage.getItem('userId')) {
-        //alert(localStorage.getItem('userId'))
+        // alert(localStorage.getItem('userId'))
         next()
       } else {
         next('/account/login')
@@ -149,7 +149,7 @@ const routerOptions = [
     component: 'admin/price/ListPrices',
     beforeEnter (to, from, next) {
       if (localStorage.getItem('userId')) {
-        //alert(localStorage.getItem('userId'))
+        // alert(localStorage.getItem('userId'))
         next()
       } else {
         next('/account/login')
@@ -161,7 +161,7 @@ const routerOptions = [
     component: 'admin/price/NewPrice',
     beforeEnter (to, from, next) {
       if (localStorage.getItem('userId')) {
-        //alert(localStorage.getItem('userId'))
+        // alert(localStorage.getItem('userId'))
         next()
       } else {
         next('/account/login')
@@ -173,7 +173,7 @@ const routerOptions = [
     component: 'admin/route/tabs/RouteTab',
     beforeEnter (to, from, next) {
       if (localStorage.getItem('userId')) {
-        //alert(localStorage.getItem('userId'))
+        // alert(localStorage.getItem('userId'))
         next()
       } else {
         next('/account/login')
@@ -185,7 +185,7 @@ const routerOptions = [
     component: 'admin/route/tabs/PriceTab',
     beforeEnter (to, from, next) {
       if (localStorage.getItem('userId')) {
-        //alert(localStorage.getItem('userId'))
+        // alert(localStorage.getItem('userId'))
         next()
       } else {
         next('/account/login')
@@ -197,7 +197,7 @@ const routerOptions = [
     component: 'admin/route/tabs/ViewPriceTab',
     beforeEnter (to, from, next) {
       if (localStorage.getItem('userId')) {
-        //alert(localStorage.getItem('userId'))
+        // alert(localStorage.getItem('userId'))
         next()
       } else {
         next('/account/login')
@@ -209,7 +209,7 @@ const routerOptions = [
     component: 'admin/route/tabs/NewPriceTab',
     beforeEnter (to, from, next) {
       if (localStorage.getItem('userId')) {
-        //alert(localStorage.getItem('userId'))
+        // alert(localStorage.getItem('userId'))
         next()
       } else {
         next('/account/login')
@@ -235,9 +235,9 @@ const routerOptions = [
   },
   {
     path: '/account/reset',
-    component:'account/ConfirmReset',
+    component: 'account/ConfirmReset',
     beforeEnter (to, from, next) {
-      //to.params.token para tomar el token de la url
+      // to.params.token para tomar el token de la url
       if (to.query.token) {
         next()
       } else {
@@ -248,21 +248,18 @@ const routerOptions = [
   {
   	path: '*',
   	component: 'NotFound'
-  },
+  }
 ]
-
-
 
 const routes = routerOptions.map(route => {
   return {
     ...route,
-    component: () => import(`@/components/${route.component}.vue`),
+    component: () => import(`@/components/${route.component}.vue`)
   }
 })
 
 export default new Router({
   routes,
   base: '/',
-  mode: 'history',
+  mode: 'history'
 })
-

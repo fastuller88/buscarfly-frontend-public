@@ -6,36 +6,31 @@ import App from './App'
 import router from './router'
 import Vuetify from 'vuetify'
 import store from './store'
-//import i18n from 'voo-i18n'
+// import i18n from 'voo-i18n'
 import ElementUI from 'element-ui'
 import locale from 'element-ui/lib/locale/lang/es'
 import moment from 'moment'
 
-
 import VueI18n from 'vue-i18n'
-Vue.use(VueI18n)
 
 import 'vuetify/dist/vuetify.min.css' // Ensure you are using css-loader
 
-
-
 import '../static/theme-purple/index.css'
 import 'vue-material-design-icons/styles.css'
+Vue.use(VueI18n)
 
 Vue.use(ElementUI, { locale })
 
-
-
 const translations = {
-    'en': {
-        'Horarios de Buses y Busetas': 'Locaso'
-    },
-    'fr': {
-        'Horarios de Buses y Busetas': "Horaires d'autobus et de shuffles"
-    },
-    'pirate': {
-        'Hello world': 'Land ho!'
-    }
+  'en': {
+    'Horarios de Buses y Busetas': 'Locaso'
+  },
+  'fr': {
+    'Horarios de Buses y Busetas': "Horaires d'autobus et de shuffles"
+  },
+  'pirate': {
+    'Hello world': 'Land ho!'
+  }
 }
 
 const numberFormats = {
@@ -51,15 +46,13 @@ const numberFormats = {
   }
 }
 
-
-//Vue.use(i18n, translations)
+// Vue.use(i18n, translations)
 
 const i18n = new VueI18n({
   locale: 'es', // set locale
   translations, // set locale messages
   numberFormats
 })
-
 
 Vue.use(Vuetify, {
   theme: {
@@ -72,8 +65,8 @@ Vue.use(Vuetify, {
   	info: '#408FEC',
   	success: '#50514F',
   	warning: '#307eb5',
-    gris:'#666666',
-    gris3:'#eaeaea',
+    gris: '#666666',
+    gris3: '#eaeaea',
     buscar: '#ff595e',
     verde: '#007D83',
     fly: '#fd9426',
@@ -83,31 +76,27 @@ Vue.use(Vuetify, {
     gris2: '#586069',
     amarillo: '#f1e05a',
     applecore: '#77c9d4',
-    marine : '#57bc90',
+    marine: '#57bc90',
     forest: '#14351a',
     sleekgrey: '#a5a5af',
-    applecore2:'#dcc7aa',
-    citrus:'#f7c331',
-    blueberry:'#6b7a8f',
-    sand:'#eab364',
-    carbon:'#a9a9a9',
-    turquoise:'#acbd78',
-    sea:'#92aac7',
-    greygit:'#f6f8fa',
-    bluego:'#132968'
+    applecore2: '#dcc7aa',
+    citrus: '#f7c331',
+    blueberry: '#6b7a8f',
+    sand: '#eab364',
+    carbon: '#a9a9a9',
+    turquoise: '#acbd78',
+    sea: '#92aac7',
+    greygit: '#f6f8fa',
+    bluego: '#132968'
   }
 })
 
 Vue.config.productionTip = false
 
-
-
 router.beforeEach(function (to, from, next) {
-  window.scrollTo(0, 0);
-  next();
-});
-
-
+  window.scrollTo(0, 0)
+  next()
+})
 
 /* eslint-disable no-new */
 new Vue({
@@ -115,6 +104,6 @@ new Vue({
   i18n,
   router,
   store,
-  template: '<App/>',
-  components: { App }
+  components: { App },
+  template: '<App/>'
 })

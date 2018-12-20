@@ -219,26 +219,26 @@
 </template>
 
 <script scoped>
-  require('../../../../static/css/style.css')
-  var _ = require('lodash');
-	//import ViewCardRoute from './ViewCardRoute'
-	import Menu from '../Menu'
-	import axios from 'axios';
-	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';
-	import store from '../../../store'
-	export default {
-		name: 'list-unity-company',
-		components: {
-	    Menu,
-	    //ViewCardRoute
-		},
-		data () {
+  // import ViewCardRoute from './ViewCardRoute'
+import Menu from '../Menu'
+import axios from 'axios'
+import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config'
+import store from '../../../store'
+require('../../../../static/css/style.css')
+var _ = require('lodash')
+export default {
+  name: 'list-unity-company',
+  components: {
+	    Menu
+	    // ViewCardRoute
+  },
+  data () {
 	    	return {
         	rules: {
           		required: (value) => !!value || 'Requerido',
 		          numero_unico: (v) => this.existeNumero(v) || 'Ya existe este número'
         	},
-	    		dialog:false,
+	    		dialog: false,
 	    		companyId: null,
 	    		template: {name: '', active: true, tours: []},
 	    		validTemplate: false,
@@ -250,7 +250,7 @@
 	    		routeActual: '',
 	    		routeSelected: '',
 	    		priceSelected: '',
-	    		listPrices:[],
+	    		listPrices: []
 
 	    	}
 	  },
@@ -263,67 +263,65 @@
 	      }
 	    },
 	  watch: {
-    	searchRoute(val) {
-        	val && this.filterRoute(val);
-      },
+    	searchRoute (val) {
+        	val && this.filterRoute(val)
+      }
 	  },
 	 	methods: {
-  		handleChangeRoute(tour){
-  			this.listPrices = [];
-				//this.getPrices(tour)
-  		},
-  		handleChangePrice(tour){
-  			//this.template.tours[tour._id].prices = this.priceSelected;
-  		},
-  		getPrices(tour){
-  			//this.listPrices = this.template.tours[tour._id].routes.tracks[0].prices;
-  			console.log(tour)
-  			if(tour.route.tracks)
-  			 return tour.route.tracks[0].prices
-  		},
-    	filterRoute(route) {
-    			//console.log(this.listRoutes)
-					let routes = this.listRoutes;
-	        let results = route ? routes.filter(this.createFilter(route)) : routes;
-	        this.routeFilter = results;
-    	},
-			createFilter(queryString) {
-				return (route) => {
-					return (route.trayecto.toLowerCase().indexOf(queryString.toLowerCase()) > -1);
-				};
-			},
-			deleteTour(tour){
-    		let tourList = _.filter(this.template.tours, (item) => {return item._id != tour._id});
-    		let recofTourList = _.map(tourList, (item, index) => {
-    			item._id = index;
-    			return item;
-    		});
-    		this.template.tours = recofTourList;
-			},
-	 		submit(){
+      handleChangeRoute (tour) {
+        this.listPrices = []
+      // this.getPrices(tour)
+      },
+      handleChangePrice (tour) {
+        // this.template.tours[tour._id].prices = this.priceSelected;
+      },
+      getPrices (tour) {
+        // this.listPrices = this.template.tours[tour._id].routes.tracks[0].prices;
+        console.log(tour)
+        if (tour.route.tracks) { return tour.route.tracks[0].prices }
+      },
+    	filterRoute (route) {
+    			// console.log(this.listRoutes)
+        let routes = this.listRoutes
+	        let results = route ? routes.filter(this.createFilter(route)) : routes
+	        this.routeFilter = results
+      },
+      createFilter (queryString) {
+        return (route) => {
+          return (route.trayecto.toLowerCase().indexOf(queryString.toLowerCase()) > -1)
+        }
+      },
+      deleteTour (tour) {
+    		let tourList = _.filter(this.template.tours, (item) => { return item._id != tour._id })
+        let recofTourList = _.map(tourList, (item, index) => {
+    			item._id = index
+          return item
+        })
+        this.template.tours = recofTourList
+      },
+	 		submit () {
  			  if (this.$refs.formTemplate.validate()) {
-	 			this.template.name = this.template.name.toUpperCase();
+	 			this.template.name = this.template.name.toUpperCase()
 
 	 			let data = {
-					companyId: this.companyId,
-					templates: this.template
+            companyId: this.companyId,
+            templates: this.template
     		}
-				this.isVisbleNew = false;
+          this.isVisbleNew = false
 
-				console.log(this.template)
+          console.log(this.template)
 
 	    		HTTP.post('admin/template/new', data).then((res) => {
-	    				if(res.status==200){
-	    					this.dialog = true;
+	    				if (res.status == 200) {
+	    					this.dialog = true
 	    				}
 	    			})
 	    			.catch((err) => {
-	    				console.log(err);
-	    			});
+	    				console.log(err)
+	    			})
  			  }
-
 	 		},
-	 		putNewTour(){
+	 		putNewTour () {
 	 			let newTour = {
 	 					_id: this.template.tours.length,
 	 					departure: '',
@@ -333,29 +331,28 @@
 		 				prices: []
 	 			}
 
-	 			this.template.tours.push(newTour);
+	 			this.template.tours.push(newTour)
 	 		},
-    	cargarCompany(){
-				HTTP.get(`company/find/${this.companyId}`)
-				.then(response => {
-					let company = response.data
-					this.listRoutes = company.routes;
-				})
-				.catch(e => {
-					console.log(e)
-				})
-
-    	},
+    	cargarCompany () {
+        HTTP.get(`company/find/${this.companyId}`)
+          .then(response => {
+            let company = response.data
+            this.listRoutes = company.routes
+          })
+          .catch(e => {
+            console.log(e)
+          })
+    	}
 	  },
-	  created(){
-			this.companyId = localStorage.getItem('companyId')
-			this.putNewTour();
-			this.cargarCompany();
+	  created () {
+      this.companyId = localStorage.getItem('companyId')
+      this.putNewTour()
+      this.cargarCompany()
 	  },
-	  mouted(){
+	  mouted () {
 
 	  }
-	}
+}
 </script>
 
 <style scoped>

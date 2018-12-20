@@ -242,24 +242,24 @@
 </template>
 
 <script>
-  require('../../../../static/css/style.css')
-	import { _ } from 'underscore';
-	import ViewCardRoute from '../route/ViewCardRoute'
-	import Menu from '../Menu'
-	import axios from 'axios';
-	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';
-	import store from '../../../store'
-	export default {
-		name: 'new-price-company',
-		components: {
+  import { _ } from 'underscore'
+import ViewCardRoute from '../route/ViewCardRoute'
+import Menu from '../Menu'
+import axios from 'axios'
+import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config'
+import store from '../../../store'
+require('../../../../static/css/style.css')
+export default {
+  name: 'new-price-company',
+  components: {
 	    Menu,
 	    ViewCardRoute
-		},
-		data () {
+},
+  data () {
 	    	return {
 	    		isVisbleNew: false,
-	    	  form:{
-	    	  	number:'',
+	    	  form: {
+	    	  	number: '',
 	    	  	owner: '',
 	    	  	floor: 'Uno',
 	    	  	color: '',
@@ -269,10 +269,10 @@
           		required: (value) => !!value || 'Requerido',
 		          existe_codigo: (v) => this.existeCodigo(v) || 'Ya existe este código',
 		          cantidad: (v, active) => {
-		          	if(active)
-		          		if(v > 0) return true
+		          	if (active)		          		{
+              if (v > 0) return true
 		          		else return 'Valor cero'
-		          	else return true
+            }		          	else return true
 		          }
         	},
 	    	  items: ['Uno', 'Dos'],
@@ -281,64 +281,63 @@
 	    	 	validPrice: false,
 	    	 	routeSelected: [],
 	    	 	rutaSelectedCombo: '',
-	    	 	listTrackPrices:[],
-	    	 	prices:{
+	    	 	listTrackPrices: [],
+	    	 	prices: {
 	    	 		_id: '',
 	    	 		name: '',
 	    	 		currency: 'USD',
 	    	 		types: []
 	    	 	},
-	    		dialog:false,
+	    		dialog: false,
 	    		priceName: 'PRECIO REGULAR',
-	    		priceDefault:[],
-	    		trayectos:[],
+	    		priceDefault: [],
+	    		trayectos: [],
 	    		trayectosOriginal: [],
 	    		searchInput: '',
 	    		toDelete: '',
 	    		companyId: null,
-	    		tour: '',
+	    		tour: ''
 
 	    	}
 	  },
 	  computed: {
-	  	fullName: function(){return this.priceName+' ('+this.rutaSelectedCombo+')'}
+	  	fullName: function () { return this.priceName + ' (' + this.rutaSelectedCombo + ')' }
 	  },
 	  watch: {
 
-	  	searchInput(val){
+	  	searchInput (val) {
 	  		this.trayectos = _.filter(this.trayectosOriginal,
-	  			function(o)
-	  				{
-	  					//busqueda tipo like
+	  			function (o)	  				{
+	  					// busqueda tipo like
 	  					return o[0].trayecto.toLowerCase().indexOf(val.toLowerCase()) > -1
 	  				}
-	  			);
+	  			)
 	  	}
 	  },
 	 	methods: {
-	 			goto(){
-					this.dialog = false; 
-					this.$router.push(`/admin/route/${this.routeSelected.name}/prices`);
+	 			goto () {
+     this.dialog = false
+     this.$router.push(`/admin/route/${this.routeSelected.name}/prices`)
 	 			},
-	 			handleActiveChanel(type){
-	 				//console.log(type)
-	 				type.types.adult = "0.00";
-	 				type.types.child = "0.00";
-	 				type.types.senir = "0.00";
-	 				type.types.special = "0.00";
+	 			handleActiveChanel (type) {
+	 				// console.log(type)
+	 				type.types.adult = '0.00'
+	 				type.types.child = '0.00'
+	 				type.types.senir = '0.00'
+	 				type.types.special = '0.00'
 	 			},
-	    	formatDollars(price) {
+	    	formatDollars (price) {
 		      if (price) {
-		        var num = price;
+		        var num = price
 
-		        num = Number(num);
+		        num = Number(num)
 
 		        var countDecimals = function (value) {
-		          if(Math.floor(value) === value) return 0;
-		          return value.toString().split(".")[1].length || 0;
+		          if (Math.floor(value) === value) return 0
+		          return value.toString().split('.')[1].length || 0
 		        }
 
-		        var decimal = countDecimals(num);
+		        var decimal = countDecimals(num)
 
 		        if (decimal < 2) {
 		          num = num.toFixed(2)
@@ -349,162 +348,148 @@
 		        }
 
 		        if (parseInt(num) < 1) {
-		          num = "." + String(num).split(".")[1];
+		          num = '.' + String(num).split('.')[1]
 		        }
-		        if(num == ".00")
-		        	num = "0.00";
-		        return num;
+		        if (num == '.00')		        	{ num = '0.00' }
+		        return num
 		      }
 		    },
-	    stripTheGarbage(e) {
+	    stripTheGarbage (e) {
 	      if (e.keyCode < 48 && e.keyCode !== 46 || e.keyCode > 59) {
 	        e.preventDefault()
 	      }
 	    },
-  		handleChangeRoute(){
-  			this.routeFilter = this.listRoutes;
-  			if(this.rutaSelectedCombo){
-    			this.routeSelected = _.find(this.listRoutes, routem =>{
-    				return routem.name == this.rutaSelectedCombo;
-
-
-    			});
-				}
-				this.resetValues();
-				this.putNewTypesPrice();
-				console.log(this.routeSelected.name)
-
-  		},
-  		resetValues	(){
+     handleChangeRoute () {
+       this.routeFilter = this.listRoutes
+       if (this.rutaSelectedCombo) {
+    			this.routeSelected = _.find(this.listRoutes, routem => {
+    				return routem.name == this.rutaSelectedCombo
+    })
+       }
+  this.resetValues()
+       this.putNewTypesPrice()
+       console.log(this.routeSelected.name)
+  },
+     resetValues	() {
 	    	 this.listTrackPrices = []
-
-
-  		},
-	 		cancel(){
-				this.isVisbleNew = false;
-				this.routeSelected = [];
-				this.rutaSelectedCombo = '';
-				this.resetValues();
+  },
+	 		cancel () {
+     this.isVisbleNew = false
+     this.routeSelected = []
+     this.rutaSelectedCombo = ''
+     this.resetValues()
 	 		},
-	 		existeCodigo(v){
-		 		let result = _.find(this.listRoutes, (r)=>{
-		 			if(r.tracks.prices)
-		 				return r.tracks.prices.name == this.fullName
-		 			else
-		 				return true
-		 		});
+	 		existeCodigo (v) {
+		 		let result = _.find(this.listRoutes, (r) => {
+		 			if (r.tracks.prices)		 				{ return r.tracks.prices.name == this.fullName }		 			else		 				{ return true }
+		 		})
 		 		console.log(result)
-		 		//let r = result ? true : false;
-		 		//return !r
+		 		// let r = result ? true : false;
+		 		// return !r
 		 		return result
 	 		},
-	  	submit(){
+	  	submit () {
 	  		if (this.$refs.formPrices.validate()) {
-		  		_.map(this.routeSelected.tracks, (track, index)=>{
+		  		_.map(this.routeSelected.tracks, (track, index) => {
 		  			console.log(index)
-		  			this.listTrackPrices[index].name = this.priceName;
+		  			this.listTrackPrices[index].name = this.priceName
 		  			console.log(!_.has(track, 'prices'))
-		  			if(!_.has(track, 'prices'))
-		  				track['prices'] = [];
-		  			return track.prices.push(this.listTrackPrices[index]);
-		  			//return track;
-		  		});
+		  			if (!_.has(track, 'prices'))		  				{ track['prices'] = [] }
+		  			return track.prices.push(this.listTrackPrices[index])
+		  			// return track;
+		  		})
 		 			let data = {
-							companyId: this.companyId,
-							route: this.routeSelected
+     companyId: this.companyId,
+     route: this.routeSelected
 		    		}
 
 	    		HTTP.post('admin/price/new', data).then((res) => {
-	    				if(res.status==200){
-	    					this.dialog = true;
+	    				if (res.status == 200) {
+	    					this.dialog = true
 	    				}
 	    			})
 	    			.catch((err) => {
-	    				console.log(err);
-	    			});
+	    				console.log(err)
+	    			})
 		  		console.log(this.routeSelected)
 		  	}
 	  	},
-	 		newElement(){
-	 			//this.resetValues();
-	 			this.isVisbleNew = true;
-	 			//this.getRandom();
+	 		newElement () {
+	 			// this.resetValues();
+	 			this.isVisbleNew = true
+	 			// this.getRandom();
 	 		},
 
-			querySearch (queryString, cb) {
-				var t = this.trayectos;
+     querySearch (queryString, cb) {
+  var t = this.trayectos
 
-				//console.log(t)
+				// console.log(t)
 
-      	var results = queryString ? this.createFilter(queryString) : t;
-      	cb(results);
-			},
-			createFilter(queryString) {
-				return ["a","b"]
-			},
-			handleSelect(item) {
+    	var results = queryString ? this.createFilter(queryString) : t
+    	cb(results)
+     },
+     createFilter (queryString) {
+  return ['a', 'b']
+     },
+     handleSelect (item) {
 
-			},
-			putNewTypesPrice(){
-				_.each(this.routeSelected.tracks, (track, idx)=>{
-					let pri = {
+     },
+     putNewTypesPrice () {
+  _.each(this.routeSelected.tracks, (track, idx) => {
+  let pri = {
 		    	 		_id: idx,
 		    	 		name: this.priceName,
 		    	 		isbooking: false,
 		    	 		currency: 'USD',
 		    	 		types: [
-			    	 		{name: 'default', active:true, description:'Ventanilla', types:{adult : "0.00", child: "0.00", senior: "0.00", special: "0.00"}},
-			    	 		{name: 'internet', active:true, description:'Internet', types:{adult : "0.00", child: "0.00", senior: "0.00", special: "0.00"}},
-			    	 		{name: 'angecy', active:false,  description:'Agencia', types:{adult : "0.00", child: "0.00", senior: "0.00", special: "0.00"}},
-			    	 		{name: 'point', active:false, description:'Puntos de venta', types:{adult : "0.00", child:" 0.00", senior: "0.00", special: "0.00"}}
+			    	 		{name: 'default', active: true, description: 'Ventanilla', types: {adult: '0.00', child: '0.00', senior: '0.00', special: '0.00'}},
+			    	 		{name: 'internet', active: true, description: 'Internet', types: {adult: '0.00', child: '0.00', senior: '0.00', special: '0.00'}},
+			    	 		{name: 'angecy', active: false, description: 'Agencia', types: {adult: '0.00', child: '0.00', senior: '0.00', special: '0.00'}},
+			    	 		{name: 'point', active: false, description: 'Puntos de venta', types: {adult: '0.00', child: ' 0.00', senior: '0.00', special: '0.00'}}
 		    	 	]
-					}
-					this.listTrackPrices.push(pri);
-				});
+}
+  this.listTrackPrices.push(pri)
+})
 
-				//console.log(this.listTrackPrices)
-
-
-			},
-    	deleteRoute(trayecto){
+				// console.log(this.listTrackPrices)
+     },
+    	deleteRoute (trayecto) {
     		this.toDelete = trayecto
     		this.dialog = true
-
     	},
-    	confirmDelete(){
+    	confirmDelete () {
       		HTTP.post('routes/delete', {
       			trayecto: this.toDelete,
-      			companyId: this.companyId,
+      			companyId: this.companyId
       		}).then((res) => {
-      				if(res.status==200){
+      				if (res.status == 200) {
       					this.dialog = false
       					this.cargarCompany()
       				}
       			})
       			.catch((err) => {
-      				console.log(err);
-      			});
-    	},
-    	cargarCompany(){
-				HTTP.get(`company/find/${this.companyId}`)
+      				console.log(err)
+    			})
+    },
+    	cargarCompany () {
+      HTTP.get(`company/find/${this.companyId}`)
 				.then(response => {
-					let company = response.data
-					this.listRoutes = company.routes;
-				})
+  let company = response.data
+  this.listRoutes = company.routes
+})
 				.catch(e => {
-					console.log(e)
-				})
-
+  console.log(e)
+})
     	}
 	  },
-	  created(){
-			this.companyId = localStorage.getItem('companyId')
-			this.cargarCompany();
+	  created () {
+      this.companyId = localStorage.getItem('companyId')
+      this.cargarCompany()
 	  },
-	  mouted(){
+	  mouted () {
 
 	  }
-	};
+}
 </script>
 
 <style>
