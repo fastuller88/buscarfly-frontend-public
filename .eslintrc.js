@@ -21,6 +21,7 @@ module.exports = {
   rules: {
     // allow async-await
     //"no-mixed-spaces-and-tabs": 0,
+    "indent": ["error", "tab"],
     "no-mixed-spaces-and-tabs": [2, "smart-tabs"],
     'generator-star-spacing': 'off',
     // allow debugger during development
