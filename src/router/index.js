@@ -132,18 +132,7 @@ const routerOptions = [
 			}
 		}
 	},
-	{
-		path: '/admin/time-table',
-		component: 'admin/timetable/TimeTable',
-		beforeEnter (to, from, next) {
-			if (localStorage.getItem('userId')) {
-				// alert(localStorage.getItem('userId'))
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
-	},
+
 	{
 		path: '/admin/price/list-prices',
 		component: 'admin/price/ListPrices',
@@ -207,6 +196,30 @@ const routerOptions = [
 	{
 		path: '/admin/route/:route/prices/new',
 		component: 'admin/route/tabs/NewPriceTab',
+		beforeEnter (to, from, next) {
+			if (localStorage.getItem('userId')) {
+				// alert(localStorage.getItem('userId'))
+				next()
+			} else {
+				next('/account/login')
+			}
+		}
+	},
+	{
+		path: '/admin/timetable/list-timetable',
+		component: 'admin/timetable/ListTimeTables',
+		beforeEnter (to, from, next) {
+			if (localStorage.getItem('userId')) {
+				// alert(localStorage.getItem('userId'))
+				next()
+			} else {
+				next('/account/login')
+			}
+		}
+	},
+	{
+		path: '/admin/timetable/:id/edit',
+		component: 'admin/timetable/TimeTable',
 		beforeEnter (to, from, next) {
 			if (localStorage.getItem('userId')) {
 				// alert(localStorage.getItem('userId'))

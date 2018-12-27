@@ -413,7 +413,10 @@
 	  		</v-flex>
 
 	  		<v-flex xs8></v-flex>
-
+				<v-flex xs12 mb-4 v-show="paso==2" v-if="journey.length > 0">
+					<span class="subheading negrita">Código de la ruta</span>
+					<v-chip :color="backgroundChip" text-color="white">{{journeyNameStr}}</v-chip>
+				</v-flex>
 	  		<v-flex xs12 mb-4 v-show="paso==2" v-if="journey.length > 0">
 	  			<Ruta :journey="journey"></Ruta>
 	  			<hr/>
@@ -494,6 +497,9 @@ export default {
 	},
 	data () {
     	return {
+      	color: ['#00A0B0', '#CC333F', '#EB6841', '#EDC951', '#42C916', '#9FF9F0', '#F77692', '#4AE2BC', '#54FFB4', '#BCE2FF', '#F7B2CE', '#5EED78', '#2EEAE1', '#BA13DB', '#F271DA', '#29AD3D', '#1B79B7', '#F7DC62', '#8437D6', '#22B5A8', '#5698B1', '#FDB8BD', '#FF4D9A', '#D92976', '#22B857', '#151FD2', '#8A50F9', '#E4DB7A', '#3064F7', '#C225A3'],
+    		backgroundChip: 'citrus',
+    		journeyNameStr: '',
 		    money: {
 		        decimal: ',',
 		        thousands: '.',
@@ -598,6 +604,14 @@ export default {
      	//this.mboxMap.scrollWheelZoom.disable();
     },
     methods: {
+		    getRandomInt(min, max) {
+		      min = Math.ceil(min)
+		      max = Math.floor(max)
+		      return Math.floor(Math.random() * (max - min + 1)) + min
+		    },
+		    getRandom() {
+		      this.backgroundChip = this.color[this.getRandomInt(0, this.color.length)]
+		    },
 			  minutesFormat(value) {
 			  	const num =  ('0' + value).slice(-2);
 			  	return num
@@ -993,6 +1007,8 @@ export default {
 
       	},
       	generateRoutes() {
+      		this.getRandom();
+      		this.journeyNameStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?'-':'') + item.city.substr(0,3).toUpperCase()}, '');
       		if(this.stopsList.length != 0) {
       			const indexes = _.map(this.stopsList, (place, i) => {return i});
 
@@ -1046,7 +1062,7 @@ export default {
       					isreservable: true,
       					tiempo_espera: "0",
       					tramo_secuencial: tramo_secuencial,
-      					master_path: master_path
+      					master_path: master_path,
       				}
       				this.routesList.push(route);
       			}
@@ -1258,12 +1274,12 @@ export default {
       		const journeyStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.value}, '');
       		const journeyCitiesStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.city}, '');
       		const journeyShortStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.name}, '');
-      		const journeyNameStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?'-':'') + item.city.substr(0,3).toUpperCase()}, '');
+
       		const newRecord = _.map(this.schedules, (sched, idx) => {
       			sched.trayecto = journeyCitiesStr;
       			sched.trayecto_extendido = journeyStr;
       			sched.trayecto_corto = journeyShortStr;
-      			sched.name = journeyNameStr;
+      			sched.name = this.journeyNameStr;
       			let scheduleRoutes = _.map(this.routesList, (route, idx) => {
       					//i = i+1;
       					//console.log("-------------"+i)
@@ -1306,7 +1322,7 @@ export default {
 			    													tramo_corto: route.tramo_corto,
 			    													tramo_extendido: route.tramo_extendido,
 			    													tramo_secuencial: route.tramo_secuencial,
-			    													master_path: route.master_path
+			    													master_path: route.master_path,
 			    												};
 		    				return actualRoute;
 
@@ -1316,6 +1332,7 @@ export default {
       			sched.trayecto_corto = journeyShortStr;
       			sched.trayecto_extendido = journeyStr;
       			sched.isreserva = false;
+      			sched.color = this.backgroundChip;
       			return _.omit(sched, 'selected', 'dias');
 
       		});

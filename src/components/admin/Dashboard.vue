@@ -206,8 +206,8 @@
 					                  <v-btn small  outline color="negro" dark to="admin/template/list-templates">
 					                  	Mis plantillas<v-icon class="ml-2">list</v-icon>
 					                  </v-btn>
-			                  		<v-btn small  outline color="negro" dark to="admin/time-table">
-					                  	Horarios<v-icon class="ml-2">calendar_today</v-icon>
+			                  		<v-btn small  outline color="negro" dark to="admin/timetable/list-timetable">
+					                  	Mis Horarios<v-icon class="ml-2">calendar_today</v-icon>
 					                  </v-btn>
 			     								</v-flex>
 
