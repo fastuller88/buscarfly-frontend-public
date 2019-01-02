@@ -5,7 +5,7 @@
         <v-toolbar-items class="hidden-sm-and-down ma-0 pa-0 text-xs-left">
           <BuscarflyIcon size="65px" fillColor="white"></BuscarflyIcon>
           <v-btn flat @click="$router.push('/admin')">Inicio</v-btn>
-          <v-btn flat @click="$router.push('/admin/schedule/search')">Boletría</v-btn>
+
           <v-menu :nudge-width="100">
               <v-btn flat slot="activator">Rutas</v-btn>
             <v-list >
@@ -17,8 +17,42 @@
               </v-list-tile>
             </v-list>
           </v-menu>
-          <v-btn flat>Estadísticas</v-btn>
-          <v-btn flat>Cartera</v-btn>
+          <v-btn flat @click="$router.push('/admin/units/list-unit')">Unidades</v-btn>
+          <v-menu :nudge-width="100">
+              <v-btn flat slot="activator">Precios</v-btn>
+            <v-list >
+              <v-list-tile @click="$router.push('/admin/price/new-price')">
+                <v-list-tile-title>Nuevo</v-list-tile-title>
+              </v-list-tile>
+              <v-list-tile @click="$router.push('/admin/price/list-prices')">
+                <v-list-tile-title>Mis Precios</v-list-tile-title>
+              </v-list-tile>
+            </v-list>
+          </v-menu>
+          <v-menu :nudge-width="100">
+              <v-btn flat slot="activator">Horarios</v-btn>
+            <v-list >
+              <v-list-tile @click="$router.push('/admin/template/list-templates')">
+                <v-list-tile-title>Mis Plantillas</v-list-tile-title>
+              </v-list-tile>
+              <v-list-tile @click="$router.push('/admin/timetable/list-timetable')">
+                <v-list-tile-title>Mis Horarios</v-list-tile-title>
+              </v-list-tile>
+            </v-list>
+          </v-menu>
+          <v-menu :nudge-width="100">
+              <v-btn flat slot="activator">Usuarios</v-btn>
+            <v-list >
+              <v-list-tile @click="$router.push('/admin/template/list-templates')">
+                <v-list-tile-title>Mis Plantillas</v-list-tile-title>
+              </v-list-tile>
+              <v-list-tile @click="$router.push('/admin/timetable/list-timetable')">
+                <v-list-tile-title>Mis Horarios</v-list-tile-title>
+              </v-list-tile>
+            </v-list>
+          </v-menu>
+          <v-btn flat @click="$router.push('/admin/schedule/search')">Boletría</v-btn>
+
 
         </v-toolbar-items>
         <v-spacer></v-spacer>

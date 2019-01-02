@@ -23,7 +23,7 @@
 			    ></el-input>
 				</v-flex>
 				<v-flex xs3 text-xs-left pl-4>
-					<span class="negro--text subheading highlighted">Programaciones</span><span class="ml-1 counter">{{trayectos.length}}</span>
+					<span class="negro--text subheading highlighted">Programaciones</span><span class="ml-1 counter">{{data.length}}</span>
 				</v-flex>
 				<v-flex xs2 ma-0 pa-0 text-xs-right>
 	       	 <v-btn medium @click.native="isVisbleNew=!isVisbleNew" color="primary">Nuevo Programa</v-btn>
@@ -31,8 +31,8 @@
 				<v-flex xs12 mb-3>
 					<v-divider></v-divider>
 				</v-flex>
-          <v-flex xs12 v-show="isVisbleNew">
-            <v-card flat class="card-resultado pa-3">
+          <v-flex xs12 v-show="isVisbleNew" mb-5>
+            <v-card flat class="card-resultado pa-4">
               <v-layout row wrap>
                 <v-flex xs12 text-xs-left>
                 	<span class="title">Nombre de tu programación</span><br/>
@@ -40,20 +40,19 @@
                 <v-flex xs5>
                   <v-text-field  placeholder="Ej. Enero 2019 o Año 2019" v-model="name" :rules="[rules.required]" outline></v-text-field>
                 </v-flex>
-              </v-layout>
-              <v-card-actions>
-                <v-spacer></v-spacer>
-                <v-btn color="gris3" @click="cancel">Cancelar</v-btn>
-                <v-btn class="white--text" color="buscar" @click="submit" :disabled="!isValid">Guardar</v-btn>
-              </v-card-actions>
+								<v-flex text-xs-right>
+	                <v-btn color="gris3" @click="cancel">Cancelar</v-btn>
+	                <v-btn class="white--text" color="buscar" @click="submit" :disabled="!isValid">Guardar</v-btn>
+              	</v-flex>
+      				</v-layout>
             </v-card>
+            <v-divider class="mt-3"></v-divider>
           </v-flex>
-
-				<v-flex xs12 v-for="trayecto in trayectos" :key="trayecto._id">
-					<!-- <ViewCardRoute :trayecto="trayecto" @delete="deleteRoute($event)"></ViewCardRoute> -->
+				<v-flex xs12 v-for="timetable in data" :key="timetable._id">
+					<ViewCardTimeTable :data="timetable" @delete="deleteRoute($event)"></ViewCardTimeTable>
 				</v-flex>
 				<v-flex xs12 pa-2>
-			      <v-layout v-if="trayectos.length==0"
+			      <v-layout v-if="data.length==0"
 			        my-3
 			        justify-center
 			        align-center
@@ -61,7 +60,7 @@
 			        class="box-no-result"
 			      >
 								<v-flex xs6 text-xs-center>
-									<span class="title gris--text">Ninguna programación encontrada</span>
+									<span class="title gris--text">Ninguna programación de horarios encontrada</span>
 								</v-flex>
 			      </v-layout>
 			    </v-flex>
@@ -85,7 +84,7 @@
 <script>
   require('../../../../static/css/style.css')
   var _ = require('lodash');
-	//import ViewCardRoute from './ViewCardRoute'
+	import ViewCardTimeTable from './ViewCardTimeTable'
 	import Menu from '../Menu'
 	import axios from 'axios';
 	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';
@@ -94,7 +93,7 @@
 		name: 'list-timetables-company',
 		components: {
 	    Menu,
-	    //ViewCardRoute
+	    ViewCardTimeTable
 		},
 		data () {
 	    	return {
@@ -106,7 +105,7 @@
 		        required: (value) => !!value || 'Requerido',
 		      },
 	    		trayectos:[],
-	    		trayectosOriginal: [],
+	    		listDataOriginal: [],
 	    		searchInput: '',
 	    		toDelete: '',
 	    		companyId: null,
@@ -118,15 +117,15 @@
         this.name
       )
     }
-  },	  
+  },
 	  watch: {
     searchInput(val) {
-      let result = _.filter(this.listUnitysOriginal,
+      let result = _.filter(this.listDataOriginal,
         function(o) {
-          return o.owner.toLowerCase().indexOf(val.toLowerCase()) > -1 || String(o.name).indexOf(String(val)) > -1
+          return o.name.toLowerCase().indexOf(val.toLowerCase()) > -1 || String(o.name).indexOf(String(val)) > -1
         }
       )
-      this.listUnitys = result
+      this.data = result
     }
 	  },
 	 	methods: {
@@ -183,18 +182,19 @@
       		}).then((res) => {
       				if(res.status==200){
       					this.dialog = false
-      					this.cargarCompany()
+      					this.cargarData()
       				}
       			})
       			.catch((err) => {
       				console.log(err);
       			});
     	},
-    	cargarCompany(){
-				HTTP.get(`company/find/${this.companyId}`)
+    	cargarData(){
+				HTTP.get(`/admin/timetable/find/${this.companyId}`)
 				.then(response => {
-					let company = response.data
-					this.data = company.timetables;
+					this.data = response.data.data;
+					this.listDataOriginal = this.data;
+					console.log(this.data)
 				})
 				.catch(e => {
 					console.log(e)
@@ -203,8 +203,9 @@
     	}
 	  },
 	  created(){
+	  	this.timeTableId = this.$route.params.route
 			this.companyId = localStorage.getItem('companyId')
-			this.cargarCompany()
+			this.cargarData()
 	  },
 	  mouted(){
 

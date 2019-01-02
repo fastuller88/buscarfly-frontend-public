@@ -417,7 +417,7 @@ export default {
 						departure: tour.departure,
 						lead: tour.lead,
 						overbooking: tour.overbooking,
-						prices: tour.prices,
+						//prices: tour.prices,
 						route: tour.route,
 						_id: tour._id
 					};

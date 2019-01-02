@@ -1,0 +1,162 @@
+<template>
+	<div id="viewCardTemplate">
+			<v-layout
+        justify-center
+        align-center
+        row
+        wrap
+        mt-1
+			 >
+				<v-flex xs11 mb-1>
+					<router-link  :to="link">
+					 <a class="headline negro--text">{{data.name}}</a>
+					</router-link>
+<!--
+
+					<span class="headline negro--text">{{data.name}}</span> -->
+					<code class="ml-3">{{data.active == true ? 'activo' : 'desactivo'}}</code><br/>
+				</v-flex>
+				<v-flex xs1 text-xs-right>
+	       	<v-btn class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
+	         		<v-icon color="negro">{{ isVisibleDetalles ?  'keyboard_arrow_up' : 'keyboard_arrow_down'  }}</v-icon>
+	       	</v-btn>
+				</v-flex>
+				<v-flex xs12 mt-0>
+			      <span  class="counter-tramos">{{data.tours.length}}</span>
+ 						<span class="mr-3 highlighted gris--text">Horarios</span>
+				</v-flex>
+				<v-layout
+        justify-center
+        align-center
+        row
+        wrap
+        pa-0
+        ma-0
+				v-if="isVisibleDetalles">
+				<v-flex xs12 mt-4>
+						<v-card flat class="pa-5 card-resultado" color="greygit">
+									  <v-data-table
+									    :headers="headersSub"
+									    :items="data.tours"
+									    hide-actions
+									    class="card-resultado"
+									    item-key="name"
+									  >
+								    <template slot="no-data">
+								      <v-layout
+								        my-3
+								        justify-center
+								        align-center
+								        row wrap
+								        class="box-no-result"
+
+								      >
+													<v-flex xs6 text-xs-center>
+														<span class="title gris--text">Ninguna unidad de transporte encontrada</span>
+													</v-flex>
+								      </v-layout>
+								    </template>
+									    <template slot="items" slot-scope="props">
+									      <tr @click="props.expanded = !props.expanded">
+									      	<td>{{props.item.departure}}</td>
+									        <td>
+									        	<span text-color="white">{{props.item.route.name}}</span>
+									        </td>
+													<td>{{props.item.lead}} min</td>
+									        <td class="text-xs-left">{{ props.item.overbooking == false ? 'No' : 'Sí'}}</td>
+									      </tr>
+									    </template>
+									  </v-data-table>
+				      </v-card>
+
+				</v-flex>
+
+
+
+
+			<v-flex xs12 text-xs-right>
+	       	<v-btn small  @click.native="isVisibleDetalles = !isVisibleDetalles">
+	         		<v-icon small color="negro" class="mr-1">edit</v-icon ><span class="negro--text">Editar</span>
+	       	</v-btn>
+	       	<v-btn small  @click.native="eliminar">
+	         		<v-icon small color="negro" class="mr-1">delete</v-icon><span class="negro--text">ELiminar</span>
+	       	</v-btn>
+			</v-flex>
+			</v-layout>
+
+				<v-flex xs12 mt-3 pa-0 >
+					<v-divider></v-divider>
+				</v-flex>
+			</v-layout>
+</div>
+</template>
+
+<script>
+  require('../../../../static/css/style.css');
+	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';
+	import store from '../../../store'
+
+  var _ = require('lodash');
+	export default {
+		name: 'view-card-template',
+		components: {
+
+		},
+		props: ['data'],
+		data () {
+	    	return {
+	    		dialog:false,
+	    		isVisibleDetalles: false,
+	        headersSub: [
+	          {
+	            text: 'Hora salida',
+	            align: 'left',
+	            sortable: true,
+	            value: 'departure'
+	          },
+	          { text: 'Ruta', value: 'name', align: 'left', sortable: true },
+	          { text: 'Aticipación', value: 'lead', align: 'left',  sortable: false  },
+	          { text: 'Overbooking', value: 'overbooking', align: 'left',  sortable: false  }
+	        ],
+	    	}
+	  },
+	  computed: {
+	  	link: function () {
+	  		return '/admin/timetable/' + this.data._id+'/edit'
+	  	}
+	  },
+    methods: {
+
+    	eliminar(){
+				this.$emit("delete", this.data[0].data);
+    	}
+
+    },
+
+
+	  created(){
+
+	  }
+	};
+</script>
+
+<style scoped>
+.box-day-week-active{
+	width: 14px;
+	height: 14px;
+  margin-right:2px;
+  background: #239a3b;
+  /*background: #79589F;*/
+}
+.box-day-week-inactive{
+	width: 14px;
+	height: 14px;
+  margin-right:2px;
+  background: #ebedf0
+}
+.very-small{
+	font-size:10px;
+	fill: #767676;
+	margin-right: 13px
+}
+</style>
