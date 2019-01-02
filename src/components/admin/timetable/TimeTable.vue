@@ -1,34 +1,55 @@
 <template>
 	<div id="timeTable">
 		<Menu></Menu>
-	<div id="menuTabs" class="greygit">
-		<div class="container-lg">
-			<v-container py-3 pl-4>
-				<v-layout row wrap>
-					<v-flex xs12>
-						<router-link to="/admin/timetable/list-timetable">
-							<a class="headline">Mis Programaciones / </a>
-						</router-link>
-						<router-link to="#">
-							<a class="headline">{{ data.name }}</a
-							><br />
-						</router-link>
-					</v-flex>
-				</v-layout>
-			</v-container>
+		<div id="menuTabs" class="greygit">
+			<div class="container-lg">
+				<v-container py-3 pl-4>
+					<v-layout row wrap>
+						<v-flex xs12>
+							<router-link to="/admin/timetable/list-timetable">
+								<a class="headline">Mis Programaciones / </a>
+							</router-link>
+							<router-link to="#">
+								<a class="headline">{{ data.name }}</a
+								><br />
+							</router-link>
+						</v-flex>
+					</v-layout>
+				</v-container>
 			</div>
 		</div>
 		<div class="container-lg">
 			<v-container grid-list-md>
 				<v-layout row wrap justify-center align-center>
 					<v-flex text-xs-left xs1>
-						<v-btn round outline color="primaryold" class="white--text" @click.native="today">Hoy</v-btn>
+						<v-btn
+							round
+							outline
+							color="primaryold"
+							class="white--text"
+							@click.native="today"
+							>Hoy</v-btn
+						>
 					</v-flex>
 					<v-flex ml-4 xs2>
-						<v-btn fab outline dark small color="primaryold" @click.native="prevMonth">
+						<v-btn
+							fab
+							outline
+							dark
+							small
+							color="primaryold"
+							@click.native="prevMonth"
+						>
 							<v-icon dark>chevron_left</v-icon>
 						</v-btn>
-						<v-btn fab outline dark small color="primaryold" @click.native="nextMonth">
+						<v-btn
+							fab
+							outline
+							dark
+							small
+							color="primaryold"
+							@click.native="nextMonth"
+						>
 							<v-icon dark>chevron_right</v-icon>
 						</v-btn>
 					</v-flex>
@@ -36,19 +57,19 @@
 						<span class="headline">{{ date }}</span>
 					</v-flex>
 					<v-flex text-xs-right xs2>
-		        <v-select
-		        	outline
-		        	color="primaryold"
-		        	hide-details
-		        	light
-		        	dense
-		        	@change="handleChangeVista"
-		          :items="items"
-		          item-text="text"
-		          return-objet
-		          v-model="vistaSelected"
-		          single-line
-		        ></v-select>
+						<v-select
+							outline
+							color="primaryold"
+							hide-details
+							light
+							dense
+							@change="handleChangeVista"
+							:items="items"
+							item-text="text"
+							return-objet
+							v-model="vistaSelected"
+							single-line
+						></v-select>
 					</v-flex>
 					<v-flex xs12 pa-3>
 						<calendar
@@ -77,7 +98,9 @@
 		</div>
 		<v-dialog v-model="dialog" max-width="500" persistent>
 			<v-card>
-				<v-card-title class="headline">Actualizar día(s) seleccionados</v-card-title>
+				<v-card-title class="headline"
+					>Actualizar día(s) seleccionados</v-card-title
+				>
 				<v-card-text>
 					<v-layout row wrap justify-center align-center>
 						<v-flex xs12>
@@ -85,44 +108,44 @@
 						</v-flex>
 						<v-flex xs12>
 							<v-autocomplete
-							 	single-line
-							 	@input="handleChange"
+								single-line
+								@input="handleChange"
 								outline
-			          :items="listTemplates"
-			          return-object
-			          v-model="template"
-			          item-text="name"
-			          label="Template ..."
-			          clearable
-			          return-object
-				       >
-					      <template slot="no-data">
-					        <v-list-tile>
-					          <v-list-tile-title>
-					            Sin resultados
-					          </v-list-tile-title>
-					        </v-list-tile>
-					      </template>
-						      <template
-						        slot="item"
-						        slot-scope="{ item, tile }"
-						      >
-						        <v-list-tile-avatar
-						          color="indigo"
-						          class="headline font-weight-light white--text"
-						        >
-						          {{ item.name ?  item.name.charAt(0)  : ''}}
-						        </v-list-tile-avatar>
-						        <v-list-tile-content>
-						          <v-list-tile-title v-text="item.name"></v-list-tile-title>
-						          <v-list-tile-sub-title v-text="item.tours.length + ' horarios'"></v-list-tile-sub-title>
-						          <v-list-tile-sub-title class="caption" v-text="item.trayecto_corto"></v-list-tile-sub-title>
-						        </v-list-tile-content>
-						        <v-list-tile-action>
-						          <v-icon>mdi-coin</v-icon>
-						        </v-list-tile-action>
-						      </template>
-		          </v-autocomplete>
+								:items="listTemplates"
+								return-object
+								v-model="template"
+								item-text="name"
+								label="Template ..."
+								clearable
+								return-object
+							>
+								<template slot="no-data">
+									<v-list-tile>
+										<v-list-tile-title> Sin resultados </v-list-tile-title>
+									</v-list-tile>
+								</template>
+								<template slot="item" slot-scope="{ item, tile }">
+									<v-list-tile-avatar
+										color="indigo"
+										class="headline font-weight-light white--text"
+									>
+										{{ item.name ? item.name.charAt(0) : "" }}
+									</v-list-tile-avatar>
+									<v-list-tile-content>
+										<v-list-tile-title v-text="item.name"></v-list-tile-title>
+										<v-list-tile-sub-title
+											v-text="item.tours.length + ' horarios'"
+										></v-list-tile-sub-title>
+										<v-list-tile-sub-title
+											class="caption"
+											v-text="item.trayecto_corto"
+										></v-list-tile-sub-title>
+									</v-list-tile-content>
+									<v-list-tile-action>
+										<v-icon>mdi-coin</v-icon>
+									</v-list-tile-action>
+								</template>
+							</v-autocomplete>
 						</v-flex>
 					</v-layout>
 				</v-card-text>
@@ -131,10 +154,18 @@
 						>Cancelar</v-btn
 					>
 					<v-spacer></v-spacer>
-					<v-btn color="fly" flat="flat" @click.native="cancelCreateSchedule" :disabled="template !== null"
+					<v-btn
+						color="fly"
+						flat="flat"
+						@click.native="cancelCreateSchedule"
+						:disabled="template !== null"
 						>Eliminar</v-btn
 					>
-					<v-btn color="fly" flat="flat" @click.native="acceptCreateSchedule" :disabled="template == null"
+					<v-btn
+						color="fly"
+						flat="flat"
+						@click.native="acceptCreateSchedule"
+						:disabled="template == null"
 						>Aplicar Template</v-btn
 					>
 				</v-card-actions>
@@ -153,7 +184,7 @@ import Menu from "../Menu";
 import axios from "axios";
 import { HTTP, MBOX_ACC_TOKEN } from "../../../app.config";
 import store from "../../../store";
-import MenuTabs from './MenuTimeTableTabs'
+import MenuTabs from "./MenuTimeTableTabs";
 const moment = require("moment");
 moment.locale("es");
 export default {
@@ -166,22 +197,22 @@ export default {
 	},
 	data() {
 		return {
-			vistaSelected:{text: 'Mensual', value:'month'},
+			vistaSelected: { text: "Mensual", value: "month" },
 			items: [
-				{text: 'Diario', value:'day'},
-				{text: 'Semanal', value: 'week'},
-				{text: 'Mensual', value: 'month'},
+				{ text: "Diario", value: "day" },
+				{ text: "Semanal", value: "week" },
+				{ text: "Mensual", value: "month" }
 			],
-			listShed:[],
+			listShed: [],
 			template: null,
-    	rules: {
-      		required: (value) => !!value || 'Requerido',
-    	},
+			rules: {
+				required: value => !!value || "Requerido"
+			},
 			listTemplates: [],
-			listTours:[],
-			lisToursChanged:[],
-			data:[],
-			timeTableId: '',
+			listTours: [],
+			lisToursChanged: [],
+			data: [],
+			timeTableId: "",
 			eventLauchend: null,
 			shed: "",
 			dialog: false,
@@ -215,7 +246,7 @@ export default {
 				showTimezoneCollapseButton: true,
 				timezonesCollapsed: false,
 				daynames: ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
-				startDayOfWeek: 1,
+				startDayOfWeek: 1
 			},
 			month: {
 				daynames: ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
@@ -225,86 +256,92 @@ export default {
 					height: "auto"
 				}
 			},
-			timezones: [
-
-			],
+			timezones: [],
 			disableDblClick: false,
 			isReadOnly: false,
-    templateCal: {
-        // milestone: function(schedule) {
-        //     return '<span style="color:red;"><i class="fa fa-flag"></i> ' + schedule.title + '</span>';
-        // },
-        // milestoneTitle: function() {
-        //     return 'Milestone';
-        // },
-        // task: function(schedule) {
-        //     return '&nbsp;&nbsp;#' + schedule.title;
-        // },
-        // taskTitle: function() {
-        //     return '<label><input type="checkbox" />Task</label>';
-        // },
-        // allday: function(schedule) {
-        //     return schedule.title + ' <i class="fa fa-refresh"></i>';
-        // },
-        // alldayTitle: function() {
-        //     return 'All Day';
-        // },
-        time: function(schedule) {
-            //return schedule.title + ' <span></span>' + schedule.start;
-             //return schedule.title + ' <i class="fa fa-refresh"></i>';
-             return `<span style="background-color:${schedule.color}; border-radius:2px" class="tui-full-calendar-weekday-schedule-title white--text">${schedule.title}</span>`;
-        },
+			templateCal: {
+				// milestone: function(schedule) {
+				//     return '<span style="color:red;"><i class="fa fa-flag"></i> ' + schedule.title + '</span>';
+				// },
+				// milestoneTitle: function() {
+				//     return 'Milestone';
+				// },
+				// task: function(schedule) {
+				//     return '&nbsp;&nbsp;#' + schedule.title;
+				// },
+				// taskTitle: function() {
+				//     return '<label><input type="checkbox" />Task</label>';
+				// },
+				// allday: function(schedule) {
+				//     return schedule.title + ' <i class="fa fa-refresh"></i>';
+				// },
+				// alldayTitle: function() {
+				//     return 'All Day';
+				// },
+				time: function(schedule) {
+					//return schedule.title + ' <span></span>' + schedule.start;
+					//return schedule.title + ' <i class="fa fa-refresh"></i>';
+					return `<span style="background-color:${
+						schedule.color
+					}; border-radius:2px" class="tui-full-calendar-weekday-schedule-title white--text">${
+						schedule.title
+					}</span>`;
+				},
 
-        // monthMoreClose: function() {
-        //     return '<i class="fa fa-close"></i>';
-        // },
+				// monthMoreClose: function() {
+				//     return '<i class="fa fa-close"></i>';
+				// },
 
-        monthGridHeaderExceed: function(hiddenSchedules) {
-            return '<span class="tui-full-calendar-weekday-grid-more-schedules"> ver ' + hiddenSchedules + ' mas</span>';
-        },
+				monthGridHeaderExceed: function(hiddenSchedules) {
+					return (
+						'<span class="tui-full-calendar-weekday-grid-more-schedules"> ver ' +
+						hiddenSchedules +
+						" mas</span>"
+					);
+				}
 
-        // monthGridFooter: function() {
-        //     return '<div class="calendar-new-schedule-button">New Schedule</div>';
-        // },
+				// monthGridFooter: function() {
+				//     return '<div class="calendar-new-schedule-button">New Schedule</div>';
+				// },
 
-        // monthGridFooterExceed: function(hiddenSchedules) {
-        //     return '<span class="calendar-footer-more-schedules">+ See ' + hiddenSchedules + ' more events</span>';
-        // },
-        // weekDayname: function(dayname) {
-        //     return '<span class="calendar-week-dayname-name">' + dayname.dayName + '</span><br><span class="calendar-week-dayname-date">' + dayname.date + '</span>';
-        // },
-        // monthDayname: function(dayname) {
-        //     return '<span class="calendar-week-dayname-name">' + dayname.label + '</span>';
-        // },
-        // timegridDisplayPrimayTime: function(time) {
-        //     var meridiem = time.hour < 12 ? 'am' : 'pm';
+				// monthGridFooterExceed: function(hiddenSchedules) {
+				//     return '<span class="calendar-footer-more-schedules">+ See ' + hiddenSchedules + ' more events</span>';
+				// },
+				// weekDayname: function(dayname) {
+				//     return '<span class="calendar-week-dayname-name">' + dayname.dayName + '</span><br><span class="calendar-week-dayname-date">' + dayname.date + '</span>';
+				// },
+				// monthDayname: function(dayname) {
+				//     return '<span class="calendar-week-dayname-name">' + dayname.label + '</span>';
+				// },
+				// timegridDisplayPrimayTime: function(time) {
+				//     var meridiem = time.hour < 12 ? 'am' : 'pm';
 
-        //     return time.hour + ' ' + meridiem;
-        // },
-        // timegridDisplayTime: function(time) {
-        //     return time.hour + ':' + time.minutes;
-        // },
-        // goingDuration: function(model) {
-        //     var goingDuration = model.goingDuration;
-        //     var hour = parseInt(goingDuration / SIXTY_MINUTES, 10);
-        //     var minutes = goingDuration % SIXTY_MINUTES;
+				//     return time.hour + ' ' + meridiem;
+				// },
+				// timegridDisplayTime: function(time) {
+				//     return time.hour + ':' + time.minutes;
+				// },
+				// goingDuration: function(model) {
+				//     var goingDuration = model.goingDuration;
+				//     var hour = parseInt(goingDuration / SIXTY_MINUTES, 10);
+				//     var minutes = goingDuration % SIXTY_MINUTES;
 
-        //     return 'GoingTime ' + hour + ':' + minutes;
-        // },
-        // comingDuration: function(model) {
-        //     var goingDuration = model.goingDuration;
-        //     var hour = parseInt(goingDuration / SIXTY_MINUTES, 10);
-        //     var minutes = goingDuration % SIXTY_MINUTES;
+				//     return 'GoingTime ' + hour + ':' + minutes;
+				// },
+				// comingDuration: function(model) {
+				//     var goingDuration = model.goingDuration;
+				//     var hour = parseInt(goingDuration / SIXTY_MINUTES, 10);
+				//     var minutes = goingDuration % SIXTY_MINUTES;
 
-        //     return 'ComingTime ' + hour + ':' + minutes;
-        // },
-        // popupDetailRepeat: function(model) {
-        //     return model.recurrenceRule;
-        // },
-        // popupDetailBody: function(model) {
-        //     return model.body;
-        // }
-    },
+				//     return 'ComingTime ' + hour + ':' + minutes;
+				// },
+				// popupDetailRepeat: function(model) {
+				//     return model.recurrenceRule;
+				// },
+				// popupDetailBody: function(model) {
+				//     return model.body;
+				// }
+			},
 			useCreationPopup: false,
 			useDetailPopup: false
 		};
@@ -313,11 +350,11 @@ export default {
 	computed: {},
 	watch: {},
 	methods: {
-		handleChangeVista(){
+		handleChangeVista() {
 			//console.log(this.vistaSelected)
 			this.view = this.vistaSelected;
 		},
-		handleChange(){},
+		handleChange() {},
 		getDate() {
 			const fecha = this.$refs.tuiCalendar.invoke("getDate");
 			this.date = "";
@@ -338,24 +375,21 @@ export default {
 			this.$refs.tuiCalendar.invoke("prev");
 			this.getDate();
 		},
-		cancelCreateSchedule(){
+		cancelCreateSchedule() {
 			//this.$refs.tuiCalendar.invoke('clear');
 			//this.$refs.tuiCalendar.invoke('clearGuideElement');
 			this.eventLauchend.guide.clearGuideElement();
 			this.dialog = false;
 			this.template = null;
 		},
-		toursToShedule(list){
-
-				// 	start: "2018-12-18T22:30:00+09:00",
-
-
-			_.each(list, (tour)=>{
-
+		toursToShedule(list) {
+			// 	start: "2018-12-18T22:30:00+09:00",
+			console.log(list);
+			_.each(list, tour => {
 				this.shed = {
 					id: this.scheduleList.length,
 					calendarId: "1",
-					title: tour.departure+' '+tour.route.name,
+					title: tour.departure + " " + tour.route.name,
 					//isAllDay : true,
 					category: "time",
 					dueDateClass: "",
@@ -366,20 +400,18 @@ export default {
 					borderColor: tour.route.color
 				};
 				this.scheduleList.push(this.shed);
-
 			});
-
 		},
-		generateToursInday(start, end){
+		generateToursInday(start, end) {
 			this.listTours = this.template.tours;
-			let numberDays = end.diff(start, 'days') + 1;
-			var listaS = []
-			for(let i=0; i<numberDays; i++){
-				_.each(this.listTours, (tour)=>{
-					let day = moment(start).add(i,'days');
-				 	let horas = tour.departure.split(":")[0];
-				 	let minutos = tour.departure.split(":")[1];
-				 	let dateTi = day.add(horas, "h").add(minutos,"m");
+			let numberDays = end.diff(start, "days") + 1;
+			var listaS = [];
+			for (let i = 0; i < numberDays; i++) {
+				_.each(this.listTours, tour => {
+					let day = moment(start).add(i, "days");
+					let horas = tour.departure.split(":")[0];
+					let minutos = tour.departure.split(":")[1];
+					let dateTi = day.add(horas, "h").add(minutos, "m");
 					let newTour = {
 						date: dateTi.format(),
 						departure: tour.departure,
@@ -388,44 +420,40 @@ export default {
 						prices: tour.prices,
 						route: tour.route,
 						_id: tour._id
-					}
+					};
 					listaS.push(newTour);
 				});
 			}
 			this.listShed = listaS;
 		},
-		acceptCreateSchedule(){
+		acceptCreateSchedule() {
 			let start = this.eventLauchend.start._date;
 			let end = this.eventLauchend.end._date;
-			console.log(start)
+			console.log(start);
 			let startIn = moment(start);
-			startIn = startIn.format("MM-DD-YY")
+			startIn = startIn.format("MM-DD-YY");
 			//console.log(startIn);
 			const endIn = moment(end);
-			this.generateToursInday(startIn, endIn)
+			this.generateToursInday(startIn, endIn);
 			this.submit();
-
-
 		},
-    onBeforeUpdateSchedule: function(e) {
-        console.log('beforeUpdateSchedule', e);
-        e.schedule.start = e.start;
-        e.schedule.end = e.end;
-        //cal.updateSchedule(e.schedule.id, e.schedule.calendarId, e.schedule);
-    },
+		onBeforeUpdateSchedule: function(e) {
+			console.log("beforeUpdateSchedule", e);
+			e.schedule.start = e.start;
+			e.schedule.end = e.end;
+			//cal.updateSchedule(e.schedule.id, e.schedule.calendarId, e.schedule);
+		},
 		onBeforeCreateSchedule(event) {
 			this.eventLauchend = event;
 
-
 			var triggerEventName = event.triggerEventName;
-			console.log(triggerEventName)
-			if (triggerEventName !== "dblclick")
-				this.dialog = true;
-			else if (triggerEventName === 'dblclick'){
+			console.log(triggerEventName);
+			if (triggerEventName !== "dblclick") this.dialog = true;
+			else if (triggerEventName === "dblclick") {
 				console.log(triggerEventName);
 				event.guide.clearGuideElement();
 			}
-/*
+			/*
 			var startTime = event.start;
 			var endTime = event.end;
 			var isAllDay = event.isAllDay;
@@ -439,63 +467,67 @@ export default {
 			//console.log(startTime);
 
 			//this.$refs.tuiCalendar.invoke('createSchedules('+[schedule]+')');
-
-
 		},
 		onClickDayname(e) {
 			console.log("dat", e);
 		},
 		submit() {
-			console.log(this.listShed)
-			let data = {companyId: this.companyId, timetableId: this.timeTableId, data: this.listShed}
+			//console.log(this.listShed);
+			let data = {
+				companyId: this.companyId,
+				timetableId: this.timeTableId,
+				data: this.listShed
+			};
 			//console.log(this.listShed);
 			//this.toursToShedule();
 			this.eventLauchend.guide.clearGuideElement();
 
-  		HTTP.post('admin/timetable/update', data).then((res) => {
-  				if (res.status == 200) {
-  						this.dialog = false;
-							this.template = null;
-							console.log(res.data)
-  				}
-  			})
-  			.catch((err) => {
-  				console.log(err)
-  			})
-
+			HTTP.post("admin/timetable/update", data)
+				.then(res => {
+					if (res.status == 200) {
+						this.dialog = false;
+						this.template = null;
+						//console.log(res.data);
+						//this.scheduleList = [];
+						this.toursToShedule(this.listShed);
+						//this.cargarCompany();
+					}
+				})
+				.catch(err => {
+					console.log(err);
+				});
 		},
-		cargarTemplates(){
-      HTTP.get(`company/find/${this.companyId}`)
-        .then(response => {
-          let data = response.data
-          this.listTemplates = data.templates;
-          //console.log(this.listTemplates)
-        })
-        .catch(e => {
-          console.log(e)
-        })
+		cargarTemplates() {
+			HTTP.get(`company/find/${this.companyId}`)
+				.then(response => {
+					let data = response.data;
+					this.listTemplates = data.templates;
+					//console.log(this.listTemplates)
+				})
+				.catch(e => {
+					console.log(e);
+				});
 		},
-  	cargarCompany(){
-  		console.log(this.timeTableId)
+		cargarCompany() {
+			console.log(this.timeTableId);
 			HTTP.get(`admin/find/timetable/${this.companyId}/${this.timeTableId}`)
-			.then(response => {
-				let result = response.data
-				this.data = result.data[0];
-				//this.scheduleList = this.data.tours;
-				console.log(this.data)
-				this.toursToShedule(this.data.tours)
-				this.cargarTemplates();
-
-			})
-			.catch(e => {
-				console.log(e)
-			})
-  	}
+				.then(response => {
+					let result = response.data;
+					this.data = result.data[0];
+					//this.scheduleList = this.data.tours;
+					console.log(this.data);
+					this.toursToShedule(this.data.tours);
+					this.cargarTemplates();
+				})
+				.catch(e => {
+					console.log(e);
+				});
+		}
 	},
 	created() {
 		this.timeTableId = this.$route.params.id;
-		this.companyId = localStorage.getItem('companyId')
-		this.cargarCompany()
+		this.companyId = localStorage.getItem("companyId");
+		this.cargarCompany();
 		this.template = null;
 	},
 	mounted() {
@@ -505,16 +537,17 @@ export default {
 </script>
 
 <style>
-.tui-full-calendar-weekday-grid-line .tui-full-calendar-weekday-grid-more-schedules{
-	color: #2c1def ! important;
+.tui-full-calendar-weekday-grid-line
+	.tui-full-calendar-weekday-grid-more-schedules {
+	color: #2c1def !important;
 }
-.tui-full-calendar-weekday-schedule-bullet{
-	width: 0 ! important;
+.tui-full-calendar-weekday-schedule-bullet {
+	width: 0 !important;
 }
-.tui-full-calendar-month-week-item .tui-full-calendar-weekday-schedule{
+.tui-full-calendar-month-week-item .tui-full-calendar-weekday-schedule {
 	margin: 0 0 10 10px;
 }
-.tui-full-calendar-month-more{
-	min-height: 250px ! important;
+.tui-full-calendar-month-more {
+	min-height: 250px !important;
 }
 </style>
