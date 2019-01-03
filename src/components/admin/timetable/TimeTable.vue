@@ -450,8 +450,11 @@ export default {
 			console.log(triggerEventName);
 			if (triggerEventName !== "dblclick") this.dialog = true;
 			else if (triggerEventName === "dblclick") {
-				console.log(triggerEventName);
+				let dayClicked = moment(event.start._date).format("DD-MM-YYYY");
+				console.log(dayClicked);
 				event.guide.clearGuideElement();
+
+				this.$router.push(`/admin/timetable/${this.timeTableId}/day/${dayClicked}`)
 			}
 			/*
 			var startTime = event.start;

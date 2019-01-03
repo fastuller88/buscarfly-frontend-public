@@ -230,6 +230,18 @@ const routerOptions = [
 		}
 	},
 	{
+		path: '/admin/timetable/:id/day/:date',
+		component: 'admin/timetable/DayTimeTable',
+		beforeEnter (to, from, next) {
+			if (localStorage.getItem('userId')) {
+				// alert(localStorage.getItem('userId'))
+				next()
+			} else {
+				next('/account/login')
+			}
+		}
+	},	
+	{
 		path: '/timeout',
 		component: 'Timeout'
 	},
