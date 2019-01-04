@@ -197,7 +197,7 @@
 						</v-flex>
 		        <v-card-actions>
 		        	<v-spacer></v-spacer>
-		          <v-btn  class="white--text" color="buscar" @click="submit" :disabled="template.tours.length < 1">Guardar</v-btn>
+		          <v-btn  class="white--text" color="buscar" @click="submit">Guardar</v-btn>
 		        </v-card-actions>
 		      </v-card>
 				</v-flex>

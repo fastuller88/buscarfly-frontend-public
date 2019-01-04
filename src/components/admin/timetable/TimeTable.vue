@@ -414,6 +414,7 @@ export default {
 					let dateTi = day.add(horas, "h").add(minutos, "m");
 					let newTour = {
 						date: dateTi.format(),
+						shortdate: dateTi.format("YYYY-MM-DD"),
 						departure: tour.departure,
 						lead: tour.lead,
 						overbooking: tour.overbooking,
