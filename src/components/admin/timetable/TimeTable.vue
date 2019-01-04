@@ -417,7 +417,7 @@ export default {
 						departure: tour.departure,
 						lead: tour.lead,
 						overbooking: tour.overbooking,
-						//prices: tour.prices,
+						prices: tour.prices, //este es el precio del tour y no de la ruta
 						route: tour.route,
 						_id: tour._id
 					};
@@ -454,7 +454,9 @@ export default {
 				console.log(dayClicked);
 				event.guide.clearGuideElement();
 
-				this.$router.push(`/admin/timetable/${this.timeTableId}/day/${dayClicked}`)
+				this.$router.push(
+					`/admin/timetable/${this.timeTableId}/day/${dayClicked}`
+				);
 			}
 			/*
 			var startTime = event.start;
