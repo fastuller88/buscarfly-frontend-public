@@ -157,7 +157,10 @@
 					<v-btn
 						color="fly"
 						flat="flat"
-						@click.native="cancelCreateSchedule"
+						@click.native="
+							dialogDelete = true;
+							dialog = false;
+						"
 						:disabled="template !== null"
 						>Eliminar</v-btn
 					>
@@ -167,6 +170,25 @@
 						@click.native="acceptCreateSchedule"
 						:disabled="template == null"
 						>Aplicar Template</v-btn
+					>
+				</v-card-actions>
+			</v-card>
+		</v-dialog>
+		<v-dialog v-model="dialogDelete" max-width="500">
+			<v-card>
+				<v-card-title class="headline">Aviso</v-card-title>
+				<v-card-text
+					><span
+						>¿Esta seguro de eliminar los horarios de estos días?</span
+					></v-card-text
+				>
+				<v-card-actions>
+					<v-spacer></v-spacer>
+					<v-btn color="fly" flat="flat" @click.native="cancelDelete"
+						>Cancelar</v-btn
+					>
+					<v-btn color="fly" flat="flat" @click.native="deleteDay"
+						>Aceptar</v-btn
 					>
 				</v-card-actions>
 			</v-card>
@@ -197,6 +219,7 @@ export default {
 	},
 	data() {
 		return {
+			dialogDelete: false,
 			vistaSelected: { text: "Mensual", value: "month" },
 			items: [
 				{ text: "Diario", value: "day" },
@@ -350,6 +373,40 @@ export default {
 	computed: {},
 	watch: {},
 	methods: {
+		cancelDelete() {
+			this.dialogDelete = false;
+			this.eventLauchend.guide.clearGuideElement();
+		},
+		deleteDay() {
+			this.eventLauchend.guide.clearGuideElement();
+			let listDays = [];
+			let start = moment(this.eventLauchend.start._date);
+			let end = moment(this.eventLauchend.end._date);
+			let numberDays = end.diff(start, "days") + 1;
+			for (let i = 0; i < numberDays; i++) {
+				let day = moment(start).add(i, "days");
+				listDays.push(day.format("DD-MM-YYYY"));
+			}
+
+			console.log(listDays);
+
+			let data = {
+				companyId: this.companyId,
+				timetableId: this.timeTableId,
+				dates: listDays
+			};
+			HTTP.post("admin/timetable/delete", data)
+				.then(res => {
+					if (res.status == 200) {
+						this.dialogDelete = false;
+						this.scheduleList = [];
+						this.cargarCompany();
+					}
+				})
+				.catch(err => {
+					console.log(err);
+				});
+		},
 		handleChangeVista() {
 			//console.log(this.vistaSelected)
 			this.view = this.vistaSelected;
