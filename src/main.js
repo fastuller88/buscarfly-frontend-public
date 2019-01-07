@@ -10,6 +10,8 @@ import store from './store'
 import ElementUI from 'element-ui'
 import locale from 'element-ui/lib/locale/lang/es'
 import moment from 'moment'
+//progress bar
+import VueProgressBar from 'vue-progressbar'
 
 import VueI18n from 'vue-i18n'
 
@@ -32,6 +34,15 @@ const translations = {
 		'Hello world': 'Land ho!'
 	}
 }
+
+
+Vue.use(VueProgressBar, {
+  color: '#007eff',
+  failedColor: 'red',
+  height: '2px'
+})
+
+
 
 const numberFormats = {
 	'en-US': {

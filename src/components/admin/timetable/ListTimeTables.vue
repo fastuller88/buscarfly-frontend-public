@@ -26,7 +26,7 @@
 					<span class="negro--text subheading highlighted">Programaciones</span><span class="ml-1 counter">{{data.length}}</span>
 				</v-flex>
 				<v-flex xs2 ma-0 pa-0 text-xs-right>
-	       	 <v-btn medium @click.native="isVisbleNew=!isVisbleNew" color="primary">Nuevo Programa</v-btn>
+	       	 <v-btn medium @click.native="isVisbleNew=!isVisbleNew" color="primaryold" dark>Nuevo Programa</v-btn>
 				</v-flex>
 				<v-flex xs12 mb-3>
 					<v-divider></v-divider>
@@ -52,7 +52,26 @@
 					<ViewCardTimeTable :data="timetable" @delete="deleteRoute($event)"></ViewCardTimeTable>
 				</v-flex>
 				<v-flex xs12 pa-2>
-			      <v-layout v-if="data.length==0"
+			      <v-layout v-if="!isCompleted"
+			        my-3
+			        justify-center
+			        align-center
+			        row wrap
+			        class="box-no-result"
+			      >
+								<v-flex xs12 text-xs-center>
+							    <v-progress-circular
+							      indeterminate
+							      color="gris"
+							    ></v-progress-circular>
+							    <v-flex xs12 text-xs-center mt-1>
+							    	<span class="gris--text">Cargado datos...</span>
+							    </v-flex>
+								</v-flex>
+			      </v-layout>
+			    </v-flex>
+				<v-flex xs12 pa-2 v-show="isEmpty">
+			      <v-layout
 			        my-3
 			        justify-center
 			        align-center
@@ -97,6 +116,8 @@
 		},
 		data () {
 	    	return {
+	    		isEmpty: false,
+	    		isCompleted: false,
 	    		data: [],
 	    		name: '',
 	    		isVisbleNew: false,
@@ -126,6 +147,7 @@
         }
       )
       this.data = result
+      this.isEmpty = this.data.length < 1;
     }
 	  },
 	 	methods: {
@@ -148,7 +170,7 @@
       HTTP.post('admin/timetable/new', send).then((res) => {
           if (res.status == 200) {
           	let id = res.data.data._id
-            this.isVisbleNew = false
+            //this.isVisbleNew = false
             this.$router.push("/admin/timetable/"+id+"/edit" );
           }
         })
@@ -190,14 +212,20 @@
       			});
     	},
     	cargarData(){
+    		this.$Progress.start();
 				HTTP.get(`/admin/timetable/find/${this.companyId}`)
 				.then(response => {
 					this.data = response.data.data;
 					this.listDataOriginal = this.data;
-					console.log(this.data)
+					this.isCompleted = true;
+					this.isEmpty = this.data ? false : true;
+					//console.log(this.data)
+					this.$Progress.finish();
 				})
 				.catch(e => {
 					console.log(e)
+					this.$Progress.fail();
+					this.isCompleted = true;
 				})
 
     	}

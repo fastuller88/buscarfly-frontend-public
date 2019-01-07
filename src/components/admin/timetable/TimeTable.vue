@@ -73,7 +73,7 @@
 					</v-flex>
 					<v-flex xs12 pa-3>
 						<calendar
-							style="height: 800px;"
+							style="height: 600px;"
 							ref="tuiCalendar"
 							:daynames="daynamesList"
 							:schedules="scheduleList"
@@ -93,9 +93,11 @@
 							@clickDayname="onClickDayname"
 						/>
 					</v-flex>
+
 				</v-layout>
 			</v-container>
 		</div>
+
 		<v-dialog v-model="dialog" max-width="500" persistent>
 			<v-card>
 				<v-card-title class="headline"
@@ -174,7 +176,7 @@
 				</v-card-actions>
 			</v-card>
 		</v-dialog>
-		<v-dialog v-model="dialogDelete" max-width="500">
+		<v-dialog v-model="dialogDelete" max-width="500" persistent>
 			<v-card>
 				<v-card-title class="headline">Aviso</v-card-title>
 				<v-card-text
@@ -193,6 +195,28 @@
 				</v-card-actions>
 			</v-card>
 		</v-dialog>
+
+		<v-dialog v-model="isCompleted" max-width="500" persistent >
+	      <v-layout
+	        justify-center
+	        align-center
+	        row wrap
+	        class="box-no-result"
+	      >
+						<v-flex xs12 text-xs-center>
+					    <v-progress-circular
+					      indeterminate
+					      color="gris"
+					    ></v-progress-circular>
+					    <v-flex xs12 text-xs-center mt-1>
+					    	<span class="gris--text">Actualizando datos...</span>
+					    </v-flex>
+						</v-flex>
+	      </v-layout>
+	  </v-dialog>
+
+
+
 	</div>
 </template>
 
@@ -219,6 +243,7 @@ export default {
 	},
 	data() {
 		return {
+			isCompleted: true,
 			dialogDelete: false,
 			vistaSelected: { text: "Mensual", value: "month" },
 			items: [
@@ -370,7 +395,9 @@ export default {
 		};
 	},
 	filters: {},
-	computed: {},
+	computed: {
+	
+	},
 	watch: {},
 	methods: {
 		cancelDelete() {
@@ -378,6 +405,8 @@ export default {
 			this.eventLauchend.guide.clearGuideElement();
 		},
 		deleteDay() {
+			this.dialogDelete = false;
+			this.isCompleted = true;
 			this.eventLauchend.guide.clearGuideElement();
 			let listDays = [];
 			let start = moment(this.eventLauchend.start._date);
@@ -388,7 +417,7 @@ export default {
 				listDays.push(day.format("DD-MM-YYYY"));
 			}
 
-			console.log(listDays);
+			//console.log(listDays);
 
 			let data = {
 				companyId: this.companyId,
@@ -398,7 +427,6 @@ export default {
 			HTTP.post("admin/timetable/delete", data)
 				.then(res => {
 					if (res.status == 200) {
-						this.dialogDelete = false;
 						this.scheduleList = [];
 						this.cargarCompany();
 					}
@@ -441,7 +469,7 @@ export default {
 		},
 		toursToShedule(list) {
 			// 	start: "2018-12-18T22:30:00+09:00",
-			console.log(list);
+			//console.log(list);
 			_.each(list, tour => {
 				this.shed = {
 					id: this.scheduleList.length,
@@ -487,7 +515,7 @@ export default {
 		acceptCreateSchedule() {
 			let start = this.eventLauchend.start._date;
 			let end = this.eventLauchend.end._date;
-			console.log(start);
+			//console.log(start);
 			let startIn = moment(start);
 			startIn = startIn.format("MM-DD-YY");
 			//console.log(startIn);
@@ -496,7 +524,7 @@ export default {
 			this.submit();
 		},
 		onBeforeUpdateSchedule: function(e) {
-			console.log("beforeUpdateSchedule", e);
+			//console.log("beforeUpdateSchedule", e);
 			e.schedule.start = e.start;
 			e.schedule.end = e.end;
 			//cal.updateSchedule(e.schedule.id, e.schedule.calendarId, e.schedule);
@@ -505,11 +533,11 @@ export default {
 			this.eventLauchend = event;
 
 			var triggerEventName = event.triggerEventName;
-			console.log(triggerEventName);
+			//console.log(triggerEventName);
 			if (triggerEventName !== "dblclick") this.dialog = true;
 			else if (triggerEventName === "dblclick") {
 				let dayClicked = moment(event.start._date).format("DD-MM-YYYY");
-				console.log(dayClicked);
+				//console.log(dayClicked);
 				event.guide.clearGuideElement();
 
 				this.$router.push(
@@ -532,9 +560,11 @@ export default {
 			//this.$refs.tuiCalendar.invoke('createSchedules('+[schedule]+')');
 		},
 		onClickDayname(e) {
-			console.log("dat", e);
+			//console.log("dat", e);
 		},
 		submit() {
+			this.dialog = false;
+			this.isCompleted = true;
 			//console.log(this.listShed);
 			let data = {
 				companyId: this.companyId,
@@ -548,11 +578,12 @@ export default {
 			HTTP.post("admin/timetable/update", data)
 				.then(res => {
 					if (res.status == 200) {
-						this.dialog = false;
+
 						this.template = null;
 						//console.log(res.data);
 						//this.scheduleList = [];
 						this.toursToShedule(this.listShed);
+						this.isCompleted = false;
 						//this.cargarCompany();
 					}
 				})
@@ -572,18 +603,23 @@ export default {
 				});
 		},
 		cargarCompany() {
-			console.log(this.timeTableId);
+			//console.log(this.timeTableId);
+			this.$Progress.start();
 			HTTP.get(`admin/find/timetable/${this.companyId}/${this.timeTableId}`)
 				.then(response => {
 					let result = response.data;
+					this.data = [];
 					this.data = result.data[0];
 					//this.scheduleList = this.data.tours;
-					console.log(this.data);
+					//console.log(this.data);
 					this.toursToShedule(this.data.tours);
 					this.cargarTemplates();
+					this.isCompleted = false;
+					this.$Progress.finish();
 				})
 				.catch(e => {
 					console.log(e);
+					this.$Progress.fail();
 				});
 		}
 	},

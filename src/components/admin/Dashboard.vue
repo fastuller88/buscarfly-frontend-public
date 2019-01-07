@@ -349,7 +349,7 @@
 		 },
 	    mounted(){
 	  			//const companyId = store.state.companyId
-
+	  			this.$Progress.start();
 	  			this.companyId = localStorage.getItem('companyId')
 		      HTTP.get('admin/company/'+this.companyId)
 	    		.then(response => {
@@ -361,8 +361,12 @@
 		    					this.company.data.logo = this.logoDefault
 		    					localStorage.setItem('logo', this.logoDefault)
 		    			}
-	    		})
-	    	}
+		    			this.$Progress.finish();
+	    		}).catch(e => {
+          	console.log(e)
+          	this.$Progress.fail();
+        });
+	    }
   	}
 </script>
 <style>

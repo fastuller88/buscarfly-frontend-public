@@ -220,11 +220,13 @@
       			});
     	},
     	cargarCompany(){
+    		this.$Progress.start();
 				HTTP.get(`company/find/${this.companyId}`)
 				.then(response => {
 					let company = response.data
 					this.listData = company.templates;
 					this.listDataOriginal = this.listData;
+					this.$Progress.finish();
 				})
 				.catch(e => {
 					console.log(e)

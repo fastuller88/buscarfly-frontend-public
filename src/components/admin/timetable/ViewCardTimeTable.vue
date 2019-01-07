@@ -52,16 +52,18 @@
 
 								      >
 													<v-flex xs6 text-xs-center>
-														<span class="title gris--text">Ninguna unidad de transporte encontrada</span>
+														<span class="title gris--text">Ningún horario registrado</span>
 													</v-flex>
 								      </v-layout>
 								    </template>
 									    <template slot="items" slot-scope="props">
 									      <tr @click="props.expanded = !props.expanded">
+									      	<td>{{props.item.shortdate}}</td>
 									      	<td>{{props.item.departure}}</td>
 									        <td>
 									        	<span text-color="white">{{props.item.route.name}}</span>
 									        </td>
+									        <td>{{props.item.prices.name}}</td>
 													<td>{{props.item.lead}} min</td>
 									        <td class="text-xs-left">{{ props.item.overbooking == false ? 'No' : 'Sí'}}</td>
 									      </tr>
@@ -109,12 +111,19 @@
 	    		isVisibleDetalles: false,
 	        headersSub: [
 	          {
+	            text: 'Fecha salida',
+	            align: 'left',
+	            sortable: true,
+	            value: 'shortdate'
+	          },
+	          {
 	            text: 'Hora salida',
 	            align: 'left',
 	            sortable: true,
 	            value: 'departure'
 	          },
 	          { text: 'Ruta', value: 'name', align: 'left', sortable: true },
+	          { text: 'Precio', value: 'prices.name', align: 'left', sortable: true },
 	          { text: 'Aticipación', value: 'lead', align: 'left',  sortable: false  },
 	          { text: 'Overbooking', value: 'overbooking', align: 'left',  sortable: false  }
 	        ],

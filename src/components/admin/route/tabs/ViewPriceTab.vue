@@ -210,6 +210,7 @@
 	  },
 	 	methods: {
     	cargarCompany(){
+    		this.$Progress.start();
 				HTTP.get(`admin/find/route/${this.companyId}/${this.route}`)
 				.then(response => {
 
@@ -228,9 +229,11 @@
 						if(track.prices[this.idPrice].isbooking) return track
 					});
 					this.cantidadTrayectos = pricesBookeabled.length
+					this.$Progress.finish();
 				})
 				.catch(e => {
 					console.log(e)
+					this.$Progress.fail();
 				})
 
     	},

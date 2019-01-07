@@ -2,6 +2,8 @@
    	<v-app class="white">
    		<!-- <app_menu></app_menu> -->
    		<router-view/>
+      <!-- set progressbar -->
+      <vue-progress-bar></vue-progress-bar>      
    		<!-- <app_footer></app_footer> -->
 	</v-app>
 </template>

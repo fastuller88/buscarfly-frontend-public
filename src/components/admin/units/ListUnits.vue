@@ -17,7 +17,7 @@
             <span class="negro--text subheading highlighted">Unidades</span><span class="ml-1 counter">{{listUnitys.length}}</span>
           </v-flex>
           <v-flex xs3 ma-0 pa-0 text-xs-right>
-            <v-btn medium @click="newUnity" color="primary">Nueva Unidad</v-btn>
+            <v-btn medium @click="newUnity" color="primaryold" dark>Nueva Unidad</v-btn>
           </v-flex>
           <v-flex xs12 mb-3>
             <v-divider></v-divider>
@@ -263,14 +263,17 @@ export default {
         })
     },
     cargarCompany() {
+      this.$Progress.start();
       HTTP.get(`company/find/${this.companyId}`)
         .then(response => {
           let company = response.data
           this.listUnitys = company.transports
           this.listUnitysOriginal = this.listUnitys
+          this.$Progress.finish();
         })
         .catch(e => {
           console.log(e)
+          this.$Progress.fail();
         })
     }
   },
@@ -281,8 +284,7 @@ export default {
   mouted() {
 
   }
-}
-
+};
 </script>
 <style>
 </style>

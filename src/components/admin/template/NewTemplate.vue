@@ -82,7 +82,7 @@
 											 	single-line
 											 	@input="handleChangeRoute(tour)"
 												outline
-												:rules="[rules.required]"
+												:rules="[rules.listRequired]"
 							          :items="listRoutes"
 							          return-object
 							          v-model="tour.route"
@@ -123,7 +123,7 @@
 											 	single-line
 												outline
 												return-object
-												:rules="[rules.required]"
+												:rules="[rules.listRequired]"
 							          :items="getPrices(tour)"
 							          v-model="tour.prices"
 							          :disabled = "tour.name == ''"
@@ -236,7 +236,10 @@ export default {
 	    	return {
         	rules: {
           		required: (value) => !!value || 'Requerido',
-		          numero_unico: (v) => this.existeNumero(v) || 'Ya existe este número'
+		          numero_unico: (v) => this.existeNumero(v) || 'Ya existe este número',
+							listRequired: (value) =>  {
+								return value.name ? true : 'Requerido'
+							}
         	},
 	    		dialog: false,
 	    		companyId: null,
@@ -270,6 +273,7 @@ export default {
 	 	methods: {
       handleChangeRoute (tour) {
         this.listPrices = []
+        tour.prices = []
       // this.getPrices(tour)
       },
       handleChangePrice (tour) {

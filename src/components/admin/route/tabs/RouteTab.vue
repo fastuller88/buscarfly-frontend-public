@@ -89,13 +89,16 @@ export default {
 	  },
 	 	methods: {
     	cargarCompany () {
+    	this.$Progress.start();
       HTTP.get(`admin/find/route/${this.companyId}/${this.route}`)
           .then(response => {
             let result = response.data
-            this.data = result.data[0]
+            this.data = result.data[0];
+            this.$Progress.finish();
           })
           .catch(e => {
             console.log(e)
+            this.$Progress.fail();
           })
     	}
 	  },

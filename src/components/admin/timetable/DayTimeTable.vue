@@ -22,12 +22,11 @@
 		</div>
 		<div>
 			<v-container grid-list-md>
-				<v-layout row wrap justify-center align-center>
-					<v-flex xs12>
+				<v-layout row wrap justify-center align-center >
+					<v-flex xs12 v-show="isCompleted">
 						<v-card flat class="card-resultado greygit pa-2">
 							<v-form
-								v-model="isValidForm"
-								ref="formTemplate"
+								ref="formTimeTable"
 								lazy-validation
 								class="pa-3"
 							>
@@ -49,7 +48,7 @@
 											salida</span
 										>
 									</v-flex>
-									<v-flex xs12 sm12 md3>
+									<v-flex xs12 sm12 md2>
 										<span class="highlighted"
 											><v-icon small color="primary">timeline</v-icon>
 											Ruta</span
@@ -59,6 +58,12 @@
 										<span class="highlighted"
 											><v-icon small color="primary">attach_money</v-icon>
 											Precio</span
+										>
+									</v-flex>
+									<v-flex xs12 sm12 md1>
+										<span class="highlighted"
+											><v-icon small color="primary">directions_bus</v-icon>
+											Unidad</span
 										>
 									</v-flex>
 									<v-flex xs12 sm12 md2>
@@ -89,18 +94,17 @@
 													:rules="[rules.required]"
 												></v-text-field>
 											</v-flex>
-											<v-flex md3>
+											<v-flex md2>
 												<v-autocomplete
 													single-line
 													@input="handleChangeRoute(tour)"
 													outline
-													:rules="[rules.required]"
+													:rules="[rules.listRequired]"
 													:items="listRoutes"
 													return-object
 													v-model="tour.route"
 													item-text="name"
 													label="Ruta ..."
-
 												>
 													<template slot="no-data">
 														<v-list-tile>
@@ -139,7 +143,7 @@
 													single-line
 													outline
 													return-object
-													:rules="[rules.required]"
+													:rules="[rules.listRequired]"
 													:items="getPrices(tour)"
 													v-model="tour.prices"
 													:disabled="tour.name == ''"
@@ -171,6 +175,41 @@
 																class="caption"
 																v-text="item.trayecto_corto"
 															></v-list-tile-sub-title>
+														</v-list-tile-content>
+														<v-list-tile-action>
+															<v-icon>mdi-coin</v-icon>
+														</v-list-tile-action>
+													</template>
+												</v-autocomplete>
+											</v-flex>
+											<v-flex md1>
+												<v-autocomplete
+													single-line
+													outline
+													:items="listUnitys"
+													return-object
+													v-model="tour.unity"
+													item-text="number"
+													label=""
+												>
+													<template slot="no-data">
+														<v-list-tile>
+															<v-list-tile-title>
+																Sin resultados
+															</v-list-tile-title>
+														</v-list-tile>
+													</template>
+													<template slot="item" slot-scope="{ item, tile }">
+														<v-list-tile-avatar
+															:color="item.color"
+															class="headline font-weight-light white--text"
+														>
+															{{ item.number }}
+														</v-list-tile-avatar>
+														<v-list-tile-content>
+															<v-list-tile-title
+																v-text="item.owner"
+															></v-list-tile-title>
 														</v-list-tile-content>
 														<v-list-tile-action>
 															<v-icon>mdi-coin</v-icon>
@@ -230,23 +269,60 @@
 							<v-flex xs12 my-3> <v-divider></v-divider> </v-flex>
 		        <v-card-actions>
 		        	<v-spacer></v-spacer>
-		          <v-btn  class="white--text" color="buscar" @click="submit" :disabled="listTours.length < 1">Guardar</v-btn>
+		          <v-btn :loading="isSaved"  class="white--text" color="buscar" @click="submit" :disabled="listTours.length < 1">Guardar</v-btn>
 		        </v-card-actions>
 						</v-card>
 					</v-flex>
+					<v-flex xs12 pa-2 v-if="!isCompleted">
+				      <v-layout
+				        my-3
+				        justify-center
+				        align-center
+				        row wrap
+				        class="box-no-result"
+				      >
+									<v-flex xs12 text-xs-center>
+								    <v-progress-circular
+								      indeterminate
+								      color="gris"
+								    ></v-progress-circular>
+								    <v-flex xs12 text-xs-center mt-1>
+								    	<span class="gris--text">Cargado datos...</span>
+								    </v-flex>
+									</v-flex>
+				      </v-layout>
+				    </v-flex>
 				</v-layout>
 			</v-container>
 		</div>
     <v-dialog v-model="dialog" max-width="500">
       <v-card>
         <v-card-title class="headline">Aviso</v-card-title>
-        <v-card-text><span>Horarios registrados correctamente</span></v-card-text>
+        <v-card-text><span>Horarios actualizados correctamente</span></v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="fly" flat="flat" @click.native="dialog=false">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
+		<v-dialog v-model="isSaved" max-width="200" persistent hide-overlay>
+	      <v-layout
+	        justify-center
+	        align-center
+	        row wrap
+	        class="box-no-result"
+	      >
+						<v-flex xs12 text-xs-center>
+					    <v-progress-circular
+					      indeterminate
+					      color="gris"
+					    ></v-progress-circular>
+					    <v-flex xs12 text-xs-center mt-1>
+					    	<span class="gris--text">Actualizando datos...</span>
+					    </v-flex>
+						</v-flex>
+	      </v-layout>
+	  </v-dialog>
 	</div>
 </template>
 
@@ -269,8 +345,13 @@ export default {
 	data() {
 		return {
 			rules: {
-				required: value => !!value || "Requerido"
+				required: value => !!value || "Requerido",
+				listRequired: (value) =>  {
+					return value.name ? true : 'Requerido'
+				}
 			},
+			isSaved: false,
+			isCompleted: false,
 			listTemplates: [],
 			listTours: [],
 			listToursOriginal: [],
@@ -283,6 +364,7 @@ export default {
 			route: "",
 			listRoutes: [],
 			routeFilter: [],
+			listUnitys: [],
 			searchRoute: "",
 			routeActual: "",
 			routeSelected: "",
@@ -315,6 +397,7 @@ export default {
 						shortdate: dateTi.format("YYYY-MM-DD"),
 						departure: tour.departure,
 						lead: tour.lead,
+						unity: tour.unity,
 						overbooking: tour.overbooking,
 						prices: tour.prices, //este es el precio del tour y no de la ruta
 						route: tour.route,
@@ -332,6 +415,7 @@ export default {
 				departure: "",
 				overbooking: false,
 				lead: 60,
+				unity: "",
 				route: [],
 				prices: []
 			};
@@ -340,6 +424,7 @@ export default {
 		},
 		handleChangeRoute(tour) {
 			this.listPrices = [];
+			tour.prices = [];
 			// this.getPrices(tour)
 		},
 		handleChangePrice(tour) {
@@ -377,24 +462,29 @@ export default {
 			this.dialog = false;
 		},
 		submit() {
-			this.generateToursInday(this.date);
-			console.log(this.listShed)
-			let data = {
-				companyId: this.companyId,
-				timetableId: this.timeTableId,
-				date: this.date,
-				data: this.listShed,
-				dataO: this.listToursOriginal
-			};
-			HTTP.post("admin/timetable/update", data)
-				.then(res => {
-					if (res.status == 200) {
-						this.dialog = true;
-					}
-				})
-				.catch(err => {
-					console.log(err);
-				});
+			if(this.$refs.formTimeTable.validate()){
+				this.isSaved = true;
+				this.generateToursInday(this.date);
+				//console.log(this.listShed)
+				let data = {
+					companyId: this.companyId,
+					timetableId: this.timeTableId,
+					date: this.date,
+					data: this.listShed,
+					dataO: this.listToursOriginal
+				};
+				HTTP.post("admin/timetable/update", data)
+					.then(res => {
+						if (res.status == 200) {
+							this.dialog = true;
+							this.isSaved = false;
+						}
+					})
+					.catch(err => {
+						console.log(err);
+						this.isSaved = false;
+					});
+			}
 		},
 		filtrarTourInTemplate() {
 			this.listTours = _.filter(this.data.tours, tour => {
@@ -409,6 +499,7 @@ export default {
 				.then(response => {
 					let company = response.data;
 					this.listRoutes = company.routes;
+					this.listUnitys = company.transports
 				})
 				.catch(e => {
 					console.log(e);
@@ -431,19 +522,23 @@ export default {
 		},
 		cargarCompany() {
 			//console.log(this.timeTableId);
+			this.$Progress.start();
 			HTTP.get(`admin/find/timetable/${this.companyId}/${this.timeTableId}`)
 				.then(response => {
 					let result = response.data;
 					this.data = result.data[0];
 					//this.listRoutes = company.routes
 					this.filtrarTourInTemplate();
-					console.log(this.data);
+					//console.log(this.data);
+					this.isCompleted = true;
 					if(this.listTours.length === 0) this.putNewTour()
+						this.$Progress.finish();
 					//this.toursToShedule(this.data.tours);
 					//this.cargarTemplates();
 				})
 				.catch(e => {
 					console.log(e);
+					this.$Progress.fail();
 				});
 		}
 	},

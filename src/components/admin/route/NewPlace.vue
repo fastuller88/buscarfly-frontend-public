@@ -62,7 +62,7 @@
 								</v-flex>
 							</v-layout>
 							<v-card-actions>
-								<v-btn color="fly white--text"  @click="submit" :disabled="!formIsValid">Guardar</v-btn>
+								<v-btn color="buscar white--text"  @click="submit" :disabled="!formIsValid">Guardar</v-btn>
 							</v-card-actions>
 						</v-container>
 				</v-form>

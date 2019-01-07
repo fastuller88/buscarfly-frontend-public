@@ -29,7 +29,7 @@
 									Precios</span
 								>
 							</v-tab>
-							<v-tab>
+<!-- 							<v-tab>
 								<span class="negro--text body-1"
 									><v-icon small color="primary">calendar_today</v-icon>
 									Templates</span
@@ -40,7 +40,7 @@
 									><v-icon small color="primary">calendar_today</v-icon>
 									Horarios</span
 								>
-							</v-tab>
+							</v-tab> -->
 						</v-tabs>
 					</v-flex>
 				</v-layout>

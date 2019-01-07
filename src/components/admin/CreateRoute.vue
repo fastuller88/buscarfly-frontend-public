@@ -97,7 +97,7 @@
 
 																				  <v-tooltip bottom class="mt-2 pl-3">
 																			     <v-icon
-																			     		color="primary"
+																			     		color="primaryold"
 																			     		slot="activator"
 																			        large
 																			        @click="dialogPlaces = !dialogPlaces"
@@ -124,7 +124,7 @@
 									<v-flex xs12 sm12 md6 lg6 px-2>
 										<div id="map" class="map" v-show="!dialogPlaces"></div>
 						      	<v-card v-if="dialogPlaces">
-							        <v-toolbar dark color="primary">
+							        <v-toolbar dark color="primaryold">
 							          <v-btn icon dark @click="dialogPlaces = false">
 							            <v-icon>close</v-icon>
 							          </v-btn>
@@ -589,6 +589,7 @@ export default {
     	this.initialize();
     },
     mounted() {
+    	this.$Progress.start();
     	console.log( store.state.companyId)
     	//this.$refs.lugares.focus();
     	this.mboxMap = L.mapbox.map('map', 'mapbox.streets').setView([0, 0], 1);
@@ -596,9 +597,11 @@ export default {
       .then(response => {
       	//console.log(response)
 				this.placesList = response.data;
+				this.$Progress.finish();
       })
       .catch(e => {
         console.log(e)
+        this.$Progress.fail();
       })
 
      	//this.mboxMap.scrollWheelZoom.disable();

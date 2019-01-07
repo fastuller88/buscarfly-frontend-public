@@ -27,9 +27,10 @@
 					</v-flex>
 					<v-flex xs3 ma-0 pa-0 text-xs-right>
 						<v-btn
+							dark
 							medium
 							@click.native="$router.push('/admin/routes/new')"
-							color="primary"
+							color="primaryold"
 							>Nueva Ruta</v-btn
 						>
 					</v-flex>
@@ -146,10 +147,11 @@ export default {
 				});
 		},
 		cargarCompany() {
+			this.$Progress.start();
 			HTTP.get(`company/find/${this.companyId}`)
 				.then(response => {
 					let company = response.data;
-					console.log(company);
+					//console.log(company);
 					let trayectos = _.groupBy(company.routes, "trayecto_corto");
 					this.trayectos = _.sortBy(trayectos, [
 						function(t) {
@@ -157,9 +159,11 @@ export default {
 						}
 					]);
 					this.trayectosOriginal = this.trayectos;
+					this.$Progress.finish();
 				})
 				.catch(e => {
 					console.log(e);
+					this.$Progress.fail();
 				});
 		}
 	},
