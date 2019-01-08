@@ -159,7 +159,7 @@
       let data = {
         name: this.name,
         active: true,
-        tours:[],
+        tours: 0,
       }
 
       let send = {

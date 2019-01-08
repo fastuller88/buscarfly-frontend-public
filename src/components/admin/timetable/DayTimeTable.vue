@@ -523,10 +523,10 @@ export default {
 		cargarCompany() {
 			//console.log(this.timeTableId);
 			this.$Progress.start();
-			HTTP.get(`admin/find/timetable/${this.companyId}/${this.timeTableId}`)
+			HTTP.get(`admin/find/tours/${this.companyId}/${this.timeTableId}`)
 				.then(response => {
 					let result = response.data;
-					this.data = result.data[0];
+					this.data = result.data;
 					//this.listRoutes = company.routes
 					this.filtrarTourInTemplate();
 					//console.log(this.data);

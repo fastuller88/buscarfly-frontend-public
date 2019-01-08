@@ -561,7 +561,7 @@ export default {
 			//this.toursToShedule();
 			this.eventLauchend.guide.clearGuideElement();
 
-			HTTP.post("admin/timetable/update", data)
+			HTTP.post("admin/tours/new", data)
 				.then(res => {
 					if (res.status == 200) {
 						this.template = null;
@@ -591,11 +591,11 @@ export default {
 		cargarCompany() {
 			//console.log(this.timeTableId);
 			this.$Progress.start();
-			HTTP.get(`admin/find/timetable/${this.companyId}/${this.timeTableId}`)
+			HTTP.get(`admin/find/tours/${this.companyId}/${this.timeTableId}`)
 				.then(response => {
 					let result = response.data;
 					this.data = [];
-					this.data = result.data[0];
+					this.data = result.data;
 					//this.scheduleList = this.data.tours;
 					//console.log(this.data);
 					this.toursToShedule(this.data.tours);
