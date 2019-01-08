@@ -93,7 +93,6 @@
 							@clickDayname="onClickDayname"
 						/>
 					</v-flex>
-
 				</v-layout>
 			</v-container>
 		</div>
@@ -196,27 +195,16 @@
 			</v-card>
 		</v-dialog>
 
-		<v-dialog v-model="isCompleted" max-width="500" persistent >
-	      <v-layout
-	        justify-center
-	        align-center
-	        row wrap
-	        class="box-no-result"
-	      >
-						<v-flex xs12 text-xs-center>
-					    <v-progress-circular
-					      indeterminate
-					      color="gris"
-					    ></v-progress-circular>
-					    <v-flex xs12 text-xs-center mt-1>
-					    	<span class="gris--text">Actualizando datos...</span>
-					    </v-flex>
-						</v-flex>
-	      </v-layout>
-	  </v-dialog>
-
-
-
+		<v-dialog v-model="isCompleted" max-width="500" persistent>
+			<v-layout justify-center align-center row wrap class="box-no-result">
+				<v-flex xs12 text-xs-center>
+					<v-progress-circular indeterminate color="gris"></v-progress-circular>
+					<v-flex xs12 text-xs-center mt-1>
+						<span class="gris--text">Actualizando datos...</span>
+					</v-flex>
+				</v-flex>
+			</v-layout>
+		</v-dialog>
 	</div>
 </template>
 
@@ -395,9 +383,7 @@ export default {
 		};
 	},
 	filters: {},
-	computed: {
-	
-	},
+	computed: {},
 	watch: {},
 	methods: {
 		cancelDelete() {
@@ -578,7 +564,6 @@ export default {
 			HTTP.post("admin/timetable/update", data)
 				.then(res => {
 					if (res.status == 200) {
-
 						this.template = null;
 						//console.log(res.data);
 						//this.scheduleList = [];
@@ -589,6 +574,7 @@ export default {
 				})
 				.catch(err => {
 					console.log(err);
+					this.isCompleted = false;
 				});
 		},
 		cargarTemplates() {
