@@ -243,14 +243,14 @@
 				</v-layout>
 			</v-container>
 		</div>
-		<v-dialog v-model="dialog" max-width="290" persistent>
+		<v-dialog v-model="dialog" max-width="300" persistent>
 			<v-card>
-				<v-card-title class="headline">Info</v-card-title>
-				<v-card-text>Su nueva plantilla ha sido guardada.</v-card-text>
+				<v-card-title class="headline"><v-icon x-large color="green" class="mr-2">info</v-icon><span class="title">Plantilla guardada</span></v-card-title>
+				<v-card-text>Tu plantilla esta lista para ser usada en la creación de horarios</v-card-text>
 				<v-card-actions>
 					<v-spacer></v-spacer>
 					<v-btn
-						color="fly"
+						color="gris"
 						flat="flat"
 						@click.native="
 							dialog = false;

@@ -41,12 +41,12 @@
 	</div>
     <v-dialog v-model="dialog" max-width="500" persistent>
       <v-card>
-        <v-card-title class="headline">Aviso</v-card-title>
-        <v-card-text><span>¿Esta seguro de elimnar la unidad de trasporte </span><span class="highlighted">{{toDelete.number}}</span><span class="body-1">?</span></v-card-text>
+        <v-card-title class="headline"><v-icon x-large color="primaryold" class="mr-2">question_answer</v-icon>Aviso</v-card-title>
+        <v-card-text><span>Al eliminar la plantilla <span class="highlighted">{{toDelete.name}}</span>, los horarios que ya hayas generado con esta plantilla no sufriran cambios.</span><br/><br/><span class="body-1">¿Eliminar?</span></v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="fly" flat="flat" @click.native="dialog=false">Cancelar</v-btn>
-          <v-btn color="fly" flat="flat" @click.native="confirmDelete">Aceptar</v-btn>
+          <v-btn color="gris" flat="flat" @click.native="dialog=false">Cancelar</v-btn>
+          <v-btn color="gris" flat="flat" @click.native="confirmDelete">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -135,9 +135,25 @@
 	  	}
 	  },
 	 	methods: {
-	 		deleteElement(){
-
-	 		},
+		deleteElement(element) {
+			this.toDelete = element;
+			this.dialog = true;
+		},
+		confirmDelete() {
+			HTTP.post("admin/template/delete", {
+				template: this.toDelete,
+				companyId: this.companyId
+			})
+				.then(res => {
+					if (res.status == 200) {
+						this.dialog = false;
+						this.cargarCompany();
+					}
+				})
+				.catch(err => {
+					console.log(err);
+				});
+		},
 	 		cancel(){
 				this.isVisbleNew = false;
 				this.resetValues();
@@ -204,20 +220,6 @@
     		this.toDelete = unity
     		this.dialog = true
 
-    	},
-    	confirmDelete(){
-      		HTTP.post('admin/transport/delete', {
-      			transport: this.toDelete,
-      			companyId: this.companyId,
-      		}).then((res) => {
-      				if(res.status==200){
-      					this.dialog = false
-      					this.cargarCompany()
-      				}
-      			})
-      			.catch((err) => {
-      				console.log(err);
-      			});
     	},
     	cargarCompany(){
     		this.$Progress.start();

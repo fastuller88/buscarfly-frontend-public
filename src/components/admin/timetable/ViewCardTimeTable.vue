@@ -22,8 +22,8 @@
 	       	</v-btn>
 				</v-flex>
 				<v-flex xs12 mt-0>
-			      <span  class="counter-tramos">{{data.tours.length}}</span>
- 						<span class="mr-3 highlighted gris--text">Horarios</span>
+			      <span  class="counter-tramos">{{data.total}}</span>
+ 						<span class="mr-3 highlighted gris--text">Horarios en total</span>
 				</v-flex>
 				<v-layout
         justify-center
@@ -35,6 +35,9 @@
 				v-if="isVisibleDetalles">
 				<v-flex xs12 mt-4>
 						<v-card flat class="pa-5 card-resultado" color="greygit">
+										<v-flex xs12 text-xs-left>
+											<span class="subheading gris--text">Horarios de hoy</span>
+										</v-flex>
 									  <v-data-table
 									    :headers="headersSub"
 									    :items="data.tours"
@@ -52,7 +55,7 @@
 
 								      >
 													<v-flex xs6 text-xs-center>
-														<span class="title gris--text">Ningún horario registrado</span>
+														<span class="title gris--text">Ningún horario registrado para el día de hoy</span>
 													</v-flex>
 								      </v-layout>
 								    </template>

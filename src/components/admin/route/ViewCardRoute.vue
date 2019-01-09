@@ -10,9 +10,9 @@
 				<v-flex xs11 mb-1>
 					<!-- <el-button class="headline negro--text" type="text">{{trayecto[0].name}}</el-button> -->
 					<router-link  :to="link">
-					 <a class="headline negro--text">{{trayecto[0].trayecto}}</a><code class="ml-3">{{trayecto[0].name}}</code><br/>
+					 <a class="headline negro--text">{{trayecto[0].trayecto}}</a>
 					</router-link>
-
+					<v-chip small :color="trayecto[0].color" text-color="white" class="ml-3">{{trayecto[0].name}}</v-chip><br/>
 
 					<span class="caption gris--text" v-if="trayecto[0].trayecto != trayecto[0].trayecto_corto">{{trayecto[0].trayecto_corto}}</span>
 					<span class="caption gris--text" v-else>Sin terminales</span>
@@ -28,8 +28,6 @@
 				<v-flex xs12 mt-0>
 			      <span  class="counter-paradas">{{trayecto[0].trayecto.split('-').length -2}}</span>
 						<span class="mr-3">{{trayecto[0].trayecto.split('-').length -2 === 1 ? 'Parada': 'Paradas'}}</span>
-
-
 			      <span  class="counter-tramos">{{trayecto[0].tracks.length}}</span>
 						<span class="mr-3">{{trayecto[0].tracks.length === 1 ? 'Tramo' : 'Tramos'}}</span>
 					<span v-if="trayecto[0].tracks[0].prices"  class="counter-horarios">{{trayecto[0].tracks[0].prices.length}}</span>

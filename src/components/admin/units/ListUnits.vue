@@ -34,27 +34,25 @@
                 <v-flex xs5>
                   <v-text-field label="Nombre propietario" v-model="form.owner" :rules="[rules.required]" outline></v-text-field>
                 </v-flex>
+                <v-flex xs5>
+                  <v-text-field label="Empresa" v-model="form.company"  outline></v-text-field>
+                </v-flex>
                 <v-flex xs2>
-                  <v-select :items="items" v-model="form.floor" :rules="[rules.required]" label="Pisos" outline></v-select>
+                  <v-select :items="items" @change="handleChangeFloors(form.floor)" v-model="form.floor" :rules="[rules.required]" label="Pisos" outline></v-select>
                 </v-flex>
-                <v-flex xs3>
-                  <v-text-field v-model="seatsFloorOne" mask="###" label="Cantidad de asientos 1er piso" :rules="[rules.required]" outline></v-text-field>
-                </v-flex xs2>
-                <v-flex xs9>
-                </v-flex>
-                <v-flex xs3 v-if="form.floor == 'Dos'">
-                  <v-text-field v-model="seatsFloorSecond" mask="###" label="Cantidad de asientos 2do piso" :rules="[rules.required]" outline></v-text-field>
+                <v-flex xs3 v-for="item, index in form.seats">
+                  <v-text-field v-model="item.number" mask="###" :label="'Cantidad de asientos piso ' + item.floor" :rules="[rules.required]" outline></v-text-field>
                 </v-flex>
               </v-layout>
               <v-card-actions>
                 <v-spacer></v-spacer>
                 <v-btn color="gris3" @click="cancel()">Cancelar</v-btn>
-                <v-btn class="white--text" color="buscar" @click="submit" :disabled="!isValid">Guardar</v-btn>
+                <v-btn class="white--text" color="buscar" @click="submit" :disabled="!isValid">Crear Unidad</v-btn>
               </v-card-actions>
             </v-card>
           </v-flex>
           <v-flex xs12 mt-3>
-            <v-data-table :headers="headers" :items="listUnitys" hide-actions class="elevation-1">
+            <v-data-table :headers="headers" :items="listUnitys" hide-actions class="elevation-1"  item-key="_id">
               <template slot="no-data">
                 <v-layout my-3 justify-center align-center row wrap class="box-no-result">
                   <v-flex xs6 text-xs-center>
@@ -73,7 +71,7 @@
                     <span v-for="(seat, index) in props.item.seats">{{seat.number}} </span>
                   </td>
                   <td class="text-xs-right">
-                    <v-btn color="transparent" flat small @click="props.expanded = !props.expanded">
+                    <v-btn color="transparent" flat small @click="props.expanded = !props.expanded; editSelected(props.item)">
                       <v-icon small class="px-2" color="gris2">edit</v-icon><span class="gris2--text caption">editar</span>
                     </v-btn>
                     <v-btn color="transparent" flat small @click="deleteUnity(props.item)">
@@ -83,9 +81,46 @@
                 </tr>
               </template>
               <template slot="expand" slot-scope="props">
-                <v-card flat>
-                  <v-card-text>Peek-a-boo!</v-card-text>
-                </v-card>
+
+<!-- 
+            <v-card flat class="pa-5">
+              <v-layout row wrap>
+                <v-flex xs12 text-xs-left>
+                  <v-chip :color="formUpdate.color" text-color="white">{{formUpdate.number}}</v-chip>
+                </v-flex>
+                <v-flex xs2>
+                  <v-text-field label="N° Unidad" v-model="formUpdate.number" :rules="[rules.required, rules.numero_unico]" outline></v-text-field>
+                </v-flex>
+                <v-flex xs5>
+                  <v-text-field label="Nombre propietario" v-model="formUpdate.owner" :rules="[rules.required]" outline></v-text-field>
+                </v-flex>
+                <v-flex xs5>
+                  <v-text-field label="Empresa" v-model="formUpdate.company"  outline></v-text-field>
+                </v-flex>
+                <v-flex xs2>
+                  <v-select :items="items" v-model="formUpdate.floor" :rules="[rules.required]" label="Pisos" outline></v-select>
+                </v-flex>
+                <v-flex xs3>
+                  <v-text-field v-model="seatsFloorOne" mask="###" label="Cantidad de asientos 1er piso" :rules="[rules.required]" outline></v-text-field>
+                </v-flex xs2>
+                <v-flex xs3 v-if="formUpdate.floor == 'Dos'">
+                  <v-text-field v-model="formUpdate.seats[0].number" mask="###" label="Cantidad de asientos 2do piso" :rules="[rules.required]" outline></v-text-field>
+                </v-flex>
+              </v-layout>
+              <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn color="gris3" @click="props.expanded = !props.expanded">Cancelar</v-btn>
+                <v-btn class="white--text" color="fly" @click="submit" :disabled="!isValid">Guardar cambios</v-btn>
+              </v-card-actions>
+            </v-card> -->
+
+
+
+
+
+
+
+
               </template>
             </v-data-table>
           </v-flex>
@@ -94,12 +129,12 @@
     </div>
     <v-dialog v-model="dialog" max-width="500" persistent>
       <v-card>
-        <v-card-title class="headline">Aviso</v-card-title>
-        <v-card-text><span>¿Esta seguro de elimnar la unidad de trasporte </span><span class="highlighted">{{toDelete.number}}</span><span class="body-1">?</span></v-card-text>
+        <v-card-title class="headline"><v-icon x-large color="primaryold" class="mr-2">question_answer</v-icon>Aviso</v-card-title>
+        <v-card-text><span>¿Esta seguro de elimnar la unidad de trasporte </span><span class="highlighted">{{toDelete.number}}</span><span class="body-1">? Si ya se han asignado horarios a esta unidad de transporte estos permacerán igual.</span></v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="fly" flat="flat" @click.native="dialog=false">Cancelar</v-btn>
-          <v-btn color="fly" flat="flat" @click.native="confirmDelete">Aceptar</v-btn>
+          <v-btn color="gris" flat="flat" @click.native="dialog=false">Cancelar</v-btn>
+          <v-btn color="gris" flat="flat" @click.native="confirmDelete">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -124,14 +159,17 @@ export default {
       color: ['#00A0B0', '#CC333F', '#EB6841', '#EDC951', '#42C916', '#9FF9F0', '#F77692', '#4AE2BC', '#54FFB4', '#BCE2FF', '#F7B2CE', '#5EED78', '#2EEAE1', '#BA13DB', '#F271DA', '#29AD3D', '#1B79B7', '#F7DC62', '#8437D6', '#22B5A8', '#5698B1', '#FDB8BD', '#FF4D9A', '#D92976', '#22B857', '#151FD2', '#8A50F9', '#E4DB7A', '#3064F7', '#C225A3'],
       backgroundChip: 'citrus',
       isVisbleNew: false,
-      items: ['Uno', 'Dos'],
+      items: ['1', '2'],
       form: {
         number: '',
         owner: '',
         floor: 'Uno',
         color: '',
-        seats: []
+        company: '',
+        seats: [{floor: '1', number: ''}]
       },
+      formUpdate: {},
+      company: '',
       seatsFloorOne: '',
       seatsFloorSecond: '',
       listUnitys: [],
@@ -144,7 +182,7 @@ export default {
         { text: 'Nombre Propietario', value: 'owner', align: 'left' },
         { text: 'Pisos', value: 'floor', align: 'left' },
         { text: 'Número de asientos', value: 'carbs', align: 'center', sortable: false },
-        { text: '', value: '', align: 'left' }
+        { text: '', value: '', align: 'left', sortable: false  }
       ],
       rules: {
         required: (value) => !!value || 'Requerido',
@@ -166,10 +204,20 @@ export default {
         this.form.number &&
         this.form.owner &&
         this.form.floor &&
-        this.form.color &&
-        this.seatsFloorOne &&
-        (this.seatsFloorSecond || this.form.floor == 'Uno')
+        this.form.color //&&
+        //this.seatsFloorOne &&
+        //(this.seatsFloorSecond || this.form.floor == 'Uno')
       )
+    },
+    isValidUpdate() {
+      // return (
+      //   this.formUpdate.number &&
+      //   this.formUpdate.owner &&
+      //   this.formUpdate.floor &&
+      //   this.formUpdate.color &&
+      //   this.seatsFloorOne &&
+      //   (this.seatsFloorSecond || this.form.floor == 'Uno')
+      // )
     }
   },
   watch: {
@@ -184,6 +232,23 @@ export default {
     }
   },
   methods: {
+    handleChangeFloors(floor){
+      this.form.seats = [];
+      for(let i=1;i<=floor;i++)
+        this.form.seats.push({floor: i, number: ''});
+    },
+    editSelected(item){
+      this.formUpdate = {
+        _id: item._id,
+        number: item.number,
+        color: item.color,
+        owner: item.owner,
+        floor: item.floor,
+        company: item.company,
+        seats: item.seats
+      };
+      console.log(this.formUpdate);
+    },
     cancel() {
       this.isVisbleNew = false
       this.resetValues()
@@ -201,9 +266,10 @@ export default {
       this.form = {
         number: '',
         owner: '',
-        floor: 'Uno',
+        floor: '1',
         color: '',
-        seats: []
+        company: this.company,
+        seats: [{floor: '1', number: ''}]
       }
       this.seatsFloorOne = ''
       this.seatsFloorSecond = ''
@@ -267,8 +333,10 @@ export default {
       HTTP.get(`company/find/${this.companyId}`)
         .then(response => {
           let company = response.data
+          console.log(company)
           this.listUnitys = company.transports
-          this.listUnitysOriginal = this.listUnitys
+          this.listUnitysOriginal = this.listUnitys;
+          this.company = company.cooperativa;
           this.$Progress.finish();
         })
         .catch(e => {

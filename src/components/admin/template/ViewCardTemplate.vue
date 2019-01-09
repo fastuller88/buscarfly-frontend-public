@@ -2,11 +2,12 @@
 	<div id="viewCardTemplate">
 		<v-layout justify-center align-center row wrap mt-1>
 			<v-flex xs11 mb-1>
-				<span class="headline negro--text">{{ data.name }}</span
-				><code class="ml-3">{{
+				<span class="headline negro--text">{{ data.name }}</span>
+<!-- 				<code class="ml-3">{{
 					data.active == true ? "activo" : "desactivo"
-				}}</code
-				><br />
+				}}</code> -->
+
+				<br />
 			</v-flex>
 			<v-flex xs1 text-xs-right>
 				<v-btn
@@ -127,7 +128,7 @@ export default {
 	},
 	methods: {
 		eliminar() {
-			this.$emit("delete", this.data[0].data);
+			this.$emit("delete", this.data);
 		}
 	},
 
