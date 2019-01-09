@@ -22,14 +22,10 @@
 		</div>
 		<div>
 			<v-container grid-list-md>
-				<v-layout row wrap justify-center align-center >
+				<v-layout row wrap justify-center align-center>
 					<v-flex xs12 v-show="isCompleted">
 						<v-card flat class="card-resultado greygit pa-2">
-							<v-form
-								ref="formTimeTable"
-								lazy-validation
-								class="pa-3"
-							>
+							<v-form ref="formTimeTable" lazy-validation class="pa-3">
 								<v-layout row wrap>
 									<v-flex xs12 mb-3> <v-divider></v-divider> </v-flex>
 									<v-flex xs12 md12 text-xs-left selected="false" mt-1 mb-3>
@@ -236,12 +232,8 @@
 													class="ml-2"
 												></v-switch>
 											</v-flex>
-											<v-flex
-												xs1
-												mt-2
-												text-xs-center
-											>
-<!-- 												<v-btn icon class="mx-0" @click="deleteTour(tour)">
+											<v-flex xs1 mt-2 text-xs-center>
+												<!-- 												<v-btn icon class="mx-0" @click="deleteTour(tour)">
 													<v-icon color="green">save</v-icon>
 												</v-btn> -->
 												<v-btn icon class="mx-0" @click="deleteTour(tour)">
@@ -267,62 +259,66 @@
 								</v-btn>
 							</v-form>
 							<v-flex xs12 my-3> <v-divider></v-divider> </v-flex>
-		        <v-card-actions>
-		        	<v-spacer></v-spacer>
-		          <v-btn :loading="isSaved"  class="white--text" color="buscar" @click="submit" :disabled="listTours.length < 1">Guardar</v-btn>
-		        </v-card-actions>
+							<v-card-actions>
+								<v-spacer></v-spacer>
+								<v-btn
+									:loading="isSaved"
+									class="white--text"
+									color="buscar"
+									@click="submit"
+									:disabled="listTours.length < 1"
+									>Guardar</v-btn
+								>
+							</v-card-actions>
 						</v-card>
 					</v-flex>
 					<v-flex xs12 pa-2 v-if="!isCompleted">
-				      <v-layout
-				        my-3
-				        justify-center
-				        align-center
-				        row wrap
-				        class="box-no-result"
-				      >
-									<v-flex xs12 text-xs-center>
-								    <v-progress-circular
-								      indeterminate
-								      color="gris"
-								    ></v-progress-circular>
-								    <v-flex xs12 text-xs-center mt-1>
-								    	<span class="gris--text">Cargado datos...</span>
-								    </v-flex>
-									</v-flex>
-				      </v-layout>
-				    </v-flex>
+						<v-layout
+							my-3
+							justify-center
+							align-center
+							row
+							wrap
+							class="box-no-result"
+						>
+							<v-flex xs12 text-xs-center>
+								<v-progress-circular
+									indeterminate
+									color="gris"
+								></v-progress-circular>
+								<v-flex xs12 text-xs-center mt-1>
+									<span class="gris--text">Cargado datos...</span>
+								</v-flex>
+							</v-flex>
+						</v-layout>
+					</v-flex>
 				</v-layout>
 			</v-container>
 		</div>
-    <v-dialog v-model="dialog" max-width="500">
-      <v-card>
-        <v-card-title class="headline">Aviso</v-card-title>
-        <v-card-text><span>Horarios actualizados correctamente</span></v-card-text>
-        <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn color="fly" flat="flat" @click.native="dialog=false">Aceptar</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+		<v-dialog v-model="dialog" max-width="500">
+			<v-card>
+				<v-card-title class="headline">Aviso</v-card-title>
+				<v-card-text
+					><span>Horarios actualizados correctamente</span></v-card-text
+				>
+				<v-card-actions>
+					<v-spacer></v-spacer>
+					<v-btn color="fly" flat="flat" @click.native="dialog = false"
+						>Aceptar</v-btn
+					>
+				</v-card-actions>
+			</v-card>
+		</v-dialog>
 		<v-dialog v-model="isSaved" max-width="200" persistent hide-overlay>
-	      <v-layout
-	        justify-center
-	        align-center
-	        row wrap
-	        class="box-no-result"
-	      >
-						<v-flex xs12 text-xs-center>
-					    <v-progress-circular
-					      indeterminate
-					      color="gris"
-					    ></v-progress-circular>
-					    <v-flex xs12 text-xs-center mt-1>
-					    	<span class="gris--text">Actualizando datos...</span>
-					    </v-flex>
-						</v-flex>
-	      </v-layout>
-	  </v-dialog>
+			<v-layout justify-center align-center row wrap class="box-no-result">
+				<v-flex xs12 text-xs-center>
+					<v-progress-circular indeterminate color="gris"></v-progress-circular>
+					<v-flex xs12 text-xs-center mt-1>
+						<span class="gris--text">Actualizando datos...</span>
+					</v-flex>
+				</v-flex>
+			</v-layout>
+		</v-dialog>
 	</div>
 </template>
 
@@ -346,8 +342,8 @@ export default {
 		return {
 			rules: {
 				required: value => !!value || "Requerido",
-				listRequired: (value) =>  {
-					return value.name ? true : 'Requerido'
+				listRequired: value => {
+					return value.name ? true : "Requerido";
 				}
 			},
 			isSaved: false,
@@ -370,7 +366,7 @@ export default {
 			routeSelected: "",
 			priceSelected: "",
 			listPrices: [],
-			listShed: [],
+			listShed: []
 		};
 	},
 	filters: {},
@@ -387,24 +383,24 @@ export default {
 		generateToursInday(date) {
 			let start = moment(date, "DD-MM-YYYY");
 			var listaS = [];
-				_.each(this.listTours, tour => {
-					let day = moment(start).add(0, "days");
-					let horas = tour.departure.split(":")[0];
-					let minutos = tour.departure.split(":")[1];
-					let dateTi = day.add(horas, "h").add(minutos, "m");
-					let newTour = {
-						date: dateTi.format(),
-						shortdate: dateTi.format("YYYY-MM-DD"),
-						departure: tour.departure,
-						lead: tour.lead,
-						unity: tour.unity,
-						overbooking: tour.overbooking,
-						prices: tour.prices, //este es el precio del tour y no de la ruta
-						route: tour.route,
-						_id: tour._id
-					};
-					listaS.push(newTour);
-				});
+			_.each(this.listTours, tour => {
+				let day = moment(start).add(0, "days");
+				let horas = tour.departure.split(":")[0];
+				let minutos = tour.departure.split(":")[1];
+				let dateTi = day.add(horas, "h").add(minutos, "m");
+				let newTour = {
+					date: dateTi.format(),
+					shortdate: dateTi.format("YYYY-MM-DD"),
+					departure: tour.departure,
+					lead: tour.lead,
+					unity: tour.unity,
+					overbooking: tour.overbooking,
+					prices: tour.prices, //este es el precio del tour y no de la ruta
+					route: tour.route,
+					_id: tour._id
+				};
+				listaS.push(newTour);
+			});
 
 			this.listShed = listaS;
 		},
@@ -431,10 +427,12 @@ export default {
 			// this.template.tours[tour._id].prices = this.priceSelected;
 		},
 		getPrices(tour) {
-			// this.listPrices = this.template.tours[tour._id].routes.tracks[0].prices;
-			//console.log(tour);
-			if (tour.route.tracks) {
-				return tour.route.tracks[0].prices;
+			//console.log(tour.route);
+			if (tour.route) {
+				let route = _.filter(this.listRoutes, route => {
+					return route.name == tour.route.name;
+				});
+				return route[0] ? route[0].prices : [];
 			}
 		},
 		filterRoute(route) {
@@ -462,7 +460,7 @@ export default {
 			this.dialog = false;
 		},
 		submit() {
-			if(this.$refs.formTimeTable.validate()){
+			if (this.$refs.formTimeTable.validate()) {
 				this.isSaved = true;
 				this.generateToursInday(this.date);
 				//console.log(this.listShed)
@@ -498,8 +496,30 @@ export default {
 			HTTP.get(`company/find/${this.companyId}`)
 				.then(response => {
 					let company = response.data;
-					this.listRoutes = company.routes;
-					this.listUnitys = company.transports
+					//this.listRoutes = company.routes;
+					this.listRoutes = _.map(company.routes, route => {
+						let prices = _.map(route.tracks[0].prices, price => {
+							let priceCos = {
+								_id: price._id,
+								name: price.name
+							};
+							return priceCos;
+						});
+
+						//console.log(prices);
+
+						let routeCos = {
+							_id: route._id,
+							trayecto: route.trayecto,
+							trayecto_corto: route.trayecto_corto,
+							name: route.name,
+							color: route.color,
+							prices: prices
+						};
+						return routeCos;
+					});
+					this.listUnitys = company.transports;
+					//console.log(this.listRoutes);
 				})
 				.catch(e => {
 					console.log(e);
@@ -531,8 +551,8 @@ export default {
 					this.filtrarTourInTemplate();
 					//console.log(this.data);
 					this.isCompleted = true;
-					if(this.listTours.length === 0) this.putNewTour()
-						this.$Progress.finish();
+					if (this.listTours.length === 0) this.putNewTour();
+					this.$Progress.finish();
 					//this.toursToShedule(this.data.tours);
 					//this.cargarTemplates();
 				})

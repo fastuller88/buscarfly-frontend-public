@@ -324,7 +324,7 @@ export default {
 		},
 		getPrices(tour) {
 			// this.listPrices = this.template.tours[tour._id].routes.tracks[0].prices;
-			console.log(tour);
+			//console.log(tour);
 			if (tour) {
 				return tour.route.prices;
 			}
