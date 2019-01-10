@@ -200,13 +200,13 @@
  	</v-form>
 	</v-container>
 		</div>
-    <v-dialog v-model="dialog" max-width="290">
+    <v-dialog v-model="dialog" max-width="320">
       <v-card>
-        <v-card-title class="headline">Info</v-card-title>
-        <v-card-text>Su nueva grupo de precios ha sido guardada.</v-card-text>
+        <v-card-title class="headline"><v-icon x-large color="verde" class="mr-2">info</v-icon>Aviso</v-card-title>
+        <v-card-text>Su nuevo grupo de precios ha sido guardado</v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="fly" flat="flat" @click.native="goto">Aceptar</v-btn>
+          <v-btn color="btndialog" flat="flat" @click.native="goto">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -293,7 +293,7 @@
 	 	methods: {
 	 			goto(){
 					this.dialog = false;
-					this.$router.push(`/admin/route/${this.routeSelected.name}/prices`);
+					this.$router.push(`/admin/route/${this.routeSelected._id}/prices`);
 	 			},
 	 			handleActiveChanel(type){
 	 				//console.log(type)

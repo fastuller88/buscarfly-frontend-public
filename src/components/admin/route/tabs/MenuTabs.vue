@@ -17,13 +17,13 @@
 					</v-flex>
 					<v-flex xs12 pt-2>
 						<v-tabs grow color="greygit" v-model="activeted">
-							<v-tab @click="goto('/admin/route/' + data.name + '/')">
+							<v-tab @click="goto('/admin/route/' + data._id + '/')">
 								<span class="negro--text body-1"
 									><v-icon small color="primary">timeline</v-icon>
 									Trayectos</span
 								>
 							</v-tab>
-							<v-tab @click="goto('/admin/route/' + data.name + '/prices')">
+							<v-tab @click="goto('/admin/route/' + data._id + '/prices')">
 								<span class="negro--text body-1"
 									><v-icon small color="primary">attach_money</v-icon>
 									Precios</span

@@ -62,18 +62,18 @@
 		</div>
 		<v-dialog v-model="dialog" max-width="500" persistent>
 			<v-card>
-				<v-card-title class="headline">Aviso</v-card-title>
+				<v-card-title class="headline"><v-icon x-large color="info2" class="mr-2">info</v-icon>Aviso</v-card-title>
 				<v-card-text
 					><span>¿Esta seguro de elimnar la ruta </span
-					><span class="highlighted">{{ toDelete }}</span
-					><span class="body-1">?</span></v-card-text
+					><span class="highlighted">{{ toDelete.name }}</span
+					><span class="body-1">? Si ya se han asignado horarios con esta ruta estos permacerán igual.</span></v-card-text
 				>
 				<v-card-actions>
 					<v-spacer></v-spacer>
-					<v-btn color="fly" flat="flat" @click.native="dialog = false"
+					<v-btn color="btndialog" flat="flat" @click.native="dialog = false"
 						>Cancelar</v-btn
 					>
-					<v-btn color="fly" flat="flat" @click.native="confirmDelete"
+					<v-btn color="btndialog" flat="flat" @click.native="confirmDelete"
 						>Aceptar</v-btn
 					>
 				</v-card-actions>
@@ -128,12 +128,13 @@ export default {
 		},
 		handleSelect(item) {},
 		deleteRoute(trayecto) {
+			//console.log(trayecto)
 			this.toDelete = trayecto;
 			this.dialog = true;
 		},
 		confirmDelete() {
 			HTTP.post("routes/delete", {
-				trayecto: this.toDelete,
+				trayecto: this.toDelete.id,
 				companyId: this.companyId
 			})
 				.then(res => {
@@ -152,13 +153,14 @@ export default {
 				.then(response => {
 					let company = response.data;
 					//console.log(company);
-					let trayectos = _.groupBy(company.routes, "trayecto_corto");
+					let trayectos = _.groupBy(company.routes, "_id");
 					this.trayectos = _.sortBy(trayectos, [
 						function(t) {
-							return t[0].trayecto;
+							return t[0].name;
 						}
 					]);
 					this.trayectosOriginal = this.trayectos;
+					//console.log(this.trayectos)
 					this.$Progress.finish();
 				})
 				.catch(e => {

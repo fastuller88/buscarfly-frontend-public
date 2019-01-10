@@ -198,7 +198,7 @@
 													<template slot="item" slot-scope="{ item, tile }">
 														<v-list-tile-avatar
 															:color="item.color"
-															class="headline font-weight-light white--text"
+															class="subheading font-weight-light white--text"
 														>
 															{{ item.number }}
 														</v-list-tile-avatar>

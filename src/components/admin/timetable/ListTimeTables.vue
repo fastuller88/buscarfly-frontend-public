@@ -112,18 +112,18 @@
 		</div>
 		<v-dialog v-model="dialog" max-width="500" persistent>
 			<v-card>
-				<v-card-title class="headline">Aviso</v-card-title>
+				 <v-card-title class="headline"><v-icon x-large color="info2" class="mr-2">info</v-icon>Aviso</v-card-title>
 				<v-card-text
-					><span>¿Esta seguro de elimnar la ruta </span
+					><span>¿Esta seguro de elimnar la plantilla</span
 					><span class="highlighted">{{ toDelete }}</span
 					><span class="body-1">?</span></v-card-text
 				>
 				<v-card-actions>
 					<v-spacer></v-spacer>
-					<v-btn color="fly" flat="flat" @click.native="dialog = false"
+					<v-btn color="btndialog" flat="flat" @click.native="dialog = false"
 						>Cancelar</v-btn
 					>
-					<v-btn color="fly" flat="flat" @click.native="confirmDelete"
+					<v-btn color="btndialog" flat="flat" @click.native="confirmDelete"
 						>Aceptar</v-btn
 					>
 				</v-card-actions>

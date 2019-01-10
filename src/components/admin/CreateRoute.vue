@@ -196,7 +196,7 @@
 																<span class="white--text subheading" v-show="stopsList.length > 2">Tiempo de espera</span>
 															</v-flex>
 															<v-flex md2 class="text-md-center">
-																<span class="white--text subheading">Reservable
+<!-- 																<span class="white--text subheading">Reservable
 														   </span>
 														    <v-tooltip bottom
 														    >
@@ -207,7 +207,7 @@
 														        dark
 														      >info</v-icon>
 														      <span>Marca las casillas donde se puedan comprar con anticipación</span>
-														    </v-tooltip>
+														    </v-tooltip> -->
 															</v-flex>
 													</v-layout>
 												<v-layout row wrap
@@ -273,7 +273,7 @@
 												        ></v-text-field>
 												    </v-flex>
 												    <v-flex xs12 sm12 md2>
-												    	<v-switch  v-model="route.isreservable" color="fly" dark label="" class="ml-5"></v-switch>
+												    	<!-- <v-switch  v-model="route.isreservable" color="fly" dark label="" class="ml-5"></v-switch> -->
 <!-- 													    <v-checkbox
 													    	class="ml-3 withe--text"
 													    	color="white"
@@ -348,7 +348,7 @@
 
 												    </v-flex>
 												    <v-flex xs12 sm12 md2>
-													    <v-switch
+<!-- 													    <v-switch
 
 
 													    	class="ml-5 width--text"
@@ -359,7 +359,7 @@
 												        :readonly="route.lugar_destino.value == stopsList[stopsList.length-1].value &&
 												          					 route.lugar_origen.value == stopsList[0].value"
 													      label=""
-													    ></v-switch>
+													    ></v-switch> -->
 														    <v-tooltip bottom
 
 																	v-show="route.lugar_destino.value == stopsList[stopsList.length-1].value &&
@@ -421,20 +421,20 @@
 	  			<Ruta :journey="journey"></Ruta>
 	  			<hr/>
 	  		</v-flex>
-				<v-flex v-if="paso==2" xs12 sm12 md6 lg5 text-xs-left mt-3>
-  				<v-btn large block color="buscar white--text" @click.native="saveNewRecord()">Guardar ruta {{stopsList[0].city}} - {{stopsList[stopsList.length-1].city}}</v-btn>
+				<v-flex v-if="paso==2" xs12 sm12 md6 lg6 text-xs-left mt-3>
+  				<v-btn large color="buscar white--text" @click.native="saveNewRecord()">Crear ruta {{journeyNameStr}}</v-btn>
 			</v-flex>
 
  			</v-layout>
 		</v-container>
 	</div>
-    <v-dialog v-model="dialog" max-width="290">
+    <v-dialog v-model="dialog" max-width="320" persistent>
       <v-card>
-        <v-card-title class="headline">Info</v-card-title>
+        <v-card-title class="headline"><v-icon x-large color="verde" class="mr-2">info</v-icon>Aviso</v-card-title>
         <v-card-text>Su nueva ruta ha sido guardada.</v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="fly" flat="flat" @click.native="dialog = false; $router.push('/admin/routes/list-routes')">Aceptar</v-btn>
+          <v-btn color="btndialog" flat="flat" @click.native="dialog = false; $router.push('/admin/routes/list-routes')">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -999,7 +999,7 @@ export default {
       					tiempo_acumulado_salida: 0,
       					precio: 0,
       					dias: null,
-      					isreservable: true,
+      					//isreservable: true,
       					tramo_secuencial: tramo_secuencial,
       				}
       				this.routesList.push(route);
@@ -1062,7 +1062,7 @@ export default {
       					duracion_horas: null,
       					duracion_minutos: null,
       					duracion: null,
-      					isreservable: true,
+      					//isreservable: true,
       					tiempo_espera: "0",
       					tramo_secuencial: tramo_secuencial,
       					master_path: master_path,
@@ -1245,7 +1245,7 @@ export default {
 	      													dias: listaRutas[i].dias,
 	      													duracion: listaRutas[i].duration,
 	      													hora_salida: hora,
-	      													isreservable: listaRutas[i].isreservable,
+	      													//isreservable: listaRutas[i].isreservable,
 	      													lugar_destino: listaRutas[i].lugar_destino,
 	      													lugar_origen: listaRutas[i].lugar_origen,
 	      													precio: listaRutas[i].precio,
@@ -1316,7 +1316,7 @@ export default {
 			    													duracion: route.duration,
 			    													duracion_horas: route.duracion_horas,
 			    													duracion_minutos: route.duracion_minutos,
-			    													isreservable: route.isreservable,
+			    													//isreservable: route.isreservable,
 			    													lugar_destino: route.lugar_destino,
 			    													lugar_origen: route.lugar_origen,
 			    													tiempo_acumulado_salida: route.tiempo_acumulado_salida,

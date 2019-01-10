@@ -6,10 +6,10 @@
 				<v-layout row wrap justify-center align-center>
 					<v-flex xs12 mb-2>
 						<div>
-							<span class="headline">Nueva plantilla</span><br />
+							<span class="headline">Nueva plantilla de un día</span><br />
 							<span class="gris--text subheading"
-								>Una plantilla contiene los horarios y rutas de tus salidas. Las
-								plantillas ayudan a configurar más rápidamente el
+								>Una plantilla contiene los horarios y rutas de tus salidas de un día típico. Las
+								plantillas ayudan a configurar más rápidamente tu
 								calendario</span
 							><br />
 						</div>
@@ -243,14 +243,14 @@
 				</v-layout>
 			</v-container>
 		</div>
-		<v-dialog v-model="dialog" max-width="300" persistent>
+		<v-dialog v-model="dialog" max-width="320" persistent>
 			<v-card>
-				<v-card-title class="headline"><v-icon x-large color="green" class="mr-2">info</v-icon><span class="title">Plantilla guardada</span></v-card-title>
+				<v-card-title class="headline"><v-icon x-large color="verde" class="mr-2">info</v-icon><span class="title">Plantilla creada</span></v-card-title>
 				<v-card-text>Tu plantilla esta lista para ser usada en la creación de horarios</v-card-text>
 				<v-card-actions>
 					<v-spacer></v-spacer>
 					<v-btn
-						color="gris"
+						color="btndialog"
 						flat="flat"
 						@click.native="
 							dialog = false;

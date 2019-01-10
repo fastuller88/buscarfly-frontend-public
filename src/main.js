@@ -98,7 +98,9 @@ Vue.use(Vuetify, {
 		turquoise: '#acbd78',
 		sea: '#92aac7',
 		greygit: '#f6f8fa',
-		bluego: '#132968'
+		bluego: '#132968',
+		info2: '#586069',
+		btndialog: '#666666'
 	}
 })
 

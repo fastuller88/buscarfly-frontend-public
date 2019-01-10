@@ -55,7 +55,7 @@
 
 								      >
 													<v-flex xs6 text-xs-center>
-														<span class="title gris--text">Ningún horario registrado para el día de hoy</span>
+														<span class="title gris--text">Ningún horario para el día de hoy</span>
 													</v-flex>
 								      </v-layout>
 								    </template>
@@ -75,10 +75,6 @@
 				      </v-card>
 
 				</v-flex>
-
-
-
-
 			<v-flex xs12 text-xs-right>
 	       	<v-btn small  @click.native="isVisibleDetalles = !isVisibleDetalles">
 	         		<v-icon small color="negro" class="mr-1">edit</v-icon ><span class="negro--text">Editar</span>

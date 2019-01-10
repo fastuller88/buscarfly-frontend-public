@@ -31,7 +31,7 @@
 			      <span  class="counter-tramos">{{trayecto[0].tracks.length}}</span>
 						<span class="mr-3">{{trayecto[0].tracks.length === 1 ? 'Tramo' : 'Tramos'}}</span>
 					<span v-if="trayecto[0].tracks[0].prices"  class="counter-horarios">{{trayecto[0].tracks[0].prices.length}}</span>
-					<router-link  :to="'/admin/route/'+trayecto[0].name+'/prices'">
+					<router-link  :to="'/admin/route/'+trayecto[0]._id+'/prices'">
 						<span v-if="trayecto[0].tracks[0].prices"  class="mr-3">{{trayecto[0].tracks.length === 1 ? 'Modelos de precios' : 'Modelo de precios'}}</span>
 					</router-link>
 
@@ -108,7 +108,7 @@ export default {
 	  },
 	  computed: {
 	  	link: function () {
-	  		return '/admin/route/' + this.trayecto[0].name
+	  		return '/admin/route/' + this.trayecto[0]._id
 	  	}
 	  },
     methods: {
@@ -120,7 +120,12 @@ export default {
 	      return respuesta
     	},
     	eliminar () {
-      this.$emit('delete', this.trayecto[0].trayecto)
+    		let data = {
+    			id: this.trayecto[0]._id,
+    			name: this.trayecto[0].name
+
+    		}
+      	this.$emit('delete', data)
     }
 
     },

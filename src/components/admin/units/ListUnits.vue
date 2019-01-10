@@ -22,33 +22,38 @@
           <v-flex xs12 mb-3>
             <v-divider></v-divider>
           </v-flex>
-          <v-flex xs12 v-show="isVisbleNew">
+          <v-flex xs12 v-if="isVisbleNew">
             <v-card flat class="card-resultado pa-3">
+              <v-form
+                ref="formUnity"
+                lazy-validation
+              >
               <v-layout row wrap>
                 <v-flex xs12 text-xs-left selected="false">
                   <v-chip :color="backgroundChip" text-color="white">{{form.number == '' ? '###' : form.number}}</v-chip>
                 </v-flex>
                 <v-flex xs2>
-                  <v-text-field label="N° Unidad" v-model="form.number" :rules="[rules.required, rules.numero_unico]" outline></v-text-field>
+                  <v-text-field label="N° Unidad" v-model="form.number" :rules="[rules.required, rules.numero_unico,  rules.max5]" outline></v-text-field>
                 </v-flex>
                 <v-flex xs5>
-                  <v-text-field label="Nombre propietario" v-model="form.owner" :rules="[rules.required]" outline></v-text-field>
+                  <v-text-field label="Nombre propietario"  counter="40" v-model="form.owner" :rules="[rules.required, rules.max]" outline></v-text-field>
                 </v-flex>
                 <v-flex xs5>
-                  <v-text-field label="Empresa" v-model="form.company"  outline></v-text-field>
+                  <v-text-field label="Empresa" v-model="form.company" :rules="[rules.required, rules.max]"  disabled outline></v-text-field>
                 </v-flex>
                 <v-flex xs2>
-                  <v-select :items="items" @change="handleChangeFloors(form.floor)" v-model="form.floor" :rules="[rules.required]" label="Pisos" outline></v-select>
+                  <v-select :items="items" @change="handleChangeFloors(form.floor)"  v-model="form.floor" :rules="[rules.required]" label="Pisos" outline></v-select>
                 </v-flex>
                 <v-flex xs3 v-for="item, index in form.seats">
-                  <v-text-field v-model="item.number" mask="###" :label="'Cantidad de asientos piso ' + item.floor" :rules="[rules.required]" outline></v-text-field>
+                  <v-text-field v-model="item.number" mask="###" :label="'Cantidad de asientos piso ' + item.floor" :rules="[rules.required, rules.minseats]" outline></v-text-field>
                 </v-flex>
               </v-layout>
               <v-card-actions>
                 <v-spacer></v-spacer>
                 <v-btn color="gris3" @click="cancel()">Cancelar</v-btn>
-                <v-btn class="white--text" color="buscar" @click="submit" :disabled="!isValid">Crear Unidad</v-btn>
+                <v-btn class="white--text" color="buscar" @click="submit">Crear Unidad</v-btn>
               </v-card-actions>
+            </v-form>
             </v-card>
           </v-flex>
           <v-flex xs12 mt-3>
@@ -68,7 +73,7 @@
                   <td>{{props.item.owner }}</td>
                   <td class="text-xs-left">{{ props.item.floor}}</td>
                   <td class="text-xs-center">
-                    <span v-for="(seat, index) in props.item.seats">{{seat.number}} </span>
+                    <span v-for="(seat, index) in props.item.seats">[ {{seat.number}} ] </span>
                   </td>
                   <td class="text-xs-right">
                     <v-btn color="transparent" flat small @click="props.expanded = !props.expanded; editSelected(props.item)">
@@ -81,41 +86,38 @@
                 </tr>
               </template>
               <template slot="expand" slot-scope="props">
-
-<!-- 
             <v-card flat class="pa-5">
+              <v-form
+                ref="formUnityUpdate"
+                lazy-validation
+              >
               <v-layout row wrap>
-                <v-flex xs12 text-xs-left>
+                <v-flex xs12 text-xs-left selected="false">
                   <v-chip :color="formUpdate.color" text-color="white">{{formUpdate.number}}</v-chip>
                 </v-flex>
                 <v-flex xs2>
-                  <v-text-field label="N° Unidad" v-model="formUpdate.number" :rules="[rules.required, rules.numero_unico]" outline></v-text-field>
+                  <v-text-field label="N° Unidad" v-model="formUpdate.number" :rules="[rules.required, rules.numero_unico,  rules.max5]" outline></v-text-field>
                 </v-flex>
                 <v-flex xs5>
-                  <v-text-field label="Nombre propietario" v-model="formUpdate.owner" :rules="[rules.required]" outline></v-text-field>
+                  <v-text-field label="Nombre propietario"  counter="40" v-model="formUpdate.owner" :rules="[rules.required, rules.max]" outline></v-text-field>
                 </v-flex>
                 <v-flex xs5>
-                  <v-text-field label="Empresa" v-model="formUpdate.company"  outline></v-text-field>
+                  <v-text-field label="Empresa" v-model="formUpdate.company" :rules="[rules.required, rules.max]"  disabled outline></v-text-field>
                 </v-flex>
                 <v-flex xs2>
-                  <v-select :items="items" v-model="formUpdate.floor" :rules="[rules.required]" label="Pisos" outline></v-select>
+                  <v-select :items="items" @change="handleChangeFloorsUpdate(formUpdate.floor)"  v-model="formUpdate.floor" :rules="[rules.required]" label="Pisos" outline></v-select>
                 </v-flex>
-                <v-flex xs3>
-                  <v-text-field v-model="seatsFloorOne" mask="###" label="Cantidad de asientos 1er piso" :rules="[rules.required]" outline></v-text-field>
-                </v-flex xs2>
-                <v-flex xs3 v-if="formUpdate.floor == 'Dos'">
-                  <v-text-field v-model="formUpdate.seats[0].number" mask="###" label="Cantidad de asientos 2do piso" :rules="[rules.required]" outline></v-text-field>
+                <v-flex xs3 v-for="item, index in formUpdate.seats">
+                  <v-text-field v-model="item.number" mask="###" :label="'Cantidad de asientos piso ' + item.floor" :rules="[rules.required, rules.minseats]" outline></v-text-field>
                 </v-flex>
               </v-layout>
               <v-card-actions>
                 <v-spacer></v-spacer>
                 <v-btn color="gris3" @click="props.expanded = !props.expanded">Cancelar</v-btn>
-                <v-btn class="white--text" color="fly" @click="submit" :disabled="!isValid">Guardar cambios</v-btn>
+                <v-btn class="white--text" color="fly" @click="submitUpdate(props)">Guardar cambios</v-btn>
               </v-card-actions>
-            </v-card> -->
-
-
-
+            </v-form>
+            </v-card>
 
 
 
@@ -129,12 +131,12 @@
     </div>
     <v-dialog v-model="dialog" max-width="500" persistent>
       <v-card>
-        <v-card-title class="headline"><v-icon x-large color="primaryold" class="mr-2">question_answer</v-icon>Aviso</v-card-title>
+        <v-card-title class="headline"><v-icon x-large color="info2" class="mr-2">info</v-icon>Aviso</v-card-title>
         <v-card-text><span>¿Esta seguro de elimnar la unidad de trasporte </span><span class="highlighted">{{toDelete.number}}</span><span class="body-1">? Si ya se han asignado horarios a esta unidad de transporte estos permacerán igual.</span></v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="gris" flat="flat" @click.native="dialog=false">Cancelar</v-btn>
-          <v-btn color="gris" flat="flat" @click.native="confirmDelete">Aceptar</v-btn>
+          <v-btn color="btndialog" flat="flat" @click.native="dialog=false">Cancelar</v-btn>
+          <v-btn color="btndialog" flat="flat" @click.native="confirmDelete">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -186,7 +188,10 @@ export default {
       ],
       rules: {
         required: (value) => !!value || 'Requerido',
-        numero_unico: (v) => this.existeNumero(v) || 'Ya existe este número'
+        numero_unico: (v) => this.existeNumero(v) || 'Ya existe este número',
+        max: (v) => v.length <= 40 || 'Máximo 40 caracteres',
+        max5: (v) => v.length <= 5 || 'Máximo 5 caracteres',
+        minseats: (v) => v > 0 || 'Debe ser mayor a 0'
       },
       dialog: false,
       listUnitysOriginal: [],
@@ -199,29 +204,9 @@ export default {
 
   },
   computed: {
-    isValid() {
-      return (
-        this.form.number &&
-        this.form.owner &&
-        this.form.floor &&
-        this.form.color //&&
-        //this.seatsFloorOne &&
-        //(this.seatsFloorSecond || this.form.floor == 'Uno')
-      )
-    },
-    isValidUpdate() {
-      // return (
-      //   this.formUpdate.number &&
-      //   this.formUpdate.owner &&
-      //   this.formUpdate.floor &&
-      //   this.formUpdate.color &&
-      //   this.seatsFloorOne &&
-      //   (this.seatsFloorSecond || this.form.floor == 'Uno')
-      // )
-    }
+
   },
   watch: {
-
     searchInput(val) {
       let result = _.filter(this.listUnitysOriginal,
         function(o) {
@@ -237,6 +222,11 @@ export default {
       for(let i=1;i<=floor;i++)
         this.form.seats.push({floor: i, number: ''});
     },
+    handleChangeFloorsUpdate(floor){
+      this.formUpdate.seats = [];
+      for(let i=1;i<=floor;i++)
+        this.formUpdate.seats.push({floor: i, number: ''});
+    },    
     editSelected(item){
       this.formUpdate = {
         _id: item._id,
@@ -247,14 +237,18 @@ export default {
         company: item.company,
         seats: item.seats
       };
-      console.log(this.formUpdate);
+      //console.log(this.formUpdate);
     },
     cancel() {
       this.isVisbleNew = false
       this.resetValues()
+      this.$refs.formUnity.reset()
     },
     existeNumero(v) {
-      let result = _.find(this.listUnitysOriginal, (r) => { return r.number == v })
+      let result = _.find(this.listUnitysOriginal, (r) => { return r.number == v})
+      if(this.formUpdate)
+        if(result && this.formUpdate._id)
+          result = result._id !== this.formUpdate._id;
       let r = !!result
       return !r
     },
@@ -271,30 +265,50 @@ export default {
         company: this.company,
         seats: [{floor: '1', number: ''}]
       }
-      this.seatsFloorOne = ''
-      this.seatsFloorSecond = ''
+      this.formUpdate = null;
     },
     submit() {
-      let seatsOne = { floor: 'Uno', number: this.seatsFloorOne }
-      let seatsSecond = { floor: 'Dos', number: this.seatsFloorSecond }
-      this.form.seats.push(seatsOne)
-      if (this.form.floor == 'Dos') { this.form.seats.push(seatsSecond) }
-      this.form.owner = this.form.owner.toUpperCase()
-      let data = {
-        companyId: this.companyId,
-        transports: this.form
+      if (this.$refs.formUnity.validate()){
+        this.form.owner = this.form.owner.toUpperCase();
+        this.form.number = this.form.number.toUpperCase();
+        let data = {
+          companyId: this.companyId,
+          transports: this.form
+        }
+        this.isVisbleNew = false
+        HTTP.post('admin/transport/new', data).then((res) => {
+            if (res.status == 200) {
+              this.isVisbleNew = false
+              this.resetValues()
+              this.cargarCompany()
+            }
+          })
+          .catch((err) => {
+            console.log(err)
+          })
       }
-      this.isVisbleNew = false
-      HTTP.post('admin/transport/new', data).then((res) => {
-          if (res.status == 200) {
-            this.isVisbleNew = false
-            this.resetValues()
-            this.cargarCompany()
-          }
-        })
-        .catch((err) => {
-          console.log(err)
-        })
+    },
+    submitUpdate(props) {
+      if (this.$refs.formUnityUpdate.validate()){
+        this.formUpdate.owner = this.formUpdate.owner.toUpperCase();
+        this.formUpdate.number = this.formUpdate.number.toUpperCase();
+        let data = {
+          companyId: this.companyId,
+          transports: this.formUpdate
+        }
+        //this.isVisbleNew = false
+        HTTP.post('admin/transport/update', data).then((res) => {
+            if (res.status == 200) {
+              //this.isVisbleNew = false
+              //this.resetValues()
+              props.expanded = !props.expanded
+              this.cargarCompany()
+            }
+          })
+          .catch((err) => {
+            console.log(err)
+          })
+      }
     },
     newUnity() {
       this.resetValues()
@@ -333,7 +347,7 @@ export default {
       HTTP.get(`company/find/${this.companyId}`)
         .then(response => {
           let company = response.data
-          console.log(company)
+          //console.log(company)
           this.listUnitys = company.transports
           this.listUnitysOriginal = this.listUnitys;
           this.company = company.cooperativa;

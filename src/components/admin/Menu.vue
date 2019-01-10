@@ -33,7 +33,7 @@
               <v-btn flat slot="activator">Horarios</v-btn>
             <v-list >
               <v-list-tile @click="$router.push('/admin/template/list-templates')">
-                <v-list-tile-title>Mis Plantillas</v-list-tile-title>
+                <v-list-tile-title>Mis Plantillas de Día</v-list-tile-title>
               </v-list-tile>
               <v-list-tile @click="$router.push('/admin/timetable/list-timetable')">
                 <v-list-tile-title>Mis Horarios</v-list-tile-title>
@@ -51,7 +51,7 @@
               </v-list-tile>
             </v-list>
           </v-menu>
-          <v-btn flat @click="$router.push('/admin/schedule/search')">Boletría</v-btn>
+          <v-btn flat @click="$router.push('/admin/schedule/search')">Boletería</v-btn>
 
 
         </v-toolbar-items>

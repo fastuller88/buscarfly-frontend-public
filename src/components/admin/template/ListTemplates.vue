@@ -9,8 +9,8 @@
 			>
 				<v-flex xs12 mb-3>
 					<div class="subhead">
-						<span class="headline">Plantillas de Horarios</span><br/>
-						<span class="gris--text subheading">Listado de plantillas de horarios de salida</span><br/>
+						<span class="headline">Plantillas de un día</span><br/>
+						<span class="gris--text subheading">Una plantilla de día es un conjunto de rutinas de recorrido que representan un día típico</span><br/>
 					</div>
 				</v-flex>
 				<v-flex xs7>
@@ -41,12 +41,12 @@
 	</div>
     <v-dialog v-model="dialog" max-width="500" persistent>
       <v-card>
-        <v-card-title class="headline"><v-icon x-large color="primaryold" class="mr-2">question_answer</v-icon>Aviso</v-card-title>
+         <v-card-title class="headline"><v-icon x-large color="info2" class="mr-2">info</v-icon>Aviso</v-card-title>
         <v-card-text><span>Al eliminar la plantilla <span class="highlighted">{{toDelete.name}}</span>, los horarios que ya hayas generado con esta plantilla no sufriran cambios.</span><br/><br/><span class="body-1">¿Eliminar?</span></v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="gris" flat="flat" @click.native="dialog=false">Cancelar</v-btn>
-          <v-btn color="gris" flat="flat" @click.native="confirmDelete">Aceptar</v-btn>
+          <v-btn color="btndialog" flat="flat" @click.native="dialog=false">Cancelar</v-btn>
+          <v-btn color="btndialog" flat="flat" @click.native="confirmDelete">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>

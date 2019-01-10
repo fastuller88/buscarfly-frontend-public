@@ -190,7 +190,6 @@
 				          </v-card>
 				          </v-flex>
 
-
 				          <v-flex xs12 mb-3>
 									<v-card to="" hover color="marine"  max-width="600">
 										 <v-layout row wrap py-2 px-4>
@@ -200,11 +199,11 @@
 								      <v-flex xs10 text-xs-left class="white--text" pl-5>
 								      	 <v-layout row wrap>
 								      	 	<v-flex xs12 text-xs-left>
-														<span class="headline negro--text ml-2 highlighted">Horarios</span><br/>
+														<span class="headline negro--text ml-2 highlighted">Plantillas y Horarios</span><br/>
 			     								</v-flex>
 			     								<v-flex xs12 text-xs-left>
 					                  <v-btn small  outline color="negro" dark to="admin/template/list-templates">
-					                  	Mis plantillas<v-icon class="ml-2">list</v-icon>
+					                  	Mis plantillas de un día<v-icon class="ml-2">list</v-icon>
 					                  </v-btn>
 			                  		<v-btn small  outline color="negro" dark to="admin/timetable/list-timetable">
 					                  	Mis Horarios<v-icon class="ml-2">calendar_today</v-icon>
@@ -217,16 +216,7 @@
 				          </v-card>
 				          </v-flex>
 
-
-
-
-
-
-
-
-
 				          <v-flex xs12 mb-3>
-
 									<v-card to="" hover color="applecore"  max-width="600">
 										 <v-layout row wrap py-2 px-4>
 								      <v-flex xs2 text-xs-left>
