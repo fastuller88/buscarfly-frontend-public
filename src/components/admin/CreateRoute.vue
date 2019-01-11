@@ -6,8 +6,11 @@
 			<v-layout row wrap>
 			<v-flex xs12 mb-3>
 				<div class="subhead">
-					<span class="headline">Crear nueva ruta</span><br/>
-					<span class="gris--text subheading">Una ruta contiene todas las paradas de tu ruta</span><br/>
+					<span class="headline" v-if="!isEdit">Crear nueva ruta</span>
+					<span class="headline" v-if="isEdit">Editar Ruta</span>
+					<br/>
+					<span  v-if="isEdit"  class="subheading negrita">Código de la ruta</span>
+			    <v-chip v-if="isEdit" :color="backgroundChip" text-color="white">{{journeyNameStr}}</v-chip>
 				</div>
 <!-- 			 <v-progress-linear
 			      color="primary"
@@ -21,6 +24,7 @@
 					<v-card  v-show="paso==1" class="transparent" flat>
 				        <v-layout row wrap>
 			        		<v-flex xs12 mb-4>
+
 			        		 	<span class="headline">1. Ruta</span><br/>
 			        		 	<span class="gris--text">Ingresa el lugar de partida, paradas intermedias y lugar de llegada</span>
 
@@ -33,12 +37,13 @@
 								    	<v-card flat class="pa-4 caja-rutas">
 									    	<v-layout row wrap>
 												<SortableList lockAxis="y" @input="updateRoutes($event)" v-model="stopsList" class="transparent white--text">
-													<v-layout row wrap v-for="(item, index) in stopsList">
-														<SortableItem :index="index" :key="index" :item="item"></SortableItem>
-														<v-flex xs1 text-xs-center>
-															<v-btn icon class="mx-0" @click="removeStop(item)">
-														    	<v-icon small color="grey">close</v-icon>
-														  	</v-btn>
+													<v-layout row wrap v-for="(item, index) in stopsList" align-center>
+															<v-flex xs10>
+																<SortableItem :index="index" :key="index" :item="item"></SortableItem>
+															</v-flex>
+														<v-flex xs2 text-xs-right>
+														<v-icon class="px-2" @click="handlerEditPlace(item)" small color="grey">edit</v-icon>
+											    	<v-icon @click="removeStop(item)" small color="grey">close</v-icon>
 														</v-flex>
 													</v-layout>
 											    </SortableList>
@@ -52,6 +57,7 @@
 																				<v-layout row wrap justify-center justify-space-between>
 		 																			<v-autocomplete
 		 																			outline
+		 																			return-object
 																					@input="handleChangePlace"
 																          :items="placesList"
 																          item-text="label"
@@ -75,7 +81,7 @@
 																					        large
 																					      >
 																			        add_location
-																			      </v-icon> 
+																			      </v-icon>
 																		          </v-list-tile-title>
 																		        </v-list-tile>
 																		      </template>
@@ -108,7 +114,7 @@
 																			     		color="primaryold"
 																			     		slot="activator"
 																			        large
-																			        @click="dialogPlaces = !dialogPlaces"
+																			        @click="handlerAddPlace"
 																			      >
 																			        add_location
 																			      </v-icon>
@@ -136,11 +142,11 @@
 							          <v-btn icon dark @click="dialogPlaces = false">
 							            <v-icon>close</v-icon>
 							          </v-btn>
-							          <v-toolbar-title>Agregar nueva parada</v-toolbar-title>
+							          <v-toolbar-title>{{titleNewPlace}}</v-toolbar-title>
 							          <v-spacer></v-spacer>
 							        </v-toolbar>
 						        	<v-card-text>
-												<NewPlace @newPlaceAdded="updatePlace($event)"></NewPlace>
+												<NewPlace :data="placeToEdit" @placeEdited="updatePlaceEdited($event)" @newPlaceAdded="updatePlace($event)"></NewPlace>
 											</v-card-text>
 										</v-card>
 									</v-flex>
@@ -422,15 +428,16 @@
 
 	  		<v-flex xs8></v-flex>
 				<v-flex xs12 mb-4 v-show="paso==2" v-if="journey.length > 0">
-					<span class="subheading negrita">Código de la ruta</span>
-					<v-chip :color="backgroundChip" text-color="white">{{journeyNameStr}}</v-chip>
+					<span v-if="!isEdit" class="subheading negrita">Código de la ruta</span>
+					<v-chip v-if="!isEdit" :color="backgroundChip" text-color="white">{{journeyNameStr}}</v-chip>
 				</v-flex>
 	  		<v-flex xs12 mb-4 v-show="paso==2" v-if="journey.length > 0">
 	  			<Ruta :journey="journey"></Ruta>
 	  			<hr/>
 	  		</v-flex>
 				<v-flex v-if="paso==2" xs12 sm12 md6 lg6 text-xs-left mt-3>
-  				<v-btn large color="buscar white--text" @click.native="saveNewRecord()">Crear ruta {{journeyNameStr}}</v-btn>
+  				<v-btn v-if="!isEdit" large color="buscar white--text" @click.native="saveNewRecord()">Crear ruta {{journeyNameStr}}</v-btn>
+  				<v-btn v-if="isEdit" large color="buscar white--text" @click.native="saveNewRecord()">Actualizar ruta</v-btn>
 			</v-flex>
 
  			</v-layout>
@@ -508,6 +515,7 @@ export default {
       	color: ['#00A0B0', '#CC333F', '#EB6841', '#EDC951', '#42C916', '#9FF9F0', '#F77692', '#4AE2BC', '#54FFB4', '#BCE2FF', '#F7B2CE', '#5EED78', '#2EEAE1', '#BA13DB', '#F271DA', '#29AD3D', '#1B79B7', '#F7DC62', '#8437D6', '#22B5A8', '#5698B1', '#FDB8BD', '#FF4D9A', '#D92976', '#22B857', '#151FD2', '#8A50F9', '#E4DB7A', '#3064F7', '#C225A3'],
     		backgroundChip: 'citrus',
     		journeyNameStr: '',
+    		placeToEdit:{},
 		    money: {
 		        decimal: ',',
 		        thousands: '.',
@@ -551,16 +559,19 @@ export default {
         	timesRoutes: [],
         	validHorarios: true,
 	      	mboxMap: null,
+	      	idRoute: null,
 	      	stopsLayer: null,
 	      	totalPasos: 1,
 	      	routeTextDescription: null,
 	      	duracionGeneral: 0,
 	      	routesList: [],
-
+	      	isEdit: false,
 	      	journey: [],
 	      	placesList: [],
 	      	selectedSchedules: [],
 			    schedules: [],
+			    titleNewPlace: "Agregar nueva parada",
+			    routeToEdit: {},
 			    selectAllSched: false,
 			    defaultItem: {
 					"_id": null,
@@ -590,17 +601,15 @@ export default {
       	}
     },
     created() {
-    	let idRoute = this.$route.query.route;
+
 			//var geocoder = new google.maps.Geocoder;
     	L.mapbox.accessToken = MBOX_ACC_TOKEN;
     	this.initialize();
-    	if(idRoute){
-    		console.log("es editar")
-    	}
+
     },
     mounted() {
     	this.$Progress.start();
-    	console.log( store.state.companyId)
+    	//console.log( store.state.companyId)
     	//this.$refs.lugares.focus();
     	this.mboxMap = L.mapbox.map('map', 'mapbox.streets').setView([0, 0], 1);
       HTTP.get('company/places/'+localStorage.getItem('companyId'))
@@ -613,17 +622,53 @@ export default {
         console.log(e)
         this.$Progress.fail();
       })
-
+    	this.idRoute = this.$route.query.route;
+    	if(this.idRoute){
+    		this.loadEdit(this.idRoute)
+    	}
      	//this.mboxMap.scrollWheelZoom.disable();
     },
     methods: {
+    	handlerAddPlace(){
+    		this.titleNewPlace = "Agregar nueva estación, terminal o parada";
+    		this.dialogPlaces = !this.dialogPlaces;
+    		this.placeToEdit= null;
+    	},
+    	handlerEditPlace(item){
+    		this.placeToEdit = item;
+    		this.titleNewPlace = "Editar parada estación, terminal o parada";
+    		this.dialogPlaces = true;
+    	},
+    	loadData(){
+				HTTP.get(`company/find/${localStorage.getItem('companyId')}`)
+				.then(response => {
+					let company = response.data
+					this.routeToEdit = _.filter(company.routes, (route)=> {return route._id === this.idRoute})[0];
+					this.stopsList = this.routeToEdit.stops;
+					this.updateLocationToMap();
+					this.routesList = this.routeToEdit.tracks;
+					this.journeyNameStr = this.routeToEdit.name;
+					this.backgroundChip = this.routeToEdit.color;
+					this.getJourney();
+					console.log(this.routeToEdit.stops)
+				})
+				.catch(e => {
+					console.log(e)
+				})
+
+    	},
+    		loadEdit(idRoute){
+    			this.isEdit = true;
+    			this.loadData();
+    		},
 		    getRandomInt(min, max) {
 		      min = Math.ceil(min)
 		      max = Math.floor(max)
 		      return Math.floor(Math.random() * (max - min + 1)) + min
 		    },
 		    getRandom() {
-		      this.backgroundChip = this.color[this.getRandomInt(0, this.color.length)]
+		    	if(!this.isEdit)
+		      	this.backgroundChip = this.color[this.getRandomInt(0, this.color.length)]
 		    },
 			  minutesFormat(value) {
 			  	const num =  ('0' + value).slice(-2);
@@ -705,6 +750,12 @@ export default {
     			if (this.$refs.formHorarios.validate()) {
 						this.paso++;
 					}
+    		},
+    		updatePlaceEdited(){
+    			this.dialogPlaces = false;
+    			//console.log(place);
+    			this.updatePlacesList();
+    			//this.afterPlaceAdded(place);    			
     		},
     		updatePlacesList(){
 		      HTTP.get('company/places/'+localStorage.getItem('companyId'))
@@ -803,35 +854,12 @@ export default {
 
 				},
     		handleChangePlace(lugar){
-    			this.depFilter = this.placesList;
-    			//console.log(lugar)
     			if(lugar){
-	    			let parada = _.find(this.depFilter, parada =>{
-	    				return parada.value == lugar;
-	    			});
-						let val = parada;
-						if(val.value){
-	            let addressParse  = {
-							  administrative: val.administrative,
-							  city: val.city ? val.city : val.county,
-							  country: val.country,
-							  countryCode: val.countryCode,
-							  county: val.county,
-							  latlng: val.latlng,
-							  name:  val.name,
-							  suburb: val.suburb,
-							  type: val.type,
-							  value: val.value
-	            }
-
-							this.addStop(addressParse)
+							this.addStop(lugar)
 							this.lugarParada = [];
 							this.depFilter = []
-							//this.$refs.lugares.placesAutocomplete.setVal("");
-							//this.$refs.lugares.placesAutocomplete.destroy()
-
 						}
-					}
+
     		},
     		afterPlaceAdded(lugar){
     					let val = lugar;
@@ -847,7 +875,7 @@ export default {
 							  type: val.type,
 							  value: val.value
 							 }
-							this.addStop(addressParse)
+							this.addStop(lugar)
 							this.lugarParada = ""
 							this.depFilter = []
     		},
@@ -996,10 +1024,7 @@ export default {
       		console.log(this.stopsList)
       		if(this.stopsList.length > 1) {
 
-      			console.log(this.stopsList)
-
-
-
+      			//console.log(this.stopsList)
       			this.routesList = [];
       			console.log("generating route")
 
@@ -1306,6 +1331,7 @@ export default {
       			sched.trayecto_extendido = journeyStr;
       			sched.trayecto_corto = journeyShortStr;
       			sched.name = this.journeyNameStr;
+      			sched.stops = this.stopsList;
       			let scheduleRoutes = _.map(this.routesList, (route, idx) => {
       					//i = i+1;
       					//console.log("-------------"+i)

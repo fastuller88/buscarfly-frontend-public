@@ -62,7 +62,8 @@
 								</v-flex>
 							</v-layout>
 							<v-card-actions>
-								<v-btn color="buscar white--text"  @click="submit" :disabled="!formIsValid">Crear Parada</v-btn>
+								<v-btn v-if="!isEdit" color="buscar white--text"  @click="submit(true)" :disabled="!formIsValid">Crear Parada</v-btn>
+								<v-btn v-if="isEdit" color="buscar white--text"  @click="submit(false)" :disabled="!formIsValid">Actualizar Parada</v-btn>
 							</v-card-actions>
 						</v-container>
 				</v-form>
@@ -83,9 +84,10 @@
 		components: {
 			Places
 		},
-		props: [],
+		props: ['data'],
 	    data () {
 	    	return {
+	    		isEdit: false,
 	    		place:{},
 		      form: {
 		          label: null,
@@ -117,13 +119,28 @@
 	    mounted(){
 	    	this.mboxMapNewPlace = L.mapbox.map('mapNewPlace', 'mapbox.streets').setView([0, 0], 1);
 	    	this.mboxMapNewPlace.on('click', e => (this.changeMarker(e)));
+	    	if(this.data!==null){
+	    		//console.log(this.data);
+	    		this.place.type = this.data.type
+	    		this.isVisible = true;
+	    		this.updateLocationToMap(true, this.data, true);
+	    		let place = this.data;
+    			this.place = place;
+    			this.isEdit = true;
+
+    			console.log(this.place)
+	    		//this.obtenerDireccion(this.data.latlng);
+	    		//this.handleChangePlace(this.data)
+	    	}
 	    },
 	    created(){
 	    	L.mapbox.accessToken = MBOX_ACC_TOKEN;
 
+
 	    },
 	    methods:{
 	    	changeMarker(e){
+	    		console.log(e)
 	    		this.updateLocationToMap(true, e, false);
 	    		this.obtenerDireccion(e.latlng)
 	    		this.isVisible = true;
@@ -134,7 +151,7 @@
 			      return;
 			    }
     		},
-    		submit(){
+    		submit(isNew){
     			//console.log(this.place)
     			//let prefix = this.place.street == '' :
     			if(this.$refs.formPlaces.validate()){
@@ -147,22 +164,26 @@
 	    			this.place.label = this.place.name + ', '+ this.place.county+ ', ' + this.place.country;
 	    			//const valPlacae =  this.place.value;
 	    			this.place.value = this.place.name + ', ' + this.totalName;
-	      		console.log("antes")
-	      		HTTP.post('places/new', {
-	      			companyId: store.state.companyId,
-	      			place: this.place
-	      		}).then((res) => {
-	      				console.log(res);
-	      				this.$emit("newPlaceAdded", this.place);
-	      			})
-	      			.catch((err) => {
-	      				console.log(err);
-	      			});
+	    			if(isNew){
+		      		HTTP.post('places/new', {
+		      			companyId: store.state.companyId,
+		      			place: this.place
+		      		}).then((res) => {
+		      				console.log(res);
+		      				this.$emit("newPlaceAdded", this.place);
+		      			})
+		      			.catch((err) => {
+		      				console.log(err);
+		      			});
+		      	}else{
+		      		console.log("actualizar");
+		      		this.$emit("placeEdited", this.place);
+		      	}
 					}
 
     		},
     		handleChangePlace(val){
-    			console.log(val)
+    			//console.log(val)
 					if(val.latlng){
 						this.form.data = val
 						this.place = {}
