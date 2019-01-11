@@ -53,7 +53,7 @@
 		 																			<v-autocomplete
 		 																			outline
 																					@input="handleChangePlace"
-																          :items="depFilter"
+																          :items="placesList"
 																          item-text="label"
 																          v-model="lugarParada"
 																          :label="stopsList.length ==0 ? 'Terminal, dirección o ciudad de partida':' Terminal, dirección o ciudad de destino'"
@@ -61,13 +61,21 @@
 																		      hide-selected
 																          prepend-inner-icon="trip_origin"
 																          clearable
-																          :search-input.sync="searchDeparture"
 																          ref="selectplace"
 																	        >
 																		      <template slot="no-data">
 																		        <v-list-tile>
 																		          <v-list-tile-title>
-																		            Sin resultados
+																		            <span class="caption">
+																		            	Sin resultados. Agrega una nueva parada haciendo click en
+																		          	</span>
+																		            <v-icon
+																		            	small
+																					     		color="primaryold"
+																					        large
+																					      >
+																			        add_location
+																			      </v-icon> 
 																		          </v-list-tile-title>
 																		        </v-list-tile>
 																		      </template>
@@ -76,7 +84,7 @@
 																			        slot-scope="{ item, tile }"
 																			      >
 																			        <v-list-tile-avatar
-																			          color="indigo"
+																			          color="primaryold"
 																			          class="headline font-weight-light white--text"
 																			        >
 																			          {{ item.county ?  item.county.charAt(0)  : ''}}
@@ -228,7 +236,7 @@
 																	class="mt-1"
 																	solo
 																	@change="handeChangeTime"
-																  label="Horas"
+																  label=""
 																  suffix="hrs"
 												          prepend-inner-icon="timer"
 												          @blur="route.duracion_horas = minutesFormat(route.duracion_horas)"
@@ -242,7 +250,7 @@
 														<v-text-field
 																	class="mt-1"
 																	solo
-																  label="Minutos"
+																  label=""
 																  @change="handeChangeTime"
 												          prepend-inner-icon="timer"
 												          mask="##"
@@ -263,7 +271,7 @@
 																	v-if="stopsList.length > 2 && route.lugar_destino.value != stopsList[stopsList.length-1].value"
 																	class ="mt-1"
 																	solo
-												          label="Espera"
+												          label=""
 												          @change="handeChangeTime"
 												          suffix="min"
 												          @blur="route.tiempo_espera = minutesFormat(route.tiempo_espera)"
@@ -313,7 +321,7 @@
 														<v-text-field
 																	class="mt-1"
 																	solo
-																  label="Horas"
+																  label=""
 																  :disabled="route.tramo_secuencial == false"
 																  suffix="hrs"
 												          prepend-inner-icon="timer"
@@ -327,7 +335,7 @@
 														<v-text-field
 																	class="mt-1"
 																	solo
-																  label="Minutos"
+																  label=""
 												          prepend-inner-icon="timer"
 												          :disabled="route.tramo_secuencial == false"
 												          mask="##"
@@ -582,11 +590,13 @@ export default {
       	}
     },
     created() {
-
+    	let idRoute = this.$route.query.route;
 			//var geocoder = new google.maps.Geocoder;
-
     	L.mapbox.accessToken = MBOX_ACC_TOKEN;
     	this.initialize();
+    	if(idRoute){
+    		console.log("es editar")
+    	}
     },
     mounted() {
     	this.$Progress.start();
@@ -696,11 +706,23 @@ export default {
 						this.paso++;
 					}
     		},
-
+    		updatePlacesList(){
+		      HTTP.get('company/places/'+localStorage.getItem('companyId'))
+		      .then(response => {
+						this.placesList = response.data;
+						this.$Progress.finish();
+		      })
+		      .catch(e => {
+		        console.log(e)
+		        this.$Progress.fail();
+		      })
+    		},
     		updatePlace(place){
     			this.dialogPlaces = false;
     			//console.log(place);
+    			this.updatePlacesList();
     			this.afterPlaceAdded(place);
+
 
     		},
     	  calculateTimeDeparture(){
@@ -769,10 +791,11 @@ export default {
 
 							}
 
-							route.duracion_horas = math.fix(sumTime / 60)
+							let horas = math.fix(sumTime / 60);
+							route.duracion_horas = ('0' + horas).slice(-2);
 							let parte_decimal = math.round(((sumTime / 60) - route.duracion_horas) * 60)
-							route.duracion_minutos = parte_decimal
-							route.duracion = route.duracion_horas +":" + route.duracion_minutos
+							route.duracion_minutos = ('0' + parte_decimal).slice(-2);
+							route.duracion =	route.duracion_horas +":" + route.duracion_minutos
 						}
 					});
 
@@ -780,6 +803,7 @@ export default {
 
 				},
     		handleChangePlace(lugar){
+    			this.depFilter = this.placesList;
     			//console.log(lugar)
     			if(lugar){
 	    			let parada = _.find(this.depFilter, parada =>{
@@ -801,9 +825,8 @@ export default {
 	            }
 
 							this.addStop(addressParse)
-							this.lugarParada = ""
+							this.lugarParada = [];
 							this.depFilter = []
-
 							//this.$refs.lugares.placesAutocomplete.setVal("");
 							//this.$refs.lugares.placesAutocomplete.destroy()
 
@@ -1063,7 +1086,7 @@ export default {
       					duracion_minutos: null,
       					duracion: null,
       					//isreservable: true,
-      					tiempo_espera: "0",
+      					tiempo_espera: "00",
       					tramo_secuencial: tramo_secuencial,
       					master_path: master_path,
       				}

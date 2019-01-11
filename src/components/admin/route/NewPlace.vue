@@ -5,7 +5,7 @@
 				<places
 			  	ref="lugares"
 			    v-model="form.label"
-			    placeholder="¿Dónde está tu estación?"
+			    placeholder="¿Dónde está tu estación, terminal o parada?"
 			    @change="handleChangePlace"
 			    :options="optionsPlaces"
 			    @suggestions="handleSuggestionsPlaces"
@@ -13,13 +13,13 @@
 			  </places>
 			</v-flex>
 			<v-flex md12>
-				<span class="caption gris--text">Ubica el lugar haciendo click en el mapa</span>
+				<span class="caption gris--text">Precisa la ubicación haciendo click en el mapa y luego completa los datos</span>
 			</v-flex>
 			<v-flex xs12>
 				<div id="mapNewPlace"></div>
 			</v-flex>
 			<v-flex sm12 v-show="isVisible">
-				<v-form ref="formPlaces" @submit.prevent="submit">
+				<v-form ref="formPlaces" lazy-validation>
 					 <v-container grid-list-xs fluid>
 							<v-layout wrap row>
 								<v-flex xs12>
@@ -48,7 +48,7 @@
 				          	label="Nombre del terminal u oficina de la parada"
 				          	placeholder="Ej. Quitumbe"
 				          	v-model="place.nameStation"
-				          	:rules="[rules.required]"
+				          	:rules="[rules.required, rules.max40]"
 				          ></v-text-field>
 								</v-flex>
 								<v-flex xs12>
@@ -57,12 +57,12 @@
 				          	label="Descipción"
 				          	placeholder="Ej. Directamente en el terminal, andenes del 10 al 15"
 				          	v-model="place.description"
-				          	:rules="[rules.required]"
+				          	:rules="[rules.required, rules.max40]"
 				          ></v-text-field>
 								</v-flex>
 							</v-layout>
 							<v-card-actions>
-								<v-btn color="buscar white--text"  @click="submit" :disabled="!formIsValid">Guardar</v-btn>
+								<v-btn color="buscar white--text"  @click="submit" :disabled="!formIsValid">Crear Parada</v-btn>
 							</v-card-actions>
 						</v-container>
 				</v-form>
@@ -101,6 +101,7 @@
 		      totalName: '',
         	rules: {
           		required: (value) => !!value || 'Requerido',
+          		max40: (v) => v ? (v.length <= 40 || 'Máximo 40 caracteres') : true,
         	},
 	    	}
 	    },
@@ -136,27 +137,28 @@
     		submit(){
     			//console.log(this.place)
     			//let prefix = this.place.street == '' :
-    			let name = this.place.nameStation;
-    			name = name.replace('Terminal', '').replace('Terrestre', '').replace('Aeropuerto','').replace('Oficina','').replace('Estacion','');
-    			name = name.replace('terminal', '').replace('terrestre', '').replace('aeropuerto','').replace('oficina','').replace('estacion','');
-    			name = name.replace('estación', '').replace('Estación', '');
-    			this.place.nameStation = name.trim()
-    			this.place.name = this.place.type + ' ' +name.trim();
-    			this.place.label = this.place.name + ', '+ this.place.county+ ', ' + this.place.country;
-    			//const valPlacae =  this.place.value;
-    			this.place.value = this.place.name + ', ' + this.totalName;
-      		console.log("antes")
-      		HTTP.post('places/new', {
-      			companyId: store.state.companyId,
-      			place: this.place
-      		}).then((res) => {
-      				console.log(res);
-      				this.$emit("newPlaceAdded", this.place);
-      			})
-      			.catch((err) => {
-      				console.log(err);
-      			});
-
+    			if(this.$refs.formPlaces.validate()){
+	    			let name = this.place.nameStation;
+	    			name = name.replace('Terminal', '').replace('Terrestre', '').replace('Aeropuerto','').replace('Oficina','').replace('Estacion','');
+	    			name = name.replace('terminal', '').replace('terrestre', '').replace('aeropuerto','').replace('oficina','').replace('estacion','');
+	    			name = name.replace('estación', '').replace('Estación', '');
+	    			this.place.nameStation = name.trim()
+	    			this.place.name = this.place.type + ' ' +name.trim();
+	    			this.place.label = this.place.name + ', '+ this.place.county+ ', ' + this.place.country;
+	    			//const valPlacae =  this.place.value;
+	    			this.place.value = this.place.name + ', ' + this.totalName;
+	      		console.log("antes")
+	      		HTTP.post('places/new', {
+	      			companyId: store.state.companyId,
+	      			place: this.place
+	      		}).then((res) => {
+	      				console.log(res);
+	      				this.$emit("newPlaceAdded", this.place);
+	      			})
+	      			.catch((err) => {
+	      				console.log(err);
+	      			});
+					}
 
     		},
     		handleChangePlace(val){

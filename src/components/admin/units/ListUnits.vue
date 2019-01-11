@@ -6,18 +6,18 @@
         <v-layout row wrap justify-center align-center>
           <v-flex xs12 mb-3>
             <div class="subhead">
-              <span class="headline">Unidades</span><br />
-              <span class="gris--text subheading">Listado de unidades de transporte que has ingresado</span><br />
+              <span class="headline">Vehículos</span><br />
+              <span class="gris--text subheading">Listado de vehículos de tu empresa</span><br />
             </div>
           </v-flex>
           <v-flex xs7>
             <el-input placeholder="Buscar unidad..." v-model="searchInput" size='medium' style="width:100%" clearable>ƒ</el-input>
           </v-flex>
           <v-flex xs2 text-xs-left pl-5>
-            <span class="negro--text subheading highlighted">Unidades</span><span class="ml-1 counter">{{listUnitys.length}}</span>
+            <span class="negro--text subheading highlighted">Vehículos</span><span class="ml-1 counter">{{listUnitys.length}}</span>
           </v-flex>
           <v-flex xs3 ma-0 pa-0 text-xs-right>
-            <v-btn medium @click="newUnity" color="primaryold" dark>Nueva Unidad</v-btn>
+            <v-btn medium @click="newUnity" color="primaryold" dark>Nuevo vehículo</v-btn>
           </v-flex>
           <v-flex xs12 mb-3>
             <v-divider></v-divider>
@@ -33,7 +33,7 @@
                   <v-chip :color="backgroundChip" text-color="white">{{form.number == '' ? '###' : form.number}}</v-chip>
                 </v-flex>
                 <v-flex xs2>
-                  <v-text-field label="N° Unidad" v-model="form.number" :rules="[rules.required, rules.numero_unico,  rules.max5]" outline></v-text-field>
+                  <v-text-field label="N° vehículo" v-model="form.number" :rules="[rules.required, rules.numero_unico,  rules.max5]" outline></v-text-field>
                 </v-flex>
                 <v-flex xs5>
                   <v-text-field label="Nombre propietario"  counter="40" v-model="form.owner" :rules="[rules.required, rules.max]" outline></v-text-field>
@@ -80,7 +80,7 @@
                       <v-icon small class="px-2" color="gris2">edit</v-icon><span class="gris2--text caption">editar</span>
                     </v-btn>
                     <v-btn color="transparent" flat small @click="deleteUnity(props.item)">
-                      <v-icon small class="px-2" color="gris2">delete</v-icon><span class="gris2--text caption">elimiar</span>
+                      <v-icon small class="px-2" color="gris2">clear</v-icon><span class="gris2--text caption">eliminar</span>
                     </v-btn>
                   </td>
                 </tr>

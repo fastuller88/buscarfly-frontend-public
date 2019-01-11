@@ -7,7 +7,7 @@
         wrap
         mt-1
 			 >
-				<v-flex xs11 mb-1>
+				<v-flex xs9 mb-1>
 					<!-- <el-button class="headline negro--text" type="text">{{trayecto[0].name}}</el-button> -->
 					<router-link  :to="link">
 					 <a class="headline negro--text">{{trayecto[0].trayecto}}</a>
@@ -17,12 +17,15 @@
 					<span class="caption gris--text" v-if="trayecto[0].trayecto != trayecto[0].trayecto_corto">{{trayecto[0].trayecto_corto}}</span>
 					<span class="caption gris--text" v-else>Sin terminales</span>
 				</v-flex>
-				<v-flex xs1 text-xs-right>
+				<v-flex xs3 text-xs-right>
 <!-- 	       	<v-btn class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
 	         		<v-icon color="negro">{{ isVisibleDetalles ?  'keyboard_arrow_up' : 'keyboard_arrow_down'  }}</v-icon>
 	       	</v-btn> -->
+	       	<v-btn small flat  @click.native="editar">
+	         		<v-icon class="px-2"  small color="gris2">edit</v-icon><span class="gris2--text caption">Editar</span>
+	       	</v-btn>
 	       	<v-btn small flat  @click.native="eliminar">
-	         		<v-icon  small color="red" class="mr-1">delete</v-icon><span class="negro--text">ELiminar</span>
+	         		<v-icon class="px-2"  small color="gris2">clear</v-icon><span class="gris2--text caption">ELiminar</span>
 	       	</v-btn>
 				</v-flex>
 				<v-flex xs12 mt-0>
@@ -126,6 +129,9 @@ export default {
 
     		}
       	this.$emit('delete', data)
+    },
+    editar(){
+    	this.$router.push("/admin/routes/new?route="+this.trayecto[0]._id);
     }
 
     },
