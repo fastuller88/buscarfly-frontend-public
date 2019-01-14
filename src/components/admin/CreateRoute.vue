@@ -1,10 +1,11 @@
 <template>
 	<div id="serachSchedule">
 		<Menu></Menu>
+		<MenuTabs v-if="isEdit" class="mb-4" :data="routeToEdit" :active="0"></MenuTabs>
 		<div class="container-lg">
 		<v-container grid-list-md>
 			<v-layout row wrap>
-			<v-flex xs12 mb-3>
+			<v-flex xs12 mb-3 v-if="!isEdit">
 				<div class="subhead">
 					<span class="headline" v-if="!isEdit">Crear nueva ruta</span>
 					<span class="headline" v-if="isEdit">Editar Ruta</span>
@@ -446,7 +447,7 @@
         <v-card-text>Su ruta ha sido guardada</v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="btndialog" flat="flat" @click.native="dialog = false; $router.push('/admin/routes/list-routes')">Aceptar</v-btn>
+          <v-btn color="btndialog" flat="flat" @click.native="afterSave">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -456,6 +457,7 @@
 <script>
 require('../../../static/css/style.css')
 import Menu from './Menu'
+import MenuTabs from './route/tabs/MenuTabs'
 import { HTTP, MBOX_ACC_TOKEN } from '../../app.config';
 import store from '../../store'
 import { ContainerMixin, ElementMixin } from 'vue-slicksort';
@@ -488,7 +490,7 @@ const SortableItem = {
 	    </v-flex>
   		<v-flex xs1 pt-4 v-if="isEdit">
 		  	<a><v-icon small>place</v-icon></a>
-	    </v-flex>	    
+	    </v-flex>
 	  	<v-flex xs11>
 	  	<span class="caption grey--text">{{index == 0 ? 'Lugar de Partida':'Parada'}}</span><br/>
 	  	<span class="body-1 grey--text">{{item.type == 'city' ? item.name : item.city}}</span><br/>
@@ -497,7 +499,7 @@ const SortableItem = {
 
 	  	<small class="grey--text">Descripción: {{item.description}}</small>
 
-	  	
+
 	  	<hr style=" height: 0px; border: 0;  border-top: 1px solid rgba(0, 0, 0, 0.1); border-bottom: 1px solid rgba(255, 255, 255, 0.3);" class="ma-0 pa-0"></hr>
 		</v-flex>
     </v-layout>
@@ -513,6 +515,7 @@ export default {
     NewPlace,
     Menu,
   	VueGoogleAutocomplete,
+  	MenuTabs
   	//Places
 	},
 	data () {
@@ -635,11 +638,18 @@ export default {
      	//this.mboxMap.scrollWheelZoom.disable();
     },
     methods: {
+    	afterSave(){
+				this.dialog = false;
+				if(this.isEdit)
+					this.$router.push('/admin/route/'+this.routeToEdit._id);
+				else
+					this.$router.push('/admin/routes/list-routes');
+    	},
     	closePlace(){
 				this.dialogPlaces = false;
 				this.showErrorMessage = false;
 				if(this.isEdit)
-					this.loadData();    		
+					this.loadData();
     	},
     	handlerAddPlace(){
     		this.titleNewPlace = "Agregar nueva estación, terminal o parada";
@@ -774,8 +784,8 @@ export default {
     			//this.updateRoutes();
 					//this.addStop(val)
 							//this.lugarParada = ""
-							//this.depFilter = []    			
-    			//this.afterPlaceAdded(place);    			
+							//this.depFilter = []
+    			//this.afterPlaceAdded(place);
     		},
     		updatePlacesList(){
     			this.placesList =[];
@@ -792,7 +802,7 @@ export default {
     		},
     		updatePlace(place){
     			this.dialogPlaces = false;
-    			//console.log(place);
+    			console.log(place);
     			this.updatePlacesList();
     			this.afterPlaceAdded(place);
 
@@ -1079,7 +1089,7 @@ export default {
 
       		}
 
-      	},   	
+      	},
       	generateRoutes() {
       		this.getRandom();
       		this.journeyNameStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?'-':'') + item.city.substr(0,3).toUpperCase()}, '');
@@ -1403,7 +1413,7 @@ export default {
       			});
       	},
       	saveEditRecord() {
-					this.journeyNameStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?'-':'') + item.city.substr(0,3).toUpperCase()}, '');      		
+					this.journeyNameStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?'-':'') + item.city.substr(0,3).toUpperCase()}, '');
       		this.routeToEdit.name = this.journeyNameStr;
       		this.routeToEdit.stops = this.stopsList;
       		this.routeToEdit.tracks = this.routesList;
@@ -1420,9 +1430,9 @@ export default {
       			})
       			.catch((err) => {
       				console.log(err);
-      			});      		
+      			});
 
-  
+
       	}
     }
 };

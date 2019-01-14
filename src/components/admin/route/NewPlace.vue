@@ -225,7 +225,7 @@ export default {
 					", " +
 					this.place.country;
 				//const valPlacae =  this.place.value;
-				this.place.value = this.place.name + ", " + this.totalName;
+				this.place.value = this.place.city;
 
 				if (isNew) {
 					HTTP.post("places/new", {
@@ -307,7 +307,7 @@ export default {
 				18,
 				street => {
 					var direccion = street[0].properties;
-					console.log(direccion);
+					//console.log(street);
 					//var calle = direccion.road;
 
 					let name =
@@ -321,7 +321,7 @@ export default {
 						? direccion.address.road + ", " + name
 						: name;
 
-					console.log(this.isEdit);
+					//console.log(this.isEdit);
 
 					// let datos = {
 					// 	city: direccion.address.city,
@@ -341,13 +341,15 @@ export default {
 
 					let oriPlace = this.place;
 
-					this.place.city = direccion.address.city
-						? direccion.address.city
-						: direccion.address.town
-						? direccion.address.town
-						: direccion.address.village
-						? direccion.address.county
-						: direccion.address.county;
+					let address = direccion.address;
+					let nom = '';
+					if(_.has(address, "city")) nom = address.city
+					else if (_.has(address, "town")) nom = address.town
+					else if (_.has(address, "village")) nom = address.village
+					else if (_.has(address, "county")) nom = address.county
+
+
+					this.place.city = nom;
 					this.place.administrative = direccion.address.state;
 					this.place.country = direccion.address.country;
 					this.place.county = direccion.address.county;

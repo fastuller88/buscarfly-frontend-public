@@ -26,17 +26,31 @@
 				        wrap
 							>
 								<v-flex xs12 mb-5 v-if="data.tracks">
-									<v-layout  row wrap v-for="price, index in data.tracks[0].prices"	align-center justify-center py-2>
-										<v-flex xs12>
+									<v-layout  row wrap v-for="price, index in data.tracks[0].prices"	align-center justify-center class="mb-2">
+										<v-flex xs9>
 											<router-link  :to="'/admin/route/'+data._id+'/price/'+price._id">
 											 <a class="title">{{price.name}}</a>
 											</router-link>
 										</v-flex>
+										<v-flex xs3 text-xs-right>
+											<!-- 	       	<v-btn class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
+								         		<v-icon color="negro">{{ isVisibleDetalles ?  'keyboard_arrow_up' : 'keyboard_arrow_down'  }}</v-icon>
+								       	</v-btn> -->
+											<v-btn small flat :to="'/admin/route/'+data._id+'/price/'+price._id">
+												<v-icon class="px-2" small color="gris2">edit</v-icon
+												><span class="gris2--text caption">Editar</span>
+											</v-btn>
+											<v-btn small flat @click.native="eliminar">
+												<v-icon class="px-2" small color="gris2">clear</v-icon
+												><span class="gris2--text caption">ELiminar</span>
+											</v-btn>
+										</v-flex>										
 										<v-flex xs12 mt-1 v-if="data.tracks">
 												<span v-if="data.tracks[0].prices"  class="counter-reservas">{{calculateTrayectos(index)}}</span>
 												<span v-if="data.tracks[0].prices"  class="mr-3 highlighted gris--text">{{calculateTrayectos(index) === 1 ? 'Tramo para venta' : 'Tramos para ventas'}}</span>
 										</v-flex>
-										<v-flex xs12 mb-3>
+
+										<v-flex xs12 mt-3>
 											<v-divider></v-divider>
 										</v-flex>
 									</v-layout>

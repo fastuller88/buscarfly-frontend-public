@@ -6,9 +6,9 @@
 				<v-layout row wrap justify-center align-center>
 					<v-flex xs12 mb-3>
 						<div class="subhead">
-							<span class="headline">Programacion de horarios</span><br />
+							<span class="headline">Planificación de horarios</span><br />
 							<span class="gris--text subheading"
-								>Listado de horarios programados que has ingresado</span
+								>Listado de horarios planificados registrados</span
 							><br />
 						</div>
 					</v-flex>
@@ -23,7 +23,7 @@
 					</v-flex>
 					<v-flex xs3 text-xs-left pl-4>
 						<span class="negro--text subheading highlighted"
-							>Programaciones</span
+							>Planificaciones</span
 						><span class="ml-1 counter">{{ data.length }}</span>
 					</v-flex>
 					<v-flex xs2 ma-0 pa-0 text-xs-right>
@@ -32,7 +32,7 @@
 							@click.native="isVisbleNew = !isVisbleNew"
 							color="primaryold"
 							dark
-							>Nuevo Programa</v-btn
+							>Nueva Planificación</v-btn
 						>
 					</v-flex>
 					<v-flex xs12 mb-3> <v-divider></v-divider> </v-flex>
@@ -40,7 +40,7 @@
 						<v-card flat class="card-resultado pa-4">
 							<v-layout row wrap>
 								<v-flex xs12 text-xs-left>
-									<span class="title">Nombre de tu programación</span><br />
+									<span class="title">Nombre de tu planificación</span><br />
 								</v-flex>
 								<v-flex xs5>
 									<v-text-field
@@ -102,7 +102,7 @@
 						>
 							<v-flex xs6 text-xs-center>
 								<span class="title gris--text"
-									>Ninguna programación de horarios encontrada</span
+									>Ninguna planificación de horarios encontrada</span
 								>
 							</v-flex>
 						</v-layout>

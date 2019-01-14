@@ -36,7 +36,7 @@
                 <v-list-tile-title>Mis Plantillas de Día</v-list-tile-title>
               </v-list-tile>
               <v-list-tile @click="$router.push('/admin/timetable/list-timetable')">
-                <v-list-tile-title>Mis Horarios</v-list-tile-title>
+                <v-list-tile-title>Mis Planificaciones</v-list-tile-title>
               </v-list-tile>
             </v-list>
           </v-menu>

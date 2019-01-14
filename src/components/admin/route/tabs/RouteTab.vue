@@ -3,12 +3,20 @@
 		<Menu></Menu>
 		<MenuTabs class="mb-4" :data="data" :active="0"></MenuTabs>
 		<div class="container-lg">
-				<v-flex xs12 mt-0 v-if="data.tracks">
+			<v-layout
+	      row
+	      wrap
+	      justify-center align-center
+			>
+				<v-flex xs10 mt-0 v-if="data.tracks">
  			      <span  class="counter-paradas">{{data.stops.length - 2}}</span>
 						<span class="mr-3 highlighted gris--text">{{data.stops.length - 2 === 1 ? 'Parada': 'Paradas'}}</span>
 			      <span  class="counter-tramos">{{data.tracks.length}}</span>
 						<span class="mr-3 highlighted gris--text">{{data.tracks.lengthh === 1 ? 'Trayecto' : 'Trayecto'}}</span>
 				</v-flex>
+				<v-spacer></v-spacer>
+				<v-btn :to="'/admin/routes/new?route=' + data._id" class="justify-end" color="primaryold white--text" small>Editar ruta</v-btn>
+			</v-layout>
 				<v-flex xs12 mt-3>
  					<v-card flat class="card-resultado px-5">
 							<v-layout

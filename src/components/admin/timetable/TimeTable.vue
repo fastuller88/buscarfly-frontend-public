@@ -1,13 +1,13 @@
 <template>
 	<div id="timeTable">
 		<Menu></Menu>
-		<div id="menuTabs" class="greygit">
+		<div id="menuTabs" class="header">
 			<div class="container-lg">
 				<v-container py-3 pl-4>
 					<v-layout row wrap>
 						<v-flex xs12>
 							<router-link to="/admin/timetable/list-timetable">
-								<a class="headline">Mis Programaciones / </a>
+								<a class="headline">Mis Planificaciones / </a>
 							</router-link>
 							<router-link to="#">
 								<a class="headline">{{ data.name }}</a
@@ -634,5 +634,9 @@ export default {
 }
 .tui-full-calendar-month-more {
 	min-height: 250px !important;
+}
+.header{
+	background-color: #fafbfc ! important;
+	border-bottom: 1px solid #e1e4e8 ! important;
 }
 </style>

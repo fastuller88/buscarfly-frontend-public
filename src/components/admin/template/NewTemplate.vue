@@ -10,7 +10,7 @@
 							<span class="gris--text subheading"
 								>Una plantilla contiene los horarios y rutas de tus salidas de un día típico. Las
 								plantillas ayudan a configurar más rápidamente tu
-								calendario</span
+								calendario.</span
 							><br />
 						</div>
 					</v-flex>
@@ -44,9 +44,9 @@
 										<span class="gris--text"
 											>Agrega todas las salidas que pertenecen a esta plantilla.
 											El campo anticipación
-											<v-icon color="primary">timelapse</v-icon> som los minutos
-											con aticipación que se puede comprar boletos por internet.
-											En los horarios de alta demanda puedes activar overbooking
+											<v-icon small color="primary">timelapse</v-icon> son los minutos
+											con aticipación que se puede comprar boletos por internet en todos los trayectos activos.
+											En las horas de alta demanda puedes activar overbooking
 											para vernder más boeltos de los disponibles.</span
 										>
 									</v-flex>

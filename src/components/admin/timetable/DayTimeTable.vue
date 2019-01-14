@@ -7,7 +7,7 @@
 					<v-layout row wrap>
 						<v-flex xs12>
 							<router-link to="/admin/timetable/list-timetable">
-								<a class="headline">Mis Programaciones / </a>
+								<a class="headline">Mis Planificaciones / </a>
 							</router-link>
 							<router-link :to="link">
 								<a class="headline">{{ data.name }} /</a>

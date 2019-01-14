@@ -1,7 +1,7 @@
 <template>
 	<div id="ViewPriceTab">
 		<Menu></Menu>
-		<MenuTabs class="mb-2" :data="data" :active="1"></MenuTabs>
+		<MenuTabs class="mb-0" :data="data" :active="1"></MenuTabs>
 		<div class="container-lg">
 		<v-container grid-list-md>
 			<v-layout
@@ -10,7 +10,7 @@
 	      justify-center align-center
 			>
 				<v-flex v-if="data.tracks">
-					<h2>{{data.tracks[0].prices[idPrice].name}}</h2>
+					<h1>{{data.tracks[0].prices[idPrice].name}}</h1>
 				</v-flex>
 				<v-spacer></v-spacer>
 				<v-btn to="/admin/price/new-price" class="justify-end" color="primaryold white--text" small>Editar</v-btn>

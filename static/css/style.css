@@ -118,3 +118,8 @@ a:hover {
   /*text-decoration: none; color: red; border-bottom: 1px solid #1177FF;*/
   font-weight: 700;
 }
+
+.header{
+  background-color: #fafbfc ! important;
+  border-bottom: 1px solid #e1e4e8 ! important;
+}

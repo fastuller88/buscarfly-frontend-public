@@ -88,7 +88,7 @@
 				</v-flex>
 			</v-layout>
 
-			<v-flex xs12 mt-3 pa-0> <v-divider></v-divider> </v-flex>
+			<v-flex xs12 mt-2 pa-0> <v-divider></v-divider> </v-flex>
 		</v-layout>
 	</div>
 </template>

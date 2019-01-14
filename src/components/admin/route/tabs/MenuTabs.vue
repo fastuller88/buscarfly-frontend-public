@@ -1,5 +1,5 @@
 <template>
-	<div id="menuTabs" class="greygit">
+	<div id="menuTabs" class="header">
 		<div class="container-lg">
 			<div>
 				<v-layout row wrap pt-4>
@@ -8,26 +8,33 @@
 							<a class="headline">Mis Rutas / </a>
 						</router-link>
 						<router-link to="#">
-							<a class="headline">{{ data.name }}</a
-							><br />
+							<a class="title highlighted">{{ data.name }}</a>
 						</router-link>
+						<br/>						
 						<span v-for="(stop, index) in data.stops">
 							{{ stop.name }}
-							<span v-if="index < data.stops.length - 1"> - </span></span
-						>
+							<span v-if="index < data.stops.length - 1"> - </span></span>
 						<br />
 					</v-flex>
-					<v-flex xs12 pt-2>
-						<v-tabs grow color="greygit" v-model="activeted">
+						<v-chip
+							small
+							:color="data.color"
+							text-color="white"
+							>{{ data.name }}
+						<v-spacer></v-spacer>
+						</v-chip>					
+
+					<v-flex xs12 pt-0>
+						<v-tabs grow color="header" v-model="activeted">
 							<v-tab @click="goto('/admin/route/' + data._id + '/')">
 								<span class="negro--text body-1"
-									><v-icon small color="primary">timeline</v-icon>
+									><v-icon small color="#babbbe">timeline</v-icon>
 									Trayectos</span
 								>
 							</v-tab>
 							<v-tab @click="goto('/admin/route/' + data._id + '/prices')">
 								<span class="negro--text body-1"
-									><v-icon small color="primary">attach_money</v-icon>
+									><v-icon small color="#babbbe">attach_money</v-icon>
 									Precios</span
 								>
 							</v-tab>
@@ -88,4 +95,5 @@ export default {
 	border-color: #e36209 #e1e4e8 transparent;
 	color: #24292e;
 }
+
 </style>

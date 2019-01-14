@@ -305,7 +305,7 @@
 				</v-form>
 			</v-container>
 		</div>
-		<v-dialog v-model="dialog" max-width="320">
+		<v-dialog v-model="dialog" max-width="320" persistent>
 			<v-card>
 				<v-card-title class="headline"
 					><v-icon x-large color="verde" class="mr-2">info</v-icon
