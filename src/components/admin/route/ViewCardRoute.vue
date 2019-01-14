@@ -1,45 +1,65 @@
 <template>
 	<div id="viewCardRoute">
-			<v-layout
-        justify-center
-        align-center
-        row
-        wrap
-        mt-1
-			 >
-				<v-flex xs9 mb-1>
-					<!-- <el-button class="headline negro--text" type="text">{{trayecto[0].name}}</el-button> -->
-					<router-link  :to="link">
-					 <a class="headline negro--text">{{trayecto[0].trayecto}}</a>
-					</router-link>
-					<v-chip small :color="trayecto[0].color" text-color="white" class="ml-3">{{trayecto[0].name}}</v-chip><br/>
+		<v-layout justify-center align-center row wrap mt-1>
+			<v-flex xs9 mb-1>
+				<!-- <el-button class="headline negro--text" type="text">{{trayecto[0].name}}</el-button> -->
+				<router-link :to="link">
+					<a class="headline negro--text">
+						<span v-for="(stop, index) in trayecto[0].stops">
+							{{ stop.city }}
+							<span v-if="index < trayecto[0].stops.length - 1"> - </span></span
+						>
+					</a>
+				</router-link>
+				<v-chip
+					small
+					:color="trayecto[0].color"
+					text-color="white"
+					class="ml-3"
+					>{{ trayecto[0].name }}</v-chip
+				><br />
 
-					<span class="caption gris--text" v-if="trayecto[0].trayecto != trayecto[0].trayecto_corto">{{trayecto[0].trayecto_corto}}</span>
-					<span class="caption gris--text" v-else>Sin terminales</span>
-				</v-flex>
-				<v-flex xs3 text-xs-right>
-<!-- 	       	<v-btn class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
+				<div class="caption gris--text">
+					<span v-for="(stop, index) in trayecto[0].stops">
+						{{ stop.name }}
+						<span v-if="index < trayecto[0].stops.length - 1"> - </span></span
+					>
+				</div>
+			</v-flex>
+			<v-flex xs3 text-xs-right>
+				<!-- 	       	<v-btn class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
 	         		<v-icon color="negro">{{ isVisibleDetalles ?  'keyboard_arrow_up' : 'keyboard_arrow_down'  }}</v-icon>
 	       	</v-btn> -->
-	       	<v-btn small flat  @click.native="editar">
-	         		<v-icon class="px-2"  small color="gris2">edit</v-icon><span class="gris2--text caption">Editar</span>
-	       	</v-btn>
-	       	<v-btn small flat  @click.native="eliminar">
-	         		<v-icon class="px-2"  small color="gris2">clear</v-icon><span class="gris2--text caption">ELiminar</span>
-	       	</v-btn>
-				</v-flex>
-				<v-flex xs12 mt-0>
-			      <span  class="counter-paradas">{{trayecto[0].trayecto.split('-').length -2}}</span>
-						<span class="mr-3">{{trayecto[0].trayecto.split('-').length -2 === 1 ? 'Parada': 'Paradas'}}</span>
-			      <span  class="counter-tramos">{{trayecto[0].tracks.length}}</span>
-						<span class="mr-3">{{trayecto[0].tracks.length === 1 ? 'Tramo' : 'Tramos'}}</span>
-					<span v-if="trayecto[0].tracks[0].prices"  class="counter-horarios">{{trayecto[0].tracks[0].prices.length}}</span>
-					<router-link  :to="'/admin/route/'+trayecto[0]._id+'/prices'">
-						<span v-if="trayecto[0].tracks[0].prices"  class="mr-3">{{trayecto[0].tracks.length === 1 ? 'Modelos de precios' : 'Modelo de precios'}}</span>
-					</router-link>
-
-				</v-flex>
-<!-- 				<v-layout
+				<v-btn small flat @click.native="editar">
+					<v-icon class="px-2" small color="gris2">edit</v-icon
+					><span class="gris2--text caption">Editar</span>
+				</v-btn>
+				<v-btn small flat @click.native="eliminar">
+					<v-icon class="px-2" small color="gris2">clear</v-icon
+					><span class="gris2--text caption">ELiminar</span>
+				</v-btn>
+			</v-flex>
+			<v-flex xs12 mt-0>
+				<span class="counter-paradas">{{ trayecto[0].stops.length - 2 }}</span>
+				<span class="mr-3">{{
+					trayecto[0].stops.length - 2 === 1 ? "Parada" : "Paradas"
+				}}</span>
+				<span class="counter-tramos">{{ trayecto[0].tracks.length }}</span>
+				<span class="mr-3">{{
+					trayecto[0].tracks.length === 1 ? "Tramo" : "Tramos"
+				}}</span>
+				<span v-if="trayecto[0].tracks[0].prices" class="counter-horarios">{{
+					trayecto[0].tracks[0].prices.length
+				}}</span>
+				<router-link :to="'/admin/route/' + trayecto[0]._id + '/prices'">
+					<span v-if="trayecto[0].tracks[0].prices" class="mr-3">{{
+						trayecto[0].tracks.length === 1
+							? "Modelos de precios"
+							: "Modelo de precios"
+					}}</span>
+				</router-link>
+			</v-flex>
+			<!-- 				<v-layout
         justify-center
         align-center
         row
@@ -83,83 +103,84 @@
 			</v-flex>
 			</v-layout> -->
 
-				<v-flex xs12 mt-3 pa-0 >
-					<v-divider></v-divider>
-				</v-flex>
-			</v-layout>
-</div>
+			<v-flex xs12 mt-3 pa-0> <v-divider></v-divider> </v-flex>
+		</v-layout>
+	</div>
 </template>
 
 <script>
-  import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config'
-import store from '../../../store'
-require('../../../../static/css/style.css')
+import { HTTP, MBOX_ACC_TOKEN } from "../../../app.config";
+import store from "../../../store";
+require("../../../../static/css/style.css");
 
-var _ = require('lodash')
+var _ = require("lodash");
 export default {
-  name: 'view-card-route',
-  components: {
+	name: "view-card-route",
+	components: {},
+	props: ["trayecto"],
+	data() {
+		return {
+			dialog: false,
+			isVisibleDetalles: false,
+			daysOfWeek: [
+				"Lunes",
+				"Martes",
+				"Miércoles",
+				"Jueves",
+				"Viernes",
+				"Sábado",
+				"Domingo"
+			]
+		};
+	},
+	computed: {
+		link: function() {
+			return "/admin/route/" + this.trayecto[0]._id;
+		}
+	},
+	methods: {
+		verificarSiExiste(dayOfWeek, ArrayDaysOfWek) {
+			let respuesta = false;
+			_.forEach(ArrayDaysOfWek, function(value) {
+				if (value == dayOfWeek) {
+					respuesta = true;
+				}
+			});
+			return respuesta;
+		},
+		eliminar() {
+			let data = {
+				id: this.trayecto[0]._id,
+				name: this.trayecto[0].name
+			};
+			this.$emit("delete", data);
+		},
+		editar() {
+			this.$router.push("/admin/routes/new?route=" + this.trayecto[0]._id);
+		}
+	},
 
-},
-  props: ['trayecto'],
-  data () {
-	    	return {
-	    		dialog: false,
-	    		isVisibleDetalles: false,
-	    		daysOfWeek: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
-	    	}
-	  },
-	  computed: {
-	  	link: function () {
-	  		return '/admin/route/' + this.trayecto[0]._id
-	  	}
-	  },
-    methods: {
-    	verificarSiExiste (dayOfWeek, ArrayDaysOfWek) {
-      let respuesta = false
-      _.forEach(ArrayDaysOfWek, function (value) {
-				  if (value == dayOfWeek)				  	{ respuesta = true }
-  })
-	      return respuesta
-    	},
-    	eliminar () {
-    		let data = {
-    			id: this.trayecto[0]._id,
-    			name: this.trayecto[0].name
-
-    		}
-      	this.$emit('delete', data)
-    },
-    editar(){
-    	this.$router.push("/admin/routes/new?route="+this.trayecto[0]._id);
-    }
-
-    },
-
-	  created () {
-
-	  }
-}
+	created() {}
+};
 </script>
 
 <style scoped>
-.box-day-week-active{
+.box-day-week-active {
 	width: 14px;
 	height: 14px;
-  margin-right:2px;
-  background: #239a3b;
-  /*background: #79589F;*/
+	margin-right: 2px;
+	background: #239a3b;
+	/*background: #79589F;*/
 }
-.box-day-week-inactive{
+.box-day-week-inactive {
 	width: 14px;
 	height: 14px;
-  margin-right:2px;
-  background: #ebedf0
+	margin-right: 2px;
+	background: #ebedf0;
 }
-.very-small{
-	font-size:10px;
+.very-small {
+	font-size: 10px;
 	fill: #767676;
-	margin-right: 13px
+	margin-right: 13px;
 }
-
 </style>

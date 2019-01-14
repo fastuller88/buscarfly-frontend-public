@@ -36,14 +36,14 @@
 
 								    	<v-card flat class="pa-4 caja-rutas">
 									    	<v-layout row wrap>
-												<SortableList lockAxis="y" @input="updateRoutes($event)" v-model="stopsList" class="transparent white--text">
+												<SortableList :useDragHandle=isEdit lockAxis="y" @input="updateRoutes($event)" v-model="stopsList" class="transparent white--text">
 													<v-layout row wrap v-for="(item, index) in stopsList" align-center>
 															<v-flex xs10>
-																<SortableItem :index="index" :key="index" :item="item"></SortableItem>
+																<SortableItem  :isEdit="isEdit" :index="index" :key="index" :item="item"></SortableItem>
 															</v-flex>
 														<v-flex xs2 text-xs-right>
 														<v-icon class="px-2" @click="handlerEditPlace(item)" small color="grey">edit</v-icon>
-											    	<v-icon @click="removeStop(item)" small color="grey">close</v-icon>
+											    	<v-icon @click="removeStop(item)" v-if="!isEdit" small color="grey">close</v-icon>
 														</v-flex>
 													</v-layout>
 											    </SortableList>
@@ -53,7 +53,7 @@
 														<section class="stops-list-header transparent">
 															<footer class="header">
 																<v-layout wrap row>
-																			<v-flex xs12 mt-2>
+																			<v-flex xs12 mt-2 v-if="!isEdit">
 																				<v-layout row wrap justify-center justify-space-between>
 		 																			<v-autocomplete
 		 																			outline
@@ -103,13 +103,9 @@
 																			          <v-icon>mdi-coin</v-icon>
 																			        </v-list-tile-action>
 																			      </template>
-
 																	        </v-autocomplete>
-
-																	        </v-select>
-
-
-																				  <v-tooltip bottom class="mt-2 pl-3">
+																	      </v-select>
+																				  <v-tooltip bottom class="mt-2 pl-3" >
 																			     <v-icon
 																			     		color="primaryold"
 																			     		slot="activator"
@@ -139,7 +135,7 @@
 										<div id="map" class="map" v-show="!dialogPlaces"></div>
 						      	<v-card v-if="dialogPlaces">
 							        <v-toolbar dark color="primaryold">
-							          <v-btn icon dark @click="dialogPlaces = false">
+							          <v-btn icon dark @click="closePlace">
 							            <v-icon>close</v-icon>
 							          </v-btn>
 							          <v-toolbar-title>{{titleNewPlace}}</v-toolbar-title>
@@ -395,6 +391,7 @@
 												</v-layout>
 											</v-card>
 										<v-flex xs12 sm12 md6 lg5 text-xs-left mt-3>
+											<span class="red--text" v-if="showErrorMessage">Cierre la edición de parada antes de continuar<br/></span>
 											<v-btn large block color="buscar white--text" @click="beforeStep2" :disabled="!validHoras">Continuar</v-btn>
 										</v-flex>
 
@@ -437,7 +434,7 @@
 	  		</v-flex>
 				<v-flex v-if="paso==2" xs12 sm12 md6 lg6 text-xs-left mt-3>
   				<v-btn v-if="!isEdit" large color="buscar white--text" @click.native="saveNewRecord()">Crear ruta {{journeyNameStr}}</v-btn>
-  				<v-btn v-if="isEdit" large color="buscar white--text" @click.native="saveNewRecord()">Actualizar ruta</v-btn>
+  				<v-btn v-if="isEdit" large color="buscar white--text" @click.native="saveEditRecord()">Actualizar ruta</v-btn>
 			</v-flex>
 
  			</v-layout>
@@ -446,7 +443,7 @@
     <v-dialog v-model="dialog" max-width="320" persistent>
       <v-card>
         <v-card-title class="headline"><v-icon x-large color="verde" class="mr-2">info</v-icon>Aviso</v-card-title>
-        <v-card-text>Su nueva ruta ha sido guardada.</v-card-text>
+        <v-card-text>Su ruta ha sido guardada</v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="btndialog" flat="flat" @click.native="dialog = false; $router.push('/admin/routes/list-routes')">Aceptar</v-btn>
@@ -483,16 +480,24 @@ const SortableList = {
 
 const SortableItem = {
   mixins: [ElementMixin],
-  props: ['item'],
+  props: ['item','isEdit'],
   template: `
   	<v-layout row wrap class="list-item">
-  		<v-flex xs1 pt-4>
+  		<v-flex xs1 pt-4 v-if="!isEdit">
 		  	<a><v-icon @click="$emit('removeStop', item)">more_vert</v-icon></a>
 	    </v-flex>
+  		<v-flex xs1 pt-4 v-if="isEdit">
+		  	<a><v-icon small>place</v-icon></a>
+	    </v-flex>	    
 	  	<v-flex xs11>
 	  	<span class="caption grey--text">{{index == 0 ? 'Lugar de Partida':'Parada'}}</span><br/>
 	  	<span class="body-1 grey--text">{{item.type == 'city' ? item.name : item.city}}</span><br/>
-	  	<small class="grey--text">{{index == 0 ? 'Lugar de salida: ':'Lugar de llegada: '}}</small><small class="grey--text">{{item.name}}</small>
+
+	  	<small class="grey--text">{{index == 0 ? 'Lugar de salida: ':'Lugar de llegada: '}}</small><small class="grey--text">{{item.name}}</small><br/>
+
+	  	<small class="grey--text">Descripción: {{item.description}}</small>
+
+	  	
 	  	<hr style=" height: 0px; border: 0;  border-top: 1px solid rgba(0, 0, 0, 0.1); border-bottom: 1px solid rgba(255, 255, 255, 0.3);" class="ma-0 pa-0"></hr>
 		</v-flex>
     </v-layout>
@@ -572,6 +577,7 @@ export default {
 			    schedules: [],
 			    titleNewPlace: "Agregar nueva parada",
 			    routeToEdit: {},
+			    showErrorMessage: false,
 			    selectAllSched: false,
 			    defaultItem: {
 					"_id": null,
@@ -629,6 +635,12 @@ export default {
      	//this.mboxMap.scrollWheelZoom.disable();
     },
     methods: {
+    	closePlace(){
+				this.dialogPlaces = false;
+				this.showErrorMessage = false;
+				if(this.isEdit)
+					this.loadData();    		
+    	},
     	handlerAddPlace(){
     		this.titleNewPlace = "Agregar nueva estación, terminal o parada";
     		this.dialogPlaces = !this.dialogPlaces;
@@ -645,12 +657,13 @@ export default {
 					let company = response.data
 					this.routeToEdit = _.filter(company.routes, (route)=> {return route._id === this.idRoute})[0];
 					this.stopsList = this.routeToEdit.stops;
+
 					this.updateLocationToMap();
 					this.routesList = this.routeToEdit.tracks;
 					this.journeyNameStr = this.routeToEdit.name;
 					this.backgroundChip = this.routeToEdit.color;
-					this.getJourney();
-					console.log(this.routeToEdit.stops)
+					//this.getJourney();
+					//console.log(this.routeToEdit.stops)
 				})
 				.catch(e => {
 					console.log(e)
@@ -736,10 +749,11 @@ export default {
 
 	      },
     		beforeStep2(){
-    			if (this.$refs.formHoras.validate()) {
+    			if (this.$refs.formHoras.validate() && !this.dialogPlaces) {
 						this.paso++;
 						this.getJourney();
 					}
+					if(this.dialogPlaces) this.showErrorMessage = true;
     		},
     		beforeStep3(){
     			if (this.$refs.formMoney.validate()) {
@@ -751,16 +765,24 @@ export default {
 						this.paso++;
 					}
     		},
-    		updatePlaceEdited(){
+    		updatePlaceEdited(val){
+    			console.log(val)
     			this.dialogPlaces = false;
     			//console.log(place);
     			this.updatePlacesList();
+    			this.loadData();
+    			//this.updateRoutes();
+					//this.addStop(val)
+							//this.lugarParada = ""
+							//this.depFilter = []    			
     			//this.afterPlaceAdded(place);    			
     		},
     		updatePlacesList(){
+    			this.placesList =[];
 		      HTTP.get('company/places/'+localStorage.getItem('companyId'))
 		      .then(response => {
 						this.placesList = response.data;
+						//console.log(this.placesList)
 						this.$Progress.finish();
 		      })
 		      .catch(e => {
@@ -854,6 +876,7 @@ export default {
 
 				},
     		handleChangePlace(lugar){
+    			console.log(lugar)
     			if(lugar){
 							this.addStop(lugar)
 							this.lugarParada = [];
@@ -1056,7 +1079,7 @@ export default {
 
       		}
 
-      	},
+      	},   	
       	generateRoutes() {
       		this.getRandom();
       		this.journeyNameStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?'-':'') + item.city.substr(0,3).toUpperCase()}, '');
@@ -1141,8 +1164,8 @@ export default {
 	  					return route.lugar_origen.value == pair[0].value && route.lugar_destino.value == pair[1].value; // retorna la ruta que coicide con los pares
 	  				});
 
-
-						route.duracion = route.duracion_horas + ':' + route.duracion_minutos;
+	  				if(route)
+							route.duracion = route.duracion_horas + ':' + route.duracion_minutos;
 	  				durationMemo = this.sumOfTimes(durationMemo, route.duracion);
 	  				//console.log("durationMemo:" + durationMemo );
 
@@ -1197,10 +1220,10 @@ export default {
       		this.schedules.push({
 				"_id": this.schedules.length,
 				"selected": false,
-				"trayecto": null,
-				"trayecto_corto": null,
-				"trayecto_extendido": null,
-				"isreserva": false,
+				//"trayecto": null,
+				//"trayecto_corto": null,
+				//"trayecto_extendido": null,
+				//"isreserva": false,
 				"tracks": []
 			});
       	},
@@ -1325,41 +1348,17 @@ export default {
       		const journeyStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.value}, '');
       		const journeyCitiesStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.city}, '');
       		const journeyShortStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.name}, '');
-
       		const newRecord = _.map(this.schedules, (sched, idx) => {
-      			sched.trayecto = journeyCitiesStr;
-      			sched.trayecto_extendido = journeyStr;
-      			sched.trayecto_corto = journeyShortStr;
+      			//sched.trayecto = journeyCitiesStr;
+      			//sched.trayecto_extendido = journeyStr;
+      			//sched.trayecto_corto = journeyShortStr;
       			sched.name = this.journeyNameStr;
       			sched.stops = this.stopsList;
       			let scheduleRoutes = _.map(this.routesList, (route, idx) => {
-      					//i = i+1;
-      					//console.log("-------------"+i)
-		    				//const destId = route.lugar_destino._id;
-		    				/*
-		    				let stop = undefined;
-		  					let stops = this.journey;
-		  						while(stops.length > 0) {
-		  						// console.log(stops);
-		  						if(stops[0].pair[0]._id == route.lugar_origen._id) {
-		  							break;
-		  						} else {
-		  							stop = stops[0];
-		  							stops = _.rest(stops);
-		  						}
-		  					}*/
-
-		    				if((_.contains(sched.dias, "Todos los días"))){
-		    					route.dias = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
-		    				}else{
-		    					route.dias = sched.dias;
-		    				}
-
 		    				let duration = route.tiempo_acumulado_salida;
 		    				route.tipo = sched.tipo;
 		    				route.id = idx;
 		    				let hrs = this.sumOfTimes(sched.hora_salida, duration)
-
 			    			let actualRoute = {
 			    													id: route.id,
 			    													duracion: route.duration,
@@ -1380,10 +1379,10 @@ export default {
 
       			});
       			sched.tracks = scheduleRoutes;
-      			sched.trayecto = journeyCitiesStr;
-      			sched.trayecto_corto = journeyShortStr;
-      			sched.trayecto_extendido = journeyStr;
-      			sched.isreserva = false;
+      			//sched.trayecto = journeyCitiesStr;
+      			//sched.trayecto_corto = journeyShortStr;
+      			//sched.trayecto_extendido = journeyStr;
+      			//sched.isreserva = false;
       			sched.color = this.backgroundChip;
       			return _.omit(sched, 'selected', 'dias');
 
@@ -1402,6 +1401,28 @@ export default {
       			.catch((err) => {
       				console.log(err);
       			});
+      	},
+      	saveEditRecord() {
+					this.journeyNameStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?'-':'') + item.city.substr(0,3).toUpperCase()}, '');      		
+      		this.routeToEdit.name = this.journeyNameStr;
+      		this.routeToEdit.stops = this.stopsList;
+      		this.routeToEdit.tracks = this.routesList;
+      		this.routeToEdit.color = this.backgroundChip;
+      		HTTP.post('routes/update', {
+      			userId: store.state.userId,
+      			companyId: store.state.companyId,
+      			data: this.routeToEdit
+      		}).then((res) => {
+      				console.log(res);
+      				if(res.status==200){
+      					this.dialog = true
+      				}
+      			})
+      			.catch((err) => {
+      				console.log(err);
+      			});      		
+
+  
       	}
     }
 };

@@ -4,10 +4,10 @@
 		<MenuTabs class="mb-4" :data="data" :active="0"></MenuTabs>
 		<div class="container-lg">
 				<v-flex xs12 mt-0 v-if="data.tracks">
- 			      <span  class="counter-paradas">{{data.trayecto.split('-').length -2}}</span>
-						<span class="mr-3 highlighted gris--text">{{data.trayecto.split('-').length -2 === 1 ? 'Parada': 'Paradas'}}</span>
+ 			      <span  class="counter-paradas">{{data.stops.length - 2}}</span>
+						<span class="mr-3 highlighted gris--text">{{data.stops.length - 2 === 1 ? 'Parada': 'Paradas'}}</span>
 			      <span  class="counter-tramos">{{data.tracks.length}}</span>
-						<span class="mr-3 highlighted gris--text">{{data.tracks.length === 1 ? 'Trayecto' : 'Trayecto'}}</span>
+						<span class="mr-3 highlighted gris--text">{{data.tracks.lengthh === 1 ? 'Trayecto' : 'Trayecto'}}</span>
 				</v-flex>
 				<v-flex xs12 mt-3>
  					<v-card flat class="card-resultado px-5">

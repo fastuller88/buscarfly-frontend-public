@@ -11,9 +11,11 @@
 							<a class="headline">{{ data.name }}</a
 							><br />
 						</router-link>
-						<span class="body-1">{{ data.trayecto }}</span
-						><br />
-						<span class="caption grey--text">{{ data.trayecto_corto }}</span>
+						<span v-for="(stop, index) in data.stops">
+							{{ stop.name }}
+							<span v-if="index < data.stops.length - 1"> - </span></span
+						>
+						<br />
 					</v-flex>
 					<v-flex xs12 pt-2>
 						<v-tabs grow color="greygit" v-model="activeted">
@@ -29,7 +31,7 @@
 									Precios</span
 								>
 							</v-tab>
-<!-- 							<v-tab>
+							<!-- 							<v-tab>
 								<span class="negro--text body-1"
 									><v-icon small color="primary">calendar_today</v-icon>
 									Templates</span

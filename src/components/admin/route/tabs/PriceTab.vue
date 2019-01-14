@@ -34,7 +34,7 @@
 										</v-flex>
 										<v-flex xs12 mt-1 v-if="data.tracks">
 												<span v-if="data.tracks[0].prices"  class="counter-reservas">{{calculateTrayectos(index)}}</span>
-												<span v-if="data.tracks[0].prices"  class="mr-3 highlighted gris--text">{{calculateTrayectos(index) === 1 ? 'Trayecto para venta' : 'Trayectos para ventas'}}</span>
+												<span v-if="data.tracks[0].prices"  class="mr-3 highlighted gris--text">{{calculateTrayectos(index) === 1 ? 'Tramo para venta' : 'Tramos para ventas'}}</span>
 										</v-flex>
 										<v-flex xs12 mb-3>
 											<v-divider></v-divider>
