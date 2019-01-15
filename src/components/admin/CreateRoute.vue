@@ -26,7 +26,7 @@
 				        <v-layout row wrap>
 			        		<v-flex xs12 mb-4>
 
-			        		 	<span class="headline">1. Ruta</span><br/>
+			        		 	<span class="headline">Ruta</span><br/>
 			        		 	<span class="gris--text">Ingresa el lugar de partida, paradas intermedias y lugar de llegada</span>
 
 			        		</v-flex>
@@ -412,7 +412,7 @@
 	  		<v-flex  v-show="paso==2" xs6>
 
 	  		 	<v-btn flat color="transparent" style="padding:0px; margin:0"  @click.stop="paso--">
-	  		 		<span class="blue--text headline">1. Ruta</span> <v-icon large class="px-2" color="turquoise">check_circle</v-icon>
+	  		 		<span class="blue--text headline">Ruta</span> <v-icon large class="px-2" color="turquoise">check_circle</v-icon>
 	  		 	</v-btn>
     		 	<!-- <span class="headline">1. Ruta<v-icon large class="px-2" color="turquoise">check_circle</v-icon></span> -->
     		 	<!-- <h3 style="margin-left: 30px">Ruta {{routeTextDescription}}</h3> -->
