@@ -5,10 +5,12 @@
 				<div class="texto-segmento subheading" v-for="(route, index) in journey" v-show="route.pair[1] != undefined || index > journey.length-2">
 						<span>{{route.pair[0].city}}</span><br/>
 						<span v-if="route.pair[0].city!= route.pair[0].name" class="caption gris--text">{{route.pair[0].name}}</span>
-						<span v-else class="caption gris--text">Ciudad</span><br/>
-						<v-icon class="mt-2" v-if="index > 0 && index < journey.length - 1">timelapse</v-icon>
-						<span v-if="index > 0 && index < journey.length - 1" class="subheading gris--text">{{journey[index-1].tiempo_espera}} min</span><br/>
+						<span v-else class="caption gris--text">Ciudad</span>
 						<br/>
+						<div v-if="index > 0 && index < journey.length - 1">
+							<v-icon small>timelapse</v-icon>
+							<span v-if="index > 0 && index < journey.length - 1" class="gris--text subheading">{{journey[index-1].tiempo_espera}} min</span>
+						</div>
 				</div>
 			</v-flex>
 			<v-flex xs10>
@@ -20,7 +22,7 @@
 			</v-flex>
 			<v-flex xs10 d-flex>
 				<div class="texto-segmento-abajo" v-for="(route, index) in journey" v-show="route.pair[1] != undefined">
-						<v-icon>directions_bus</v-icon><br/>
+					<v-icon small>directions_bus</v-icon><br/>
 					<span class="subheading" v-show="route.pair[1] != undefined">{{route.duracion}} h</span><br/>
 					<!-- <span class="subheading green--text" v-show="route.pair[1] != undefined">$ {{route.precio}}</span> -->
 				</div>

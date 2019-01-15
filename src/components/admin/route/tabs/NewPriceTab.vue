@@ -1,7 +1,7 @@
 <template>
 	<div id="NewPriceTab">
 		<Menu></Menu>
-		<MenuTabs class="mb-4" :data="data" :active="1"></MenuTabs>
+		<MenuTabs class="mb-1" :data="data" :active="1"></MenuTabs>
 		<div class="container-lg">
 			<v-container grid-list-md>
 				<v-form v-model="validPrice" ref="formPrices" lazy-validation>
@@ -18,6 +18,7 @@
  -->
 					</v-layout>
 					<v-flex xs12 text-xs-left>
+						<h1 v-if="!isEdit">Nuevo Modelo de Precios</h1><h1 v-else>Editar Precios</h1>
 						<v-chip color="fly" text-color="white">{{ fullName }}</v-chip>
 						<v-tooltip bottom>
 							<v-icon slot="activator" color="green" dark>info</v-icon>
@@ -43,14 +44,14 @@
 									></v-text-field>
 								</v-flex>
 								<v-flex xs12>
-									<v-card
-										color="greygit px-5 pt-3"
+									<v-card flat
+										color="px-3 pt-3"
 										v-if="this.routeSelected.name"
 									>
 										<v-flex xs12 md12 text-xs-left mb-5>
 											<span class="gris--text subheading"
 												>Estos son los tramos de tu ruta. Activa haciendo click
-												en <code>vender boletos en esta ruta</code> para
+												en <strong>vender boletos en esta ruta</strong> para
 												cofigurar los diferentes precios</span
 											>
 										</v-flex>
@@ -59,7 +60,7 @@
 											row
 											wrap
 											v-for="(track, index) in listTrackPrices"
-											:key="track._id"
+											:key="index"
 											align-center
 											justify-center
 										>
@@ -296,9 +297,8 @@
 							<v-card-actions class="mt-2">
 								<v-spacer></v-spacer>
 								<!--    <v-btn  color="gris3"  @click="cancel()">Cancelar</v-btn> -->
-								<v-btn class="white--text" color="buscar" @click="submit"
-									>Guardar</v-btn
-								>
+								<v-btn v-if="!isEdit" class="white--text" color="buscar" @click="submit">Crear Precios</v-btn>
+								<v-btn :loading="loading" v-else class="white--text" color="buscar" @click="submitEdit">Actualizar Precios</v-btn>
 							</v-card-actions>
 						</v-card>
 					</v-flex>
@@ -339,6 +339,8 @@ export default {
 	},
 	data() {
 		return {
+			loading: false,
+			isEdit: false,
 			dataMenu: [],
 			data: [],
 			route: "",
@@ -454,8 +456,11 @@ export default {
 		handleChangeRoute() {
 			this.rutaSelectedCombo = this.data.name;
 			this.routeSelected = this.data;
-			this.resetValues();
-			this.putNewTypesPrice();
+			if(!this.isEdit){
+					this.resetValues();
+					this.putNewTypesPrice();
+			}
+			else this.loadPrices();
 			console.log(this.routeSelected.name);
 		},
 		resetValues() {
@@ -477,12 +482,11 @@ export default {
 			//return !r
 			return result;
 		},
-		submit() {
+		submit(isNew = true) {
 			if (this.$refs.formPrices.validate()) {
 				_.map(this.routeSelected.tracks, (track, index) => {
-					console.log(index);
 					this.listTrackPrices[index].name = this.priceName.toUpperCase();
-					console.log(!_.has(track, "prices"));
+					//console.log(!_.has(track, "prices"));
 					if (!_.has(track, "prices")) track["prices"] = [];
 					return track.prices.push(this.listTrackPrices[index]);
 					//return track;
@@ -501,7 +505,38 @@ export default {
 					.catch(err => {
 						console.log(err);
 					});
-				console.log(this.routeSelected);
+				//console.log(this.routeSelected);
+			}
+		},
+		submitEdit() {
+			if (this.$refs.formPrices.validate()) {
+				this.$Progress.start();
+				this.loading = true;
+				let dataEdited = _.map(this.listTrackPrices, (price, index) => {
+					price.name = this.priceName.toUpperCase();
+					return price
+				});
+
+				//console.log(dataEdited)
+				let data = {
+					companyId: this.companyId,
+					route: this.routeSelected._id,
+					prices: dataEdited
+				};
+
+				HTTP.post("admin/price/update", data)
+					.then(res => {
+						this.$Progress.finish();
+						if (res.status == 200) {
+							this.loading = false;
+							this.dialog = true;
+						}
+					})
+					.catch(err => {
+						console.log(err);
+						this.$Progress.finish();
+					});
+
 			}
 		},
 		newElement() {
@@ -522,6 +557,19 @@ export default {
 			return ["a", "b"];
 		},
 		handleSelect(item) {},
+		loadPrices(){
+			let litP = []
+			_.each(this.routeSelected.tracks, (track, idx) => {
+					_.each(track.prices, (price)=>{
+						if(price._id === this.idPrice)litP.push(price)
+					});
+			});
+			//onsole.log(this.idPrice)
+			this.listTrackPrices =  litP;
+			this.priceName = this.listTrackPrices[0].name;
+			//console.log(litP);
+
+		},
 		putNewTypesPrice() {
 			_.each(this.routeSelected.tracks, (track, idx) => {
 				let pri = {
@@ -600,6 +648,15 @@ export default {
 					console.log(err);
 				});
 		},
+    loadEdit(idPrice){
+    	this.isEdit = true;
+    	//console.log(idPrice)
+    	//this.handleChangeRoute();
+    	//this.loadData();
+		},
+		loadData(){
+				console.log(this.routeSelected);
+		},
 		cargarCompany() {
 			HTTP.get(`admin/find/route/${this.companyId}/${this.route}`)
 				.then(response => {
@@ -617,7 +674,12 @@ export default {
 		this.route = this.$route.params.route;
 		this.companyId = localStorage.getItem("companyId");
 		this.cargarCompany();
+    this.idPrice = this.$route.query.price;
+    if(this.idPrice)
+    	this.loadEdit(this.idPrice);
 	},
-	mouted() {}
+	mouted() {
+
+  }
 };
 </script>

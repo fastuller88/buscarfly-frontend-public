@@ -1,5 +1,5 @@
 <template>
-	<div id="menuTabs" class="header">
+	<div id="menuTabs" class="header-routes">
 		<div class="container-lg">
 			<div>
 				<v-layout row wrap pt-4>
@@ -95,5 +95,8 @@ export default {
 	border-color: #e36209 #e1e4e8 transparent;
 	color: #24292e;
 }
-
+.header-routes{
+	background-color: #fafbfc ! important;
+/*	border-bottom: 1px solid #e1e4e8 ! important;*/
+}
 </style>

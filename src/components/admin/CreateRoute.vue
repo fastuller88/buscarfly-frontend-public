@@ -1,14 +1,17 @@
 <template>
 	<div id="serachSchedule">
 		<Menu></Menu>
-		<MenuTabs v-if="isEdit" class="mb-4" :data="routeToEdit" :active="0"></MenuTabs>
+		<MenuTabs v-if="isEdit" :data="routeToEdit" :active="0"></MenuTabs>
 		<div class="container-lg">
 		<v-container grid-list-md>
 			<v-layout row wrap>
-			<v-flex xs12 mb-3 v-if="!isEdit">
+			<v-flex  v-if="isEdit">
+				<h1>Editar Ruta</h1>
+
+			</v-flex>
+			<v-flex xs12 mb-3 v-if="!isEdit" mt-4>
 				<div class="subhead">
 					<span class="headline" v-if="!isEdit">Crear nueva ruta</span>
-					<span class="headline" v-if="isEdit">Editar Ruta</span>
 					<br/>
 					<span  v-if="isEdit"  class="subheading negrita">Código de la ruta</span>
 			    <v-chip v-if="isEdit" :color="backgroundChip" text-color="white">{{journeyNameStr}}</v-chip>

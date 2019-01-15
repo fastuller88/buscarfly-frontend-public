@@ -36,15 +36,15 @@
 											<!-- 	       	<v-btn class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
 								         		<v-icon color="negro">{{ isVisibleDetalles ?  'keyboard_arrow_up' : 'keyboard_arrow_down'  }}</v-icon>
 								       	</v-btn> -->
-											<v-btn small flat :to="'/admin/route/'+data._id+'/price/'+price._id">
+											<v-btn small flat :to="'/admin/route/'+data._id+'/prices/new?price='+price._id">
 												<v-icon class="px-2" small color="gris2">edit</v-icon
 												><span class="gris2--text caption">Editar</span>
 											</v-btn>
-											<v-btn small flat @click.native="eliminar">
+											<v-btn small flat @click.native="beforeDelete(price)">
 												<v-icon class="px-2" small color="gris2">clear</v-icon
 												><span class="gris2--text caption">ELiminar</span>
 											</v-btn>
-										</v-flex>										
+										</v-flex>
 										<v-flex xs12 mt-1 v-if="data.tracks">
 												<span v-if="data.tracks[0].prices"  class="counter-reservas">{{calculateTrayectos(index)}}</span>
 												<span v-if="data.tracks[0].prices"  class="mr-3 highlighted gris--text">{{calculateTrayectos(index) === 1 ? 'Tramo para venta' : 'Tramos para ventas'}}</span>
@@ -60,6 +60,25 @@
  					</v-card>
  				</v-flex>
 		</div>
+		<v-dialog v-model="dialog" max-width="500">
+			<v-card>
+				<v-card-title class="headline"><v-icon x-large color="info2" class="mr-2">info</v-icon>Aviso</v-card-title>
+				<v-card-text
+					><span>¿Esta seguro de elimnar el precio </span
+					><span class="highlighted">{{ toDelete.name }}</span
+					><span class="body-1">? Si ya se han asignado horarios con este precio estos permanecerán igual.</span></v-card-text
+				>
+				<v-card-actions>
+					<v-spacer></v-spacer>
+					<v-btn color="btndialog" flat="flat" @click.native="dialog = false"
+						>Cancelar</v-btn
+					>
+					<v-btn color="btndialog" flat="flat" @click.native="confirmDelete"
+						>Aceptar</v-btn
+					>
+				</v-card-actions>
+			</v-card>
+		</v-dialog>
 	</div>
 </template>
 
@@ -80,7 +99,9 @@
 		},
 		data () {
 	    	return {
+	    		dialog: false,
 	    		data: [],
+	    		toDelete: "",
 	    		cantidadTrayectos: [],
 	    	}
 	  },
@@ -92,6 +113,30 @@
 	  watch: {
 	  },
 	 	methods: {
+	 		beforeDelete(price){
+	 			this.toDelete = price;
+	 			this.dialog = true;
+	 		},
+	 		confirmDelete(){
+				let data = {
+					companyId: this.companyId,
+					route: this.route._id,
+					price: this.toDelete
+				};
+				this.$Progress.start();
+				HTTP.post("admin/price/delete", data)
+					.then(res => {
+						this.$Progress.finish();
+						if (res.status == 200) {
+							this.dialog = false;
+							this.cargarCompany();
+						}
+					})
+					.catch(err => {
+						console.log(err);
+						this.$Progress.finish();
+					});
+	 		},
 			calculateTrayectos(index){
 				let pricesBookeabled = _.filter(this.data.tracks, (track)=>{
 					if(track.prices[index].isbooking) return track

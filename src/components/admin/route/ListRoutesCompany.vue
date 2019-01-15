@@ -66,7 +66,7 @@
 				<v-card-text
 					><span>¿Esta seguro de elimnar la ruta </span
 					><span class="highlighted">{{ toDelete.name }}</span
-					><span class="body-1">? Si ya se han asignado horarios con esta ruta estos permacerán igual.</span></v-card-text
+					><span class="body-1">? Si ya se han asignado horarios con esta ruta estos permanecerán igual.</span></v-card-text
 				>
 				<v-card-actions>
 					<v-spacer></v-spacer>
