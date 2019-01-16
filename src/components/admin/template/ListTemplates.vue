@@ -34,7 +34,7 @@
 				</v-flex>
 
 				<v-flex xs12 v-for="template in listData" :key="template.name">
-					<ViewCardTemplate :data="template" @delete="deleteElement($event)"></ViewCardTemplate>
+					<ViewCardTemplate :data="template" @delete="deleteElement($event)" @edit="editElement($event)"></ViewCardTemplate>
 				</v-flex>
 			</v-layout>
 		</v-container>
@@ -135,6 +135,10 @@
 	  	}
 	  },
 	 	methods: {
+		editElement(element){
+			console.log(element)
+			this.$router.push("/admin/template/new-template?template="+element.name)
+		},	 		
 		deleteElement(element) {
 			this.toDelete = element;
 			this.dialog = true;
@@ -239,6 +243,7 @@
 	  created(){
 			this.companyId = localStorage.getItem('companyId')
 			this.cargarCompany()
+
 	  },
 	  mouted(){
 

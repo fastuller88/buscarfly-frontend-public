@@ -30,23 +30,23 @@
 											plantilla, por ejemplo: Día regular, etc.</span
 										>
 									</v-flex>
-									<v-flex xs12 md3 text-xs-left selected="false" mt-2>
+									<v-flex xs12 md4 text-xs-left mt-2>
 										<v-text-field
 											single-line
 											label="Nombre"
 											v-model="template.name"
-											:rules="[rules.required]"
+											:rules="[rules.required, rules.max]"
 											outline
 										></v-text-field>
 									</v-flex>
 									<v-flex xs12 mb-3> <v-divider></v-divider> </v-flex>
 									<v-flex xs12 md12 text-xs-left selected="false" mt-1 mb-2>
 										<span class="gris--text"
-											>Agrega todas las salidas que pertenecen a esta plantilla.
-											El campo anticipación
+											>Agrega todos los horarios que pertenecen a este día en particular.
+											El campo <strong>anticipación</strong>
 											<v-icon small color="primary">timelapse</v-icon> son los minutos
-											con aticipación que se puede comprar boletos por internet en todos los trayectos activos.
-											En las horas de alta demanda puedes activar overbooking
+											con anticipación que se puede comprar boletos por internet en todos los trayectos que lo has permitido.
+											En las horas de alta demanda puedes activar <strong>Ov.</strong> overbooking
 											para vernder más boeltos de los disponibles.</span
 										>
 									</v-flex>
@@ -108,7 +108,6 @@
 													v-model="tour.route"
 													item-text="name"
 													label="Ruta ..."
-													clearable
 												>
 													<template slot="no-data">
 														<v-list-tile>
@@ -153,7 +152,6 @@
 													:disabled="tour.name == ''"
 													item-text="name"
 													label="Precio ..."
-													clearable
 												>
 													<template slot="no-data">
 														<v-list-tile>
@@ -214,7 +212,7 @@
 												style="padding: 10px 10px"
 												text-xs-right
 											>
-												<v-btn icon class="mx-0" @click="deleteTour(tour)">
+												<v-btn icon v-if="template.tours.length > 1" class="mx-0" @click="deleteTour(tour)">
 													<v-icon color="pink">delete</v-icon>
 												</v-btn>
 											</v-flex>
@@ -285,7 +283,8 @@ export default {
 				numero_unico: v => this.existeNumero(v) || "Ya existe este número",
 				listRequired: value => {
 					return value.name ? true : "Requerido";
-				}
+				},
+				max: v => (v ? v.length <= 32 || "Máximo 32 caracteres" : true)				
 			},
 			dialog: false,
 			companyId: null,
@@ -299,7 +298,9 @@ export default {
 			routeActual: "",
 			routeSelected: "",
 			priceSelected: "",
-			listPrices: []
+			listPrices: [],
+			isEdit: false,
+			data: []
 		};
 	},
 	filters: {},
@@ -325,8 +326,15 @@ export default {
 		getPrices(tour) {
 			// this.listPrices = this.template.tours[tour._id].routes.tracks[0].prices;
 			//console.log(tour);
-			if (tour) {
+			if (tour && !this.isEdit) {
 				return tour.route.prices;
+			}else if(tour && this.isEdit){
+				let result =	_.filter(this.listRoutes, (route)=>{
+					//console.log(tour)
+					return route._id === tour.route._id
+				});
+				//console.log(result)
+				return result[0].prices;
 			}
 		},
 		filterRoute(route) {
@@ -396,6 +404,7 @@ export default {
 			HTTP.get(`company/find/${this.companyId}`)
 				.then(response => {
 					let company = response.data;
+					this.data = company.templates;
 					this.listRoutes = _.map(company.routes, route => {
 						let prices = _.map(route.tracks[0].prices, price => {
 							let priceCos = {
@@ -409,25 +418,40 @@ export default {
 
 						let routeCos = {
 							_id: route._id,
-							trayecto: route.trayecto,
-							trayecto_corto: route.trayecto_corto,
+							//trayecto: route.trayecto,
+							//trayecto_corto: route.trayecto_corto,
 							name: route.name,
 							color: route.color,
 							prices: prices
 						};
 						return routeCos;
 					});
-					//console.log(this.listRoutes);
+					if(this.isEdit)
+						this.loadData();
 				})
 				.catch(e => {
 					console.log(e);
 				});
+		},
+		loadData(){
+			let result  = _.filter(this.data, (data)=>{
+				return data.name === this.idTemplate
+			});
+			this.template = result[0];
+			//console.log(this.template)
 		}
 	},
 	created() {
 		this.companyId = localStorage.getItem("companyId");
-		this.putNewTour();
+  	this.idTemplate = this.$route.query.template;
 		this.cargarCompany();
+  	if(this.idTemplate){
+  		this.isEdit = true;
+  	}else{
+			this.putNewTour();
+		}		
+		
+
 	},
 	mouted() {}
 };

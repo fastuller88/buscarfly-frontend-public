@@ -77,7 +77,7 @@
 				</v-flex>
 
 				<v-flex xs12 text-xs-right>
-					<v-btn small @click.native="isVisibleDetalles = !isVisibleDetalles">
+					<v-btn small @click.native="editar">
 						<v-icon small color="negro" class="mr-1">edit</v-icon
 						><span class="negro--text">Editar</span>
 					</v-btn>
@@ -129,6 +129,9 @@ export default {
 	methods: {
 		eliminar() {
 			this.$emit("delete", this.data);
+		},
+		editar(){
+			this.$emit("edit", this.data);
 		}
 	},
 
