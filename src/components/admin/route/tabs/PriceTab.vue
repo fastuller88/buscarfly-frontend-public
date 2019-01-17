@@ -134,7 +134,7 @@
 					})
 					.catch(err => {
 						console.log(err);
-						this.$Progress.finish();
+						this.$Progress.fail();
 					});
 	 		},
 			calculateTrayectos(index){

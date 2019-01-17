@@ -137,7 +137,7 @@
 	 	methods: {
 		editElement(element){
 			console.log(element)
-			this.$router.push("/admin/template/new-template?template="+element.name)
+			this.$router.push("/admin/template/new-template?template="+element._id)
 		},	 		
 		deleteElement(element) {
 			this.toDelete = element;
@@ -156,6 +156,7 @@
 				})
 				.catch(err => {
 					console.log(err);
+					this.$Progress.fail();
 				});
 		},
 	 		cancel(){
@@ -236,6 +237,7 @@
 				})
 				.catch(e => {
 					console.log(e)
+					this.$Progress.fail();
 				})
 
     	}

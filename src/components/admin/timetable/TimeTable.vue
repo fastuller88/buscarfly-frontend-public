@@ -242,7 +242,7 @@ export default {
 			listShed: [],
 			template: null,
 			rules: {
-				required: value => !!value || "Requerido"
+				required: value => !!value || "Requerido",
 			},
 			listTemplates: [],
 			listTours: [],
@@ -391,6 +391,7 @@ export default {
 			this.eventLauchend.guide.clearGuideElement();
 		},
 		deleteDay() {
+			this.$Progress.start();
 			this.dialogDelete = false;
 			this.isCompleted = true;
 			this.eventLauchend.guide.clearGuideElement();
@@ -400,7 +401,8 @@ export default {
 			let numberDays = end.diff(start, "days") + 1;
 			for (let i = 0; i < numberDays; i++) {
 				let day = moment(start).add(i, "days");
-				listDays.push(day.format("DD-MM-YYYY"));
+				if(day.format("DD-MM-YYYY") >= moment().format("DD-MM-YYYY"))
+						listDays.push(day.format("DD-MM-YYYY"));
 			}
 
 			//console.log(listDays);
@@ -410,16 +412,23 @@ export default {
 				timetableId: this.timeTableId,
 				dates: listDays
 			};
-			HTTP.post("admin/timetable/delete", data)
-				.then(res => {
-					if (res.status == 200) {
-						this.scheduleList = [];
-						this.cargarCompany();
-					}
-				})
-				.catch(err => {
-					console.log(err);
-				});
+			if(listDays.length > 0){
+				HTTP.post("admin/timetable/delete", data)
+					.then(res => {
+						if (res.status == 200) {
+							this.scheduleList = [];
+							this.$Progress.finish();
+							this.cargarCompany();
+						}
+					})
+					.catch(err => {
+						console.log(err);
+						this.$Progress.fail();
+					});
+				} else{
+					this.isCompleted = false;
+					this.$Progress.finish();
+				}
 		},
 		handleChangeVista() {
 			//console.log(this.vistaSelected)
@@ -493,7 +502,8 @@ export default {
 						route: tour.route,
 						_id: tour._id
 					};
-					listaS.push(newTour);
+					if(newTour.shortdate >= moment().format("YYYY-MM-DD"))
+							listaS.push(newTour);
 				});
 			}
 			this.listShed = listaS;
@@ -525,10 +535,11 @@ export default {
 				let dayClicked = moment(event.start._date).format("DD-MM-YYYY");
 				//console.log(dayClicked);
 				event.guide.clearGuideElement();
-
-				this.$router.push(
-					`/admin/timetable/${this.timeTableId}/day/${dayClicked}`
-				);
+				if(moment(event.start._date).format("DD-MM-YYYY") >= moment().format("DD-MM-YYYY")){
+					this.$router.push(
+						`/admin/timetable/${this.timeTableId}/day/${dayClicked}`
+					);
+				}
 			}
 			/*
 			var startTime = event.start;

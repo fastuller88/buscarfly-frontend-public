@@ -38,6 +38,7 @@
 					<v-flex xs12 mb-3> <v-divider></v-divider> </v-flex>
 					<v-flex xs12 v-show="isVisbleNew" mb-5>
 						<v-card flat class="card-resultado pa-4">
+							<v-form ref="formPla" lazy-validation>
 							<v-layout row wrap>
 								<v-flex xs12 text-xs-left>
 									<span class="title">Nombre de tu planificación</span><br />
@@ -46,7 +47,7 @@
 									<v-text-field
 										placeholder="Ej. Enero 2019 o Año 2019"
 										v-model="name"
-										:rules="[rules.required]"
+										:rules="[rules.required, rules.max]"
 										outline
 									></v-text-field>
 								</v-flex>
@@ -61,13 +62,14 @@
 									>
 								</v-flex>
 							</v-layout>
+						</v-form>
 						</v-card>
 						<v-divider class="mt-3"></v-divider>
 					</v-flex>
 					<v-flex xs12 v-for="timetable in data" :key="timetable._id">
 						<ViewCardTimeTable
 							:data="timetable"
-							@delete="deleteRoute($event)"
+							@delete="deleteTimeTable($event)"
 						></ViewCardTimeTable>
 					</v-flex>
 					<v-flex xs12 pa-2>
@@ -114,9 +116,13 @@
 			<v-card>
 				 <v-card-title class="headline"><v-icon x-large color="info2" class="mr-2">info</v-icon>Aviso</v-card-title>
 				<v-card-text
-					><span>¿Esta seguro de elimnar la plantilla</span
-					><span class="highlighted">{{ toDelete }}</span
-					><span class="body-1">?</span></v-card-text
+					><span>¿Esta seguro de elimnar la planificación </span
+					><span class="highlighted">{{ toDelete.name }}</span
+					><span class="body-1">?<br/><br/>
+						Solo se podrán eliminar las planificaciones que no tengan tickets generados
+					</span>
+
+					</v-card-text
 				>
 				<v-card-actions>
 					<v-spacer></v-spacer>
@@ -155,7 +161,8 @@ export default {
 			isVisbleNew: false,
 			dialog: false,
 			rules: {
-				required: value => !!value || "Requerido"
+				required: value => !!value || "Requerido",
+				max: v => (v ? v.length <= 50 || "Máximo 50 caracteres" : true)
 			},
 			trayectos: [],
 			listDataOriginal: [],
@@ -182,13 +189,19 @@ export default {
 		}
 	},
 	methods: {
+		deleteTimeTable(val){
+			console.log(val)
+			this.toDelete = val;
+			this.dialog = true;
+		},
 		cancel() {
 			this.isVisbleNew = false;
 			this.name = "";
 		},
 		submit() {
+			if (this.$refs.formPla.validate()) {
 			let data = {
-				name: this.name,
+				name: this.name.toUpperCase(),
 				active: true,
 				tours: 0
 			};
@@ -209,6 +222,7 @@ export default {
 				.catch(err => {
 					console.log(err);
 				});
+			}
 		},
 		querySearch(queryString, cb) {
 			var t = this.trayectos;
@@ -227,18 +241,21 @@ export default {
 			this.dialog = true;
 		},
 		confirmDelete() {
-			HTTP.post("routes/delete", {
-				trayecto: this.toDelete,
+			this.$Progress.start();
+			HTTP.post("timetables/delete_all", {
+				data: this.toDelete,
 				companyId: this.companyId
 			})
 				.then(res => {
 					if (res.status == 200) {
 						this.dialog = false;
 						this.cargarData();
+						this.$Progress.finish();
 					}
 				})
 				.catch(err => {
 					console.log(err);
+					this.$Progress.fail();
 				});
 		},
 		cargarData() {

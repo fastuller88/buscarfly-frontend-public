@@ -14,7 +14,7 @@
 <!--
 
 					<span class="headline negro--text">{{data.name}}</span> -->
-					<code class="ml-3">{{data.active == true ? 'activo' : 'desactivo'}}</code><br/>
+					<!-- <code class="ml-3">{{data.active == true ? 'activo' : 'desactivo'}}</code><br/> -->
 				</v-flex>
 				<v-flex xs1 text-xs-right>
 	       	<v-btn class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
@@ -76,9 +76,12 @@
 
 				</v-flex>
 			<v-flex xs12 text-xs-right>
-	       	<v-btn small  @click.native="isVisibleDetalles = !isVisibleDetalles">
+	       	<v-btn small  @click.native="edit(link)">
 	         		<v-icon small color="negro" class="mr-1">edit</v-icon ><span class="negro--text">Editar</span>
 	       	</v-btn>
+	       	<v-btn small  @click.native="eliminar">
+	         		<v-icon small color="negro" class="mr-1">archive</v-icon><span class="negro--text">Archivar</span>
+	       	</v-btn>	       	
 	       	<v-btn small  @click.native="eliminar">
 	         		<v-icon small color="negro" class="mr-1">delete</v-icon><span class="negro--text">ELiminar</span>
 	       	</v-btn>
@@ -136,7 +139,10 @@
     methods: {
 
     	eliminar(){
-				this.$emit("delete", this.data[0].data);
+				this.$emit("delete", this.data);
+    	},
+    	edit(link){
+    		this.$router.push(link);
     	}
 
     },

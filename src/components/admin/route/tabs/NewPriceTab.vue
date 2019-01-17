@@ -655,7 +655,7 @@ export default {
     	//this.loadData();
 		},
 		loadData(){
-				console.log(this.routeSelected);
+				//console.log(this.routeSelected);
 		},
 		cargarCompany() {
 			HTTP.get(`admin/find/route/${this.companyId}/${this.route}`)

@@ -6,7 +6,10 @@
 				<v-layout row wrap justify-center align-center>
 					<v-flex xs12 mb-2>
 						<div>
-							<span class="headline">Nueva plantilla de un día</span><br />
+							<span v-if="!isEdit" class="headline">Nueva plantilla de un día</span>
+							<span v-else class="headline">Editar plantilla de un día</span>
+
+							<br />
 							<span class="gris--text subheading"
 								>Una plantilla contiene los horarios y rutas de tus salidas de un día típico. Las
 								plantillas ayudan a configurar más rápidamente tu
@@ -232,9 +235,12 @@
 							<v-flex xs12 my-3> <v-divider></v-divider> </v-flex>
 							<v-card-actions>
 								<v-spacer></v-spacer>
-								<v-btn class="white--text" color="buscar" @click="submit"
-									>Guardar</v-btn
-								>
+								<v-btn v-if="!isEdit" class="white--text" color="buscar" @click="submit">
+										Crear Plantilla
+								</v-btn>
+								<v-btn v-else class="white--text" color="buscar" @click="submitUpdate">
+										Actualizar Plantilla
+								</v-btn>
 							</v-card-actions>
 						</v-card>
 					</v-flex>
@@ -243,7 +249,7 @@
 		</div>
 		<v-dialog v-model="dialog" max-width="320" persistent>
 			<v-card>
-				<v-card-title class="headline"><v-icon x-large color="verde" class="mr-2">info</v-icon><span class="title">Plantilla creada</span></v-card-title>
+				<v-card-title class="headline"><v-icon x-large color="verde" class="mr-2">info</v-icon><span class="title">Plantilla guardada</span></v-card-title>
 				<v-card-text>Tu plantilla esta lista para ser usada en la creación de horarios</v-card-text>
 				<v-card-actions>
 					<v-spacer></v-spacer>
@@ -284,7 +290,7 @@ export default {
 				listRequired: value => {
 					return value.name ? true : "Requerido";
 				},
-				max: v => (v ? v.length <= 32 || "Máximo 32 caracteres" : true)				
+				max: v => (v ? v.length <= 32 || "Máximo 32 caracteres" : true)
 			},
 			dialog: false,
 			companyId: null,
@@ -334,7 +340,9 @@ export default {
 					return route._id === tour.route._id
 				});
 				//console.log(result)
-				return result[0].prices;
+				if(tour.route._id)
+					return result[0].prices;
+				else return [];
 			}
 		},
 		filterRoute(route) {
@@ -362,6 +370,7 @@ export default {
 		},
 		submit() {
 			if (this.$refs.formTemplate.validate()) {
+				this.$Progress.start();
 				this.template.name = this.template.name.toUpperCase();
 
 				let re = _.map(this.template.tours, tour => {
@@ -375,19 +384,52 @@ export default {
 				};
 				this.isVisbleNew = false;
 
-				console.log(this.template);
+				//console.log(this.template);
 
 				HTTP.post("admin/template/new", data)
 					.then(res => {
 						if (res.status == 200) {
+							this.$Progress.finish();
 							this.dialog = true;
 						}
 					})
 					.catch(err => {
 						console.log(err);
+						this.$Progress.error();
 					});
 			}
 		},
+		submitUpdate() {
+			if (this.$refs.formTemplate.validate()) {
+				this.$Progress.start();
+				this.template.name = this.template.name.toUpperCase();
+
+				let re = _.map(this.template.tours, tour => {
+					return _.omit(tour, "route.prices");
+				});
+
+				this.template.tours = re;
+				let data = {
+					companyId: this.companyId,
+					templates: this.template
+				};
+				this.isVisbleNew = false;
+
+				//console.log(this.template);
+
+				HTTP.post("admin/template/update", data)
+					.then(res => {
+						if (res.status == 200) {
+							this.dialog = true;
+							this.$Progress.finish();
+						}
+					})
+					.catch(err => {
+						console.log(err);
+						this.$Progress.fail();
+					});
+			}
+		},		
 		putNewTour() {
 			let newTour = {
 				_id: this.template.tours.length,
@@ -431,11 +473,12 @@ export default {
 				})
 				.catch(e => {
 					console.log(e);
+					this.$Progress.fail();
 				});
 		},
 		loadData(){
 			let result  = _.filter(this.data, (data)=>{
-				return data.name === this.idTemplate
+				return data._id === this.idTemplate
 			});
 			this.template = result[0];
 			//console.log(this.template)
@@ -449,8 +492,8 @@ export default {
   		this.isEdit = true;
   	}else{
 			this.putNewTour();
-		}		
-		
+		}
+
 
 	},
 	mouted() {}
