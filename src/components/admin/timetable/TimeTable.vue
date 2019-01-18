@@ -632,7 +632,7 @@ export default {
 };
 </script>
 
-<style scoped>
+<style>
 .tui-full-calendar-weekday-grid-line
 	.tui-full-calendar-weekday-grid-more-schedules {
 	color: #2c1def !important;

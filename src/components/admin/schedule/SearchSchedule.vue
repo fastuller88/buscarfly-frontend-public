@@ -522,33 +522,24 @@
 		   		this.isBuscar = true
 
 		   		try{
-						// this.seleccionado_lugar_desde_enviar = (this.seleccionado_lugar_desde.split(",")[0]).trim()
-						// this.seleccionado_lugar_hasta_enviar = (this.seleccionado_lugar_hasta.split(",")[0]).trim()
-						// this.seleccionado_pais_desde_enviar = (this.seleccionado_lugar_desde.split(",")[1]).trim()
-						// this.seleccionado_pais_hasta_enviar = (this.seleccionado_lugar_hasta.split(",")[1]).trim()
-
-						//let fechaEnviar = moment(this.dateSalida).isValid()
 						let fechaEnviar = null
-
 						let companyId = localStorage.getItem('companyId')
-
 						if(moment(this.dateSalida).isValid()){
 							fechaEnviar = moment(this.dateSalida).format("DD-MM-YYYY")
 						}
 						else fechaEnviar = this.dateSalida
-
 							let data = {
 								salida: this.placeOriginSelected,
 								destino: this.placeFinishSelected,
 								companyId: companyId,
 								date_salida: fechaEnviar
 							}
-
-							console.log(data)
+							//console.log(data)
 
 							HTTP.post('schedule/find/', data)
 							.then(response => {
 								this.horarios = response.data
+								//console.log(this.horarios[0].duracion_horas)
 								this.horarioOriginal = this.horarios
 							  this.agregarGeoemtriasMapa()
 							  this.getPlacesForFilter()

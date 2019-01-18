@@ -18,21 +18,21 @@
 					                wrap
 						         >
 					            	<v-flex xs2 >
-					            		<span class="subheading  caja-nombres-ciudad negrita">{{ horario.hora_salida }}</span>
+					            		<span class="subheading  caja-nombres-ciudad negrita">{{ horario.departure }}</span>
 					            	</v-flex>
 						            <v-flex xs2></v-flex>
 					            	<v-flex xs2>
-					            		<span class="subheading">{{ horario.hora_llegada }}</span>
+					            		<span class="subheading">{{ horario.arrival_time }}</span>
 					            	</v-flex>
 					            	<v-flex xs1 class="text-xs-center texto-opaco">
-					            		<span class="body-2">{{horario.duracion}}</span>
+					            		<span class="body-2">{{horario.duracion_horas}}:{{horario.duracion_minutos}}</span>
 					            	</v-flex>
 					            	<v-flex xs5 class="text-xs-right">
 
 				            		<span class="caption mr-1">Precio a pagar por {{adultos}}</span>
 				            		<v-icon size="20px">person</v-icon>
 					            	<span class="body-1 ml-2 mr-1">$</span>
-					            	<span class="headline">{{ $n(horario.precio * adultos, 'currency') }}</span>
+					            	<span class="headline">{{ $n(horario.prices.types[0].types.adult * adultos, 'currency') }}</span>
 					            	</v-flex>
 						      	</v-layout>
 				            </v-flex>
@@ -44,18 +44,18 @@
 					                wrap
 						         >
 					            	<v-flex xs3 text-xs-left>
-					            		<span class="title caja-nombres-ciudad">{{ horario.hora_salida }}</span>
+					            		<span class="title caja-nombres-ciudad">{{ horario.departure }}</span>
 					            	</v-flex>
 						            <v-flex xs2 text-xs-left>
 						            	<v-icon small color="grey">directions_bus</v-icon>
 						            </v-flex>
 					            	<v-flex xs3 text-xs-left>
-					            		<span class="title">{{ horario.hora_llegada }}</span>
+					            		<span class="title">{{ horario.arrival_time }}</span>
 					            	</v-flex>
 					            	<v-flex xs1 class="text-xs-right">
 					            	</v-flex>
 					            	<v-flex xs3 class="text-xs-right">
-					            		<span class="title verde--text">{{ $n(horario.precio * adultos, 'currency') }}</span>
+					            		<span class="title verde--text">{{ $n(horario.prices.types[0].types.adult * adultos, 'currency') }}</span>
 					            	</v-flex>
 						      	</v-layout>
 				            </v-flex>
@@ -67,15 +67,15 @@
 					                wrap
 						         >
 					            	<v-flex xs2>
-					            		<span class="body-1">{{horario.ciudad_origen }}</span><br/>
-					            		<span v-if="horario.ciudad_origen != horario.lugar_origen"  class="caption gris--text">{{horario.lugar_origen }}</span>
+					            		<span class="body-1">{{horario.lugar_origen.city }}</span><br/>
+					            	
 					            	</v-flex>
 					            	<v-flex xs2>
 					            		<v-icon color="grey">trending_flat</v-icon>
 					            	</v-flex>
 					            	<v-flex xs2>
-					            		<span class="body-1">{{horario.ciudad_destino }}</span><br/>
-					            		<span v-if="horario.ciudad_destino != horario.lugar_destino" class="caption gris--text">{{horario.lugar_destino }}</span>
+					            		<span class="body-1">{{horario.lugar_destino.city }}</span><br/>
+					            		
 					            	</v-flex>
 					            	<v-flex xs4>
 
@@ -195,7 +195,7 @@
 		    }
     },
     mounted(){
-
+    		console.log(this.horario)
 
     },
 
