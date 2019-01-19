@@ -6,7 +6,7 @@
           <BuscarflyIcon size="65px" fillColor="white"></BuscarflyIcon>
           <v-btn flat @click="$router.push('/admin')">Inicio</v-btn>
 
-          <v-menu :nudge-width="100">
+          <v-menu offset-y :nudge-width="100">
               <v-btn flat slot="activator">Rutas</v-btn>
             <v-list >
               <v-list-tile @click="$router.push('/admin/routes/new')">
@@ -18,7 +18,7 @@
             </v-list>
           </v-menu>
           <v-btn flat @click="$router.push('/admin/units/list-unit')">Unidades</v-btn>
-          <v-menu :nudge-width="100">
+          <v-menu offset-y :nudge-width="100">
               <v-btn flat slot="activator">Precios</v-btn>
             <v-list >
               <v-list-tile @click="$router.push('/admin/price/new-price')">
@@ -29,7 +29,7 @@
               </v-list-tile>
             </v-list>
           </v-menu>
-          <v-menu :nudge-width="100">
+          <v-menu offset-y :nudge-width="100">
               <v-btn flat slot="activator">Horarios</v-btn>
             <v-list >
               <v-list-tile @click="$router.push('/admin/template/list-templates')">
@@ -40,7 +40,7 @@
               </v-list-tile>
             </v-list>
           </v-menu>
-          <v-menu :nudge-width="100">
+          <v-menu offset-y :nudge-width="100">
               <v-btn flat slot="activator">Usuarios</v-btn>
             <v-list >
               <v-list-tile @click="$router.push('/admin/template/list-templates')">

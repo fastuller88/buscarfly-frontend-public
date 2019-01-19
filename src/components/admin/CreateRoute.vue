@@ -1095,7 +1095,18 @@ export default {
       	},
       	generateRoutes() {
       		this.getRandom();
-      		this.journeyNameStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?'-':'') + item.city.substr(0,3).toUpperCase()}, '');
+      		this.journeyNameStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?'-':'') + item.city.substr(0,4).toUpperCase()}, '');
+
+      		let codeStops = '';
+      		_.each(this.stopsList, (stop)=>{
+      			let splitWord = stop.name.split(' ');
+      			let codeOneStope = '';
+      			_.each(splitWord, word=>{
+      				codeOneStope = codeOneStope + word.substring(0,1);
+      			})
+      			codeStops = codeStops + codeOneStope;
+      		});
+      		this.journeyNameStr = this.journeyNameStr + ' ['+codeStops+']';      		
       		if(this.stopsList.length != 0) {
       			const indexes = _.map(this.stopsList, (place, i) => {return i});
 
@@ -1233,9 +1244,9 @@ export default {
       		this.schedules.push({
 				"_id": this.schedules.length,
 				"selected": false,
-				//"trayecto": null,
-				//"trayecto_corto": null,
-				//"trayecto_extendido": null,
+				"trayecto": null,
+				"trayecto_corto": null,
+				"trayecto_extendido": null,
 				//"isreserva": false,
 				"tracks": []
 			});
@@ -1361,10 +1372,11 @@ export default {
       		const journeyStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.value}, '');
       		const journeyCitiesStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.city}, '');
       		const journeyShortStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?' - ':'') + item.name}, '');
+
       		const newRecord = _.map(this.schedules, (sched, idx) => {
-      			//sched.trayecto = journeyCitiesStr;
-      			//sched.trayecto_extendido = journeyStr;
-      			//sched.trayecto_corto = journeyShortStr;
+      			sched.trayecto = journeyCitiesStr;
+      			sched.trayecto_extendido = journeyStr;
+      			sched.trayecto_corto = journeyShortStr;
       			sched.name = this.journeyNameStr;
       			sched.stops = this.stopsList;
       			let scheduleRoutes = _.map(this.routesList, (route, idx) => {
@@ -1392,9 +1404,9 @@ export default {
 
       			});
       			sched.tracks = scheduleRoutes;
-      			//sched.trayecto = journeyCitiesStr;
-      			//sched.trayecto_corto = journeyShortStr;
-      			//sched.trayecto_extendido = journeyStr;
+      			sched.trayecto = journeyCitiesStr;
+      			sched.trayecto_corto = journeyShortStr;
+      			sched.trayecto_extendido = journeyStr;
       			//sched.isreserva = false;
       			sched.color = this.backgroundChip;
       			return _.omit(sched, 'selected', 'dias');
@@ -1416,7 +1428,19 @@ export default {
       			});
       	},
       	saveEditRecord() {
-					this.journeyNameStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?'-':'') + item.city.substr(0,3).toUpperCase()}, '');
+					this.journeyNameStr = _.reduce(this.stopsList, (memo, item, idx) => {return memo +  (idx > 0 ?'-':'') + item.city.substr(0,4).toUpperCase()}, '');
+
+      		let codeStops = '';
+      		_.each(this.stopsList, (stop)=>{
+      			let splitWord = stop.name.split(' ');
+      			let codeOneStope = '';
+      			_.each(splitWord, word=>{
+      				codeOneStope = codeOneStope + word.substring(0,1);
+      			})
+      			codeStops = codeStops + codeOneStope;
+      		});
+      		this.journeyNameStr = this.journeyNameStr + ' ['+codeStops+']';      	
+
       		this.routeToEdit.name = this.journeyNameStr;
       		this.routeToEdit.stops = this.stopsList;
       		this.routeToEdit.tracks = this.routesList;

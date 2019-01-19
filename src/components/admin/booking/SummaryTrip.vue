@@ -51,7 +51,7 @@
 
 <script>
 	import moment from 'moment'
-	import { URLWEB } from '../../app.config';
+	import { URLWEB } from '../../../app.config';
 
   export default {
     components: {

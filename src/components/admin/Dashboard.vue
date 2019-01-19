@@ -33,7 +33,7 @@
 		        mb-3
 		        v-if="!showUpload"
 		      >
-		      	<img style="max-width:100%" :src="urlLogos+company.data.logo" >
+		      	<img style="max-width:100%; max-height:230px" :src="urlLogos+company.data.logo" >
 		      </v-flex>
 		      <v-flex text-xs-center mb-4 v-if="!showUpload">
 		      	 <el-button type="text" @click="showUpload=true; nameFile=''; imageUrl=''">Cambiar imagen</el-button>

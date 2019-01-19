@@ -2,7 +2,7 @@
 	<div id="horarios" style="width:100%">
 		  <v-layout column>
 		    <v-flex xs12>
-		      	<v-card flat hover class="white card-resultado px-2 pb-2">
+		      	<v-card @click="reservar" flat hover class="white card-resultado px-2 pb-2">
 		        	<v-card-title>
 			          <v-layout
 		                justify-center
@@ -17,22 +17,24 @@
 					                row
 					                wrap
 						         >
-					            	<v-flex xs2 >
-					            		<span class="subheading  caja-nombres-ciudad negrita">{{ horario.departure }}</span>
-					            	</v-flex>
-						            <v-flex xs2></v-flex>
 					            	<v-flex xs2>
-					            		<span class="subheading">{{ horario.arrival_time }}</span>
+					            		<span class="headline gris--text  font-weight-black caja-nombres-ciudad">{{ horario.departure }}</span><br/>
+					            		<span class="title font-weight-thin">{{horario.lugar_origen.city }}</span>
 					            	</v-flex>
-					            	<v-flex xs1 class="text-xs-center texto-opaco">
-					            		<span class="body-2">{{horario.duracion_horas}}:{{horario.duracion_minutos}}</span>
+					            	<v-flex xs1 text-xs-center>
+					            		<v-icon color="grey">trending_flat</v-icon><br/>
+					            		<span class="body-2 texto-opaco">{{horario.duracion_horas}}h{{horario.duracion_minutos}}</span>
 					            	</v-flex>
-					            	<v-flex xs5 class="text-xs-right">
+					            	<v-flex xs3 text-xs-left pl-4>
+					            		<span class="headline gris--text font-weight-black ">{{ getTimeArrived(horario.arrival_time) }}</span><br/>
+					            		<span class="title font-weight-thin">{{horario.lugar_destino.city }}</span><br/>
+					            	</v-flex>
+					            	<v-flex xs6 class="text-xs-right">
 
 				            		<span class="caption mr-1">Precio a pagar por {{adultos}}</span>
 				            		<v-icon size="20px">person</v-icon>
 					            	<span class="body-1 ml-2 mr-1">$</span>
-					            	<span class="headline">{{ $n(horario.prices.types[0].types.adult * adultos, 'currency') }}</span>
+					            	<span class="headline font-weight-black negro--text">{{ $n(horario.prices.types[0].types.adult * adultos, 'currency') }}</span>
 					            	</v-flex>
 						      	</v-layout>
 				            </v-flex>
@@ -44,13 +46,13 @@
 					                wrap
 						         >
 					            	<v-flex xs3 text-xs-left>
-					            		<span class="title caja-nombres-ciudad">{{ horario.departure }}</span>
+					            		<span class="title caja-nombres-ciudad font-weight-thin">{{ horario.departure }}</span>
 					            	</v-flex>
 						            <v-flex xs2 text-xs-left>
 						            	<v-icon small color="grey">directions_bus</v-icon>
 						            </v-flex>
 					            	<v-flex xs3 text-xs-left>
-					            		<span class="title">{{ horario.arrival_time }}</span>
+					            		<span class="title">{{ getTimeArrived(horario.arrival_time) }}</span>
 					            	</v-flex>
 					            	<v-flex xs1 class="text-xs-right">
 					            	</v-flex>
@@ -66,22 +68,8 @@
 					                row
 					                wrap
 						         >
-					            	<v-flex xs2>
-					            		<span class="body-1">{{horario.lugar_origen.city }}</span><br/>
-					            	
-					            	</v-flex>
-					            	<v-flex xs2>
-					            		<v-icon color="grey">trending_flat</v-icon>
-					            	</v-flex>
-					            	<v-flex xs2>
-					            		<span class="body-1">{{horario.lugar_destino.city }}</span><br/>
-					            		
-					            	</v-flex>
-					            	<v-flex xs4>
-
-					            	</v-flex>
-			            		<v-flex xs12>
-			            			<span class="caption gris--text">Ruta: {{horario.trayecto}}</span>
+			            		<v-flex xs12 mt-2>
+			            			<span class="caption gris--text">Ruta: {{horario.tramo_corto}}</span>
 			            		</v-flex>
 
 						      	</v-layout>
@@ -95,12 +83,12 @@
 					                wrap
 						         >
 					            	<v-flex xs3>
-					            		<span class="body-1">{{ horario.lugar_origen  === 'Ciudad' ? horario.ciudad_origen : horario.lugar_origen }}</span>
+					            		<span class="body-1">{{ horario.lugar_origen.city  === 'Ciudad' ? horario.ciudad_origen.city : horario.lugar_origen.city }}</span>
 					            	</v-flex>
 					            	<v-flex xs2>
 					            	</v-flex>
 					            	<v-flex xs2>
-					            		<span class="body-1">{{ horario.lugar_destino === 'Ciudad' ? horario.ciudad_destino : horario.lugar_destino }}</span>
+					            		<span class="body-1">{{ horario.lugar_destino.city === 'Ciudad' ? horario.ciudad_destino.city : horario.lugar_destino.city }}</span>
 					            	</v-flex>
 					            	<v-flex xs2>
 					            	</v-flex>
@@ -111,7 +99,7 @@
 				            			<span v-show="!horario.logo" class="negrita caption gris--text mb-0">{{ horario.cooperativa }}</span>
 					            	</v-flex>
 					            	<v-flex xs7 text-xs-left>
-				            			<span class="body-2">{{horario.duracion}}</span>
+				            			<span class="body-2">{{horario.duracion_horas}}h{{horario.duracion_minutos}}</span>
 					            	</v-flex>
 						      	</v-layout>
 				            </v-flex>
@@ -127,14 +115,14 @@
 				                row
 					         >
 			            		<v-flex xs12 class="grey lighten-3 text-xs-center mr-1">
-			            			<span class="caption">{{ horario.hora_salida }}</span>
-			            			<v-icon class="ml-3 mr-3" size="15px" color="primary">directions_bus</v-icon>
-			            			<span class="caption">{{ horario.hora_llegada }}</span>
+			            			<span class="caption">{{ horario.departure }}</span>
+			            			<v-icon class="ml-3 mr-3" size="15px" color="primaryold">directions_bus</v-icon>
+			            			<span class="caption">{{ getTimeArrived(horario.arrival_time) }}</span>
 			            		</v-flex>
 		            		</v-layout>
 		            	</v-flex>
 			         	<v-spacer></v-spacer>
-			         	<v-btn outline small color="primary" @click="reservar">Vender</v-btn>
+			         <!-- 	<v-btn outline small color="primaryold" @click="reservar">Vender</v-btn> -->
 			        </v-card-actions>
 				</v-card>
 			</v-flex>
@@ -159,6 +147,9 @@
       }
     },
     methods: {
+				getTimeArrived(val){
+					return val.substring(0,5)
+				},
 		    reservar(){
 		    	const tramo = this.horario.tramo ?  this.horario.tramo : `${this.horario.ciudad_origen},${this.horario.ciudad_destino}`
 		    	const formData = {
@@ -187,7 +178,7 @@
           .then(response => {
             // this.numeroDenuncia = response.data.codigo_denuncia;
             const id_booking = response.data.id_booking;
-            this.$router.push('/booking?id='+id_booking)
+            this.$router.push('/admin/booking?id='+id_booking)
           })
           .catch(e => {
            	this.cosole(e)
@@ -199,7 +190,7 @@
 
     },
 
-  }
+  };
 </script>
 
 <style scoped>

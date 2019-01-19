@@ -460,8 +460,8 @@ export default {
 
 						let routeCos = {
 							_id: route._id,
-							//trayecto: route.trayecto,
-							//trayecto_corto: route.trayecto_corto,
+							trayecto: route.trayecto,
+							trayecto_corto: route.trayecto_corto,
 							name: route.name,
 							color: route.color,
 							prices: prices
