@@ -56,7 +56,7 @@
 							<v-flex xs12>
 								<v-text-field
 									outline
-									label="Descipción"
+									label="Descripción"
 									placeholder="Ej. Directamente en el terminal, andenes del 10 al 15"
 									v-model="place.description"
 									:rules="[rules.required, rules.max40]"
@@ -68,13 +68,13 @@
 								v-if="!isEdit"
 								color="buscar white--text"
 								@click="submit(true)"
-								>Crear Parada</v-btn
+								>Crear Lugar</v-btn
 							>
 							<v-btn
 								v-if="isEdit"
 								color="buscar white--text"
 								@click="beforeUpdate"
-								>Actualizar Parada</v-btn
+								>Actualizar Lugar</v-btn
 							>
 						</v-card-actions>
 					</v-container>
@@ -142,7 +142,7 @@ export default {
 			mboxMapNewPlace: null,
 			descripcion: null,
 			estacion: null,
-			itemsTipoParadas: ["Terminal Terrestre", "Oficina", "Aeropuerto"],
+			itemsTipoParadas: ["Terminal Terrestre", "Oficina", "Aeropuerto",'Parada'],
 			isVisible: false,
 			isValid: false,
 			totalName: "",

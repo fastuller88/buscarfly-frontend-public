@@ -1,24 +1,24 @@
 <template>
   <div id="serachSchedule">
     <Menu class="mb-3"></Menu>
-    <!-- <v-container grid-list-md v-bind:style='[styleContainerSearch]'>		 -->
+    <!-- <v-container grid-list-md v-bind:style='[styleContainerSearch]'>    -->
     <div class="container-lg mx-auto">
       <v-container grid-list-md>
         <div class="subhead">
           <span class="headline">Boletería</span><br />
           <!-- <span class="gris--text subheading">Rellena los campos, busca, selecciona y vende fácilmente</span><br/> -->
         </div><br />
-        <!-- 		<v-layout row wrap v-resize="onResize" class="card-busqueda mb-2">	  -->
-        <!-- 		<el-form :model="datosBusqueda" :rules="rules" ref="ruleForm"> -->
+        <!--    <v-layout row wrap v-resize="onResize" class="card-busqueda mb-2">    -->
+        <!--    <el-form :model="datosBusqueda" :rules="rules" ref="ruleForm"> -->
         <v-layout row wrap class="card-busqueda mb-2">
           <v-flex xs12 hidden-xs-only>
             <v-card flat style='background-color:#fafbfc' class='pa-1 elevation-0'>
               <v-layout row wrap>
                 <v-flex xs12 sm3 md3 lg2>
-                  <el-autocomplete popper-class="my-autocomplete" placeholder="Desde: Ciudad O Lugar" v-model="seleccionado_lugar_desde" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectOrigin" size='large' style="width:100%"></el-autocomplete>
+                  <el-autocomplete clearable popper-class="my-autocomplete" placeholder="Desde: Ciudad O Lugar" v-model="seleccionado_lugar_desde" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectOrigin" size='large' style="width:100%"></el-autocomplete>
                 </v-flex>
                 <v-flex xs12 sm3 md3 lg2>
-                  <el-autocomplete v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad O Lugar" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectFinish" style="width:100%"></el-autocomplete>
+                  <el-autocomplete clearable v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad O Lugar" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectFinish" style="width:100%"></el-autocomplete>
                 </v-flex>
                 <v-flex xs12 sm3 md2 lg2>
                   <el-date-picker v-model="dateSalida" type="date" style='width:100%' placeholder="Ida" format="dddd dd MMM" value-format="dd-MM-yyyy" :picker-options="pickerOptionsSalida">
@@ -56,7 +56,7 @@
             </v-card>
           </v-flex>
         </v-layout>
-        <!-- 		</el-form>	 -->
+        <!--    </el-form>   -->
         <v-layout row wrap>
           <v-flex xs4 hidden-sm-and-down>
             <v-card flat class='section-gray-dark '>
@@ -292,10 +292,10 @@ export default {
   },
   watch: {
     $route(to, from) {
-    	if(to.query.ocity)
-      	this.buscar();
+      if (to.query.ocity)
+        this.buscar();
       else
-      	this.clear();
+        this.clear();
     },
     search_desde(val) {
       val && this.querySelectionsDesde(val)
@@ -309,10 +309,10 @@ export default {
     }
   },
   methods: {
-  	clear(){
-  		this.horarios = [];
-  		this.isBuscar = false;
-  	},
+    clear() {
+      this.horarios = [];
+      this.isBuscar = false;
+    },
     filtrarTodo() {
       this.horarios = []
       //console.log(this.horarioOriginal)
@@ -344,19 +344,19 @@ export default {
       });
     },
     //   filtrarDestino() {
-    //   	let filtroLlegadas = _.filter(this.llegadas, function(o) { return o.checked; });
-    //   	if (filtroLlegadas.length == 0)
-    //   		filtroLlegadas = _.filter(this.llegadas, function(o) { return !o.checked; });
+    //    let filtroLlegadas = _.filter(this.llegadas, function(o) { return o.checked; });
+    //    if (filtroLlegadas.length == 0)
+    //      filtroLlegadas = _.filter(this.llegadas, function(o) { return !o.checked; });
 
     // let horario;
     // let vm = this
     // _.each(filtroLlegadas, function(l){
-    // 	horario = _.filter(vm.copiaHoraiosFiltrados, function(h)
-    // 		{
+    //  horario = _.filter(vm.copiaHoraiosFiltrados, function(h)
+    //    {
 
-    // 			return l.lugar_destino == h.lugar_destino
-    // 		})
-    // 	vm.horarios.push(horario[0])
+    //      return l.lugar_destino == h.lugar_destino
+    //    })
+    //  vm.horarios.push(horario[0])
 
     // });
     //   },
@@ -403,11 +403,11 @@ export default {
       else if (widthWindows <= 400) this.valorWidth = "100%"
     },
     buscarToGo() {
-    	this.isLoading = true;
-    	if (this.placeOriginSelected && this.placeFinishSelected){	
-      	this.$router.push(`?ocity=${this.placeOriginSelected.city}&ocountry=${this.placeOriginSelected.country}&dcity=${this.placeFinishSelected.city}&dcountry=${this.placeFinishSelected.country}&date=${moment(this.dateSalida, "DD-MM-YYYY").format("DD-MM-YYYY")}`)
+      this.isLoading = true;
+      if (this.placeOriginSelected && this.placeFinishSelected) {
+        this.$router.push(`?ocity=${this.placeOriginSelected.city}&ocountry=${this.placeOriginSelected.country}&dcity=${this.placeFinishSelected.city}&dcountry=${this.placeFinishSelected.country}&date=${moment(this.dateSalida, "DD-MM-YYYY").format("DD-MM-YYYY")}`)
 
-      	this.buscar();
+        this.buscar();
       }
     },
     buscar() {
@@ -421,18 +421,18 @@ export default {
           });
           this.placeOriginSelected = this.seleccionado_lugar_desde[0];
           this.seleccionado_lugar_desde = this.placeOriginSelected.city;
-          
+
           this.seleccionado_lugar_hasta = _.filter(this.resultado_lugares, lugar => {
             return lugar.city == this.$route.query.dcity && lugar.country == this.$route.query.dcountry
           });
           this.placeFinishSelected = this.seleccionado_lugar_hasta[0];
           this.seleccionado_lugar_hasta = this.placeFinishSelected.city
-          
-      		localStorage.setItem('seleccionado_lugar_desde', JSON.stringify(this.placeOriginSelected));
-      		localStorage.setItem('seleccionado_lugar_hasta', JSON.stringify(this.placeFinishSelected));          
+
+          localStorage.setItem('seleccionado_lugar_desde', JSON.stringify(this.placeOriginSelected));
+          localStorage.setItem('seleccionado_lugar_hasta', JSON.stringify(this.placeFinishSelected));
 
           try {
-            this.dateSalida =  this.$route.query.date
+            this.dateSalida = this.$route.query.date
             let companyId = localStorage.getItem('companyId')
 
             let fechaEnviar = moment(this.$route.query.date, "DD-MM-YYYY").format("DD-MM-YYYY")
@@ -648,7 +648,7 @@ export default {
 
 .section-gray-dark-schedule {
   background-color: transparent;
-  /*		background-image : linear-gradient(#fff, #f7f7f7);*/
+  /*    background-image : linear-gradient(#fff, #f7f7f7);*/
 }
 
 .texto-subtitulos-filtros {

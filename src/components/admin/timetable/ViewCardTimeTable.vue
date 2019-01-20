@@ -126,7 +126,7 @@
 	          },
 	          { text: 'Ruta', value: 'name', align: 'left', sortable: true },
 	          { text: 'Precio', value: 'prices.name', align: 'left', sortable: true },
-	          { text: 'Aticipación', value: 'lead', align: 'left',  sortable: false  },
+	          { text: 'Anticipación', value: 'lead', align: 'left',  sortable: false  },
 	          { text: 'Overbooking', value: 'overbooking', align: 'left',  sortable: false  }
 	        ],
 	    	}

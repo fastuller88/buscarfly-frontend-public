@@ -109,13 +109,13 @@
                         </v-layout>
                       </v-card>
                     </v-flex>
-                    <v-flex xs12 mt-4 mb-3>
+<!--                     <v-flex xs12 mt-4 mb-3>
                       <span class="subheading negrita"
 											>2. SELECCIONE LA FORMA DE PAGO</span>
                     </v-flex>
                     <v-flex xs11 mb-3>
                       <Payment :valorTotal="valorTotal"></Payment>
-                    </v-flex>
+                    </v-flex> -->
                     <v-flex xs1></v-flex>
                   </v-layout>
                 </v-card>
@@ -137,7 +137,7 @@ import { URLWEB, HTTP } from "../../../app.config";
 import axios from "axios";
 import BusType1 from "../../bus_types/BusType1";
 import Passanger from "../../passanger/Passanger";
-import Payment from "../../payment/Payment";
+import Payment from "../payment/Payment";
 import SummaryTrip from "./SummaryTrip";
 import VueTimers from "vue-timers/mixin";
 import Menu from '../Menu'
@@ -242,51 +242,75 @@ export default {
       console.log(this.contadorMin);
       this.contadorMin += 1;
       if (this.contadorMin == 15) this.$router.replace("/timeout");
+    },
+    createBooking(){
+		    	const formData = {
+				    tourId: this.horario.idTour,
+				    trackId: this.horario.id,
+				    booking:{
+				    	numero_personas: this.adultos,
+				    	valor_servicio: VALOR_SERVICIO,
+				    	is_active: true
+				    }
+		    	}
+          HTTP.post('admin/booking/new', formData)
+          .then(response => {
+            // this.numeroDenuncia = response.data.codigo_denuncia;
+            const id_booking = response.data.id_booking;
+            this.$router.push('/admin/booking?id='+id_booking)
+          })
+          .catch(e => {
+           	this.cosole(e)
+          })    	
     }
   },
   mounted() {
-    const idBooking = this.$route.query.id;
 
-    this.idBookingtemp = idBooking;
 
-    //console.log(idBooking)
 
-    HTTP.get("booking/" + idBooking)
-      .then(response => {
-        if (response.data.message == "OK") {
-          this.horario = response.data.booking;
-          this.numeroPasajeros = this.horario.numero_personas;
+    const idBooking = this.$route.params.id;
 
-          this.tramo = this.horario.tramo ?
-            this.horario.tramo :
-            `${this.horario.ciudad_origen},${this.horario.ciudad_destino}`;
-          this.idHorario = this.horario.id_horario;
+    console.log(idBooking)
 
-          HTTP.get(
-              "virtualtransport/" +
-              this.horario.id_horario +
-              "/" +
-              this.horario.fecha_salida +
-              "/" +
-              this.tramo
-            )
-            .then(response => {
-              // this.horario = response.data.booking
-              // this.numeroPasajeros = this.horario.numero_personas
-              this.asientos = response.data.vt;
-              this.isVisbleBus = true;
-            })
-            .catch(e => {
-              console.log(e);
-            });
-        } else {
-          this.$router.replace("/timeout");
-        }
-      })
-      .catch(e => {
-        console.log(e);
-        this.$router.replace("/timeout");
-      });
+    //this.idBookingtemp = idBooking;
+
+
+    // HTTP.get("booking/" + idBooking)
+    //   .then(response => {
+    //     if (response.data.message == "OK") {
+    //       this.horario = response.data.booking;
+    //       this.numeroPasajeros = this.horario.numero_personas;
+
+    //       this.tramo = this.horario.tramo ?
+    //         this.horario.tramo :
+    //         `${this.horario.ciudad_origen},${this.horario.ciudad_destino}`;
+    //       this.idHorario = this.horario.id_horario;
+
+    //       HTTP.get(
+    //           "virtualtransport/" +
+    //           this.horario.id_horario +
+    //           "/" +
+    //           this.horario.fecha_salida +
+    //           "/" +
+    //           this.tramo
+    //         )
+    //         .then(response => {
+    //           // this.horario = response.data.booking
+    //           // this.numeroPasajeros = this.horario.numero_personas
+    //           this.asientos = response.data.vt;
+    //           this.isVisbleBus = true;
+    //         })
+    //         .catch(e => {
+    //           console.log(e);
+    //         });
+    //     } else {
+    //       this.$router.replace("/timeout");
+    //     }
+    //   })
+    //   .catch(e => {
+    //     console.log(e);
+    //     this.$router.replace("/timeout");
+    //   });
   },
   created() {
     // It looks OK for the first look
@@ -297,6 +321,7 @@ export default {
     console.log(this.$options.interval !== null);
     // Still ok? So what about reusable timers?
     // New method for that? Rly?
+
   },
   beforeDestroy() {
     clearInterval(this.$options.interval);

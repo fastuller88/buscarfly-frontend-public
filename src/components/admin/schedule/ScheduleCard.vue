@@ -2,7 +2,7 @@
 	<div id="horarios" style="width:100%">
 		  <v-layout column>
 		    <v-flex xs12>
-		      	<v-card @click="reservar" flat hover class="white card-resultado px-2 pb-2">
+		      	<v-card @click="goToBooking" flat hover class="white card-resultado px-2 pb-2">
 		        	<v-card-title>
 			          <v-layout
 		                justify-center
@@ -122,7 +122,7 @@
 		            		</v-layout>
 		            	</v-flex>
 			         	<v-spacer></v-spacer>
-			         <!-- 	<v-btn outline small color="primaryold" @click="reservar">Vender</v-btn> -->
+			         <!-- 	<v-btn outline small color="primaryold" @click="goToBooking">Vender</v-btn> -->
 			        </v-card-actions>
 				</v-card>
 			</v-flex>
@@ -144,50 +144,22 @@
       return {
       	isVisibleDetalles: false,
       	url: "../../upload/",
+      	companyId: '',
       }
     },
     methods: {
 				getTimeArrived(val){
 					return val.substring(0,5)
 				},
-		    reservar(){
-		    	const tramo = this.horario.tramo ?  this.horario.tramo : `${this.horario.ciudad_origen},${this.horario.ciudad_destino}`
-		    	const formData = {
-				    id_horario: this.horario.id_horario,
-				    fecha_salida: this.fechaSalida,
-    				hora_salida: this.horario.hora_salida,
-    				hora_llegada: this.horario.hora_llegada,
-    				nombre_cooperativa: this.horario.cooperativa,
-				    ciudad_origen: this.horario.ciudad_origen,
-				    direccion_origen: '',
-				    pais_origen: this.horario.pais_origen,
-				    ciudad_destino: this.horario.ciudad_destino,
-				    direccion_destino: '',
-				    pais_destino: this.horario.pais_destino,
-				    precio: this.horario.precio,
-				    via: '',
-				    duracion: this.horario.duracion,
-				    logo: this.horario.logo,
-				    numero_personas: this.adultos,
-				    valor_servicio: VALOR_SERVICIO,
-				    is_active: true,
-				    tramo: tramo
-		    	}
+		    goToBooking(){
+		    	const idTour = this.horario.idTour;
+		    	this.$router.push(`/admin/booking/tour/${idTour}`);
 
-          HTTP.post('booking', formData)
-          .then(response => {
-            // this.numeroDenuncia = response.data.codigo_denuncia;
-            const id_booking = response.data.id_booking;
-            this.$router.push('/admin/booking?id='+id_booking)
-          })
-          .catch(e => {
-           	this.cosole(e)
-          })
 		    }
     },
     mounted(){
     		console.log(this.horario)
-
+    		this.companyId = localStorage.getItem('companyId');
     },
 
   };
