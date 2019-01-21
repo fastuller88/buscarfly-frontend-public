@@ -1121,9 +1121,23 @@ export default {
       			let master_path = false
       			console.log("generating route")
       			for(let pair of cmb) {
-      				console.log("j is" + j)
+      				// console.log("j is" + j)
       				const origin = this.stopsList[pair[0]]
       				const dest = this.stopsList[pair[1]]
+
+
+      				let indexStart = _.indexOf(this.stopsList, origin);
+      				let indexEnd = _.indexOf(this.stopsList, dest);
+
+      				let tramo = ''
+      				let stopsTrack = [];
+      				for(let i=indexStart; i<= indexEnd; i++){
+      					stopsTrack.push(this.stopsList[i]);
+      					tramo = tramo + this.stopsList[i].name + (i < indexEnd ?' - ':'');
+      				}
+
+      				console.log(stopsTrack);
+
       				tramo_secuencial = true
       				//console.log(this.routesList)
       				if(this.routesList.length > 0){
@@ -1153,7 +1167,7 @@ export default {
       					lugar_destino: dest,
       					tramo: origin.city + ' - ' + dest.city,
       					tramo_corto: origin.name + ' - ' + dest.name,
-      					tramo_extendido: origin.value + ' - ' + dest.value,
+      					tramo_extendido: tramo,
       					duracion_horas: null,
       					duracion_minutos: null,
       					duracion: null,
@@ -1161,6 +1175,7 @@ export default {
       					tiempo_espera: "00",
       					tramo_secuencial: tramo_secuencial,
       					master_path: master_path,
+      					stops: stopsTrack
       				}
       				this.routesList.push(route);
       			}
@@ -1399,6 +1414,7 @@ export default {
 			    													tramo_extendido: route.tramo_extendido,
 			    													tramo_secuencial: route.tramo_secuencial,
 			    													master_path: route.master_path,
+			    													stops: route.stops
 			    												};
 		    				return actualRoute;
 

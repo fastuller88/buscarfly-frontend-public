@@ -153,7 +153,8 @@
 				},
 		    goToBooking(){
 		    	const idTour = this.horario.idTour;
-		    	this.$router.push(`/admin/booking/tour/${idTour}`);
+		    	const idTrack = this.horario.id;
+		    	this.$router.push(`/admin/booking/tour/${idTour}/track/${idTrack}`);
 
 		    }
     },

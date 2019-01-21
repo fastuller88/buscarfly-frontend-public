@@ -154,6 +154,7 @@ export default {
   data() {
     return {
       idBookingtemp: "",
+      idTrack: 0,
       contadorMin: 0,
       show: false,
       isVisbleBus: false,
@@ -243,34 +244,28 @@ export default {
       this.contadorMin += 1;
       if (this.contadorMin == 15) this.$router.replace("/timeout");
     },
-    createBooking(){
-		    	const formData = {
-				    tourId: this.horario.idTour,
-				    trackId: this.horario.id,
-				    booking:{
-				    	numero_personas: this.adultos,
-				    	valor_servicio: VALOR_SERVICIO,
-				    	is_active: true
-				    }
-		    	}
-          HTTP.post('admin/booking/new', formData)
-          .then(response => {
-            // this.numeroDenuncia = response.data.codigo_denuncia;
-            const id_booking = response.data.id_booking;
-            this.$router.push('/admin/booking?id='+id_booking)
-          })
-          .catch(e => {
-           	this.cosole(e)
-          })    	
-    }
   },
   mounted() {
 
+    const idTour = this.$route.params.idTour;
+    const idTrack = this.$route.params.idTrack;
+    const idUser = localStorage.getItem('userId');
+    this.idHorario = idTour;
+
+    //console.log(idBooking)
 
 
-    const idBooking = this.$route.params.id;
+		HTTP.get(`admin/tour/seats/${idTour}/${idTrack}/${idUser}`)
+			.then(response => {
+				this.asientos = response.data.seats;
+				this.isVisbleBus = true;
+				this.tramo = response.data.tramo;
+				console.log(this.tramo)
 
-    console.log(idBooking)
+			})
+      .catch(e => {
+        console.log(e);
+      });			
 
     //this.idBookingtemp = idBooking;
 

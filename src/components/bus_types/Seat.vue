@@ -42,20 +42,29 @@ export default {
       color: "grey lighten-1",
       colorBussy: "buscar",
       positionColor: 0,
-      idBooking: ''
+      idBooking: '',
+      userId: ''
     }
   },
   methods: {
     // Funcion para cambiar el estado del asiento
     change() {
 
+      console.log(this.data)
       const formData = {
-        id_horario: this.data.horario,
-        fecha_salida: this.fechaSalida,
-        numero_asiento: this.data.numero,
-        tramo: this.data.tramo,
-        id_booking: this.idBooking
-      }
+      	tourId: this.data.horario,
+        seat: {
+          number: this.data.numero,
+          booking_tracks: [{
+              name: this.data.tramo,
+              payment: {
+              	shop: "Ventanilla",
+              	is_payment: false,
+              },
+              seller: this.userId
+            }]
+          } 
+      };
       //ver si uncheck
       if (this.positionColor == 0 && !this.data.isOcupado) {
         if (!this.isCompleto) {
@@ -64,7 +73,7 @@ export default {
           this.$emit("updateCounterSeat", true);
 
           // Marcar tramo en la base de datos
-          HTTP.post('virtualtransport/booking', formData)
+          HTTP.post('admin/seat/booking', formData)
             .then(response => {
               //console.log(response)
 
@@ -103,7 +112,8 @@ export default {
     }
   },
   mounted() {
-    this.idBooking = this.$route.query.id
+    this.idBooking = this.$route.query.id;
+    this.userId =  localStorage.getItem('userId');
   }
 };
 
