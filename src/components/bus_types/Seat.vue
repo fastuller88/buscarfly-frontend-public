@@ -57,11 +57,10 @@ export default {
           number: this.data.numero,
           booking_tracks: [{
               name: this.data.tramo,
-              payment: {
-              	shop: "Ventanilla",
-              	is_payment: false,
-              },
-              seller: this.userId
+              is_local_sale: true,
+              is_payment: false,
+              seller: this.userId,
+              code: this.data.code
             }]
           } 
       };

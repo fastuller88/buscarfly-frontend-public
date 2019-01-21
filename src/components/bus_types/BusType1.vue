@@ -177,6 +177,7 @@ export default {
     'tramo',
     'fechaSalida',
     'horario',
+    'code'
   ],
   data() {
     return {
@@ -251,7 +252,8 @@ export default {
 
     for (var i = 0; i < this.seat.length; i++) {
       this.seat[i].horario = this.horario
-      this.seat[i].tramo = this.tramo
+      this.seat[i].tramo = this.tramo;
+      this.seat[i].code = this.code;
     }
 
   }

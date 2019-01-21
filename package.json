@@ -26,6 +26,7 @@
     "npm": "^5.8.0",
     "places.js": "^1.7.2",
     "underscore": "^1.9.0",
+    "uuid": "^3.3.2",
     "voo-i18n": "^1.0.10",
     "vue": "^2.5.16",
     "vue-google-autocomplete": "^1.1.0",

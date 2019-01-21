@@ -46,7 +46,7 @@
             </v-flex>
             <v-flex xs12 md5 text-xs-center>
               <v-slide-y-transition>
-                <BusType1 :horario="horario" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="horario.numero_personas" :tramo="tramo" :horario.String="idHorario" :fechaSalida="horario.fecha_salida">
+                <BusType1 :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="horario.numero_personas" :tramo="tramo" :horario.String="idHorario" :fechaSalida="horario.fecha_salida">
                 </BusType1>
               </v-slide-y-transition>
             </v-flex>
@@ -141,6 +141,10 @@ import Payment from "../payment/Payment";
 import SummaryTrip from "./SummaryTrip";
 import VueTimers from "vue-timers/mixin";
 import Menu from '../Menu'
+const uuidv4 = require('uuid/v4');
+
+
+
 
 export default {
   components: {
@@ -153,8 +157,11 @@ export default {
   },
   data() {
     return {
+      codeView: '',
       idBookingtemp: "",
-      idTrack: 0,
+      idTrack: '',
+      idTour: '',
+      idUser: '',
       contadorMin: 0,
       show: false,
       isVisbleBus: false,
@@ -188,6 +195,9 @@ export default {
     }
   },
   methods: {
+    beforeLoadPage(){
+      //alert(this.idTour)
+    },   
     siguiente() {
       var pasajerosColection = [];
       var isValidMain = true;
@@ -246,6 +256,13 @@ export default {
     },
   },
   mounted() {
+   //window.addEventListener('unload', this.beforeLoadPage());
+   //document.addEventListener('beforeunload',this.beforeLoadPage())
+   this.codeView = uuidv4(); 
+   console.log(this.codeView);
+   this.idTour = this.$route.params.idTour;
+   this.idTrack = this.$route.params.idTrack;
+   this.idUser = localStorage.getItem('userId');
 
     const idTour = this.$route.params.idTour;
     const idTrack = this.$route.params.idTrack;
@@ -254,60 +271,21 @@ export default {
 
     //console.log(idBooking)
 
-
-		HTTP.get(`admin/tour/seats/${idTour}/${idTrack}/${idUser}`)
+    console.log("Code view booking" + this.codeView);
+		HTTP.get(`admin/tour/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}`)
 			.then(response => {
 				this.asientos = response.data.seats;
 				this.isVisbleBus = true;
 				this.tramo = response.data.tramo;
-				console.log(this.tramo)
+				//console.log(this.tramo)
 
 			})
       .catch(e => {
         console.log(e);
-      });			
-
-    //this.idBookingtemp = idBooking;
-
-
-    // HTTP.get("booking/" + idBooking)
-    //   .then(response => {
-    //     if (response.data.message == "OK") {
-    //       this.horario = response.data.booking;
-    //       this.numeroPasajeros = this.horario.numero_personas;
-
-    //       this.tramo = this.horario.tramo ?
-    //         this.horario.tramo :
-    //         `${this.horario.ciudad_origen},${this.horario.ciudad_destino}`;
-    //       this.idHorario = this.horario.id_horario;
-
-    //       HTTP.get(
-    //           "virtualtransport/" +
-    //           this.horario.id_horario +
-    //           "/" +
-    //           this.horario.fecha_salida +
-    //           "/" +
-    //           this.tramo
-    //         )
-    //         .then(response => {
-    //           // this.horario = response.data.booking
-    //           // this.numeroPasajeros = this.horario.numero_personas
-    //           this.asientos = response.data.vt;
-    //           this.isVisbleBus = true;
-    //         })
-    //         .catch(e => {
-    //           console.log(e);
-    //         });
-    //     } else {
-    //       this.$router.replace("/timeout");
-    //     }
-    //   })
-    //   .catch(e => {
-    //     console.log(e);
-    //     this.$router.replace("/timeout");
-    //   });
+      });
   },
   created() {
+
     // It looks OK for the first look
     // But imagine that you have more than one timer
     this.$options.interval = setInterval(this.log, 60000);
@@ -321,19 +299,21 @@ export default {
   beforeDestroy() {
     clearInterval(this.$options.interval);
     // borrar asientos reservados no comprados
-    HTTP.get("booking/" + this.idBookingtemp)
+    //alert(this.codeView);
+    HTTP.get(`admin/tour/seats/${this.idTour}/${this.idTrack}/${this.idUser}/${this.codeView}`)
       .then(response => {
-        this.horario = response.data.booking;
-        this.numeroPasajeros = this.horario.numero_personas;
-        this.tramo = this.horario.tramo ?
-          this.horario.tramo :
-          `${this.horario.ciudad_origen},${this.horario.ciudad_destino}`;
-        this.idHorario = this.horario.id_horario;
+        this.asientos = response.data.seats;
+        this.isVisbleBus = true;
+        this.tramo = response.data.tramo;
       })
       .catch(e => {
         console.log(e);
       });
-  }
+  },
+  // beforeRouteLeave (to, from, next) {
+  //   console.log(to)
+  //   //next();
+  // }  
 };
 
 </script>
