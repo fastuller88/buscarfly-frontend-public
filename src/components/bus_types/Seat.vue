@@ -1,6 +1,8 @@
 <template>
   <div class="seat">
-    <a><v-icon :color="data.isOcupado ? colorBussy : color" x-large  @click.stop="change">event_seat</v-icon></a>
+    <a><v-icon :color="data.isOcupado ? colorBussy : color" x-large  @click.stop="change">event_seat</v-icon>
+    <br/>
+    <small  class="gris--text">{{data.numero}}</small></a>
   </div>
 </template>
 <style>
@@ -26,21 +28,20 @@
 </style>
 <script>
 import { HTTP } from '../../app.config';
-
+require('../../../static/css/style.css')
 export default {
   props: {
     // isOcupado: {default: false, type: Boolean},
     isCompleto: { default: false, type: Boolean },
-    data: { type: Object },
-    fechaSalida: { type: String }
+    data: { type: Object }
   },
   data() {
     return {
       e6: 1,
       show: false,
-      colorsTransition: ["grey lighten-1", "fly"],
-      color: "grey lighten-1",
-      colorBussy: "buscar",
+      colorsTransition: ["verde", "fly"],
+      color: "verde",
+      colorBussy: "grey lighten-1",
       positionColor: 0,
       idBooking: '',
       userId: ''
@@ -50,7 +51,7 @@ export default {
     // Funcion para cambiar el estado del asiento
     change() {
 
-      console.log(this.data)
+      //console.log(this.data)
       const formData = {
       	tourId: this.data.horario,
         seat: {
@@ -62,14 +63,19 @@ export default {
               seller: this.userId,
               code: this.data.code
             }]
-          } 
+          }
       };
+                //console.log(formData)
       //ver si uncheck
+
+
+
       if (this.positionColor == 0 && !this.data.isOcupado) {
         if (!this.isCompleto) {
           this.positionColor += 1;
           this.color = this.colorsTransition[this.positionColor]
-          this.$emit("updateCounterSeat", true);
+          let seatToSend = {isAdd: true, number: this.data.numero}
+          this.$emit("updateCounterSeat", seatToSend);
 
           // Marcar tramo en la base de datos
           HTTP.post('admin/seat/booking', formData)
@@ -97,10 +103,10 @@ export default {
       } else if (this.positionColor > 0 && !this.isOcupado) {
         this.positionColor = 0;
         this.color = this.colorsTransition[this.positionColor]
-        this.$emit("updateCounterSeat", false);
+        this.$emit("updateCounterSeat", false, this.data.numero);
         HTTP.post('virtualtransport/unbooking', formData)
           .then(response => {
-            console.log(response)
+            //console.log(response)
 
           })
           .catch(e => {

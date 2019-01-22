@@ -8,45 +8,35 @@
 						<span class="headline">Venta de boletos</span><br/>
 			<!-- 			<span class="gris--text subheading">Mira todos los precios asignados a una ruta</span><br/> -->
 					</div>
-				</v-flex>  
+				</v-flex>
 				<v-flex xs12 mb-3>
 					<v-divider></v-divider>
-				</v-flex>				  	
+				</v-flex>
         <v-flex d-flex xs12 sm12 md12 lg9 xl9 order-sm2 order-md2 order-lg1 order-xs3 mt-4>
           <v-layout row wrap>
             <v-flex d-flex xs12 md7>
               <v-slide-y-transition>
                 <v-card flat v-show="paso == 1" class="transparent">
+                  <v-form ref="formPassanger" lazy-validation >
                   <v-layout row wrap>
                     <v-flex xs12 mb-4>
                       <span class="subheading negrita"
 											>1. ASIENTOS Y PASAJEROS</span>
                     </v-flex>
-                    <v-flex xs12>
-                      <Passanger :isMain="true" ref="principal"></Passanger>
-                    </v-flex>
-                    <v-flex xs12 v-if="numeroPasajeros > 1">
-                      <Passanger :isMain="false" ref="dos" :numero="2"></Passanger>
-                    </v-flex>
-                    <v-flex xs12 v-if="numeroPasajeros > 2">
-                      <Passanger :isMain="false" ref="tres" :numero="3"></Passanger>
-                    </v-flex>
-                    <v-flex xs12 v-if="numeroPasajeros > 3">
-                      <Passanger :isMain="false" ref="cuatro" :numero="4"></Passanger>
-                    </v-flex>
-                    <v-flex xs12 v-if="numeroPasajeros > 4">
-                      <Passanger :isMain="false" ref="cinco" :numero="5"></Passanger>
+                    <v-flex xs12 v-if="pasajeros.length > 0" v-for="passanger, index in pasajeros">
+                      <Passanger :ref="'p'+index" :isMain="index == 0" :data="passanger"></Passanger>
                     </v-flex>
                     <v-flex xs6 mt-3 pb-5 hidden-sm-and-down>
                       <!-- <v-btn large block color="fly white--text" @click.native="siguiente">Continuar</v-btn> -->
                     </v-flex>
                   </v-layout>
+                  </v-form>
                 </v-card>
               </v-slide-y-transition>
             </v-flex>
             <v-flex xs12 md5 text-xs-center>
               <v-slide-y-transition>
-                <BusType1 :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="horario.numero_personas" :tramo="tramo" :horario.String="idHorario" :fechaSalida="horario.fecha_salida">
+                <BusType1  @addOrRemoveSeat="updatePassangers($event)"  :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="100" :tramo="tramo"  :fechaSalida="horario.fecha_salida">
                 </BusType1>
               </v-slide-y-transition>
             </v-flex>
@@ -56,7 +46,7 @@
             <v-flex d-flex xs12>
               <!-- ++++++++++++++++++++++++++++ PASO 2 +++++++++++++++++++++++++++++++++ -->
               <v-slide-y-transition>
-                <v-card flat v-show="paso == 2" class="transparent">
+                <v-card flat v-show="paso == 2" class="transparent" v-if="pasajeros.length>0">
                   <v-layout row wrap>
                     <v-flex 12>
                       <v-card flat v-show="paso == 2" class="transparent">
@@ -124,7 +114,7 @@
           </v-layout>
         </v-flex>
         <v-flex xs12 sm12 md12 lg3 xl3 order-xs1 class="mt-4 pt-3">
-          <SummaryTrip :horario="horario"></SummaryTrip>
+          <SummaryTrip v-if="showSummary" :horario="horario"></SummaryTrip>
           <v-btn v-if="paso == 1" large block color="fly white--text" @click.native="siguiente" class="hidden-md-and-down">Continuar</v-btn>
         </v-flex>
       </v-layout>
@@ -142,7 +132,7 @@ import SummaryTrip from "./SummaryTrip";
 import VueTimers from "vue-timers/mixin";
 import Menu from '../Menu'
 const uuidv4 = require('uuid/v4');
-
+import { _ } from 'underscore';
 
 
 
@@ -157,7 +147,9 @@ export default {
   },
   data() {
     return {
+      showSummary:false,
       codeView: '',
+      passagers: 1,
       idBookingtemp: "",
       idTrack: '',
       idTour: '',
@@ -171,18 +163,7 @@ export default {
       numeroPasajeros: 1,
       tramo: "",
       idHorario: "",
-      pasajeros: [
-        { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "" },
-        { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "" },
-        { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "" },
-        { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "" },
-        { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "" },
-        { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "" },
-        { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "" },
-        { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "" },
-        { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "" },
-        { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "" }
-      ]
+      pasajeros: []
     };
   },
   computed: {
@@ -195,16 +176,19 @@ export default {
     }
   },
   methods: {
+    updatePassangers(seat){
+      if(seat.isAdd){
+        this.newPassanger(seat.number);
+      }
+    },
+    newPassanger(seat){
+     let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat, valid: false};
+     this.pasajeros.push(newPassanger);
+    },
     beforeLoadPage(){
       //alert(this.idTour)
-    },   
+    },
     siguiente() {
-      var pasajerosColection = [];
-      var isValidMain = true;
-      var isValidDos = true;
-      var isValidTres = true;
-      var isValidCuatro = true;
-      var isValidCinco = true;
       var isAllSeats = this.$refs.bus.isValid();
       if (!isAllSeats) {
         this.$notify({
@@ -216,38 +200,23 @@ export default {
         });
       }
 
-      isValidMain = this.$refs.principal.submitForm();
+      let isValidPajsaros = true;
+      _.each(this.pasajeros, pasajero=>{
+        isValidPajsaros = isValidPajsaros && pasajero.valid;
+      })
 
-      if (this.numeroPasajeros > 1) isValidDos = this.$refs.dos.submitForm();
-      if (this.numeroPasajeros > 2) isValidTres = this.$refs.tres.submitForm();
-      if (this.numeroPasajeros > 3)
-        isValidCuatro = this.$refs.cuatro.submitForm();
-      if (this.numeroPasajeros > 4)
-        isValidCinco = this.$refs.cinco.submitForm();
+      console.log(isValidPajsaros)
 
-      if (
-        isValidMain &&
-        isValidDos &&
-        isValidTres &&
-        isValidCuatro &&
-        isValidCinco &&
-        isAllSeats
-      ) {
-        pasajerosColection.push(this.$refs.principal.getPassanger());
+      //isValidMain = this.$refs.principal.submitForm();
 
-        if (this.numeroPasajeros > 1)
-          pasajerosColection.push(this.$refs.dos.getPassanger());
-        if (this.numeroPasajeros > 2)
-          pasajerosColection.push(this.$refs.tres.getPassanger());
-        if (this.numeroPasajeros > 3)
-          pasajerosColection.push(this.$refs.cuatro.getPassanger());
-        if (this.numeroPasajeros > 4)
-          pasajerosColection.push(this.$refs.cinco.getPassanger());
+      //let res = this.$refs.p0.submitForm();
 
-        this.pasajeros = pasajerosColection;
+      //if (isValidMain)
+        //pasajerosColection.push(this.$refs.principal.getPassanger());
 
-        this.paso++;
-      }
+        if(isAllSeats)
+          this.paso++;
+
     },
     log() {
       console.log(this.contadorMin);
@@ -258,7 +227,8 @@ export default {
   mounted() {
    //window.addEventListener('unload', this.beforeLoadPage());
    //document.addEventListener('beforeunload',this.beforeLoadPage())
-   this.codeView = uuidv4(); 
+   this.$Progress.start();
+   this.codeView = uuidv4();
    console.log(this.codeView);
    this.idTour = this.$route.params.idTour;
    this.idTrack = this.$route.params.idTrack;
@@ -267,21 +237,23 @@ export default {
     const idTour = this.$route.params.idTour;
     const idTrack = this.$route.params.idTrack;
     const idUser = localStorage.getItem('userId');
-    this.idHorario = idTour;
-
-    //console.log(idBooking)
 
     console.log("Code view booking" + this.codeView);
 		HTTP.get(`admin/tour/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}`)
 			.then(response => {
 				this.asientos = response.data.seats;
-				this.isVisbleBus = true;
 				this.tramo = response.data.tramo;
-				//console.log(this.tramo)
+        this.horario = response.data.track;
+        this.horario.tourId = idTour;
+        this.showSummary = true;
+        this.isVisbleBus = true;
+        this.$Progress.finish();
+				//console.log(this.horario)
 
 			})
       .catch(e => {
         console.log(e);
+        this.$Progress.fail();
       });
   },
   created() {
@@ -313,7 +285,7 @@ export default {
   // beforeRouteLeave (to, from, next) {
   //   console.log(to)
   //   //next();
-  // }  
+  // }
 };
 
 </script>

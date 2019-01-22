@@ -3,8 +3,8 @@
     <v-card-title primary-title>
       <div>
         <div class="subheading negrita">Detalles del Viaje</div>
-        <span class="caption mr-2">{{horario.ciudad_origen}}</span>
-        <v-icon color="grey">trending_flat</v-icon><span class="ml-2 caption">{{horario.ciudad_destino}}</span>
+        <span class="caption mr-2">{{horario.lugar_origen.value}}</span>
+        <v-icon color="grey">trending_flat</v-icon><span class="ml-2 caption">{{horario.lugar_destino.value}}</span>
         <span class="caption">, {{horario.numero_personas}} </span>
         <v-icon small color="secondary">person</v-icon>
       </div>
@@ -15,13 +15,13 @@
           <img v-show="horario.logo" height="35px" :src="url+horario.logo"></img><br />
         </v-flex>
         <v-flex d-felx xs6 text-xs-right>
-          <span class="subheading">{{horario.nombre_cooperativa}}</span>
+          <span class="subheading">{{horario.company}}</span>
         </v-flex>
         <v-flex xs12 mt-2>
           <span class="subheading">{{fechaSalidaConvert}}</span>
         </v-flex>
         <v-flex xs12 mt-3>
-          <span class="title">{{horario.hora_salida}} - </span><span class="title">{{horario.hora_llegada}}</span>
+          <span class="title">{{horario.departure}} - </span><span class="title">{{arrivalTime}}</span>
         </v-flex>
       </v-layout>
     </div>
@@ -33,13 +33,13 @@
         <v-flex xs3 class="text-xs-right caja-valores">
           <span class="caption">{{$n(valorTotal, 'currency') }}</span><br /><br />
         </v-flex>
-        <v-flex xs9 class="caja-valores">
+<!--         <v-flex xs9 class="caja-valores">
           <span class="caption">Servicio</span><br /><br />
         </v-flex>
         <v-flex xs3 class="text-xs-right caja-valores">
           <span class="caption">{{$n(horario.valor_servicio, 'currency') }}</span><br /><br />
         </v-flex>
-        <v-flex xs9 class="caja-valores">
+ -->        <v-flex xs9 class="caja-valores">
           <span class="subheading negrita">Total <span class="caption">(incluido impuestos)</span></span>
         </v-flex>
         <v-flex xs3 class="text-xs-right caja-valores">
@@ -65,6 +65,9 @@ export default {
     }
   },
   computed: {
+    arrivalTime(){
+      return this.horario.arrival_time.substring(0,5);
+    },
     valorTotal: function() {
       // `this` points to the vm instance
       return this.horario.numero_personas * this.horario.precio
@@ -79,11 +82,13 @@ export default {
       //
       //console.log("fecha  "+this.horario.fecha_salida)
 
-      return moment(this.horario.fecha_salida, 'YYYY-MM-DD').format('ddd D MMM');
+      return moment(this.horario.shortdate, 'YYYY-MM-DD').format('ddd D MMM');
     }
   },
   mounted: function() {
     moment.locale(this.lenguaje);
+    console.log("++++");
+    console.log(this.horario)
   }
 };
 

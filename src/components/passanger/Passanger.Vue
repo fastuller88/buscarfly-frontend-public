@@ -1,28 +1,30 @@
 <template>
-  <el-form :model="pasajeros" :rules="rules" ref="ruleForm">
+  <el-form :model="data"  :rules="rules" ref="ruleForm">
     <v-layout row wrap>
       <v-flex xs12 mb-3>
-        <span class="body-2" v-if="isMain"> <v-icon small color="fly">person</v-icon> Pasajero Principal</span>
-        <span class="body-2" v-if="!isMain"> <v-icon small color="fly">person</v-icon> Pasajero {{numero}}</span>
+        <v-icon color="fly">event_seat</v-icon><span class="title"> {{data.seat}}</span>
+        <br/>
+        <span class="body-2" v-if="!isMain"> <v-icon small color="git">person</v-icon> Pasajero </span>
+        <span class="body-2" v-if="isMain"> <v-icon small color="git">person</v-icon> Pasajero Principal</span>
       </v-flex>
       <v-flex xs12 md6>
         <span class="body-1">Nombres</span>
         <el-form-item prop="nombre">
-          <el-input v-model="pasajeros.nombre" clearable>
+          <el-input v-model="data.nombre" clearable>
           </el-input>
         </el-form-item>
       </v-flex>
       <v-flex xs12 md6>
         <span class="body-1">Apellidos</span>
         <el-form-item prop="apellido">
-          <el-input v-model="pasajeros.apellido" clearable>
+          <el-input v-model="data.apellido" clearable>
           </el-input>
         </el-form-item>
       </v-flex>
       <v-flex xs12 md6>
         <span class="body-1">Tipo identificación</span>
         <el-form-item prop="tipo_identificacion">
-          <el-select v-model="pasajeros.tipo_identificacion" placeholder="" style="width:100%; margin-top:2px">
+          <el-select v-model="data.tipo_identificacion" placeholder="" style="width:100%; margin-top:2px">
             <el-option v-for="item in options" :key="item.alpha3Code" :label="item.label" :value="item.value">
             </el-option>
           </el-select>
@@ -31,17 +33,17 @@
       <v-flex xs12 md6>
         <v-flex xs12><span class="body-1">Número identificación</span></v-flex>
         <el-form-item prop="identifiacion">
-          <el-input v-model="pasajeros.identifiacion" clearable>
+          <el-input v-model="data.identifiacion" clearable>
           </el-input>
         </el-form-item>
       </v-flex>
       <v-flex xs12 md6 v-if="isMain">
         <v-flex xs12><span class="body-1">Email</span></v-flex>
         <el-form-item prop="email">
-          <el-input v-model="pasajeros.email" clearable>
+          <el-input v-model="data.email" clearable>
           </el-input>
         </el-form-item>
-      </v-flex>      
+      </v-flex>
     </v-layout>
   </el-form>
 </template>
@@ -50,13 +52,14 @@ import axios from 'axios';
 
 export default {
   props: {
-    numero: { default: 1, type: Number },
-    isMain: { default: true, type: Boolean }
+    // isOcupado: {default: false, type: Boolean},
+    isMain: { default: false, type: Boolean },
+    data: { type: Object }
   },
   data() {
     return {
       isComponentValid: false,
-      pasajeros: { nombre: "", apellido: "", email: "", pais: "", tipo: "principal", tipo_identificacion: "", identifiacion: "" },
+      nombre: '',
       rules: {
         nombre: [
           { required: true, message: 'Requerido', trigger: 'blur' },
@@ -96,22 +99,23 @@ export default {
       loading: false,
     }
   },
+  watch:{
+    "data.nombre": function(val){
+      this.data.valid  = this.submitForm();
+    },
+    "data.apellido": function(val){
+      this.data.valid  = this.submitForm();
+    }
+  },
   methods: {
     submitForm() {
       this.$refs.ruleForm.validate((valid) => {
         if (valid) {
-          this.isComponentValid = true
           return true
         } else {
-          this.isComponentValid = false
           return false;
         }
       });
-
-      return this.isComponentValid
-    },
-    getPassanger() {
-      return this.pasajeros
     },
     remoteMethod(query) {
       var vm = this;
@@ -132,6 +136,8 @@ export default {
         this.options4 = [];
       }
     }
+  },
+  mounted(){
   }
 };
 
