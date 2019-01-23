@@ -1,5 +1,5 @@
 <template>
-  <el-form :model="data"  :rules="rules" ref="ruleForm">
+  <el-form :model="data"  :rules="rules" ref="ruleForm" v-if="isMain">
     <v-layout row wrap>
       <v-flex xs12 mb-3>
         <v-icon color="fly">event_seat</v-icon><span class="title"> {{data.seat}}</span>
@@ -21,7 +21,7 @@
           </el-input>
         </el-form-item>
       </v-flex>
-      <v-flex xs12 md6>
+      <v-flex xs12 md6 v-if="isMain">
         <span class="body-1">Tipo identificación</span>
         <el-form-item prop="tipo_identificacion">
           <el-select v-model="data.tipo_identificacion" placeholder="" style="width:100%; margin-top:2px">
@@ -30,7 +30,7 @@
           </el-select>
         </el-form-item>
       </v-flex>
-      <v-flex xs12 md6>
+      <v-flex xs12 md6 v-if="isMain">
         <v-flex xs12><span class="body-1">Número identificación</span></v-flex>
         <el-form-item prop="identifiacion">
           <el-input v-model="data.identifiacion" clearable>
@@ -46,6 +46,30 @@
       </v-flex>
     </v-layout>
   </el-form>
+  <el-form :model="data" ref="ruleForm" v-else>
+    <v-layout row wrap>
+      <v-flex xs12 mb-3>
+        <v-icon color="fly">event_seat</v-icon><span class="title"> {{data.seat}}</span>
+        <br/>
+        <span class="body-2" v-if="!isMain"> <v-icon small color="git">person</v-icon> Pasajero </span>
+        <span class="body-2" v-if="isMain"> <v-icon small color="git">person</v-icon> Pasajero Principal</span>
+      </v-flex>
+      <v-flex xs12 md6>
+        <span class="body-1">Nombres</span>
+        <el-form-item prop="nombre">
+          <el-input v-model="data.nombre" clearable>
+          </el-input>
+        </el-form-item>
+      </v-flex>
+      <v-flex xs12 md6>
+        <span class="body-1">Apellidos</span>
+        <el-form-item prop="apellido">
+          <el-input v-model="data.apellido" clearable>
+          </el-input>
+        </el-form-item>
+      </v-flex>
+    </v-layout>
+  </el-form>  
 </template>
 <script>
 import axios from 'axios';
@@ -101,18 +125,23 @@ export default {
   },
   watch:{
     "data.nombre": function(val){
-      this.data.valid  = this.submitForm();
+      this.submitForm();
+      this.data.valid  =  this.isComponentValid
+
     },
     "data.apellido": function(val){
-      this.data.valid  = this.submitForm();
+      this.submitForm();
+      this.data.valid  =  this.isComponentValid
     }
   },
   methods: {
     submitForm() {
       this.$refs.ruleForm.validate((valid) => {
         if (valid) {
-          return true
+          this.isComponentValid = true;
+          return true;
         } else {
+          this.isComponentValid = false;
           return false;
         }
       });
@@ -138,6 +167,7 @@ export default {
     }
   },
   mounted(){
+    this.submitForm();
   }
 };
 

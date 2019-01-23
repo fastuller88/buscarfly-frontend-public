@@ -2,20 +2,24 @@
   <v-card class="elevation-0 card-resumen">
     <v-card-title primary-title>
       <div>
-        <div class="subheading negrita">Detalles del Viaje</div>
-        <span class="title mr-2">{{horario.lugar_origen.value}}</span>
-        <v-icon color="grey">trending_flat</v-icon><span class="ml-2 title">{{horario.lugar_destino.value}}</span>
-        <span class="title">, {{personas}} </span>
+        <div class="subheading">Detalles del Viaje</div>
+        <span class="subheading negrita">{{horario.lugar_origen.value}}</span>
+        <v-icon color="grey">trending_flat</v-icon><span class="ml-2 subheading negrita">{{horario.lugar_destino.value}}</span><br />
+        <span class="title"> {{personas}} </span>
         <v-icon  color="secondary">person</v-icon>
       </div>
     </v-card-title>
     <div class="card-resumen-inside">
       <v-layout row wrap>
         <v-flex d-felx xs6 text-xs-left>
-          <img v-show="horario.logo" height="35px" :src="url+horario.logo"></img><br />
+          <img v-show="horario.company.logo" height="35px" :src="url+horario.company.logo"></img><br />
         </v-flex>
         <v-flex d-felx xs6 text-xs-right>
-          <span class="subheading">{{horario.company}}</span>
+          <span class="subheading">{{horario.company.name}}</span>
+        </v-flex>
+        <v-flex d-felx xs12 text-xs-right>
+          <span v-if="horario.unity.number" class="headline">N° {{horario.unity.number}}</span>
+          <span v-else class="headline red--text">SIN TRANSPORTE ASIGNADO</span>
         </v-flex>
         <v-flex xs12 mt-2>
           <span class="subheading">{{fechaSalidaConvert}}</span>

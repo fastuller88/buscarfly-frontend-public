@@ -1,11 +1,11 @@
 <template>
   <v-container grid-list-lg style="max-width:300px">
 
-    <v-layout row wrap class="bus" pa-3>
+    <v-layout row wrap class="bus" pa-3 v-show="!loading">
       <v-flex xs12 v-for="fila in numeroFilas">
       <v-layout row wrap>
         <v-flex xs2 text-xs-center ma-0 pa-0 v-for="seat, index in takeGroupSeats(fila, 'left')">
-          <Seat :data="seat" :isCompleto="isCompleto" @updateCounterSeat="sumarSeat($event)"></Seat>
+          <Seat  @loading="updateViewTransport($event)" :data="seat" :isCompleto="isCompleto" @updateCounterSeat="sumarSeat($event)"></Seat>
         </v-flex>
         <v-flex xs4></v-flex>
         <v-flex xs2 text-xs-center ma-0 pa-0 v-for="seat, index in takeGroupSeats(fila, 'rigth')">
@@ -16,6 +16,12 @@
     <v-flex xs2 mt-4 text-xs-left><span class="body-2 grey--text">Entrada</span></v-flex>
     <v-spacer></v-spacer>
     <v-icon large class="mr-3">perm_identity</v-icon>
+    </v-layout>
+    <v-layout style="height:600px" row wrap class="bus" pa-3 v-show="loading">
+      <v-progress-circular
+        indeterminate
+        color="primary"
+      ></v-progress-circular>
     </v-layout>
   </v-container>
 </template>
@@ -42,10 +48,14 @@ export default {
       listSeats:[],
       countSeatSelected: 0,
       isCompleto: false,
-      numeroFilas: 0
+      numeroFilas: 0,
+      loading: false,
     }
   },
   methods: {
+    updateViewTransport(value){
+      this.loading = value;
+    },
     takeGroupSeats(fila, hand){
       //console.log("datos de la fila " + fila)
       //console.log(this.listSeats.slice(fila, fila + 4))

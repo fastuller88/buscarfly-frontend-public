@@ -13,10 +13,10 @@
 					<v-divider></v-divider>
 				</v-flex>
         <v-flex d-flex xs12 sm12 md12 lg9 xl9 order-sm2 order-md2 order-lg1 order-xs3 mt-4>
-          <v-layout row wrap>
-            <v-flex d-flex xs12 md7>
+          <v-layout row wrap >
+            <v-flex xs12 md7 v-show="paso == 1" >
               <v-slide-y-transition>
-                <v-card flat v-show="paso == 1" class="transparent">
+                <v-card flat class="transparent " v-show="paso == 1" >
                   <v-form ref="formPassanger" lazy-validation >
                   <v-layout row wrap>
                     <v-flex xs12 mb-4>
@@ -34,7 +34,7 @@
                 </v-card>
               </v-slide-y-transition>
             </v-flex>
-            <v-flex xs12 md5 text-xs-center>
+            <v-flex xs12 md5 text-xs-center v-show="paso == 1"  >
               <v-slide-y-transition>
                 <BusType1  @addOrRemoveSeat="updatePassangers($event)"  :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="100" :tramo="tramo"  :fechaSalida="horario.fecha_salida">
                 </BusType1>
@@ -42,6 +42,7 @@
             </v-flex>
             <v-flex xs12 mt-3 pb-5 hidden-md-and-up>
               <v-btn large block v-show="paso == 1" color="buscar white--text" @click.native="siguiente">Continuar</v-btn>
+
             </v-flex>
             <v-flex d-flex xs12>
               <!-- ++++++++++++++++++++++++++++ PASO 2 +++++++++++++++++++++++++++++++++ -->
@@ -67,12 +68,12 @@
                             <v-layout row wrap>
                               <v-flex xs12 sm8 md8 lg8 xl8>
                                 <v-layout row wrap>
-                                  <v-flex xs12 sm12 md12 lg6 mt-2 v-for="i in numeroPasajeros" class="mb-2">
+                                  <v-flex xs12 sm12 md12 lg6 mt-2 v-for="pasajero, index in pasajeros" class="mb-2">
                                     <v-icon small color="fly">person</v-icon>
-                                    <span class="body-1">Pasajero {{ i }}</span><br />
+                                    <span class="body-1">Pasajero {{ index + 1 }}</span><br />
                                     <span style="margin-left:20px" class="body-2"
-																		>{{ pasajeros[i - 1].nombre }}
-																		{{ pasajeros[i - 1].apellido }}</span>
+																		>{{ pasajero.nombre }}
+																		{{ pasajero.apellido }}</span>
                                   </v-flex>
                                   <v-flex xs12 mt-2 class="mb-1">
                                     <v-icon small color="fly">email</v-icon>
@@ -88,9 +89,9 @@
                               <v-flex xs12 sm4 md4 lg4 xl4 mt-2>
                                 <span class="body-1">Asientos seleccionados</span>
                                 <div class="mt-2">
-                                  <div v-for="i in numeroPasajeros" class="mb-1">
+                                  <div v-for="pasajero in pasajeros" class="mb-1">
                                     <v-icon color="fly">event_seat</v-icon>
-                                    <span class="body-2"> asiento {{ i }}</span>
+                                    <span class="body-2"> asiento {{ pasajero.seat }}</span>
                                   </div>
                                 </div>
                               </v-flex>
@@ -99,6 +100,7 @@
                         </v-layout>
                       </v-card>
                     </v-flex>
+
 <!--                     <v-flex xs12 mt-4 mb-3>
                       <span class="subheading negrita"
 											>2. SELECCIONE LA FORMA DE PAGO</span>
@@ -116,9 +118,20 @@
         <v-flex xs12 sm12 md12 lg3 xl3 order-xs1 class="mt-4 pt-3">
           <SummaryTrip v-if="showSummary" :horario="horario" :personas="totalPasajeros"></SummaryTrip>
           <v-btn v-if="paso == 1" large block color="fly white--text" @click.native="siguiente" class="hidden-md-and-down">Continuar</v-btn>
+          <v-btn :loading="isCompleted" v-if="paso != 1" large block color="fly white--text" @click.native="submit" class="hidden-md-and-down">Pagar</v-btn>
         </v-flex>
       </v-layout>
     </v-container>
+    <v-dialog v-model="dialog" max-width="320" persistent>
+      <v-card>
+        <v-card-title class="headline"><v-icon x-large color="verde" class="mr-2">info</v-icon>Aviso</v-card-title>
+        <v-card-text>Venta correctamente completada</v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn  color="btndialog" flat="flat" @click.native="afterPayment">Aceptar</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>    
   </div>
 </template>
 <script>
@@ -147,6 +160,9 @@ export default {
   },
   data() {
     return {
+      isCompleted: false,
+      dialog: false,
+      seatsSelected: [],
       showSummary:false,
       codeView: '',
       passagers: 1,
@@ -177,10 +193,62 @@ export default {
     }
   },
   methods: {
+    afterPayment(){
+      this.dialog = false;
+    },
+    submit(){
+      this.isCompleted = true;
+      this.$Progress.start();
+      let passangers = _.map(this.pasajeros, pasajero=>{
+          let pass = {
+            name: pasajero.nombre,
+            last_name: pasajero.apellido,
+            email: pasajero.email,
+            type: pasajero.tipo,
+            number: pasajero.seat,
+            country: pasajero.pais,
+            identity_type: pasajero.tipo_identificacion,
+            identity_number: pasajero.identifiacion
+          }
+          return pass;
+      });
+      let mainPassanger = passangers[0];
+      passangers = _.map(passangers, passanger=>{
+          passanger.name = passanger.name == "" ? mainPassanger.name : passanger.name;
+          passanger.last_name = passanger.last_name == "" ? mainPassanger.last_name : passanger.last_name;
+          return passanger;
+      });
+
+      const formData = {
+        tourId: this.idTour,
+        track: this.tramo,
+        passangers: passangers
+      };
+
+
+      HTTP.post('admin/seat/booking/pay', formData)
+        .then(response => {
+          this.dialog = true;
+           this.$Progress.finish();
+           this.isCompleted= false;
+          //console.log(response)
+
+        })
+        .catch(e => {
+          console.log(e)
+           this.$Progress.fail();
+            this.isCompleted= false;
+        })
+
+
+    },
     updatePassangers(seat){
+      console.log("estes es el asiento")
+      console.log(seat)
       if(seat.isAdd){
       	this.totalPasajeros++
         this.newPassanger(seat.number);
+        //this.seatsSelected.push(seat.number);
       }else{
       	this.totalPasajeros--
       }
@@ -188,13 +256,14 @@ export default {
 
     },
     newPassanger(seat){
-     let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat, valid: false};
+     let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat, valid: false, tipo_identificacion: "", identifiacion: ""};
      this.pasajeros.push(newPassanger);
     },
     beforeLoadPage(){
       //alert(this.idTour)
     },
     siguiente() {
+      let isValidPajsaros = false;
       var isAllSeats = this.$refs.bus.isValid();
       if (!isAllSeats) {
         this.$notify({
@@ -205,23 +274,22 @@ export default {
           // position: 'top-left'
         });
       }
+      else{
+          isValidPajsaros = true;
+          isValidPajsaros = isValidPajsaros && this.pasajeros[0].valid;
+      }
 
-      let isValidPajsaros = true;
-      _.each(this.pasajeros, pasajero=>{
-        isValidPajsaros = isValidPajsaros && pasajero.valid;
-      })
-
-      console.log(isValidPajsaros)
-
-      //isValidMain = this.$refs.principal.submitForm();
-
-      //let res = this.$refs.p0.submitForm();
-
-      //if (isValidMain)
-        //pasajerosColection.push(this.$refs.principal.getPassanger());
-
-        if(isAllSeats)
+        if(isValidPajsaros)
           this.paso++;
+        else{
+          this.$notify({
+            title: "Oops",
+            message: "Completa la información requerida para los pasajeros",
+            type: "warning"
+            // offset: 50,
+            // position: 'top-left'
+          });
+        }
 
     },
     log() {
@@ -235,7 +303,7 @@ export default {
    //document.addEventListener('beforeunload',this.beforeLoadPage())
    this.$Progress.start();
    this.codeView = uuidv4();
-   console.log(this.codeView);
+   //console.log(this.codeView);
    this.idTour = this.$route.params.idTour;
    this.idTrack = this.$route.params.idTrack;
    this.idUser = localStorage.getItem('userId');

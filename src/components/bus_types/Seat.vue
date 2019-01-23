@@ -4,7 +4,7 @@
   	</a>
 <!--     <div style="margin-top: -13px">
     	<small  class="gris2--text strong">{{data.numero}}</small>
- 		</div>   -->	
+ 		</div>   -->
   </div>
 </template>
 <style>
@@ -53,6 +53,7 @@ export default {
   methods: {
     // Funcion para cambiar el estado del asiento
     change() {
+      this.$emit("loading", true);
 
       //console.log(this.data)
       const formData = {
@@ -75,15 +76,17 @@ export default {
 
       if (this.positionColor == 0 && !this.data.isOcupado) {
         if (!this.isCompleto) {
-          this.positionColor += 1;
-          this.color = this.colorsTransition[this.positionColor]
-          let seatToSend = {isAdd: true, number: this.data.numero}
-          this.$emit("updateCounterSeat", seatToSend);
+
 
           // Marcar tramo en la base de datos
           HTTP.post('admin/seat/booking', formData)
             .then(response => {
               //console.log(response)
+            this.positionColor += 1;
+            this.color = this.colorsTransition[this.positionColor]
+            let seatToSend = {isAdd: true, number: this.data.numero}
+            this.$emit("updateCounterSeat", seatToSend);
+            this.$emit("loading", false);
 
             })
             .catch(e => {
