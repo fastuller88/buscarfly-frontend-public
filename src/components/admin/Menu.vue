@@ -116,6 +116,8 @@
 </style>
 
 <script >
+  import {URLWEB} from "../../app.config"
+  
 
   require('../../../static/css/style.css')
 
@@ -125,7 +127,7 @@
       BuscarflyIcon,
     },
     data: () => ({
-      logo: "../../../upload/" + localStorage.getItem('logo'),
+      logo: '',
       isLogo: true,
       userEmail: localStorage.getItem('userEmail')
     }),
@@ -134,6 +136,9 @@
         this.$store.dispatch('logout')
         this.session = this.$store.getters.isAuthenticated
       }
+    },
+    mounted(){
+      this.logo = URLWEB+"/upload/" + localStorage.getItem('logo');    
     }
   };
 </script>

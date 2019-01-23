@@ -1,13 +1,16 @@
 <template>
-  <div class="seat">
+  <div class="seat" v-if="data.visible">
     <a><v-icon :color="data.isOcupado ? colorBussy : color" x-large  @click.stop="change">event_seat</v-icon>
-    <br/>
-    <small  class="gris--text">{{data.numero}}</small></a>
+  	</a>
+<!--     <div style="margin-top: -13px">
+    	<small  class="gris2--text strong">{{data.numero}}</small>
+ 		</div>   -->	
   </div>
 </template>
 <style>
 .seat {
   background-color: transparent;
+  margin-bottom: 5px;
 }
 
 .el-notification__title {

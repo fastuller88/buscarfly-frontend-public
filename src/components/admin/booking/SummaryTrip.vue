@@ -3,10 +3,10 @@
     <v-card-title primary-title>
       <div>
         <div class="subheading negrita">Detalles del Viaje</div>
-        <span class="caption mr-2">{{horario.lugar_origen.value}}</span>
-        <v-icon color="grey">trending_flat</v-icon><span class="ml-2 caption">{{horario.lugar_destino.value}}</span>
-        <span class="caption">, {{horario.numero_personas}} </span>
-        <v-icon small color="secondary">person</v-icon>
+        <span class="title mr-2">{{horario.lugar_origen.value}}</span>
+        <v-icon color="grey">trending_flat</v-icon><span class="ml-2 title">{{horario.lugar_destino.value}}</span>
+        <span class="title">, {{personas}} </span>
+        <v-icon  color="secondary">person</v-icon>
       </div>
     </v-card-title>
     <div class="card-resumen-inside">
@@ -28,7 +28,7 @@
     <div class="card-resumen-inside">
       <v-layout row wrap>
         <v-flex xs9 class="caja-valores">
-          <span class="caption">Pasajes ({{horario.numero_personas}})</span><br /><br />
+          <span class="caption">Pasajes ({{personas}})</span><br /><br />
         </v-flex>
         <v-flex xs3 class="text-xs-right caja-valores">
           <span class="caption">{{$n(valorTotal, 'currency') }}</span><br /><br />
@@ -57,7 +57,7 @@ export default {
   components: {
 
   },
-  props: ['horario'],
+  props: ['horario', 'personas'],
   data() {
     return {
       lenguaje: 'es',

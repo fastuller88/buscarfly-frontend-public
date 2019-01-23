@@ -64,10 +64,7 @@ export default {
       let isPar = totalAsiento % 2 == 0
       console.log("es par +++" + isPar);
       if(!isPar)
-        this.listSeats.push( { nombre: "seat"+totalAsiento+1, isOcupado: true, numero: totalAsiento+1, horario: "", tramo: "" });
-      _.each(this.listSeats, seat=>{
-        //if(seat.numero)
-      });
+        this.listSeats.push( { nombre: "seat"+totalAsiento+1, isOcupado: true, numero: totalAsiento+1, horario: "", tramo: "", visible: false });
       this.listSeats.reverse();
       this.numeroFilas = this.listSeats.length / 4;
       this.numeroFilas = math.floor(this.numeroFilas)+1;
@@ -104,7 +101,7 @@ export default {
     console.log("total de asientos en este tour " + totalSeats)
 
     for (var i = 0; i < totalSeats; i++) {
-      let seat = { nombre: "seat"+(i+1), isOcupado: false, numero: i+1, horario: "", tramo: "" }
+      let seat = { nombre: "seat"+(i+1), isOcupado: false, numero: i+1, horario: "", tramo: "", visible:true }
       this.listSeats.push(seat);
     }
 

@@ -41,7 +41,7 @@
               </v-slide-y-transition>
             </v-flex>
             <v-flex xs12 mt-3 pb-5 hidden-md-and-up>
-              <v-btn large block v-show="paso == 1" color="fly white--text" @click.native="siguiente">Continuar</v-btn>
+              <v-btn large block v-show="paso == 1" color="buscar white--text" @click.native="siguiente">Continuar</v-btn>
             </v-flex>
             <v-flex d-flex xs12>
               <!-- ++++++++++++++++++++++++++++ PASO 2 +++++++++++++++++++++++++++++++++ -->
@@ -114,7 +114,7 @@
           </v-layout>
         </v-flex>
         <v-flex xs12 sm12 md12 lg3 xl3 order-xs1 class="mt-4 pt-3">
-          <SummaryTrip v-if="showSummary" :horario="horario"></SummaryTrip>
+          <SummaryTrip v-if="showSummary" :horario="horario" :personas="totalPasajeros"></SummaryTrip>
           <v-btn v-if="paso == 1" large block color="fly white--text" @click.native="siguiente" class="hidden-md-and-down">Continuar</v-btn>
         </v-flex>
       </v-layout>
@@ -163,7 +163,8 @@ export default {
       numeroPasajeros: 1,
       tramo: "",
       idHorario: "",
-      pasajeros: []
+      pasajeros: [],
+      totalPasajeros: 0,
     };
   },
   computed: {
@@ -178,8 +179,13 @@ export default {
   methods: {
     updatePassangers(seat){
       if(seat.isAdd){
+      	this.totalPasajeros++
         this.newPassanger(seat.number);
+      }else{
+      	this.totalPasajeros--
       }
+      //console.log("----"+this.totalPasajeros)
+
     },
     newPassanger(seat){
      let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat, valid: false};
