@@ -19,7 +19,7 @@
         </v-flex>
         <v-flex d-felx xs12 text-xs-right>
           <span v-if="horario.unity.number" class="headline">N° {{horario.unity.number}}</span>
-          <span v-else class="headline red--text">SIN TRANSPORTE ASIGNADO</span>
+          <span v-else class="title red--text">TRANSPORTE NO ASIGNADO</span>
         </v-flex>
         <v-flex xs12 mt-2>
           <span class="subheading">{{fechaSalidaConvert}}</span>

@@ -45,12 +45,20 @@ export default {
   ],
   data() {
     return {
+      transporteAsigado: true,
       listSeats:[],
       countSeatSelected: 0,
       isCompleto: false,
       numeroFilas: 0,
       loading: false,
     }
+  },
+  watch:{
+    // seats: function(){
+    //   console.log("existe cambios en los asientos")
+    //   //this.configSeats();
+    //   //this.distribuirAsientos();
+    // }
   },
   methods: {
     updateViewTransport(value){
@@ -96,37 +104,40 @@ export default {
     },
     isValid() {
       return this.countSeatSelected > 0;
+    },
+    configSeats(){
+      let numberSeats = [];
+      let totalSeats = 0;
+      //console.log(this.horario)
+
+      _.each(this.horario.unity.seats, seat=>{
+        totalSeats=+seat.number
+        numberSeats.push(seat)
+      });
+
+      console.log("total de asientos en este tour " + totalSeats)
+
+      for (var i = 0; i < totalSeats; i++) {
+        let seat = { nombre: "seat"+(i+1), isOcupado: false, numero: i+1, horario: "", tramo: "", visible:true }
+        this.listSeats.push(seat);
+      }
+
+      let totalSeatsInBd = this.seats ? this.seats.length : 0;
+      for (var i = 0; i < totalSeatsInBd ; i++) {
+        var numSeat = this.seats[i].number - 1;
+        this.listSeats[numSeat].isOcupado = true
+      }
+
+      for (var i = 0; i < totalSeats ; i++) {
+        this.listSeats[i].horario = this.horario.tourId;
+        this.listSeats[i].tramo = this.tramo;
+        this.listSeats[i].code = this.code;
+      }
     }
   },
   mounted() {
 
-    let numberSeats = [];
-    let totalSeats = 0;
-    //console.log(this.horario)
-    _.each(this.horario.unity.seats, seat=>{
-      totalSeats=+seat.number
-      numberSeats.push(seat)
-    });
-
-    console.log("total de asientos en este tour " + totalSeats)
-
-    for (var i = 0; i < totalSeats; i++) {
-      let seat = { nombre: "seat"+(i+1), isOcupado: false, numero: i+1, horario: "", tramo: "", visible:true }
-      this.listSeats.push(seat);
-    }
-
-    let totalSeatsInBd = this.seats ? this.seats.length : 0;
-    for (var i = 0; i < totalSeatsInBd ; i++) {
-      var numSeat = this.seats[i].number - 1;
-      this.listSeats[numSeat].isOcupado = true
-    }
-
-    for (var i = 0; i < totalSeats ; i++) {
-      this.listSeats[i].horario = this.horario.tourId;
-      this.listSeats[i].tramo = this.tramo;
-      this.listSeats[i].code = this.code;
-    }
-
+    this.configSeats();
     this.distribuirAsientos();
 
   }

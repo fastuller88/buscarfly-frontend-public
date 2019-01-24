@@ -23,6 +23,48 @@
                       <span class="subheading negrita"
 											>1. ASIENTOS Y PASAJEROS</span>
                     </v-flex>
+                    <v-flex xs12 v-if="!transporteAsigado" text-xs-center>
+                      <v-layout wrap>
+                        <v-flex xs12 text-xs-center>
+                          <img src="../../../../static/img/ilustraciones/undraw_instant_support_elxh.svg" height="150px" />
+                        </v-flex>
+                        <v-flex xs12 mt-3 >
+                          <span class="title gris--text">Asientos no generados. Selecciona una de las siguientes unidades que has ingresado</span>
+                        </v-flex>
+                      <v-flex xs12 mt-3>
+                        <v-autocomplete single-line outline :items="listUnitys" return-object v-model="unitySelected" item-text="number" label="">
+                          <template slot="no-data">
+                            <v-list-tile>
+                              <v-list-tile-title>
+                                Sin resultados
+                              </v-list-tile-title>
+                            </v-list-tile>
+                          </template>
+                          <template slot="item" slot-scope="{ item, tile }">
+                            <v-list-tile-avatar :color="item.color" class="subheading font-weight-light white--text">
+                              {{ item.number }}
+                            </v-list-tile-avatar>
+                            <v-list-tile-content>
+                              <v-list-tile-title v-text="item.owner"></v-list-tile-title>
+                            </v-list-tile-content>
+                            <v-list-tile-action>
+                              <v-icon>mdi-coin</v-icon>
+                            </v-list-tile-action>
+                          </template>
+                        </v-autocomplete>
+                      </v-flex>
+                      <v-flex xs12>
+                        <v-btn  color="fly" dark  @click.native="afterPayment">ASIGNAR TRANSPORTE</v-btn>
+                      </v-flex>
+                        <v-flex xs12 mt-3>
+                          <span class="gris--text">Si aún no has decidido que unidad de transporte es la que se asignará a este vieje, es buena idea seleccionar (o crear si aún no lo has hecho) un transporte temporal con un número de asientos discreto para evitar la sobre venta.</span>
+                        </v-flex>
+                      </v-layout>
+                    </v-flex>
+                    <v-flex xs12 v-if="pasajeros.length == 0">
+                      <h1 class="gris--text">Seleccione al menos un asiento</h1>
+                     <!--  <LoadingCard> </LoadingCard> -->
+                    </v-flex>
                     <v-flex xs12 v-if="pasajeros.length > 0" v-for="passanger, index in pasajeros">
                       <Passanger :ref="'p'+index" :isMain="index == 0" :data="passanger"></Passanger>
                     </v-flex>
@@ -34,9 +76,9 @@
                 </v-card>
               </v-slide-y-transition>
             </v-flex>
-            <v-flex xs12 md5 text-xs-center v-show="paso == 1"  >
+            <v-flex xs12 md5 text-xs-center v-show="paso == 1 && transporteAsigado"  >
               <v-slide-y-transition>
-                <BusType1  @addOrRemoveSeat="updatePassangers($event)"  :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="100" :tramo="tramo"  :fechaSalida="horario.fecha_salida">
+                <BusType1 :key="idBusType"  @addOrRemoveSeat="updatePassangers($event)"  :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="100" :tramo="tramo"  :fechaSalida="horario.fecha_salida">
                 </BusType1>
               </v-slide-y-transition>
             </v-flex>
@@ -117,7 +159,7 @@
         </v-flex>
         <v-flex xs12 sm12 md12 lg3 xl3 order-xs1 class="mt-4 pt-3">
           <SummaryTrip v-if="showSummary" :horario="horario" :personas="totalPasajeros"></SummaryTrip>
-          <v-btn v-if="paso == 1" large block color="fly white--text" @click.native="siguiente" class="hidden-md-and-down">Continuar</v-btn>
+          <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block color="fly white--text" @click.native="siguiente" class="hidden-md-and-down">Continuar</v-btn>
           <v-btn :loading="isCompleted" v-if="paso != 1" large block color="fly white--text" @click.native="submit" class="hidden-md-and-down">Pagar</v-btn>
         </v-flex>
       </v-layout>
@@ -131,13 +173,15 @@
           <v-btn  color="btndialog" flat="flat" @click.native="afterPayment">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
-    </v-dialog>    
+    </v-dialog>
   </div>
 </template>
 <script>
 require('../../../../static/css/style.css');
-import { URLWEB, HTTP } from "../../../app.config";
+import io from 'socket.io-client';
+import { URLWEB, HTTP, SERVER } from "../../../app.config";
 import axios from "axios";
+import LoadingCard from "../../cards/Loading";
 import BusType1 from "../../bus_types/BusType1";
 import Passanger from "../../passanger/Passanger";
 import Payment from "../payment/Payment";
@@ -147,7 +191,7 @@ import Menu from '../Menu'
 const uuidv4 = require('uuid/v4');
 import { _ } from 'underscore';
 
-
+var socket = io(SERVER).connect();
 
 export default {
   components: {
@@ -156,10 +200,15 @@ export default {
     Payment,
     SummaryTrip,
     mixins: [VueTimers],
-    Menu
+    Menu,
+    LoadingCard
   },
   data() {
     return {
+      idBusType:1,
+      listUnitys: [],
+      unitySelected:{},
+      transporteAsigado: true,
       isCompleted: false,
       dialog: false,
       seatsSelected: [],
@@ -181,6 +230,8 @@ export default {
       idHorario: "",
       pasajeros: [],
       totalPasajeros: 0,
+
+
     };
   },
   computed: {
@@ -193,6 +244,56 @@ export default {
     }
   },
   methods: {
+    startRealTime(){
+      console.log("inicio real time")
+      let idTour = this.$route.params.idTour
+
+      socket.on('connect', function() {
+         // Connected, let's sign-up for to receive messages for this room
+        socket.emit('room', idTour);
+      });
+      //configuro para escuchar MESSAGE
+      socket.on('MESSAGE', (data) => {
+        console.log("hay cambios en el servidor")
+        console.log(data.booking_tracks[0].code)
+        console.log(this.codeView)
+        if(data.booking_tracks[0].code!=this.codeView){
+          console.log("son diferentes")
+          this.asientos.push(data);
+          //this.idBusType++;
+          //this.reloadSeats();
+        }
+        //this.idBusType++;
+        //console.log(this.asientos)
+          //this.messages = [...this.messages, data];
+          // you can also do this.messages.push(data)
+      });
+    },
+    reloadSeats(){
+      const idTour = this.$route.params.idTour;
+      const idTrack = this.$route.params.idTrack;
+      const idUser = localStorage.getItem('userId');
+      HTTP.get(`admin/tour/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}`)
+        .then(response => {
+          this.asientos = response.data.seats;
+        })
+        .catch(e => {
+          console.log(e);
+        });
+    },
+    sendSeat(seat) {
+        console.log("intentando mandar mensaje");
+        socket.emit('SEND_MESSAGE',seat.seat);
+    },
+    getUnitys(){
+      let companyId = localStorage.getItem("companyId");
+      HTTP.get(`company/find/${companyId}`)
+        .then(response => {
+          let company = response.data;
+          this.listUnitys = company.transports;
+          //console.log(this.listRoutes);
+        })
+    },
     afterPayment(){
       this.dialog = false;
     },
@@ -243,11 +344,12 @@ export default {
 
     },
     updatePassangers(seat){
-      console.log("estes es el asiento")
-      console.log(seat)
+      //console.log("estes es el asiento")
+      //console.log(seat)
+      this.sendSeat(seat);
       if(seat.isAdd){
       	this.totalPasajeros++
-        this.newPassanger(seat.number);
+        this.newPassanger(seat.seat.number);
         //this.seatsSelected.push(seat.number);
       }else{
       	this.totalPasajeros--
@@ -293,7 +395,7 @@ export default {
 
     },
     log() {
-      console.log(this.contadorMin);
+      //console.log(this.contadorMin);
       this.contadorMin += 1;
       if (this.contadorMin == 15) this.$router.replace("/timeout");
     },
@@ -301,6 +403,7 @@ export default {
   mounted() {
    //window.addEventListener('unload', this.beforeLoadPage());
    //document.addEventListener('beforeunload',this.beforeLoadPage())
+   this.startRealTime();
    this.$Progress.start();
    this.codeView = uuidv4();
    //console.log(this.codeView);
@@ -312,13 +415,23 @@ export default {
     const idTrack = this.$route.params.idTrack;
     const idUser = localStorage.getItem('userId');
 
-    console.log("Code view booking" + this.codeView);
+    //console.log("Code view booking" + this.codeView);
 		HTTP.get(`admin/tour/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}`)
 			.then(response => {
+
 				this.asientos = response.data.seats;
+        //console.log(this.asientos)
 				this.tramo = response.data.tramo;
         this.horario = response.data.track;
         this.horario.tourId = idTour;
+        if(this.horario.unity){
+          this.transporteAsigado = true;
+        }else{
+          this.getUnitys();
+          this.transporteAsigado = false;
+          let minimalUnity =  {seats:20}
+          this.horario.unity = minimalUnity;
+        }
         this.showSummary = true;
         this.isVisbleBus = true;
         this.$Progress.finish();

@@ -30,7 +30,7 @@
 
 </style>
 <script>
-import { HTTP } from '../../app.config';
+import { HTTP} from '../../app.config';
 require('../../../static/css/style.css')
 export default {
   props: {
@@ -84,7 +84,7 @@ export default {
               //console.log(response)
             this.positionColor += 1;
             this.color = this.colorsTransition[this.positionColor]
-            let seatToSend = {isAdd: true, number: this.data.numero}
+            let seatToSend = {isAdd: true, seat: formData.seat}
             this.$emit("updateCounterSeat", seatToSend);
             this.$emit("loading", false);
 

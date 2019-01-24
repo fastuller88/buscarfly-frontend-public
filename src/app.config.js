@@ -3,22 +3,28 @@ import axios from 'axios'
 // Environment configuration
 
 var endpoint
-
 let url
+let server
 
 if (process.env.NODE_ENV === 'production') {
 	// endpoint = 'http://167.99.14.82:3000/lomodeboa/';
 	endpoint = 'https://buscarfly.com/api/'
 	url = 'https://buscarfly.com/'
+	server = 'https://buscarfly.com/api/'
 } else {
 	// endpoint = 'http://localhost:3000/lomodeboa/';
 	endpoint = 'http://localhost:3000/lomodeboa/'
 	url = 'http://localhost:8080/'
+	server = "http://localhost:3000"
 }
 
 export const URLWEB = url
 
+export const SERVER = server
+
 export const APIENDPOINT = endpoint
+
+
 
 export const VALOR_SERVICIO = 1.20
 
