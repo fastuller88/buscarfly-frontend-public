@@ -18,7 +18,7 @@
                 ><br /><br />
                 <v-btn
                   large
-                  @click="$router.replace('/')"
+                  @click="$router.replace('/admin/schedule/search')"
                   block
                   color="fly white--text mt-3"
                   >Volver a buscar</v-btn

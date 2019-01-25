@@ -78,7 +78,7 @@
             </v-flex>
             <v-flex xs12 md5 text-xs-center v-show="paso == 1 && transporteAsigado"  >
               <v-slide-y-transition>
-                <BusType1 :key="idBusType"  @addOrRemoveSeat="updatePassangers($event)"  :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="100" :tramo="tramo"  :fechaSalida="horario.fecha_salida">
+                <BusType1 :key="idBusType" :selecteds="seatsSelected"  @addOrRemoveSeat="updatePassangers($event)"  :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="100" :tramo="tramo"  :fechaSalida="horario.fecha_salida">
                 </BusType1>
               </v-slide-y-transition>
             </v-flex>
@@ -173,7 +173,7 @@
           <v-btn  color="btndialog" flat="flat" @click.native="afterPayment">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
-    </v-dialog>
+    </v-dialog>    
   </div>
 </template>
 <script>
@@ -205,6 +205,7 @@ export default {
   },
   data() {
     return {
+
       idBusType:1,
       listUnitys: [],
       unitySelected:{},
@@ -244,6 +245,32 @@ export default {
     }
   },
   methods: {
+    isTrackPartOfPath(track, bookingTracks) {
+      console.log(track)
+      console.log(bookingTracks)
+      const trackSplit = track.split(" - ");
+      // Para saber si hay dos tramos coincidentes en una reserva, el tramo no esta disponible
+      // Recorrer cada elemento del tramo buscado y tramos reservados
+      let isBooking = false;
+      if(bookingTracks){
+      if(bookingTracks.length > 0){
+        _.each(bookingTracks, bkt => {
+            const bktSplit = bkt.name.split(" - ");
+            var contadorTramos = 0;
+            _.each(bktSplit, sectionBookingTrack => {
+                _.each(trackSplit, sectionTrack => {
+                    if (sectionTrack == sectionBookingTrack)
+                        contadorTramos++;
+                    if (contadorTramos >= 2)
+                        isBooking = true;
+                });
+            });
+
+        });
+     }
+      }
+      return isBooking;
+  },    
     startRealTime(){
       console.log("inicio real time")
       let idTour = this.$route.params.idTour
@@ -254,30 +281,33 @@ export default {
       });
       //configuro para escuchar MESSAGE
       socket.on('MESSAGE', (data) => {
-        console.log("hay cambios en el servidor")
-        console.log(data.booking_tracks[0].code)
-        console.log(this.codeView)
-        if(data.booking_tracks[0].code!=this.codeView){
-          console.log("son diferentes")
-          this.asientos.push(data);
-          //this.idBusType++;
-          //this.reloadSeats();
+        // esto es para actualizar la 
+        // vista de los otros usuarios sin perder sus propios selecionados
+        if(data.number){
+          let isTrackPartOfPath = this.isTrackPartOfPath(this.tramo, data.booking_tracks);
+          if(data.booking_tracks[0].code!=this.codeView && isTrackPartOfPath){
+            this.asientos.push(data);
+            this.idBusType++;
+          }
+        }else{
+          console.log("me han pedido que actulice mi lista de asientos")
+          this.reloadSeats();
         }
-        //this.idBusType++;
-        //console.log(this.asientos)
-          //this.messages = [...this.messages, data];
-          // you can also do this.messages.push(data)
       });
     },
     reloadSeats(){
+      this.$Progress.start();
       const idTour = this.$route.params.idTour;
       const idTrack = this.$route.params.idTrack;
       const idUser = localStorage.getItem('userId');
-      HTTP.get(`admin/tour/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}`)
+      HTTP.get(`admin/tour/reload/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}`)
         .then(response => {
+          this.$Progress.finish();
           this.asientos = response.data.seats;
+          this.idBusType++;
         })
         .catch(e => {
+           this.$Progress.fail();
           console.log(e);
         });
     },
@@ -295,7 +325,7 @@ export default {
         })
     },
     afterPayment(){
-      this.dialog = false;
+      this.$router.go("/")
     },
     submit(){
       this.isCompleted = true;
@@ -350,7 +380,7 @@ export default {
       if(seat.isAdd){
       	this.totalPasajeros++
         this.newPassanger(seat.seat.number);
-        //this.seatsSelected.push(seat.number);
+        this.seatsSelected.push(seat.seat);
       }else{
       	this.totalPasajeros--
       }
@@ -361,8 +391,15 @@ export default {
      let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat, valid: false, tipo_identificacion: "", identifiacion: ""};
      this.pasajeros.push(newPassanger);
     },
-    beforeLoadPage(){
-      //alert(this.idTour)
+    beforeLoadPage(data){
+      socket.emit('SEND_MESSAGE', {});
+      HTTP.get(`admin/tour/seats/${data.idTour}/${data.idTrack}/${data.idUser}/${data.code}`)
+        .then(response => {
+        })
+        .catch(e => {
+          console.log(e);
+          this.$router.replace("/timeout");
+        });
     },
     siguiente() {
       let isValidPajsaros = false;
@@ -402,11 +439,10 @@ export default {
   },
   mounted() {
    //window.addEventListener('unload', this.beforeLoadPage());
-   //document.addEventListener('beforeunload',this.beforeLoadPage())
    this.startRealTime();
    this.$Progress.start();
-   this.codeView = uuidv4();
-   //console.log(this.codeView);
+   this.codeView = localStorage.getItem('token');
+   console.log(this.codeView);
    this.idTour = this.$route.params.idTour;
    this.idTrack = this.$route.params.idTrack;
    this.idUser = localStorage.getItem('userId');
@@ -418,7 +454,6 @@ export default {
     //console.log("Code view booking" + this.codeView);
 		HTTP.get(`admin/tour/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}`)
 			.then(response => {
-
 				this.asientos = response.data.seats;
         //console.log(this.asientos)
 				this.tramo = response.data.tramo;
@@ -441,7 +476,15 @@ export default {
       .catch(e => {
         console.log(e);
         this.$Progress.fail();
+        this.$router.replace("/timeout");
       });
+      let session = {
+        idTour:idTour,
+        idTrack: idTrack,
+        idUser: idUser,
+        code : this.codeView
+      };
+      document.addEventListener('beforeunload',this.beforeLoadPage(session));
   },
   created() {
 
@@ -457,17 +500,20 @@ export default {
   },
   beforeDestroy() {
     clearInterval(this.$options.interval);
+    const idTour = this.$route.params.idTour;
+    const idTrack = this.$route.params.idTrack;
+    const idUser = localStorage.getItem('userId');    
+    let session = {
+      idTour: this.idTour,
+      idTrack: this.idTrack,
+      idUser: this.idUser,
+      code : this.codeView
+    };
+    console.log("beferodesroy")
+    this.beforeLoadPage(session);
     // borrar asientos reservados no comprados
     //alert(this.codeView);
-    HTTP.get(`admin/tour/seats/${this.idTour}/${this.idTrack}/${this.idUser}/${this.codeView}`)
-      .then(response => {
-        this.asientos = response.data.seats;
-        this.isVisbleBus = true;
-        this.tramo = response.data.tramo;
-      })
-      .catch(e => {
-        console.log(e);
-      });
+
   },
   // beforeRouteLeave (to, from, next) {
   //   console.log(to)

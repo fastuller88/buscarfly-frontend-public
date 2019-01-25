@@ -41,7 +41,8 @@ export default {
     'tramo',
     'fechaSalida',
     'horario',
-    'code'
+    'code',
+    'selecteds'
   ],
   data() {
     return {
@@ -115,17 +116,44 @@ export default {
         numberSeats.push(seat)
       });
 
-      console.log("total de asientos en este tour " + totalSeats)
+      //console.log("total de asientos en este tour " + totalSeats)
 
       for (var i = 0; i < totalSeats; i++) {
-        let seat = { nombre: "seat"+(i+1), isOcupado: false, numero: i+1, horario: "", tramo: "", visible:true }
+        let seat = { nombre: "seat"+(i+1), isOcupado: false, seleccionado: false, numero: i+1, horario: "", tramo: "", visible:true, is_payment:false}
         this.listSeats.push(seat);
       }
+
+      //console.log("+++++++++++++++++++ que tiene los seats")
+      //console.log(this.seats[0])
 
       let totalSeatsInBd = this.seats ? this.seats.length : 0;
       for (var i = 0; i < totalSeatsInBd ; i++) {
         var numSeat = this.seats[i].number - 1;
         this.listSeats[numSeat].isOcupado = true
+        if( this.seats[i].booking_tracks.length > 1){
+          let amountBougth = _.filter(this.seats[i].booking_tracks, bkt=>{
+            console.log(this.tramo)
+            return bkt.is_payment == true;
+          });
+          if(amountBougth.length > 0)
+            this.listSeats[numSeat].is_payment = true;
+          else
+             this.listSeats[numSeat].is_payment = false;
+
+        }else{
+          this.listSeats[numSeat].is_payment = this.seats[i].booking_tracks[0].is_payment;
+        }
+      }
+
+      //console.log("+++++++++++++++++ selecionado" + this.selecteds.length)
+
+      for (var i = 0; i < this.selecteds.length ; i++) {
+        console.log(this.selecteds[i].number)
+        var numSeat = this.selecteds[i].number - 1;
+        this.listSeats[numSeat].seleccionado = true;
+        this.listSeats[numSeat].is_payment = false;
+        //this.listSeats[numSeat].booking_tracks[0].isOcupado = false
+
       }
 
       for (var i = 0; i < totalSeats ; i++) {

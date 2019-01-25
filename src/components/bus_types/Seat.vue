@@ -1,6 +1,6 @@
 <template>
   <div class="seat" v-if="data.visible">
-    <a><v-icon :color="data.isOcupado ? colorBussy : color" x-large  @click.stop="change">event_seat</v-icon>
+    <a><v-icon :color="getColor()" x-large  @click.stop="change">event_seat</v-icon>
   	</a>
 <!--     <div style="margin-top: -13px">
     	<small  class="gris2--text strong">{{data.numero}}</small>
@@ -45,12 +45,22 @@ export default {
       colorsTransition: ["verde", "fly"],
       color: "verde",
       colorBussy: "grey lighten-1",
+      colorIsWatching: "black",
       positionColor: 0,
       idBooking: '',
       userId: ''
     }
   },
   methods: {
+    getColor(){
+      console.log(this.data)
+      if(this.data.isOcupado && !this.data.is_payment && !this.data.seleccionado)
+        return this.colorIsWatching
+      else if(this.data.isOcupado && this.data.is_payment)
+        return this.colorBussy
+      else
+        return this.color;
+    },
     // Funcion para cambiar el estado del asiento
     change() {
       this.$emit("loading", true);
@@ -125,6 +135,9 @@ export default {
   mounted() {
     this.idBooking = this.$route.query.id;
     this.userId =  localStorage.getItem('userId');
+    console.log("selecionado seat " + this.data.seleccionado)
+    if(this.data.seleccionado)
+      this.color = this.colorsTransition[1];
   }
 };
 
