@@ -1,7 +1,6 @@
 <template>
   <div class="seat" v-if="data.visible">
-    <a><v-icon :color="getColor()" x-large  @click.stop="change">event_seat</v-icon>
-  	</a>
+    <v-icon :color="getColor()" x-large  @click.stop="change">event_seat</v-icon>
 <!--     <div style="margin-top: -13px">
     	<small  class="gris2--text strong">{{data.numero}}</small>
  		</div>   -->
@@ -42,10 +41,10 @@ export default {
     return {
       e6: 1,
       show: false,
-      colorsTransition: ["verde", "fly"],
-      color: "verde",
+      colorsTransition: ["bluego", "greengit"],
+      color: "bluego",
       colorBussy: "grey lighten-1",
-      colorIsWatching: "black",
+      colorIsWatching: "applecore2",
       positionColor: 0,
       idBooking: '',
       userId: ''
@@ -53,19 +52,18 @@ export default {
   },
   methods: {
     getColor(){
-      console.log(this.data)
-      if(this.data.isOcupado && !this.data.is_payment && !this.data.seleccionado)
-        return this.colorIsWatching
+      //console.log(this.data)
+      if(this.data.seleccionado)
+        return this.colorsTransition[1];
       else if(this.data.isOcupado && this.data.is_payment)
         return this.colorBussy
-      else
+      else if(this.data.isOcupado && !this.data.is_payment)
+        return this.colorIsWatching;
+      else if(!this.data.isOcupado && !this.data.seleccionado)
         return this.color;
     },
     // Funcion para cambiar el estado del asiento
     change() {
-      this.$emit("loading", true);
-
-      //console.log(this.data)
       const formData = {
       	tourId: this.data.horario,
         seat: {
@@ -79,15 +77,10 @@ export default {
             }]
           }
       };
-                //console.log(formData)
-      //ver si uncheck
-
-
 
       if (this.positionColor == 0 && !this.data.isOcupado) {
+        this.$emit("loading", true);
         if (!this.isCompleto) {
-
-
           // Marcar tramo en la base de datos
           HTTP.post('admin/seat/booking', formData)
             .then(response => {
@@ -113,21 +106,24 @@ export default {
             offset: 50,
             position: 'top-left'
           });
-
         }
-
-      } else if (this.positionColor > 0 && !this.isOcupado) {
+      } else if (this.positionColor > 0) {
+         this.$emit("loading", true);
+        alert("vmos bien")
         this.positionColor = 0;
         this.color = this.colorsTransition[this.positionColor]
-        this.$emit("updateCounterSeat", false, this.data.numero);
-        HTTP.post('virtualtransport/unbooking', formData)
+        HTTP.post('admin/seat/unbooking', formData)
           .then(response => {
-            //console.log(response)
+          this.color = this.colorsTransition[this.positionColor]
+          let seatToSend = {isAdd: false, seat: formData.seat}
+          this.$emit("updateCounterSeat", seatToSend);
+          this.$emit("loading", false);
 
           })
           .catch(e => {
             console.log(e)
-          })
+          });        
+
       }
 
     }

@@ -101,7 +101,8 @@ Vue.use(Vuetify, {
 		bluego: '#132968',
 		info2: '#586069',
 		btndialog: '#666666',
-		header: '#fafbfc'
+		header: '#fafbfc',
+		greengit: '#28a745'
 	}
 })
 

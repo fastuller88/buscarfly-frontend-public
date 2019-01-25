@@ -2,7 +2,7 @@
   <el-form :model="data"  :rules="rules" ref="ruleForm" v-if="isMain">
     <v-layout row wrap>
       <v-flex xs12 mb-3>
-        <v-icon color="fly">event_seat</v-icon><span class="title"> {{data.seat}}</span>
+        <v-icon color="bluego">event_seat</v-icon><span class="title"> {{data.seat}}</span>
         <br/>
         <span class="body-2" v-if="!isMain"> <v-icon small color="git">person</v-icon> Pasajero </span>
         <span class="body-2" v-if="isMain"> <v-icon small color="git">person</v-icon> Pasajero Principal</span>
@@ -49,7 +49,7 @@
   <el-form :model="data" ref="ruleForm" v-else>
     <v-layout row wrap>
       <v-flex xs12 mb-3>
-        <v-icon color="fly">event_seat</v-icon><span class="title"> {{data.seat}}</span>
+        <v-icon color="bluego">event_seat</v-icon><span class="title"> {{data.seat}}</span>
         <br/>
         <span class="body-2" v-if="!isMain"> <v-icon small color="git">person</v-icon> Pasajero </span>
         <span class="body-2" v-if="isMain"> <v-icon small color="git">person</v-icon> Pasajero Principal</span>
