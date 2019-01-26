@@ -28,39 +28,39 @@
             <v-card flat class="pa-1">
               <v-form ref="formTimeTable" lazy-validation class="pa-0">
                 <v-layout row wrap>
-                  <!-- 				<v-flex xs12 mb-3> <v-divider></v-divider> </v-flex> -->
+                  <!--        <v-flex xs12 mb-3> <v-divider></v-divider> </v-flex> -->
                   <v-flex xs12 md12 text-xs-left selected="false" mt-0 mb-4>
                     <span class="gris--text">
-											<v-icon small color="primary">timelapse</v-icon> Son los
-											minutos con aticipación que se puede comprar boletos por
-											internet. En los horarios de alta demanda puedes activar
-											overbooking para vernder más boeltos de los
-											disponibles.</span>
+                      <v-icon small color="primary">timelapse</v-icon> Son los
+                      minutos con aticipación que se puede comprar boletos por
+                      internet. En los horarios de alta demanda puedes activar
+                      overbooking para vernder más boeltos de los
+                      disponibles.</span>
                   </v-flex>
                   <v-flex xs12 sm12 md2>
                     <span class="highlighted">
-											<v-icon small color="primary">timer</v-icon> Hora
-											salida</span>
+                      <v-icon small color="primary">timer</v-icon> Hora
+                      salida</span>
                   </v-flex>
                   <v-flex xs12 sm12 md2>
                     <span class="highlighted"
-											><v-icon small color="primary">timeline</v-icon>
-											Ruta</span>
+                      ><v-icon small color="primary">timeline</v-icon>
+                      Ruta</span>
                   </v-flex>
                   <v-flex xs12 sm12 md2>
                     <span class="highlighted"
-											><v-icon small color="primary">attach_money</v-icon>
-											Precio</span>
+                      ><v-icon small color="primary">attach_money</v-icon>
+                      Precio</span>
                   </v-flex>
                   <v-flex xs12 sm12 md1>
                     <span class="highlighted"
-											><v-icon small color="primary">directions_bus</v-icon>
-											Unidad</span>
+                      ><v-icon small color="primary">directions_bus</v-icon>
+                      Unidad</span>
                   </v-flex>
                   <v-flex xs12 sm12 md2>
                     <span class="highlighted"
-											><v-icon small color="primary">timelapse</v-icon>
-											Anticipación</span>
+                      ><v-icon small color="primary">timelapse</v-icon>
+                      Anticipación</span>
                   </v-flex>
                   <v-flex xs12 sm12 md1>
                     <span class="highlighted">Ov.</span>
@@ -148,9 +148,9 @@
                         <v-switch v-model="tour.overbooking" color="fly" label="Ov." class="ml-2"></v-switch>
                       </v-flex>
                       <v-flex xs1 mt-2 text-xs-center>
-                        <!-- 												<v-btn icon class="mx-0" @click="deleteTour(tour)">
-													<v-icon color="green">save</v-icon>
-												</v-btn> -->
+                        <!--                        <v-btn icon class="mx-0" @click="deleteTour(tour)">
+                          <v-icon color="green">save</v-icon>
+                        </v-btn> -->
                         <v-btn icon class="mx-0" @click="deleteTour(tour)">
                           <v-icon color="pink">delete</v-icon>
                         </v-btn>
@@ -191,7 +191,9 @@
     </div>
     <v-dialog v-model="dialog" max-width="320" persistent>
       <v-card>
-        <v-card-title class="headline"><v-icon x-large color="verde" class="mr-2">info</v-icon>Aviso</v-card-title>
+        <v-card-title class="headline">
+          <v-icon x-large color="verde" class="mr-2">info</v-icon>Aviso
+        </v-card-title>
         <v-card-text><span>Horarios actualizados correctamente</span></v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
@@ -269,10 +271,10 @@ export default {
   },
   watch: {},
   methods: {
-  	goBack(){
-  		this.dialog = false;
-  		this.$router.push("/admin/timetable/" + this.timeTableId + "/edit");
-  	},
+    goBack() {
+      this.dialog = false;
+      this.$router.push("/admin/timetable/" + this.timeTableId + "/edit");
+    },
     generateToursInday(date) {
       let start = moment(date, "DD-MM-YYYY");
       var listaS = [];
@@ -421,8 +423,8 @@ export default {
     cargarTemplates() {
       HTTP.get(
           `admin/find/timetable/${this.companyId}/${this.timeTableId}/${
-					this.date
-				}`
+          this.date
+        }`
         )
         .then(response => {
           let result = response.data;
@@ -452,8 +454,23 @@ export default {
         .catch(e => {
           console.log(e);
           this.$Progress.fail();
+          this.$router.replace("/admin/template/new-template/day/NotFound/404");
         });
     }
+  },
+  beforeRouteEnter(to, from, next) {
+    let date = to.params.date
+    let isValid = moment(date, "DD-MM-YYYY", true).isValid();
+    if (isValid) {
+      next()
+    } else {
+      next(vm => {
+        vm.$router.replace("/admin/template/new-template/day/NotFound/404");
+      })
+    }
+
+    console.log(isValid);
+
   },
   created() {
     this.timeTableId = this.$route.params.id;

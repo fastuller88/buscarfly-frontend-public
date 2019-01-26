@@ -617,6 +617,7 @@ export default {
 				.catch(e => {
 					console.log(e);
 					this.$Progress.fail();
+					this.$router.replace("/admin/timetable/edit/NotFound/404");
 				});
 		}
 	},

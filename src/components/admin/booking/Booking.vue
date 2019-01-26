@@ -61,7 +61,7 @@
                         </v-flex>
                       </v-layout>
                     </v-flex>
-                    <v-flex xs12 v-if="pasajeros.length == 0">
+                    <v-flex xs12 v-if="this.horario.unity.length">
                       <h1 class="gris--text">Seleccione al menos un asiento</h1>
                      <!--  <LoadingCard> </LoadingCard> -->
                     </v-flex>

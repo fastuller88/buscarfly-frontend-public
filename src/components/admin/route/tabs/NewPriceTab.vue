@@ -658,15 +658,20 @@ export default {
 				//console.log(this.routeSelected);
 		},
 		cargarCompany() {
+			this.$Progress.start();
 			HTTP.get(`admin/find/route/${this.companyId}/${this.route}`)
 				.then(response => {
 					let result = response.data;
 					this.data = result.data[0];
 					this.handleChangeRoute();
+					this.$Progress.finish();
 					//console.log(this.data);
 				})
 				.catch(e => {
 					console.log(e);
+					this.$Progress.fail();
+					this.$router.replace("/admin/route/prices/NotFound/404");
+
 				});
 		}
 	},

@@ -1,7 +1,13 @@
 <template>
   <v-container grid-list-lg style="max-width:300px">
 
-    <v-layout row wrap class="bus" pa-3 v-show="!loading">
+    <v-layout row wrap class="bus" pa-3>
+    <v-flex style="height:600px" text-xs-center v-if="loading">
+        <v-progress-circular
+          indeterminate
+          color="primary"
+        ></v-progress-circular>
+      </v-flex>      
       <v-flex xs12 v-for="fila in numeroFilas">
       <v-layout row wrap>
         <v-flex xs2 text-xs-center ma-0 pa-0 v-for="seat, index in takeGroupSeats(fila, 'left')">
@@ -16,12 +22,6 @@
     <v-flex xs2 mt-4 text-xs-left><span class="body-2 grey--text">Entrada</span></v-flex>
     <v-spacer></v-spacer>
     <v-icon large class="mr-3">perm_identity</v-icon>
-    </v-layout>
-    <v-layout style="height:600px" row wrap class="bus" pa-3 v-show="loading">
-      <v-progress-circular
-        indeterminate
-        color="primary"
-      ></v-progress-circular>
     </v-layout>
   </v-container>
 </template>

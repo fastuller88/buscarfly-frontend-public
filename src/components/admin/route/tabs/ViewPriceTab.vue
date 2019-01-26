@@ -234,6 +234,7 @@
 				.catch(e => {
 					console.log(e)
 					this.$Progress.fail();
+					this.$router.replace("/admin/route/prices/NotFound/404");
 				})
 
     	},

@@ -65,7 +65,7 @@ export default {
   data() {
     return {
       lenguaje: 'es',
-      url: URLWEB + 'static/img/logo_companies/',
+      url: URLWEB + 'upload/',
     }
   },
   computed: {

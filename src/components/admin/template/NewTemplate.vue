@@ -443,6 +443,7 @@ export default {
 			this.template.tours.push(newTour);
 		},
 		cargarCompany() {
+			this.$Progress.start();
 			HTTP.get(`company/find/${this.companyId}`)
 				.then(response => {
 					let company = response.data;
@@ -470,6 +471,7 @@ export default {
 					});
 					if(this.isEdit)
 						this.loadData();
+						this.$Progress.finish();
 				})
 				.catch(e => {
 					console.log(e);
@@ -481,6 +483,12 @@ export default {
 				return data._id === this.idTemplate
 			});
 			this.template = result[0];
+			if(!this.template){
+				this.$Progress.fail();
+				this.$router.replace("/admin/template/new-template/NotFound/404");
+
+			}
+
 			//console.log(this.template)
 		}
 	},

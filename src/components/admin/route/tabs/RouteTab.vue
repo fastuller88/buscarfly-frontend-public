@@ -64,6 +64,7 @@ import { _ } from 'underscore'
 import Menu from '../../Menu'
 import MenuTabs from './MenuTabs'
 import axios from 'axios'
+
 import { HTTP, MBOX_ACC_TOKEN } from '../../../../app.config'
 import store from '../../../../store'
 require('../../../../../static/css/style.css')
@@ -71,7 +72,7 @@ export default {
   name: 'route-tb-company',
   components: {
     MenuTabs,
-    Menu
+    Menu,
 
   },
   data() {
@@ -97,6 +98,8 @@ export default {
         .catch(e => {
           console.log(e)
           this.$Progress.fail();
+          //this.$router.replace("/")
+          this.$router.replace("/admin/route/NotFound/404");
         })
     }
   },
@@ -106,6 +109,6 @@ export default {
     this.cargarCompany()
   },
   mouted() {}
-}
+};
 
 </script>
