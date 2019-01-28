@@ -93,10 +93,11 @@ export default {
               let seatToSend = { isAdd: true, seat: formData.seat }
               this.$emit("updateCounterSeat", seatToSend);
               this.$emit("loading", false);
-              
-
             })
             .catch(e => {
+              this.data.seleccionado = false;
+              alert("Lo sentimos el asiento ha sido reservado, seleccione otro")
+              this.$emit("loading", false);
               console.log(e)
             })
 
@@ -114,7 +115,7 @@ export default {
       } else if(this.data.seleccionado){
         this.$emit("loading", true);
         this.positionColor = 0;
-        this.color = this.colorsTransition[this.positionColor]            
+        this.color = this.colorsTransition[this.positionColor]
 
         //console.log(formData)
         HTTP.post('admin/seat/unbooking', formData)
@@ -123,7 +124,7 @@ export default {
             let seatToSend = { isAdd: false, seat: formData.seat }
             this.$emit("updateCounterSeat", seatToSend);
             this.$emit("loading", false);
-            
+
           })
           .catch(e => {
             console.log(e)

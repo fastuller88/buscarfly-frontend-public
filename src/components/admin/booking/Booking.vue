@@ -182,7 +182,7 @@
                 <v-icon color="gray" size="130px">access_time</v-icon>
               </v-flex>
               <v-flex xs12 ml-2 class="text-xs-center px-5">
-                <span class="title grey--tex">El tiempo de espera ha terminado</span>
+                <span class="title grey--tex">El tiempo de espera ha terminado o es posible que este horario ya no este diponible</span>
                 <v-btn
                   large
                   @click="afterPayment"
@@ -473,7 +473,7 @@ export default {
     },
     log() {
       //console.log(this.contadorMin);
-      let minutosEspera = 1;
+      let minutosEspera = 30;
       this.contadorMin += 1;
       if (this.contadorMin == minutosEspera){
 		    const idTour = this.$route.params.idTour;
@@ -533,7 +533,7 @@ export default {
       .catch(e => {
         console.log(e);
         this.$Progress.fail();
-        this.$router.replace("/timeout");
+        this.dialogTimeout = true;
       });
       let session = {
         idTour:idTour,

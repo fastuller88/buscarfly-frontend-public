@@ -153,7 +153,7 @@
                 <v-flex hidden-xs-only xs12 sm3 class="text-xs-center">
                 </v-flex>
                 <v-flex xs12 sm4 text-xs-center mt-2>
-                  <a href="/" class="body-2">Ir al inicio</a>
+                  <a href="/admin" class="body-2">Ir al inicio</a>
                 </v-flex>
                 <v-flex xs12 sm5 text-xs-center px-5>
                   <v-btn block @click="$router.go()" color="buscar white--text mt-3">Volver a buscar</v-btn>
@@ -431,6 +431,8 @@ export default {
       HTTP.get('company/places/' + localStorage.getItem('companyId'))
         .then(response => {
           //alert("dasdas")
+          clearInterval(this.$options.interval)
+          this.$options.interval = setInterval(this.log, 60000)
           this.resultado_lugares = response.data
           this.isLoading = true;
           this.timeDeparture = [0, 24]
@@ -467,7 +469,7 @@ export default {
             HTTP.post('schedule/find/', data)
               .then(response => {
                 this.horarios = response.data
-                //console.log(this.horarios[0].duracion_horas)
+                console.log(this.horarios)
                 this.horarioOriginal = this.horarios
                 this.agregarGeoemtriasMapa()
                 this.getPlacesForFilter()
@@ -600,8 +602,11 @@ export default {
     log() {
 
       this.contadorMin += 1
+      let tiempoMinutos = 10;
       //console.log(this.contadorMin)
-      if (this.contadorMin == 15) this.dialog = true
+      if (this.contadorMin == tiempoMinutos){
+        this.dialog = true
+      }
     },
     loadData() {
       HTTP.get('company/places/' + localStorage.getItem('companyId'))
