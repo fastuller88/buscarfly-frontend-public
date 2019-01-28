@@ -1,27 +1,21 @@
 <template>
   <v-container grid-list-lg style="max-width:300px">
-
-    <v-layout row wrap class="bus" pa-3>
-    <v-flex style="height:600px" text-xs-center v-if="loading">
-        <v-progress-circular
-          indeterminate
-          color="primary"
-        ></v-progress-circular>
-      </v-flex>      
+    <v-layout row wrap :class="classBus" pa-3>
+      <!-- <v-progress-linear color="primaryold" v-if="loading" :indeterminate="true"></v-progress-linear> -->
       <v-flex xs12 v-for="fila in numeroFilas">
-      <v-layout row wrap>
-        <v-flex xs2 text-xs-center ma-0 pa-0 v-for="seat, index in takeGroupSeats(fila, 'left')">
-          <Seat  @loading="updateViewTransport($event)" :data="seat" :isCompleto="isCompleto" @updateCounterSeat="sumarSeat($event)"></Seat>
-        </v-flex>
-        <v-flex xs4></v-flex>
-        <v-flex xs2 text-xs-center ma-0 pa-0 v-for="seat, index in takeGroupSeats(fila, 'rigth')">
-          <Seat :data="seat" :isCompleto="isCompleto" @updateCounterSeat="sumarSeat($event)"></Seat>
-        </v-flex>
-      </v-layout>
-    </v-flex>
-    <v-flex xs2 mt-4 text-xs-left><span class="body-2 grey--text">Entrada</span></v-flex>
-    <v-spacer></v-spacer>
-    <v-icon large class="mr-3">perm_identity</v-icon>
+        <v-layout row wrap>
+          <v-flex xs2 text-xs-center ma-0 pa-0 v-for="seat, index in takeGroupSeats(fila, 'left')">
+            <Seat key="seat.number" @loading="updateViewTransport($event)" :data="seat" :isCompleto="isCompleto" @updateCounterSeat="sumarSeat($event)"></Seat>
+          </v-flex>
+          <v-flex xs4></v-flex>
+          <v-flex xs2 text-xs-center ma-0 pa-0 v-for="seat, index in takeGroupSeats(fila, 'rigth')">
+            <Seat key="seat.number"  :data="seat" :isCompleto="isCompleto" @updateCounterSeat="sumarSeat($event)"></Seat>
+          </v-flex>
+        </v-layout>
+      </v-flex>
+      <v-flex xs2 mt-4 text-xs-left><span class="body-2 grey--text">Entrada</span></v-flex>
+      <v-spacer></v-spacer>
+      <v-icon large class="mr-3">perm_identity</v-icon>
     </v-layout>
   </v-container>
 </template>
@@ -46,15 +40,23 @@ export default {
   ],
   data() {
     return {
+      classBus: ["bus"],
       transporteAsigado: true,
-      listSeats:[],
+      listSeats: [],
       countSeatSelected: 0,
       isCompleto: false,
       numeroFilas: 0,
       loading: false,
     }
   },
-  watch:{
+  watch: {
+    loading: function(val){
+      if(val)
+        this.classBus = ["bus", "disabled"]
+      else
+        this.classBus = ["bus"]
+    }
+
     // seats: function(){
     //   console.log("existe cambios en los asientos")
     //   //this.configSeats();
@@ -62,40 +64,39 @@ export default {
     // }
   },
   methods: {
-    updateViewTransport(value){
+    updateViewTransport(value) {
       this.loading = value;
     },
-    takeGroupSeats(fila, hand){
+    takeGroupSeats(fila, hand) {
       //console.log("datos de la fila " + fila)
       //console.log(this.listSeats.slice(fila, fila + 4))
-      let position = fila*4 - 4;
-      if(hand == 'left'){
-          let pair = this.listSeats.slice(position, position + 2)
-          return pair.reverse();
-      }
-      else{
-        return this.listSeats.slice(position+2, position + 4)
+      let position = fila * 4 - 4;
+      if (hand == 'left') {
+        let pair = this.listSeats.slice(position, position + 2)
+        return pair.reverse();
+      } else {
+        return this.listSeats.slice(position + 2, position + 4)
       }
     },
-    distribuirAsientos(){
+    distribuirAsientos() {
       let asientosFormatted = [];
       let totalAsiento = this.listSeats.length;
       let isPar = totalAsiento % 2 == 0
       console.log("es par +++" + isPar);
-      if(!isPar)
-        this.listSeats.push( { nombre: "seat"+totalAsiento+1, isOcupado: true, numero: totalAsiento+1, horario: "", tramo: "", visible: false });
+      if (!isPar)
+        this.listSeats.push({ nombre: "seat" + totalAsiento + 1, isOcupado: true, numero: totalAsiento + 1, horario: "", tramo: "", visible: false });
       this.listSeats.reverse();
       this.numeroFilas = this.listSeats.length / 4;
-      this.numeroFilas = math.floor(this.numeroFilas)+1;
+      this.numeroFilas = math.floor(this.numeroFilas) + 1;
     },
     sumarSeat(seat) {
 
-      if (seat.isAdd){
+      if (seat.isAdd) {
         this.countSeatSelected++;
         this.$emit("addOrRemoveSeat", seat);
-      }
-      else{
+      } else {
         this.countSeatSelected--;
+        this.$emit("addOrRemoveSeat", seat);
       }
 
       if (this.countSeatSelected < this.maxSeatSelected)
@@ -106,46 +107,46 @@ export default {
     isValid() {
       return this.countSeatSelected > 0;
     },
-    configSeats(){
+    configSeats() {
       let numberSeats = [];
       let totalSeats = 0;
       //console.log(this.horario)
 
 
-      _.each(this.horario.unity.seats, seat=>{
-        totalSeats=+seat.number
+      _.each(this.horario.unity.seats, seat => {
+        totalSeats = +seat.number
         numberSeats.push(seat)
       });
 
       //console.log("total de asientos en este tour " + totalSeats)
 
       for (var i = 0; i < totalSeats; i++) {
-        let seat = { nombre: "seat"+(i+1), isOcupado: false, seleccionado: false, numero: i+1, horario: "", tramo: "", visible:true, is_payment:false, updated: false}
+        let seat = { nombre: "seat" + (i + 1), isOcupado: false, seleccionado: false, numero: i + 1, horario: "", tramo: "", visible: true, is_payment: false, updated: false }
         this.listSeats.push(seat);
       }
       let totalSeatsInBd = this.seats ? this.seats.length : 0;
-      for (var i = 0; i < totalSeatsInBd ; i++) {
+      for (var i = 0; i < totalSeatsInBd; i++) {
         var numSeat = this.seats[i].number - 1;
-        if(!this.listSeats[numSeat].updated){
+        if (!this.listSeats[numSeat].updated) {
           this.listSeats[numSeat].updated = true;
           this.listSeats[numSeat].isOcupado = true;
-          if( this.seats[i].booking_tracks.length > 1){
-            let amountBougth = _.filter(this.seats[i].booking_tracks, bkt=>{
+          if (this.seats[i].booking_tracks.length > 1) {
+            let amountBougth = _.filter(this.seats[i].booking_tracks, bkt => {
               console.log(this.tramo)
               return bkt.is_payment == true;
             });
-            if(amountBougth.length > 0)
+            if (amountBougth.length > 0)
               this.listSeats[numSeat].is_payment = true;
             else
-               this.listSeats[numSeat].is_payment = false;
+              this.listSeats[numSeat].is_payment = false;
 
-          }else{
+          } else {
             this.listSeats[numSeat].is_payment = this.seats[i].booking_tracks[0].is_payment;
           }
         }
       }
 
-      for (var i = 0; i < this.selecteds.length ; i++) {
+      for (var i = 0; i < this.selecteds.length; i++) {
         console.log(this.selecteds[i].number)
         var numSeat = this.selecteds[i].number - 1;
         this.listSeats[numSeat].seleccionado = true;
@@ -156,7 +157,7 @@ export default {
 
       }
 
-      for (var i = 0; i < totalSeats ; i++) {
+      for (var i = 0; i < totalSeats; i++) {
         this.listSeats[i].horario = this.horario.tourId;
         this.listSeats[i].tramo = this.tramo;
         this.listSeats[i].code = this.code;
@@ -186,6 +187,14 @@ export default {
   border-color: rgba(0, 0, 0, .2) ! important;
   border-radius: 35px;
 
+}
+
+.disabled
+{
+  pointer-events: none;
+  /* for "disabled" effect */
+  opacity: 0.1;
+  background: #CCC;
 }
 
 </style>

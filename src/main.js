@@ -24,15 +24,15 @@ Vue.use(VueI18n)
 Vue.use(ElementUI, { locale })
 
 const translations = {
-	'en': {
-		'Horarios de Buses y Busetas': 'Locaso'
-	},
-	'fr': {
-		'Horarios de Buses y Busetas': "Horaires d'autobus et de shuffles"
-	},
-	'pirate': {
-		'Hello world': 'Land ho!'
-	}
+  'en': {
+    'Horarios de Buses y Busetas': 'Locaso'
+  },
+  'fr': {
+    'Horarios de Buses y Busetas': "Horaires d'autobus et de shuffles"
+  },
+  'pirate': {
+    'Hello world': 'Land ho!'
+  }
 }
 
 
@@ -45,80 +45,109 @@ Vue.use(VueProgressBar, {
 
 
 const numberFormats = {
-	'en-US': {
-		currency: {
-			style: 'currency', currency: 'USD'
-		}
-	},
-	'ja-JP': {
-		currency: {
-			style: 'currency', currency: 'JPY', currencyDisplay: 'symbol'
-		}
-	}
+  'en-US': {
+    currency: {
+      style: 'currency',
+      currency: 'USD'
+    }
+  },
+  'ja-JP': {
+    currency: {
+      style: 'currency',
+      currency: 'JPY',
+      currencyDisplay: 'symbol'
+    }
+  }
 }
 
 // Vue.use(i18n, translations)
 
 const i18n = new VueI18n({
-	locale: 'es', // set locale
-	translations, // set locale messages
-	numberFormats
+  locale: 'es', // set locale
+  translations, // set locale messages
+  numberFormats
 })
 
 Vue.use(Vuetify, {
-	theme: {
-		primaryold: '#431195',
-		primary: '#007eff',
-  	secondary: '#79589F',
-  	accent: '#6b6bbe',
-  	// error: '#ff595e',
-		error: '#ff595e',
-  	info: '#408FEC',
-  	success: '#50514F',
-  	warning: '#307eb5',
-		gris: '#666666',
-		gris3: '#eaeaea',
-		buscar: '#ff595e',
-		verde: '#007D83',
-		fly: '#fd9426',
-		azul: '#007eff',
-		negro: '#24292e',
-		azul2: '#0366d6',
-		gris2: '#586069',
-		amarillo: '#f1e05a',
-		applecore: '#77c9d4',
-		marine: '#57bc90',
-		forest: '#14351a',
-		sleekgrey: '#a5a5af',
-		applecore2: '#dcc7aa',
-		citrus: '#f7c331',
-		blueberry: '#6b7a8f',
-		sand: '#eab364',
-		carbon: '#a9a9a9',
-		turquoise: '#acbd78',
-		sea: '#92aac7',
-		greygit: '#f6f8fa',
-		bluego: '#132968',
-		info2: '#586069',
-		btndialog: '#666666',
-		header: '#fafbfc',
-		greengit: '#28a745'
-	}
+  theme: {
+    primaryold: '#431195',
+    primary: '#007eff',
+    secondary: '#79589F',
+    accent: '#6b6bbe',
+    // error: '#ff595e',
+    error: '#ff595e',
+    info: '#408FEC',
+    success: '#50514F',
+    warning: '#307eb5',
+    gris: '#666666',
+    gris3: '#eaeaea',
+    buscar: '#ff595e',
+    verde: '#007D83',
+    fly: '#fd9426',
+    azul: '#007eff',
+    negro: '#24292e',
+    azul2: '#0366d6',
+    gris2: '#586069',
+    amarillo: '#f1e05a',
+    applecore: '#77c9d4',
+    marine: '#57bc90',
+    forest: '#14351a',
+    sleekgrey: '#a5a5af',
+    applecore2: '#dcc7aa',
+    citrus: '#f7c331',
+    blueberry: '#6b7a8f',
+    sand: '#eab364',
+    carbon: '#a9a9a9',
+    turquoise: '#acbd78',
+    sea: '#92aac7',
+    greygit: '#f6f8fa',
+    bluego: '#132968',
+    info2: '#586069',
+    btndialog: '#666666',
+    header: '#fafbfc',
+    greengit: '#28a745'
+  }
 })
 
 Vue.config.productionTip = false
 
-router.beforeEach(function (to, from, next) {
-	window.scrollTo(0, 0)
-	next()
+router.beforeEach(function(to, from, next) {
+  let path = to.path;
+  let resolved = router.resolve(path)
+
+  console.log(resolved)
+  let isFree = 
+  	path == "/account/login" ||
+  	path == "/" ||
+    path == "/account/signup" ||
+    path == "/about" ||
+    path == "/infocom" ||
+    path == "/companies" ||
+    path == "/about-us" ||
+    path == "/terms" ||
+    path == "/timeout" ||
+    path == "//account/reset-password" ||
+    path == "/account/reset" ||
+    path == "*" ||
+    resolved.route.name == '404';
+  if (localStorage.getItem('userId') || isFree) {
+    window.scrollTo(0, 0)
+    next()
+  } else {
+    next('/account/login')
+  }
 })
+
+
+
+
 
 /* eslint-disable no-new */
 new Vue({
-	el: '#app',
-	i18n,
-	router,
-	store,
-	components: { App },
-	template: '<App/>'
+  el: '#app',
+  i18n,
+  router,
+  store,
+  components: { App },
+  template: '<App/>'
 })

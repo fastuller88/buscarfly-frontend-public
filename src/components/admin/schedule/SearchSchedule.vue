@@ -2,7 +2,7 @@
   <div id="serachSchedule">
     <Menu class="mb-3"></Menu>
     <!-- <v-container grid-list-md v-bind:style='[styleContainerSearch]'>    -->
-    <div class="container-lg mx-auto">
+    <div class="container-xl mx-auto">
       <v-container grid-list-md>
         <div class="subhead">
           <span class="headline">Boletería</span><br />
@@ -17,18 +17,20 @@
                 <v-flex xs12 sm3 md3 lg2>
                   <el-autocomplete clearable popper-class="my-autocomplete" placeholder="Desde: Ciudad O Lugar" v-model="seleccionado_lugar_desde" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectOrigin" size='large' style="width:100%"></el-autocomplete>
                 </v-flex>
+                <v-icon @click="invertPlaces" color="secondary">compare_arrows
+                </v-icon>
                 <v-flex xs12 sm3 md3 lg2>
                   <el-autocomplete clearable v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad O Lugar" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectFinish" style="width:100%"></el-autocomplete>
                 </v-flex>
-                <v-flex xs12 sm3 md2 lg2>
+                <v-flex xs12 sm2 md2 lg2>
                   <el-date-picker v-model="dateSalida" type="date" style='width:100%' placeholder="Ida" format="dddd dd MMM" value-format="dd-MM-yyyy" :picker-options="pickerOptionsSalida">
                   </el-date-picker>
                 </v-flex>
-                <v-flex xs12 sm3 md2 lg2>
+                <v-flex xs12 sm2 md2 lg2>
                   <el-date-picker v-model="dateVuelta" type="date" style='width:100%' placeholder="Vuelta" format="dddd dd MMM" value-format="dd-MM-yyyy" :picker-options="pickerOptionsVuelta" @focus="fechaSalidaFocus">
                   </el-date-picker>
                 </v-flex>
-                <v-flex xs6 sm3 md2 lg2>
+                <v-flex>
                   <v-menu offset-y :close-on-content-click="false" :nudge-width="200" style="width:100%">
                     <v-btn block slot="activator" dark class="mt-0 mb-0 elevation-0" style="height:40px; border:1px solid #dcdfe6; background-color:#fff">
                       <v-icon color='gris'>person</v-icon><span class='ml-2 gris--text body-2'>{{numeroPasajeros}}</span>
@@ -56,6 +58,9 @@
             </v-card>
           </v-flex>
         </v-layout>
+        <!--         <v-flex my-4>
+          <v-divider></v-divider>
+        </v-flex> -->
         <!--    </el-form>   -->
         <v-layout row wrap>
           <v-flex xs4 hidden-sm-and-down>
@@ -309,6 +314,14 @@ export default {
     }
   },
   methods: {
+    invertPlaces() {
+      let aux = this.placeOriginSelected;
+      this.placeOriginSelected = this.placeFinishSelected;
+      this.placeFinishSelected = aux;
+      this.seleccionado_lugar_desde = this.placeOriginSelected.city;
+      this.seleccionado_lugar_hasta = this.placeFinishSelected.city;
+
+    },
     clear() {
       this.horarios = [];
       this.isBuscar = false;
@@ -403,16 +416,21 @@ export default {
       else if (widthWindows <= 400) this.valorWidth = "100%"
     },
     buscarToGo() {
+      //if(this.seleccionado_lugar_desde!= "" && this.seleccionado_lugar_hasta!="")
       this.isLoading = true;
       if (this.placeOriginSelected && this.placeFinishSelected) {
         this.$router.push(`?ocity=${this.placeOriginSelected.city}&ocountry=${this.placeOriginSelected.country}&dcity=${this.placeFinishSelected.city}&dcountry=${this.placeFinishSelected.country}&date=${moment(this.dateSalida, "DD-MM-YYYY").format("DD-MM-YYYY")}`)
 
         this.buscar();
+      } else {
+        this.isLoading = false;
+        this.horarios = [];
       }
     },
     buscar() {
       HTTP.get('company/places/' + localStorage.getItem('companyId'))
         .then(response => {
+          //alert("dasdas")
           this.resultado_lugares = response.data
           this.isLoading = true;
           this.timeDeparture = [0, 24]

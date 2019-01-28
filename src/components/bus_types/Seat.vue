@@ -1,15 +1,15 @@
 <template>
   <div class="seat" v-if="data.visible">
-    <v-icon :color="getColor()" x-large  @click.stop="change">event_seat</v-icon>
-<!--     <div style="margin-top: -13px">
-    	<small  class="gris2--text strong">{{data.numero}}</small>
- 		</div>   -->
+    <v-icon :color="getColor()" x-large @click.stop="change">event_seat</v-icon>
+    <!--     <div style="margin-top: -13px">
+      <small  class="gris2--text strong">{{data.numero}}</small>
+    </div>   -->
   </div>
 </template>
 <style>
 .seat {
   background-color: transparent;
-  margin-bottom: 5px;
+  margin-bottom: 0px;
 }
 
 .el-notification__title {
@@ -29,7 +29,7 @@
 
 </style>
 <script>
-import { HTTP} from '../../app.config';
+import { HTTP } from '../../app.config';
 require('../../../static/css/style.css')
 export default {
   props: {
@@ -41,8 +41,8 @@ export default {
     return {
       e6: 1,
       show: false,
-      colorsTransition: ["bluego", "greengit"],
-      color: "bluego",
+      colorsTransition: ["secondary", "greengit"],
+      color: "secondary",
       colorBussy: "grey lighten-1",
       colorIsWatching: "applecore2",
       positionColor: 0,
@@ -51,45 +51,49 @@ export default {
     }
   },
   methods: {
-    getColor(){
+    getColor() {
       //console.log(this.data)
-      if(this.data.seleccionado)
+      if (this.data.seleccionado)
         return this.colorsTransition[1];
-      else if(this.data.isOcupado && this.data.is_payment)
+      else if (this.data.isOcupado && this.data.is_payment)
         return this.colorBussy
-      else if(this.data.isOcupado && !this.data.is_payment)
+      else if (this.data.isOcupado && !this.data.is_payment)
         return this.colorIsWatching;
-      else if(!this.data.isOcupado && !this.data.seleccionado)
+      else if (!this.data.isOcupado && !this.data.seleccionado)
         return this.color;
     },
     // Funcion para cambiar el estado del asiento
     change() {
+      //console.log("position" + this.positionColor)
       const formData = {
-      	tourId: this.data.horario,
+        tourId: this.data.horario,
         seat: {
           number: this.data.numero,
           booking_tracks: [{
-              name: this.data.tramo,
-              is_local_sale: true,
-              is_payment: false,
-              seller: this.userId,
-              code: this.data.code
-            }]
-          }
+            name: this.data.tramo,
+            is_local_sale: true,
+            is_payment: false,
+            seller: this.userId,
+            code: this.data.code
+          }]
+        }
       };
 
-      if (this.positionColor == 0 && !this.data.isOcupado) {
+      if (!this.data.isOcupado && !this.data.seleccionado) {
+
+        this.data.seleccionado = true;
         this.$emit("loading", true);
         if (!this.isCompleto) {
           // Marcar tramo en la base de datos
           HTTP.post('admin/seat/booking', formData)
             .then(response => {
               //console.log(response)
-            this.positionColor += 1;
-            this.color = this.colorsTransition[this.positionColor]
-            let seatToSend = {isAdd: true, seat: formData.seat}
-            this.$emit("updateCounterSeat", seatToSend);
-            this.$emit("loading", false);
+              this.positionColor = 1;
+              this.color = this.colorsTransition[this.positionColor]
+              let seatToSend = { isAdd: true, seat: formData.seat }
+              this.$emit("updateCounterSeat", seatToSend);
+              this.$emit("loading", false);
+              
 
             })
             .catch(e => {
@@ -107,22 +111,23 @@ export default {
             position: 'top-left'
           });
         }
-      } else if (this.positionColor > 0) {
-         this.$emit("loading", true);
-        alert("vmos bien")
+      } else if(this.data.seleccionado){
+        this.$emit("loading", true);
         this.positionColor = 0;
-        this.color = this.colorsTransition[this.positionColor]
+        this.color = this.colorsTransition[this.positionColor]            
+
+        //console.log(formData)
         HTTP.post('admin/seat/unbooking', formData)
           .then(response => {
-          this.color = this.colorsTransition[this.positionColor]
-          let seatToSend = {isAdd: false, seat: formData.seat}
-          this.$emit("updateCounterSeat", seatToSend);
-          this.$emit("loading", false);
-
+            //console.log(response)
+            let seatToSend = { isAdd: false, seat: formData.seat }
+            this.$emit("updateCounterSeat", seatToSend);
+            this.$emit("loading", false);
+            
           })
           .catch(e => {
             console.log(e)
-          });        
+          })
 
       }
 
@@ -130,9 +135,9 @@ export default {
   },
   mounted() {
     this.idBooking = this.$route.query.id;
-    this.userId =  localStorage.getItem('userId');
+    this.userId = localStorage.getItem('userId');
     console.log("selecionado seat " + this.data.seleccionado)
-    if(this.data.seleccionado)
+    if (this.data.seleccionado)
       this.color = this.colorsTransition[1];
   }
 };

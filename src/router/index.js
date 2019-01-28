@@ -7,7 +7,7 @@ Vue.use(Router)
 const routerOptions = [
 	{
   	path: '/',
-		component: 'Home'
+		component: 'InfoCompanies'
 
 	},
 	{
@@ -42,204 +42,72 @@ const routerOptions = [
 	{
 		path: '/admin',
 		component: 'admin/Dashboard',
-		beforeEnter (to, from, next) {
-			if (localStorage.getItem('userId')) {
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
 	},
 	{
 		path: '/admin/routes/new',
 		component: 'admin/CreateRoute',
-		beforeEnter (to, from, next) {
-			if (localStorage.getItem('userId')) {
-				// alert('dsadsa')
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
 	},
 	{
 		path: '/admin/schedule/search',
 		component: 'admin/schedule/SearchSchedule',
-		beforeEnter (to, from, next) {
-			if (localStorage.getItem('userId')) {
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
+
 	},
 	{
 		path: '/admin/office/new',
 		component: 'admin/office/NewOffice',
-		beforeEnter (to, from, next) {
-			if (localStorage.getItem('userId')) {
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
 	},
 	{
 		path: '/admin/routes/list-routes',
 		component: 'admin/route/ListRoutesCompany',
-		beforeEnter (to, from, next) {
-			if (localStorage.getItem('userId')) {
-				// alert(localStorage.getItem('userId'))
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
 	},
 	{
 		path: '/admin/units/list-unit',
 		component: 'admin/units/ListUnits',
-		beforeEnter (to, from, next) {
-			if (localStorage.getItem('userId')) {
-				// alert(localStorage.getItem('userId'))
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
 	},
 	{
 		path: '/admin/template/list-templates',
 		component: 'admin/template/ListTemplates',
-		beforeEnter (to, from, next) {
-			if (localStorage.getItem('userId')) {
-				// alert(localStorage.getItem('userId'))
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
 	},
 	{
 		path: '/admin/template/new-template',
 		component: 'admin/template/NewTemplate',
-		beforeEnter (to, from, next) {
-			if (localStorage.getItem('userId')) {
-				// alert(localStorage.getItem('userId'))
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
 	},
 
 	{
 		path: '/admin/price/list-prices',
 		component: 'admin/price/ListPrices',
-		beforeEnter (to, from, next) {
-			if (localStorage.getItem('userId')) {
-				// alert(localStorage.getItem('userId'))
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
 	},
 	{
 		path: '/admin/price/new-price',
 		component: 'admin/price/NewPrice',
-		beforeEnter (to, from, next) {
-			if (localStorage.getItem('userId')) {
-				// alert(localStorage.getItem('userId'))
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
 	},
 	{
 		path: '/admin/route/:route',
 		component: 'admin/route/tabs/RouteTab',
-		beforeEnter (to, from, next) {
-			if (localStorage.getItem('userId')) {
-				// alert(localStorage.getItem('userId'))
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
 	},
 	{
 		path: '/admin/route/:route/prices',
 		component: 'admin/route/tabs/PriceTab',
-		beforeEnter (to, from, next) {
-			if (localStorage.getItem('userId')) {
-				// alert(localStorage.getItem('userId'))
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
 	},
 	{
 		path: '/admin/route/:route/price/:id',
 		component: 'admin/route/tabs/ViewPriceTab',
-		beforeEnter (to, from, next) {
-			if (localStorage.getItem('userId')) {
-				// alert(localStorage.getItem('userId'))
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
 	},
 	{
 		path: '/admin/route/:route/prices/new',
 		component: 'admin/route/tabs/NewPriceTab',
-		beforeEnter (to, from, next) {
-			if (localStorage.getItem('userId')) {
-				// alert(localStorage.getItem('userId'))
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
 	},
 	{
 		path: '/admin/timetable/list-timetable',
 		component: 'admin/timetable/ListTimeTables',
-		beforeEnter (to, from, next) {
-			if (localStorage.getItem('userId')) {
-				// alert(localStorage.getItem('userId'))
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
 	},
 	{
 		path: '/admin/timetable/:id/edit',
 		component: 'admin/timetable/TimeTable',
-		beforeEnter (to, from, next) {
-			if (localStorage.getItem('userId')) {
-				// alert(localStorage.getItem('userId'))
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
 	},
 	{
 		path: '/admin/timetable/:id/day/:date',
 		component: 'admin/timetable/DayTimeTable',
-		beforeEnter (to, from, next) {
-			if (localStorage.getItem('userId')) {
-				// alert(localStorage.getItem('userId'))
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
 	},	
 	{
 		path: '/timeout',
@@ -261,17 +129,10 @@ const routerOptions = [
 	{
 		path: '/account/reset',
 		component: 'account/ConfirmReset',
-		beforeEnter (to, from, next) {
-			// to.params.token para tomar el token de la url
-			if (to.query.token) {
-				next()
-			} else {
-				next('/account/login')
-			}
-		}
 	},
 	{
   	path: '*',
+  	name:'404', 
   	component: 'NotFound'
 	}
 ]
@@ -282,6 +143,8 @@ const routes = routerOptions.map(route => {
 		component: () => import(`@/components/${route.component}.vue`)
 	}
 })
+
+
 
 export default new Router({
 	routes,

@@ -6,13 +6,14 @@
 				<v-flex xs12 mb-2>
 					<div>
 						<span class="headline">Venta de boletos</span><br/>
+						<span  class="counter-tramos">{{totalSeats}}</span><span class="mr-3 highlighted gris--text"> Asientos disponibles</span>
 			<!-- 			<span class="gris--text subheading">Mira todos los precios asignados a una ruta</span><br/> -->
 					</div>
 				</v-flex>
 				<v-flex xs12 mb-3>
 					<v-divider></v-divider>
 				</v-flex>
-        <v-flex d-flex xs12 sm12 md12 lg9 xl9 order-sm2 order-md2 order-lg1 order-xs3 mt-4>
+        <v-flex d-flex xs12 sm12 md12 lg9 xl9 order-sm2 order-md2 order-lg1 order-xs3 mt-1>
           <v-layout row wrap >
             <v-flex xs12 md7 v-show="paso == 1" >
               <v-slide-y-transition>
@@ -61,8 +62,8 @@
                         </v-flex>
                       </v-layout>
                     </v-flex>
-                    <v-flex xs12 v-if="this.horario.unity.length">
-                      <h1 class="gris--text">Seleccione al menos un asiento</h1>
+                    <v-flex xs12 v-if=" pasajeros.length ==0">
+                      <h2 class="fly--text">Seleccione al menos un asiento</h2>
                      <!--  <LoadingCard> </LoadingCard> -->
                     </v-flex>
                     <v-flex xs12 v-if="pasajeros.length > 0" v-for="passanger, index in pasajeros">
@@ -159,8 +160,8 @@
         </v-flex>
         <v-flex xs12 sm12 md12 lg3 xl3 order-xs1 class="mt-4 pt-3">
           <SummaryTrip v-if="showSummary" :horario="horario" :personas="totalPasajeros"></SummaryTrip>
-          <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block color="fly white--text" @click.native="siguiente" class="hidden-md-and-down">Continuar</v-btn>
-          <v-btn :loading="isCompleted" v-if="paso != 1" large block color="fly white--text" @click.native="submit" class="hidden-md-and-down">Pagar</v-btn>
+          <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block color="buscar white--text" @click.native="siguiente" class="hidden-md-and-down">Continuar</v-btn>
+          <v-btn :loading="isCompleted" v-if="paso != 1" large block color="buscar white--text" @click.native="submit" class="hidden-md-and-down">Pagar</v-btn>
         </v-flex>
       </v-layout>
     </v-container>
@@ -174,6 +175,33 @@
         </v-card-actions>
       </v-card>
     </v-dialog>    
+    <v-dialog v-model="dialogTimeout" max-width="380" persistent>
+          <v-card flat class="pa-4">
+            <v-layout row wrap align-center justify-center>
+              <v-flex xs12 text-xs-center mb-4>
+                <v-icon color="gray" size="130px">access_time</v-icon>
+              </v-flex>
+              <v-flex xs12 ml-2 class="text-xs-center px-5">
+                <span class="title grey--tex">El tiempo de espera ha terminado</span>
+                <v-btn
+                  large
+                  @click="afterPayment"
+                  block
+                  color="buscar white--text mt-3"
+                  >Refrescar</v-btn>
+                <v-btn
+                	mt-2
+                  large
+                  flat
+                  @click="$router.go(-1)"
+                  block
+                  color="buscar white--text mt-3"
+                  >Regresar</v-btn>                  
+              </v-flex>
+            </v-layout>
+          </v-card>
+    </v-dialog> 
+
   </div>
 </template>
 <script>
@@ -205,7 +233,7 @@ export default {
   },
   data() {
     return {
-
+    	dialogTimeout: false,
       idBusType:1,
       listUnitys: [],
       unitySelected:{},
@@ -231,6 +259,7 @@ export default {
       idHorario: "",
       pasajeros: [],
       totalPasajeros: 0,
+      totalSeats: 0
 
 
     };
@@ -287,6 +316,7 @@ export default {
           let isTrackPartOfPath = this.isTrackPartOfPath(this.tramo, data.booking_tracks);
           if(data.booking_tracks[0].code!=this.codeView && isTrackPartOfPath){
             this.asientos.push(data);
+            this.totalSeats = this.horario.unity.seats[0].number - this.asientos.length - this.seatsSelected.length;
             this.idBusType++;
           }
         }else{
@@ -304,6 +334,7 @@ export default {
         .then(response => {
           this.$Progress.finish();
           this.asientos = response.data.seats;
+          this.totalSeats = this.horario.unity.seats[0].number - this.asientos.length - this.seatsSelected.length;
           this.idBusType++;
         })
         .catch(e => {
@@ -376,13 +407,19 @@ export default {
     updatePassangers(seat){
       //console.log("estes es el asiento")
       //console.log(seat)
-      this.sendSeat(seat);
+      let seatRecived = seat;
       if(seat.isAdd){
       	this.totalPasajeros++
         this.newPassanger(seat.seat.number);
         this.seatsSelected.push(seat.seat);
+        this.sendSeat(seat);
+        this.totalSeats--
       }else{
       	this.totalPasajeros--
+      	this.deletePassager(seat.seat.number);
+      	this.seatsSelected = _.filter(this.seatsSelected, seat=>{ return seat.number != seatRecived.seat.number });
+      	this.totalSeats++
+      	socket.emit('SEND_MESSAGE', {});
       }
       //console.log("----"+this.totalPasajeros)
 
@@ -390,6 +427,9 @@ export default {
     newPassanger(seat){
      let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat, valid: false, tipo_identificacion: "", identifiacion: ""};
      this.pasajeros.push(newPassanger);
+    },
+    deletePassager(seat){
+    	this.pasajeros = _.filter(this.pasajeros, pasajero=> {return pasajero.seat != seat});
     },
     beforeLoadPage(data){
       socket.emit('SEND_MESSAGE', {});
@@ -433,8 +473,23 @@ export default {
     },
     log() {
       //console.log(this.contadorMin);
+      let minutosEspera = 1;
       this.contadorMin += 1;
-      if (this.contadorMin == 15) this.$router.replace("/timeout");
+      if (this.contadorMin == minutosEspera){
+		    const idTour = this.$route.params.idTour;
+		    const idTrack = this.$route.params.idTrack;
+		    const idUser = localStorage.getItem('userId');    
+		    let session = {
+		      idTour: this.idTour,
+		      idTrack: this.idTrack,
+		      idUser: this.idUser,
+		      code : this.codeView
+		    };
+		    console.log("beferodesroy")
+		    this.beforeLoadPage(session);   
+		    //this.$router.replace("/timeout");   	
+		    this.dialogTimeout = true;
+      }
     },
   },
   mounted() {
@@ -461,6 +516,8 @@ export default {
         this.horario.tourId = idTour;
         if(this.horario.unity){
           this.transporteAsigado = true;
+          this.totalSeats = this.horario.unity.seats[0].number;
+          this.totalSeats-=this.asientos.length
         }else{
           this.getUnitys();
           this.transporteAsigado = false;
@@ -493,7 +550,7 @@ export default {
     this.$options.interval = setInterval(this.log, 60000);
     // Ok? What about check if timer works?
     // And it's not reactive so you should create data option
-    console.log(this.$options.interval !== null);
+    //console.log(this.$options.interval !== null);
     // Still ok? So what about reusable timers?
     // New method for that? Rly?
 
@@ -515,6 +572,14 @@ export default {
     //alert(this.codeView);
 
   },
+// beforeRouteLeave (to, from, next) {
+//   const answer = window.confirm('Do you really want to leave? you have unsaved changes!')
+//   if (answer) {
+//     next()
+//   } else {
+//     next(false)
+//   }
+// }  
   // beforeRouteLeave (to, from, next) {
   //   console.log(to)
   //   //next();
