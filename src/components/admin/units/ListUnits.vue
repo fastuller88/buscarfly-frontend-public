@@ -57,7 +57,7 @@
             </v-card>
           </v-flex>
           <v-flex xs12 mt-3>
-            <v-data-table :headers="headers" :items="listUnitys" hide-actions class="elevation-1"  item-key="_id">
+            <v-data-table :headers="headers" :items="listUnitys" hide-actions class="elevation-0"  item-key="_id">
               <template slot="no-data">
                 <v-layout my-3 justify-center align-center row wrap class="box-no-result">
                   <v-flex xs6 text-xs-center>

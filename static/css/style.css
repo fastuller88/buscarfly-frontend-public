@@ -115,16 +115,19 @@ border-radius: 5px ! important;
 }
 
 
-a {
+.link {
   text-decoration: none;
   color: #24292e !important;
 }
-a:hover {
-  /*text-decoration: none; color: red; border-bottom: 1px solid #1177FF;*/
-  font-weight: 700;
+
+.link:hover {
+
+/*  font-weight: 700;*/
+  color: #0366d6 !important;
 }
 
 .header{
   background-color: #fafbfc ! important;
   border-bottom: 1px solid #e1e4e8 ! important;
 }
+

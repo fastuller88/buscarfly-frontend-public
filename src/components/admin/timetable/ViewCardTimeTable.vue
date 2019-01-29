@@ -8,8 +8,8 @@
         mt-1
 			 >
 				<v-flex xs11 mb-1>
-					<router-link  :to="link">
-					 <a class="headline negro--text">{{data.name}}</a>
+					<router-link  :to="link" class="headline link">
+					 {{data.name}}
 					</router-link>
 <!--
 

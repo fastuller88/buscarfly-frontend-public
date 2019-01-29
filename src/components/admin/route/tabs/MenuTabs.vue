@@ -4,13 +4,13 @@
 			<div>
 				<v-layout row wrap pt-4>
 					<v-flex xs12>
-						<router-link to="/admin/routes/list-routes">
-							<a class="headline">Mis Rutas / </a>
+						<router-link to="/admin/routes/list-routes" class="headline link">
+							Mis Rutas /
 						</router-link>
-						<router-link to="#">
-							<a class="title highlighted">{{ data.name }}</a>
+						<router-link to="#" class="title highlighted link">
+							{{ data.name }}
 						</router-link>
-						<br/>						
+						<br/>
 						<span v-for="(stop, index) in data.stops">
 							{{ stop.name }}
 							<span v-if="index < data.stops.length - 1"> - </span></span>
@@ -22,7 +22,7 @@
 							text-color="white"
 							>{{ data.name }}
 						<v-spacer></v-spacer>
-						</v-chip>					
+						</v-chip>
 
 					<v-flex xs12 pt-0>
 						<v-tabs grow color="header" v-model="activeted">

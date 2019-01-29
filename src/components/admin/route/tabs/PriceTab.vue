@@ -28,8 +28,8 @@
 								<v-flex xs12 mb-5 v-if="data.tracks">
 									<v-layout  row wrap v-for="price, index in data.tracks[0].prices"	align-center justify-center class="mb-2">
 										<v-flex xs9>
-											<router-link  :to="'/admin/route/'+data._id+'/price/'+price._id">
-											 <a class="title">{{price.name}}</a>
+											<router-link  :to="'/admin/route/'+data._id+'/price/'+price._id" class="title link">
+											{{price.name}}
 											</router-link>
 										</v-flex>
 										<v-flex xs3 text-xs-right>

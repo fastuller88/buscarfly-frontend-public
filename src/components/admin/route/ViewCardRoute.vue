@@ -3,13 +3,11 @@
 		<v-layout justify-center align-center row wrap mt-1>
 			<v-flex xs9 mb-1>
 				<!-- <el-button class="headline negro--text" type="text">{{trayecto[0].name}}</el-button> -->
-				<router-link :to="link">
-					<a class="headline negro--text">
+				<router-link :to="link" class="headline link">
 						<span v-for="(stop, index) in trayecto[0].stops">
 							{{ stop.city }}
 							<span v-if="index < trayecto[0].stops.length - 1"> - </span></span
 						>
-					</a>
 				</router-link>
 				<v-chip
 					small
@@ -51,7 +49,7 @@
 				<span v-if="trayecto[0].tracks[0].prices" class="counter-horarios">{{
 					trayecto[0].tracks[0].prices.length
 				}}</span>
-				<router-link :to="'/admin/route/' + trayecto[0]._id + '/prices'">
+				<router-link :to="'/admin/route/' + trayecto[0]._id + '/prices'" class="link">
 					<span v-if="trayecto[0].tracks[0].prices" class="mr-3">{{
 						trayecto[0].tracks.length === 1
 							? "Modelos de precios"

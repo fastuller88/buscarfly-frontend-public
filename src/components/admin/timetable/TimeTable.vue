@@ -6,12 +6,11 @@
 				<v-container py-3 pl-4>
 					<v-layout row wrap>
 						<v-flex xs12>
-							<router-link to="/admin/timetable/list-timetable">
-								<a class="headline">Mis Planificaciones / </a>
+							<router-link to="/admin/timetable/list-timetable"  class="headline link">
+								Mis Planificaciones /
 							</router-link>
-							<router-link to="#">
-								<a class="headline">{{ data.name }}</a
-								><br />
+							<router-link to="#"  class="headline link">
+							{{ data.name }}<br />
 							</router-link>
 						</v-flex>
 					</v-layout>

@@ -55,14 +55,14 @@
                         </v-autocomplete>
                       </v-flex>
                       <v-flex xs12>
-                        <v-btn  color="fly" dark  @click.native="afterPayment">ASIGNAR TRANSPORTE</v-btn>
+                        <v-btn  color="buscar" dark  @click.native="afterPayment">ASIGNAR TRANSPORTE</v-btn>
                       </v-flex>
                         <v-flex xs12 mt-3>
-                          <span class="gris--text">Si aún no has decidido que unidad de transporte es la que se asignará a este vieje, es buena idea seleccionar (o crear si aún no lo has hecho) un transporte temporal con un número de asientos discreto para evitar la sobre venta.</span>
+                          <span class="gris--text">Si aún no has decidido que unidad de transporte es la que se asignará a este vieje, es buena idea seleccionar <router-link to="/admin/units/list-unit">(o crear si aún no lo has hecho)</router-link> un transporte temporal con un número de asientos discreto para evitar la sobre venta.</span>
                         </v-flex>
                       </v-layout>
                     </v-flex>
-                    <v-flex xs12 v-if=" pasajeros.length ==0">
+                    <v-flex xs12 v-if=" pasajeros.length==0 && transporteAsigado">
                       <h2 class="fly--text">Seleccione al menos un asiento</h2>
                      <!--  <LoadingCard> </LoadingCard> -->
                     </v-flex>

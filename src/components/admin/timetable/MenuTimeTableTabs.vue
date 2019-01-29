@@ -4,12 +4,12 @@
 			<div>
 				<v-layout row wrap py-4>
 					<v-flex xs12>
-						<router-link to="/admin/timetable/list-timetable">
-							<a class="headline">Mis Planificaciones / </a>
+						<router-link to="/admin/timetable/list-timetable"  class="headline link">
+						Mis Planificaciones /
 						</router-link>
-						<router-link to="#">
-							<a class="headline">{{ data.name }}</a
-							><br />
+						<router-link to="#"  class="headline link">
+							{{ data.name }}
+							<br />
 						</router-link>
 					</v-flex>
 <!-- 					<v-flex xs12 pt-2>
