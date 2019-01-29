@@ -1,7 +1,7 @@
 <template>
   <div id="booking">
     <Menu></Menu>
-    <v-container grid-list-xs style="max-width:80%;">
+    <v-container grid-list-xs style="max-width:85%;">
       <v-layout row wrap>
 				<v-flex xs12 mb-2>
 					<div>
@@ -67,7 +67,7 @@
                      <!--  <LoadingCard> </LoadingCard> -->
                     </v-flex>
                     <v-flex xs12 v-if="pasajeros.length > 0" v-for="passanger, index in pasajeros">
-                      <Passanger :ref="'p'+index" :isMain="index == 0" :data="passanger"></Passanger>
+                      <Passanger :ref="'p'+index" :isMain="index == 0" :data="passanger" @updatePassanger="updateTypePassaanger($event)"></Passanger>
                     </v-flex>
                     <v-flex xs6 mt-3 pb-5 hidden-sm-and-down>
                       <!-- <v-btn large block color="fly white--text" @click.native="siguiente">Continuar</v-btn> -->
@@ -159,7 +159,7 @@
           </v-layout>
         </v-flex>
         <v-flex xs12 sm12 md12 lg3 xl3 order-xs1 class="mt-4 pt-3">
-          <SummaryTrip v-if="showSummary" :horario="horario" :personas="totalPasajeros"></SummaryTrip>
+          <SummaryTrip :key="idSummaryTrip" v-if="showSummary" :horario="horario" :passangers="pasajeros"></SummaryTrip>
           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block color="buscar white--text" @click.native="siguiente" class="hidden-md-and-down">Continuar</v-btn>
           <v-btn :loading="isCompleted" v-if="paso != 1" large block color="buscar white--text" @click.native="submit" class="hidden-md-and-down">Pagar</v-btn>
         </v-flex>
@@ -233,6 +233,7 @@ export default {
   },
   data() {
     return {
+    	prices:{},
     	dialogTimeout: false,
       idBusType:1,
       listUnitys: [],
@@ -259,7 +260,9 @@ export default {
       idHorario: "",
       pasajeros: [],
       totalPasajeros: 0,
-      totalSeats: 0
+      totalSeats: 0,
+      idSummaryTrip: 1,
+
 
 
     };
@@ -274,6 +277,10 @@ export default {
     }
   },
   methods: {
+  	updateTypePassaanger(){
+  		this.idSummaryTrip++;
+
+  	},
     isTrackPartOfPath(track, bookingTracks) {
       console.log(track)
       console.log(bookingTracks)
@@ -370,7 +377,8 @@ export default {
             number: pasajero.seat,
             country: pasajero.pais,
             identity_type: pasajero.tipo_identificacion,
-            identity_number: pasajero.identifiacion
+            identity_number: pasajero.identifiacion,
+            type_passanger: pasajero.tipo_pasajero
           }
           return pass;
       });
@@ -425,7 +433,7 @@ export default {
 
     },
     newPassanger(seat){
-     let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat, valid: false, tipo_identificacion: "", identifiacion: ""};
+     let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat, valid: false, tipo_identificacion: "", identifiacion: "", tipo_pasajero: "adult"};
      this.pasajeros.push(newPassanger);
     },
     deletePassager(seat){
@@ -510,9 +518,10 @@ export default {
 		HTTP.get(`admin/tour/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}`)
 			.then(response => {
 				this.asientos = response.data.seats;
-        //console.log(this.asientos)
 				this.tramo = response.data.tramo;
         this.horario = response.data.track;
+        //console.log(this.horario)
+        //this.prices = response.data.prices;
         this.horario.tourId = idTour;
         if(this.horario.unity){
           this.transporteAsigado = true;

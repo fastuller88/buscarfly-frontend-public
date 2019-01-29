@@ -5,8 +5,8 @@
         <div class="subheading">Detalles del Viaje</div>
         <span class="subheading negrita">{{horario.lugar_origen.value}}</span>
         <v-icon color="grey">trending_flat</v-icon><span class="ml-2 subheading negrita">{{horario.lugar_destino.value}}</span><br />
-        <span class="title"> {{personas}} </span>
-        <v-icon  color="secondary">person</v-icon>
+        <span class="title"> {{passangers.length}} </span>
+        <v-icon color="secondary">person</v-icon>
       </div>
     </v-card-title>
     <div class="card-resumen-inside">
@@ -31,23 +31,25 @@
     </div>
     <div class="card-resumen-inside">
       <v-layout row wrap>
-        <v-flex xs9 class="caja-valores">
-          <span class="caption">Pasajes ({{personas}})</span><br /><br />
-        </v-flex>
-        <v-flex xs3 class="text-xs-right caja-valores">
-          <span class="caption">{{$n(valorTotal, 'currency') }}</span><br /><br />
-        </v-flex>
 <!--         <v-flex xs9 class="caja-valores">
+          <span class="caption">Pasajes ({{passangers.length}})</span><br /><br />
+        </v-flex> -->
+<!--         <v-flex xs3 class="text-xs-right caja-valores">
+          <span class="caption">{{$n(valorTotal, 'currency') }}</span><br /><br />
+        </v-flex> -->
+        <!--         <v-flex xs9 class="caja-valores">
           <span class="caption">Servicio</span><br /><br />
         </v-flex>
         <v-flex xs3 class="text-xs-right caja-valores">
           <span class="caption">{{$n(horario.valor_servicio, 'currency') }}</span><br /><br />
         </v-flex>
- -->        <v-flex xs9 class="caja-valores">
-          <span class="subheading negrita">Total <span class="caption">(incluido impuestos)</span></span>
+ -->
+        <v-flex xs8>
+          <span class="subheading negrita">Boletos: {{textTypesPassanger}} <!-- <span class="caption">(incluido impuestos)</span> -->
+        </span>
         </v-flex>
-        <v-flex xs3 class="text-xs-right caja-valores">
-          <span class="subheading negrita">{{$n (valorPagar, 'currency') }}</span>
+        <v-flex xs4 class="text-xs-right caja-valores">
+          <span class="title negrita">{{$n (valorTotal, 'currency') }}</span>
         </v-flex>
       </v-layout>
     </div>
@@ -56,30 +58,53 @@
 <script>
 import moment from 'moment'
 import { URLWEB } from '../../../app.config';
+import { _ } from 'underscore';
 
 export default {
   components: {
 
   },
-  props: ['horario', 'personas'],
+  props: ['horario', 'passangers'],
   data() {
     return {
       lenguaje: 'es',
       url: URLWEB + 'upload/',
+      valorTotal: 0,
+      listPrices: [],
+      textTypesPassanger: '',
+      typesPassenger: [{
+        value: 'adult',
+        label: 'Adulto',
+        labelp: 'Adultos'
+      }, {
+        value: 'child',
+        label: 'Niño',
+        labelp: 'Niños'
+      }, {
+        value: 'senior',
+        label: 'Tercera edad',
+        labelp: 'Tercera edad'
+      }, {
+        value: 'special',
+        label: 'Discapacitado',
+        labelp: 'Discapacitados'
+      }],
+    }
+  },
+  watch: {
+    passangers: function() {
+      this.reviewPrices();
     }
   },
   computed: {
-    arrivalTime(){
-      return this.horario.arrival_time.substring(0,5);
-    },
-    valorTotal: function() {
-      // `this` points to the vm instance
-      return this.horario.numero_personas * this.horario.precio
+    arrivalTime() {
+      return this.horario.arrival_time.substring(0, 5);
     },
     valorPagar: function() {
       // `this` points to the vm instance
       return this.valorTotal + this.horario.valor_servicio
     },
+
     fechaSalidaConvert: function() {
       //console.log("fecha  "+this.horario.fecha_salida)
       // const fecha = moment(this.horario.fecha_salida).format('DD-MM-YYYY');
@@ -89,10 +114,48 @@ export default {
       return moment(this.horario.shortdate, 'YYYY-MM-DD').format('ddd D MMM');
     }
   },
+  methods: {
+    reviewPrices() {
+      this.textTypesPassanger = '',
+      this.listPrices = [];
+      console.log("calculando")
+      //console.log(this.passangers)
+      let typesPrices = this.horario.prices.types[0].types;
+      let types = Object.keys(typesPrices);
+      let typesValuePrices = Object.keys(typesPrices).map(i => typesPrices[i]);
+
+
+      _.each(types, (type, index) => {
+        let passangerType = _.filter(this.passangers, passanger => {
+          return passanger.tipo_pasajero == types[index];
+        });
+        let numberPassangerType = passangerType.length
+        let valuePrice = typesValuePrices[index];
+        if (numberPassangerType > 0)
+          this.listPrices.push({ "type": types[index], amount: numberPassangerType, price: valuePrice })
+      })
+
+      this.valorTotal = _.reduce(this.listPrices, (memo, item, idx) => {
+        return memo + (item.price * item.amount)
+      }, 0);
+
+      this.textTypesPassanger = _.reduce(this.listPrices, (memo, item, idx) => {
+
+        let typo = _.find(this.typesPassenger, types => {return types.value == item.type });
+
+        console.log(typo)
+
+
+        return memo + (item.amount + ' ' + (item.amount == 1 ? typo.label : typo.labelp) + (this.listPrices.length - 1 > idx ? ', ' : ''));
+      }, '');
+
+      console.log(this.textTypesPassanger)
+
+    },
+  },
   mounted: function() {
     moment.locale(this.lenguaje);
-    console.log("++++");
-    console.log(this.horario)
+    this.reviewPrices()
   }
 };
 
@@ -117,8 +180,6 @@ export default {
   font-weight: bold;
 }
 
-.caja-valores {
-  height: 25px;
-}
+
 
 </style>

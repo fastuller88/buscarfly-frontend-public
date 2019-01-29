@@ -1,9 +1,9 @@
 <template>
-  <el-form :model="data"  :rules="rules" ref="ruleForm" v-if="isMain">
+  <el-form :model="data" :rules="rules" ref="ruleForm" v-if="isMain">
     <v-layout row wrap>
       <v-flex xs12 mb-3>
         <v-icon color="greengit">event_seat</v-icon><span class="title"> {{data.seat}}</span>
-        <br/>
+        <br />
         <span class="body-2" v-if="!isMain"> <v-icon small color="git">person</v-icon> Pasajero </span>
         <span class="body-2" v-if="isMain"> <v-icon small color="git">person</v-icon> Pasajero Principal</span>
       </v-flex>
@@ -44,13 +44,22 @@
           </el-input>
         </el-form-item>
       </v-flex>
+      <v-flex xs12 md6>
+        <span class="body-1">Tipo pasajero</span>
+        <el-form-item prop="types_passenger">
+          <el-select v-model="data.tipo_pasajero" placeholder="" style="width:100%; margin-top:2px">
+            <el-option v-for="item in types_passenger" :key="item.alpha3Code" :label="item.label" :value="item.value">
+            </el-option>
+          </el-select>
+        </el-form-item>
+      </v-flex>
     </v-layout>
   </el-form>
   <el-form :model="data" ref="ruleForm" v-else>
     <v-layout row wrap>
       <v-flex xs12 mb-3>
         <v-icon color="greengit">event_seat</v-icon><span class="title"> {{data.seat}}</span>
-        <br/>
+        <br />
         <span class="body-2" v-if="!isMain"> <v-icon small color="git">person</v-icon> Pasajero </span>
         <span class="body-2" v-if="isMain"> <v-icon small color="git">person</v-icon> Pasajero Principal</span>
       </v-flex>
@@ -68,8 +77,17 @@
           </el-input>
         </el-form-item>
       </v-flex>
+      <v-flex xs12 md6>
+        <span class="body-1">Tipo pasajero</span>
+        <el-form-item prop="types_passenger">
+          <el-select v-model="data.tipo_pasajero" placeholder="" style="width:100%; margin-top:2px">
+            <el-option v-for="item in types_passenger" :key="item.alpha3Code" :label="item.label" :value="item.value">
+            </el-option>
+          </el-select>
+        </el-form-item>
+      </v-flex>      
     </v-layout>
-  </el-form>  
+  </el-form>
 </template>
 <script>
 import axios from 'axios';
@@ -118,21 +136,38 @@ export default {
         value: 'Otros',
         label: 'Otros'
       }],
+      types_passenger: [{
+        value: 'adult',
+        label: 'Adulto'
+      }, {
+        value: 'child',
+        label: 'Niño'
+      }, {
+        value: 'senior',
+        label: 'Tercera edad'
+      },{
+        value: 'special',
+        label: 'Discapacitado'
+      }],
       value: '',
       countries: [],
       loading: false,
     }
   },
-  watch:{
-    "data.nombre": function(val){
+  watch: {
+    "data.nombre": function(val) {
       this.submitForm();
-      this.data.valid  =  this.isComponentValid
+      this.data.valid = this.isComponentValid
 
     },
-    "data.apellido": function(val){
+    "data.apellido": function(val) {
       this.submitForm();
-      this.data.valid  =  this.isComponentValid
+      this.data.valid = this.isComponentValid
+    },
+    "data.tipo_pasajero": function(val){
+      this.$emit("updatePassanger", true);
     }
+  
   },
   methods: {
     submitForm() {
@@ -166,7 +201,7 @@ export default {
       }
     }
   },
-  mounted(){
+  mounted() {
     this.submitForm();
   }
 };
