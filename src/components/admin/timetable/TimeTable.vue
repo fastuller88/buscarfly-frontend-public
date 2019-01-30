@@ -176,18 +176,19 @@
 		</v-dialog>
 		<v-dialog v-model="dialogDelete" max-width="500" persistent>
 			<v-card>
-				<v-card-title class="headline">Aviso</v-card-title>
+				<v-card-title class="headline"><v-icon x-large color="info2" class="mr-2">info</v-icon>Aviso</v-card-title>
 				<v-card-text
-					><span
-						>¿Esta seguro de eliminar los horarios de estos días?</span
-					></v-card-text
+					><span>
+					¿Esta seguro de eliminar los horarios de estos días?</span><br/><br/>
+					<strong>Importante:</strong><span> Si hay boletos reservados en algúnos horarios, el sistema rechazará la eliminación de estos horarios. En este caso primero tendrás que reasignar las reservas a un horario diferente</span>
+					</v-card-text
 				>
 				<v-card-actions>
 					<v-spacer></v-spacer>
-					<v-btn color="fly" flat="flat" @click.native="cancelDelete"
+					<v-btn color="btndialog" flat="flat" @click.native="cancelDelete"
 						>Cancelar</v-btn
 					>
-					<v-btn color="fly" flat="flat" @click.native="deleteDay"
+					<v-btn color="btndialog" flat="flat" @click.native="deleteDay"
 						>Aceptar</v-btn
 					>
 				</v-card-actions>

@@ -55,7 +55,7 @@
                         </v-autocomplete>
                       </v-flex>
                       <v-flex xs12>
-                        <v-btn  color="buscar" dark  @click.native="afterPayment">ASIGNAR TRANSPORTE</v-btn>
+                        <v-btn  color="buscar" dark  @click.native="putUnityInTour">ASIGNAR TRANSPORTE</v-btn>
                       </v-flex>
                         <v-flex xs12 mt-3>
                           <span class="gris--text">Si aún no has decidido que unidad de transporte es la que se asignará a este vieje, es buena idea seleccionar <router-link to="/admin/units/list-unit">(o crear si aún no lo has hecho)</router-link> un transporte temporal con un número de asientos discreto para evitar la sobre venta.</span>
@@ -174,7 +174,7 @@
           <v-btn  color="btndialog" flat="flat" @click.native="afterPayment">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
-    </v-dialog>    
+    </v-dialog>
     <v-dialog v-model="dialogTimeout" max-width="380" persistent>
           <v-card flat class="pa-4">
             <v-layout row wrap align-center justify-center>
@@ -196,11 +196,11 @@
                   @click="$router.go(-1)"
                   block
                   color="buscar white--text mt-3"
-                  >Regresar</v-btn>                  
+                  >Regresar</v-btn>
               </v-flex>
             </v-layout>
           </v-card>
-    </v-dialog> 
+    </v-dialog>
 
   </div>
 </template>
@@ -277,6 +277,27 @@ export default {
     }
   },
   methods: {
+    putUnityInTour(){
+      this.$Progress.start();
+      const formData = {
+        tourId: this.idTour,
+        attr: "unity",
+        value: this.unitySelected
+      };
+
+      HTTP.post('admin/tour/change_in_tour', formData)
+        .then(response => {
+           this.$Progress.finish();
+          this.$router.go("/")
+          //console.log(response)
+
+        })
+        .catch(e => {
+          console.log(e)
+           this.$Progress.fail();
+
+        });
+    },
   	updateTypePassaanger(){
   		this.idSummaryTrip++;
 
@@ -306,7 +327,7 @@ export default {
      }
       }
       return isBooking;
-  },    
+  },
     startRealTime(){
       console.log("inicio real time")
       let idTour = this.$route.params.idTour
@@ -317,7 +338,7 @@ export default {
       });
       //configuro para escuchar MESSAGE
       socket.on('MESSAGE', (data) => {
-        // esto es para actualizar la 
+        // esto es para actualizar la
         // vista de los otros usuarios sin perder sus propios selecionados
         if(data.number){
           let isTrackPartOfPath = this.isTrackPartOfPath(this.tramo, data.booking_tracks);
@@ -438,6 +459,8 @@ export default {
     },
     deletePassager(seat){
     	this.pasajeros = _.filter(this.pasajeros, pasajero=> {return pasajero.seat != seat});
+
+
     },
     beforeLoadPage(data){
       socket.emit('SEND_MESSAGE', {});
@@ -450,6 +473,9 @@ export default {
         });
     },
     siguiente() {
+      let firstPassanger = this.pasajeros[0];
+      this.pasajeros[0].valid = firstPassanger.nombre != "" && firstPassanger.apellido != "";
+      console.log("primer pasajero" + this.pasajeros[0].valid)
       let isValidPajsaros = false;
       var isAllSeats = this.$refs.bus.isValid();
       if (!isAllSeats) {
@@ -486,7 +512,7 @@ export default {
       if (this.contadorMin == minutosEspera){
 		    const idTour = this.$route.params.idTour;
 		    const idTrack = this.$route.params.idTrack;
-		    const idUser = localStorage.getItem('userId');    
+		    const idUser = localStorage.getItem('userId');
 		    let session = {
 		      idTour: this.idTour,
 		      idTrack: this.idTrack,
@@ -494,8 +520,8 @@ export default {
 		      code : this.codeView
 		    };
 		    console.log("beferodesroy")
-		    this.beforeLoadPage(session);   
-		    //this.$router.replace("/timeout");   	
+		    this.beforeLoadPage(session);
+		    //this.$router.replace("/timeout");
 		    this.dialogTimeout = true;
       }
     },
@@ -568,7 +594,7 @@ export default {
     clearInterval(this.$options.interval);
     const idTour = this.$route.params.idTour;
     const idTrack = this.$route.params.idTrack;
-    const idUser = localStorage.getItem('userId');    
+    const idUser = localStorage.getItem('userId');
     let session = {
       idTour: this.idTour,
       idTrack: this.idTrack,
@@ -588,7 +614,7 @@ export default {
 //   } else {
 //     next(false)
 //   }
-// }  
+// }
   // beforeRouteLeave (to, from, next) {
   //   console.log(to)
   //   //next();

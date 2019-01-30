@@ -85,7 +85,7 @@
             </el-option>
           </el-select>
         </el-form-item>
-      </v-flex>      
+      </v-flex>
     </v-layout>
   </el-form>
 </template>
@@ -113,7 +113,7 @@ export default {
         ],
         email: [
           // { required: true, message: 'Requerido', trigger: 'blur' },
-          { type: 'email', message: 'Formato incorrecto', trigger: 'blur,change' }
+           { type: 'email', message: 'Formato incorrecto', trigger: ['blur', 'change'] }
         ],
         pais: [
           // { required: true, message: 'Requerido', trigger: 'blur, change' }
@@ -164,10 +164,14 @@ export default {
       this.submitForm();
       this.data.valid = this.isComponentValid
     },
+    "data.email": function(val) {
+      this.submitForm();
+      this.data.valid = this.isComponentValid
+    },
     "data.tipo_pasajero": function(val){
       this.$emit("updatePassanger", true);
     }
-  
+
   },
   methods: {
     submitForm() {
