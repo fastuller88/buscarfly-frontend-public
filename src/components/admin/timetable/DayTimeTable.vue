@@ -164,8 +164,16 @@
                         <v-btn icon :loading="isProccesing(tour)" class="mx-0" @click="saveOneTour(tour)">
                           <v-icon color="green">save</v-icon>
                         </v-btn>
-                        <v-btn icon :disabled="getTicketsBooked(tour) > 0" class="mx-0" @click="deleteTour(tour)">
+                        <v-btn icon  v-if="getTicketsBooked(tour) == 0" :disabled="getTicketsBooked(tour) > 0" class="mx-0" @click="goDelete(tour)">
                           <v-icon color="pink">delete</v-icon>
+                        </v-btn>
+                        <v-btn icon v-else class="mx-0">
+                          <v-tooltip bottom max-width="200" color="primaryold">
+                            <span slot="activator" class="highlighted">
+                              <v-icon color="gris">delete</v-icon>
+                            </span>
+                            <span>Primero tienes que reasignar las reservas de boletos</span>
+                          </v-tooltip>
                         </v-btn>
                       </v-flex>
                       <v-flex xs1 text-xs-center mt-4>
@@ -214,6 +222,54 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+    <v-dialog v-model="dialogDelete" max-width="360" persistent>
+      <v-card>
+        <v-card-title class="headline">
+          <v-icon x-large color="fly" class="mr-2">warning</v-icon>Aviso
+        </v-card-title>
+        <v-card-text><span>¿Esta seguro de deliminar este horario?</span></v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="btndialog" flat="flat" @click.native="dialogDelete=!dialogDelete">Cancelar</v-btn>
+          <v-btn color="btndialog" flat="flat" @click.native="confirmDeleteTour(tourToDelete)">Aceptar</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+    <v-dialog v-model="dialogRepeat" max-width="360" persistent>
+      <v-card>
+        <v-card-title class="headline">
+          <v-icon x-large color="fly" class="mr-2">warning</v-icon>Aviso
+        </v-card-title>
+        <v-card-text><span>Ya tienes un horario con esta hora y ruta. ¿Deseas agreagarlo de todas maneras?</span></v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="btndialog" flat="flat" @click.native="dialogRepeat=!dialogRepeat">Cancelar</v-btn>
+          <v-btn color="btndialog" flat="flat" @click.native="sendSaveOneTour(tourToSave)">Aceptar</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+    <v-dialog v-model="dialogTexArea" max-width="800" persistent>
+      <v-card>
+        <v-card-title class="headline">
+          <v-icon x-large color="fly" class="mr-2">warning</v-icon>Aviso
+        </v-card-title>
+        <v-card-text><strong>Este horario ya tiene reservas.</strong><br/> Escribe un comentario por la razones que este horario ha sido modificado. Este mensaje junto los cambios serán automáticamente notificados al correo electrónico de los pasajeros.</span>
+          <br/> <br/>
+        <v-textarea
+         :rules="[rules.required]"
+          outline
+          label="Comentario para tus pasajeros"
+           v-model="messageReasonChange"
+        ></v-textarea>
+        </v-card-text>
+
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="btndialog" flat="flat" @click.native="dialogTexArea=!dialogTexArea">Cancelar</v-btn>
+          <v-btn color="btndialog" flat="flat" @click.native="confirmUpdateOneTour(tourToSave)">Aceptar</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
     <v-dialog v-model="isSaved" max-width="200" persistent hide-overlay>
       <v-layout justify-center align-center row wrap class="box-no-result">
         <v-flex xs12 text-xs-center>
@@ -255,7 +311,6 @@ export default {
       listTemplates: [],
       listTours: [],
       listToursOriginal: [],
-      tourToDelete: null,
       data: [],
       dialog: false,
       date: "",
@@ -271,7 +326,13 @@ export default {
       priceSelected: "",
       listPrices: [],
       listShed: [],
-      loadings: []
+      loadings: [],
+      dialogDelete: false,
+      tourToDelete: {},
+      dialogRepeat: false,
+      tourToSave: {},
+      dialogTexArea: false,
+      messageReasonChange: ''
     };
   },
   filters: {},
@@ -285,22 +346,39 @@ export default {
   },
   watch: {},
   methods: {
+    goDelete(tour){
+      this.tourToDelete = tour;
+      if(!tour.isNew)
+        this.dialogDelete = true;
+      else
+        this.confirmDeleteTour(tour);
+
+    },
+    showInfoDelete(tour){
+      this.$notify({
+        title: "Eliminado",
+        message: "Horario eliminado",
+        type: "info"
+        // offset: 50,
+        // position: 'top-left'
+      });
+    },
     showInfo(tour){
-          this.$notify({
-            title: "Exitoso",
-            message: "Horario " + tour.departure + " con ruta " + tour.route.name + " registrado con éxito",
-            type: "success"
-            // offset: 50,
-            // position: 'top-left'
-          });      
+      this.$notify({
+        title: "Exitoso",
+        message: "Horario " + tour.departure + " con ruta " + tour.route.name + " registrado con éxito",
+        type: "success"
+        // offset: 50,
+        // position: 'top-left'
+      });
     },
     updateLoadings(tour, flag) {
       this.loadings=[];
       _.each(this.listTours, data => {
         let loading = { id: data._id, value: false }
         this.loadings.push(loading);
-      })         
-      console.log(this.loadings)
+      })
+      //console.log(this.loadings)
       this.loadings = _.map(this.loadings, load => {
         if (load.id == tour._id) {
           load.value = flag;
@@ -315,43 +393,104 @@ export default {
       let isP = _.filter(this.loadings, loading => { return loading.id == tour._id })
       return isP[0] ? isP[0].value : false;
     },
-    saveOneTour(tour) {
-      let tourGenerated = this.generateOneTours(this.date, tour);
-      this.updateLoadings(tour, true);
-      let listTour = [];
-      listTour.push(tourGenerated);
-      if (tour.isNew) {
-        if (this.$refs.formTimeTable.validate()) {
-          //this.isSaved = true;
-          let data = {
-            companyId: this.companyId,
-            timetableId: this.timeTableId,
-            date: this.date,
-            data: listTour,
-            dataO: this.listToursOriginal
-          };
-          console.log(data)
-          HTTP.post("admin/timetable/one/insert", data)
-            .then(res => {
-              if (res.status == 200) {
+    validIsNotRepeat(tour){
+      console.log("+++++++++")
+      let tourForComapre = _.filter(this.listTours, sched=>{
+        return sched.route._id == tour.route._id && sched.departure == tour.departure && sched.prices._id == tour.prices._id
+      });
+      return tourForComapre.length > 1;
+
+
+    },
+    sendSaveOneTour(tour){
+       let tourGenerated = this.generateOneTours(this.date, tour);
+        
+        let listTour = [];
+        listTour.push(tourGenerated);
+        this.dialogRepeat = false;
+        if (tour.isNew) {
+          if (this.$refs.formTimeTable.validate()) {
+            this.updateLoadings(tour, true);
+            //this.isSaved = true;
+            let data = {
+              companyId: this.companyId,
+              timetableId: this.timeTableId,
+              date: this.date,
+              data: listTour,
+              dataO: this.listToursOriginal
+            };
+            console.log(data)
+            HTTP.post("admin/timetable/tour/one/insert", data)
+              .then(res => {
+                if (res.status == 200) {
+                  this.updateLoadings(tour, false);
+                  this.showInfo(tour);
+                  //this.dialog = true;
+                  //this.isSaved = false;
+                }
+              })
+              .catch(err => {
+                console.log(err);
                 this.updateLoadings(tour, false);
-                this.showInfo();
-                //this.dialog = true;
                 //this.isSaved = false;
-              }
-            })
-            .catch(err => {
-              console.log(err);
-              this.updateLoadings(tour, false);
-              //this.isSaved = false;
-            });
+              });
+          } else this.updateLoadings(tour, false);
+        } else {
+          this.updateOneTour(tour)
         }
-      } else {
-        console.log("actualizar")
-        this.updateLoadings(tour, false);
-        this.showInfo(tour);
+        //console.log(tourGenerated)
+    },
+    confirmUpdateOneTour(tour){
+      this.sendUpdateOneTour(tour, true);
+    },
+    sendUpdateOneTour(tour, hasTickets = false){
+      console.log(this.messageReasonChange)
+      this.updateLoadings(tour, true);
+      let date = this.date;
+      let start = moment(date, "DD-MM-YYYY");
+      let day = moment(start).add(0, "days");
+      let horas = tour.departure.split(":")[0];
+      let minutos = tour.departure.split(":")[1];
+      let dateTi = day.add(horas, "h").add(minutos, "m");
+      let tourChanged = tour;
+      tourChanged.date =  dateTi.format();
+      tourChanged.shortdate = dateTi.format("YYYY-MM-DD");
+      let dataToUpdate = {
+        tickets: hasTickets,
+        tour: tourChanged,
+        mensaje: this.messageReasonChange
+      };
+      HTTP.post("admin/timetable/tour/one/update", dataToUpdate)
+        .then(res => {
+          if (res.status == 200) {
+            this.updateLoadings(tour, false);
+            this.showInfo(tour);
+          }
+        })
+        .catch(err => {
+          console.log(err);
+          this.updateLoadings(tour, false);
+        });
+
+      this.dialogTexArea = false;
+    },
+    updateOneTour(tour){
+      this.tourToSave = tour;
+      let hasTickets = this.getTicketsBooked(tour);
+      if(hasTickets){
+        this.dialogTexArea = true;
       }
-      console.log(tourGenerated)
+      else{
+        this.sendUpdateOneTour(tour, false);
+      }
+    },
+    saveOneTour(tour) {
+      if(this.validIsNotRepeat(tour)){
+        this.tourToSave = tour;
+        this.dialogRepeat = true;
+      }else{
+        this.sendSaveOneTour(tour);
+      }
     },
     getTicketsBooked(tour) {
       let seats = tour.seats;
@@ -463,17 +602,43 @@ export default {
         );
       };
     },
+    confirmDeleteTour(tour){
+      console.log(tour)
+      if (!tour.isNew) {
+          let data = {
+            tour: tour,
+          };
+          HTTP.post("admin/timetable/tour/one/delete", data)
+            .then(res => {
+              if (res.status == 200) {
+                this.deleteTour(tour)
+                this.showInfoDelete(tour);
+              }
+            })
+            .catch(err => {
+              console.log(err);
+            });
+        }else{
+          this.deleteTour(tour);
+          this.showInfoDelete(tour);
+        }
+    },
     deleteTour(tour) {
       let tourList = _.filter(this.listTours, item => {
         return item._id != tour._id;
       });
       let recofTourList = _.map(tourList, (item, index) => {
-        item._id = index;
+        if(item.isNew)
+          item._id = index;
         return item;
       });
       this.listTours = recofTourList;
+      //this.listTours = tourList;
       this.dialog = false;
+      this.dialogDelete = false;
     },
+    //este submit no esta siendo utilzado, sirve para actualizar toda la
+    //lista de tours, el probelma es que borra los reservados también
     submit() {
       if (this.$refs.formTimeTable.validate()) {
         this.isSaved = true;
@@ -486,7 +651,7 @@ export default {
           data: this.listShed,
           dataO: this.listToursOriginal
         };
-        HTTP.post("admin/timetable/update", data)
+        HTTP.post("admin/timetable/tour/update", data)
           .then(res => {
             if (res.status == 200) {
               this.dialog = true;
@@ -604,7 +769,7 @@ export default {
 };
 
 </script>
-<style scoped>
+<style>
 .el-notification__title {
     font-family: 'Roboto', sans-serif !important;
     font-size: 16px !important;
@@ -619,5 +784,5 @@ export default {
     color: #606266;
     text-align: justify;
   }
-  
+
 </style>

@@ -401,7 +401,7 @@ export default {
 			let numberDays = end.diff(start, "days") + 1;
 			for (let i = 0; i < numberDays; i++) {
 				let day = moment(start).add(i, "days");
-				if(day.format("DD-MM-YYYY") >= moment().format("DD-MM-YYYY"))
+				if(day.format("DD-MM-YYYY") == moment().format("DD-MM-YYYY") || day.isAfter(moment()))
 						listDays.push(day.format("DD-MM-YYYY"));
 			}
 
@@ -535,7 +535,9 @@ export default {
 				let dayClicked = moment(event.start._date).format("DD-MM-YYYY");
 				//console.log(dayClicked);
 				event.guide.clearGuideElement();
-				if(moment(event.start._date).format("DD-MM-YYYY") >= moment().format("DD-MM-YYYY")){
+
+				if(moment(event.start._date).format("DD-MM-YYYY") == moment().format("DD-MM-YYYY")
+					|| moment(event.start._date).isAfter(moment())){
 					this.$router.push(
 						`/admin/timetable/${this.timeTableId}/day/${dayClicked}`
 					);
