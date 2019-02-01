@@ -96,7 +96,7 @@
 			</v-container>
 		</div>
 
-		<v-dialog v-model="dialog" max-width="500" persistent>
+		<v-dialog v-model="dialog" max-width="700" persistent>
 			<v-card>
 				<v-card-title class="headline"
 					>Actualizar día(s) seleccionados</v-card-title
@@ -150,12 +150,12 @@
 					</v-layout>
 				</v-card-text>
 				<v-card-actions>
-					<v-btn color="fly" flat="flat" @click.native="cancelCreateSchedule"
+					<v-btn color="btndialog" flat="flat" @click.native="cancelCreateSchedule"
 						>Cancelar</v-btn
 					>
 					<v-spacer></v-spacer>
 					<v-btn
-						color="fly"
+						color="btndialog"
 						flat="flat"
 						@click.native="
 							dialogDelete = true;
@@ -165,12 +165,28 @@
 						>Eliminar</v-btn
 					>
 					<v-btn
-						color="fly"
+						color="buscar"
 						flat="flat"
 						@click.native="acceptCreateSchedule"
 						:disabled="template == null"
-						>Aplicar Template</v-btn
-					>
+						>Aplicar Template</v-btn>
+					<v-btn
+						:disabled="template !== null"
+						v-if="justOneDay"
+						color="buscar"
+						flat="flat"
+						@click.native="linkToDay">
+              <v-tooltip bottom max-width="200" color="primaryold">
+                <span slot="activator" class="highlighted"
+                >Ir</span>
+                <span>Configurar este día. También puedes hacer doble click sobre el día en calendario.</span>
+							</v-tooltip>
+
+
+						</v-btn>
+
+           </v-card-actions>
+
 				</v-card-actions>
 			</v-card>
 		</v-dialog>
@@ -231,6 +247,8 @@ export default {
 	},
 	data() {
 		return {
+			dayClk: '',
+			justOneDay: false,
 			isCompleted: true,
 			dialogDelete: false,
 			vistaSelected: { text: "Mensual", value: "month" },
@@ -386,6 +404,10 @@ export default {
 	computed: {},
 	watch: {},
 	methods: {
+		linkToDay(){
+			console.log(`/admin/timetable/${this.timeTableId}/day/${this.dayClk}`)
+			this.$router.push(`/admin/timetable/${this.timeTableId}/day/${this.dayClk}`);
+		},
 		cancelDelete() {
 			this.dialogDelete = false;
 			this.eventLauchend.guide.clearGuideElement();
@@ -422,6 +444,7 @@ export default {
 						}
 					})
 					.catch(err => {
+						this.isCompleted = false;
 						console.log(err);
 						this.$Progress.fail();
 					});
@@ -527,6 +550,9 @@ export default {
 		},
 		onBeforeCreateSchedule(event) {
 			this.eventLauchend = event;
+			let start = this.dayClk = moment(this.eventLauchend.start._date).format("DD-MM-YYYY");
+			let end = moment(this.eventLauchend.end._date).format("DD-MM-YYYY");
+			this.justOneDay = start == end;
 
 			var triggerEventName = event.triggerEventName;
 			//console.log(triggerEventName);

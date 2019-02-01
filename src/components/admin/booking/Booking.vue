@@ -13,7 +13,7 @@
 				<v-flex xs12 mb-3>
 					<v-divider></v-divider>
 				</v-flex>
-        <v-flex d-flex xs12 sm12 md12 lg9 xl9 order-sm2 order-md2 order-lg1 order-xs3 mt-1>
+        <v-flex d-flex xs12 sm12 md12 lg8 xl8 order-sm2 order-md2 order-lg1 order-xs3 mt-1>
           <v-layout row wrap >
             <v-flex xs12 md7 v-show="paso == 1" >
               <v-slide-y-transition>
@@ -100,12 +100,12 @@
 														>1. ASIENTOS Y PASAJEROS</span>
                           </v-flex>
                           <v-flex xs2 text-xs-center>
-                            <v-btn block flat color="transparent" style="padding:0px; margin:0" @click.stop="paso--">
+<!--                             <v-btn block flat color="transparent" style="padding:0px; margin:0" @click.stop="$router.go(-1)">
                               <span
 															style="text-transform: lowercase;"
 															class="blue--text body-1"
 															>Editar</span>
-                            </v-btn>
+                            </v-btn> -->
                           </v-flex>
                           <v-flex xs12>
                             <v-layout row wrap>
@@ -158,9 +158,9 @@
             </v-flex>
           </v-layout>
         </v-flex>
-        <v-flex xs12 sm12 md12 lg3 xl3 order-xs1 class="mt-4 pt-3">
+        <v-flex xs12 sm12 md12 lg4 xl4 order-xs1 class="mt-4 pt-3">
           <SummaryTrip :key="idSummaryTrip" v-if="showSummary" :horario="horario" :passangers="pasajeros"></SummaryTrip>
-          <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block color="buscar white--text" @click.native="siguiente" class="hidden-md-and-down">Continuar</v-btn>
+          <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block color="buscar white--text" @click.native="next" class="hidden-md-and-down">Continuar</v-btn>
           <v-btn :loading="isCompleted" v-if="paso != 1" large block color="buscar white--text" @click.native="submit" class="hidden-md-and-down">Pagar</v-btn>
         </v-flex>
       </v-layout>
@@ -267,6 +267,16 @@ export default {
 
     };
   },
+  watch:{
+    '$route' (to, from) {
+      let step = to.query.step;
+      if(step == "2"){
+        this.siguiente()
+      }else{
+        this.paso = 1;
+      }
+    }
+  },
   computed: {
     valorTotal: function() {
       // `this` points to the vm instance
@@ -277,6 +287,9 @@ export default {
     }
   },
   methods: {
+    next(){
+      this.$router.push('?step=2');
+    },
     putUnityInTour(){
       this.$Progress.start();
       const formData = {
@@ -479,6 +492,7 @@ export default {
       let isValidPajsaros = false;
       var isAllSeats = this.$refs.bus.isValid();
       if (!isAllSeats) {
+
         this.$notify({
           title: "Oops",
           message: "Parece que has olvidado seleccionar los asientos",
@@ -490,6 +504,8 @@ export default {
       else{
           isValidPajsaros = true;
           isValidPajsaros = isValidPajsaros && this.pasajeros[0].valid;
+
+         
       }
 
         if(isValidPajsaros)
@@ -577,9 +593,12 @@ export default {
         code : this.codeView
       };
       document.addEventListener('beforeunload',this.beforeLoadPage(session));
+      if(this.$route.query.step==2){
+        this.$router.replace("");
+        this.paso=1;
+      }
   },
   created() {
-
     // It looks OK for the first look
     // But imagine that you have more than one timer
     this.$options.interval = setInterval(this.log, 60000);

@@ -3,8 +3,8 @@
     <v-card-title primary-title>
       <div>
         <div class="subheading">Detalles del Viaje</div>
-        <span class="subheading negrita">{{horario.lugar_origen.value}}</span>
-        <v-icon color="grey">trending_flat</v-icon><span class="ml-2 subheading negrita">{{horario.lugar_destino.value}}</span><br />
+        <span class="headline">{{horario.lugar_origen.value}}</span>
+        <v-icon color="grey">trending_flat</v-icon><span class="ml-2 headline">{{horario.lugar_destino.value}}</span><br />
         <span class="title"> {{passangers.length}} </span>
         <v-icon color="secondary">person</v-icon>
       </div>

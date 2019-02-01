@@ -51,7 +51,7 @@
 										<v-flex xs12 md12 text-xs-left mb-5>
 											<span class="gris--text subheading"
 												>Estos son los tramos de tu ruta. Activa haciendo click
-												en <strong>vender boletos en esta ruta</strong> para
+												en <strong>vender boletos en este tramo</strong> para
 												cofigurar los diferentes precios</span
 											>
 										</v-flex>
@@ -94,7 +94,7 @@
 															solo
 															v-model="track.isbooking"
 															color="fly"
-															label="Vender boletos en esta ruta"
+															label="Vender boletos en este tramo"
 															:rules="[rules.isActivedTracks]"
 														></v-switch>
 													</v-flex>

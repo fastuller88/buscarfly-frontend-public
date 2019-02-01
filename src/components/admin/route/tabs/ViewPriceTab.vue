@@ -46,7 +46,7 @@
 																	<span class="caption">{{track.lugar_destino.name}}</span>
 																</v-flex>
 																<v-flex text-xs-center xs4 pl-3>
-																	<v-switch readonly solo v-model="track.prices[idPrice].isbooking"  color="fly"  label="Vendes boleto en este trayecto"></v-switch>
+																	<v-switch readonly solo v-model="track.prices[idPrice].isbooking"  color="fly"  label="Vendes boleto en este tramo"></v-switch>
 																</v-flex>
 
 															</v-layout>

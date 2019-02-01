@@ -249,7 +249,7 @@
                         </v-card>
                         <v-flex xs12 sm12 md6 lg5 text-xs-left mt-3>
                           <span class="red--text" v-if="showErrorMessage">Cierre la edición de parada antes de continuar<br/></span>
-                          <v-btn large block color="buscar white--text" @click="beforeStep2" :disabled="!validHoras">Continuar</v-btn>
+                          <v-btn large block color="buscar white--text" @click="$router.push('?step=2')" :disabled="!validHoras">Continuar</v-btn>
                         </v-flex>
                       </v-flex>
                     </v-layout>
@@ -262,7 +262,7 @@
           <v-flex xs6>
           </v-flex>
           <v-flex v-show="paso==2" xs6>
-            <v-btn flat color="transparent" style="padding:0px; margin:0" @click.stop="paso--">
+            <v-btn flat color="transparent" style="padding:0px; margin:0" @click.stop="$router.go(-1)">
               <span class="blue--text headline">Ruta</span>
               <v-icon large class="px-2" color="turquoise">check_circle</v-icon>
             </v-btn>
@@ -457,7 +457,17 @@ export default {
     },
     searchDestination(val) {
       val && this.filterDestination(val);
+    },
+
+  '$route' (to, from) {
+    let step = to.query.step;
+    if(step == "2"){
+      this.beforeStep2();
+    }else{
+      this.paso = 1;
     }
+  }
+
   },
   created() {
 
@@ -467,6 +477,10 @@ export default {
 
   },
   mounted() {
+    if(this.$route.query.step==2){
+      this.$router.replace("");
+      this.paso=1;
+    }
     this.$Progress.start();
     //console.log( store.state.companyId)
     //this.$refs.lugares.focus();

@@ -62,7 +62,7 @@
                       Anticipación</span>
                       <span>
                                     Son los
-                                    minutos con aticipación que se puede comprar boletos por
+                                    minutos con anticipación que se puede comprar boletos por
                                     internet. En los horarios de alta demanda puedes activar
                                     overbooking para vernder más boeltos de los
                                     disponibles.</span>
