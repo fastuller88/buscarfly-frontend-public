@@ -65,11 +65,17 @@
         <el-dropdown-menu slot="dropdown" class="my-2">
           <li class="item px-3">{{userEmail}}</li>
           <li class="item dropdown-divider"></li>
+          <div @click="goToSettigns">
+            <el-dropdown-item>
+              <el-button @click="goToSettigns" type="text">Configuraciones</el-button>
+            </el-dropdown-item>
+          </div>
+          <li class="item dropdown-divider"></li>
           <div @click="logout">
             <el-dropdown-item>
               <el-button @click="logout" type="text">Salir</el-button>
             </el-dropdown-item>
-        </div>
+          </div>
         </el-dropdown-menu>
         </el-dropdown>
       </v-toolbar>
@@ -117,7 +123,7 @@
 
 <script >
   import {URLWEB} from "../../app.config"
-  
+
 
   require('../../../static/css/style.css')
 
@@ -132,13 +138,16 @@
       userEmail: localStorage.getItem('userEmail')
     }),
     methods: {
+      goToSettigns(){
+        this.$router.push('/admin/settings/profile')
+      },
       logout(){
         this.$store.dispatch('logout')
         this.session = this.$store.getters.isAuthenticated
       }
     },
     mounted(){
-      this.logo = URLWEB+"/upload/" + localStorage.getItem('logo');    
+      this.logo = URLWEB+"/upload/" + localStorage.getItem('logo');
     }
   };
 </script>

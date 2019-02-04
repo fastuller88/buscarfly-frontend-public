@@ -84,7 +84,7 @@
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
-                            <span class="headline negro--text ml-2 highlighted">Rutas</span><br />
+                            <span class="headline negro--text ml-2 font-weight-medium">Rutas</span><br />
                           </v-flex>
                           <v-flex xs12 text-xs-left>
                             <v-btn small outline color="negro" dark to="admin/routes/new">
@@ -108,7 +108,7 @@
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
-                            <span class="headline negro--text ml-2 highlighted">Unidades de transporte</span><br />
+                            <span class="headline negro--text ml-2 font-weight-medium">Unidades de transporte</span><br />
                           </v-flex>
                           <v-flex xs12 text-xs-left>
                             <v-btn small outline color="negro" dark to="/admin/units/list-unit">
@@ -129,7 +129,7 @@
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
-                            <span class="headline negro--text ml-2 highlighted">Precios</span><br />
+                            <span class="headline negro--text ml-2 font-weight-medium">Precios</span><br />
                           </v-flex>
                           <v-flex xs12 text-xs-left>
                             <v-btn small outline color="negro" dark to="admin/price/new-price">
@@ -153,7 +153,7 @@
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
-                            <span class="headline negro--text ml-2 highlighted">Plantillas y Planificación de horarios</span><br />
+                            <span class="headline negro--text ml-2 font-weight-medium">Plantillas y Planificación de horarios</span><br />
                           </v-flex>
                           <v-flex xs12 text-xs-left>
                             <v-btn small outline color="negro" dark to="admin/template/list-templates">
@@ -177,7 +177,7 @@
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
-                            <span class="headline negro--text ml-2 highlighted">Usuarios</span><br />
+                            <span class="headline negro--text ml-2 font-weight-medium">Usuarios</span><br />
                           </v-flex>
                           <v-flex xs12 text-xs-left>
                             <v-btn small outline color="negro" dark to="admin/routes/new">
@@ -201,12 +201,15 @@
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
-                            <span class="headline negro--text ml-2 highlighted">Boletería</span><br />
+                            <span class="headline negro--text ml-2 font-weight-medium">Boletería</span><br />
                           </v-flex>
                           <v-flex xs12 text-xs-left>
                             <v-btn small outline color="negro" dark to="admin/schedule/search">
                               Vender<v-icon class="ml-2">check</v-icon>
                             </v-btn>
+                            <v-btn small outline color="negro" dark to="admin/tickets">
+                              Boletos<v-icon class="ml-2">fas fa-ticket-alt</v-icon>
+                            </v-btn>                            
                           </v-flex>
                         </v-layout>
                       </v-flex>

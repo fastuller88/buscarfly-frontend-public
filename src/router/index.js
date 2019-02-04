@@ -108,7 +108,19 @@ const routerOptions = [
 	{
 		path: '/admin/timetable/:id/day/:date',
 		component: 'admin/timetable/DayTimeTable',
-	},	
+	},
+	{
+		path: '/admin/tickets',
+		component: 'admin/ticket/ListTickets',
+	},
+	{
+		path: '/admin/settings/profile',
+		component: 'admin/settings/ProfileSettings',
+	},
+	{
+		path: '/admin/settings/company',
+		component: 'admin/settings/CompanySettings',
+	},
 	{
 		path: '/timeout',
 		component: 'Timeout'
@@ -132,7 +144,7 @@ const routerOptions = [
 	},
 	{
   	path: '*',
-  	name:'404', 
+  	name:'404',
   	component: 'NotFound'
 	}
 ]
