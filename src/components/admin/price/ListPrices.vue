@@ -10,6 +10,9 @@
 			>
 				<v-flex xs12 mb-2>
 					<div>
+            <router-link to="/admin" class="headline link">
+              Administración /
+            </router-link>  						
 						<span class="headline">Precios</span><br/>
 						<span class="gris--text subheading">Mira todos los precios asignados a una ruta</span><br/>
 					</div>
@@ -150,6 +153,6 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
 
 </style>

@@ -5,6 +5,9 @@
     <div class="container-xl mx-auto">
       <v-container grid-list-md>
         <div class="subhead">
+            <router-link to="/admin" class="headline link">
+              Administración /
+            </router-link>            
           <span class="headline">Boletería</span><br />
           <!-- <span class="gris--text subheading">Rellena los campos, busca, selecciona y vende fácilmente</span><br/> -->
         </div><br />

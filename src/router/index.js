@@ -40,8 +40,12 @@ const routerOptions = [
 		component: 'ResultadoBusqueda'
 	},
 	{
-		path: '/admin',
+		path: '/dashboard',
 		component: 'admin/Dashboard',
+	},
+	{
+		path: '/admin',
+		component: 'admin/dashboard/Dashboard',
 	},
 	{
 		path: '/admin/routes/new',

@@ -6,6 +6,9 @@
         <v-layout row wrap justify-center align-center>
           <v-flex xs12 mb-3>
             <div class="subhead">
+            <router-link to="/admin" class="headline link">
+              Administración /
+            </router-link>                
               <span class="headline">Vehículos</span><br />
               <span class="gris--text subheading">Listado de vehículos de tu empresa</span><br />
             </div>

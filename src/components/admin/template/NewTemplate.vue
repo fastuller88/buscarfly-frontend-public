@@ -6,7 +6,13 @@
 				<v-layout row wrap justify-center align-center>
 					<v-flex xs12 mb-2>
 						<div>
-							<span v-if="!isEdit" class="headline">Nueva plantilla de un día</span>
+            <router-link to="/admin" class="headline link">
+              Administración /
+            </router-link>  
+            <router-link to="/admin/template/list-templates" class="headline link">
+              Plantillas de un día /
+            </router-link>              							
+							<span v-if="!isEdit" class="headline">Nueva plantilla</span>
 							<span v-else class="headline">Editar plantilla de un día</span>
 
 							<br />

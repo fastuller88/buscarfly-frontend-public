@@ -10,6 +10,9 @@
           </v-flex>
           <v-flex xs12 mb-3 v-if="!isEdit" mt-4>
             <div class="subhead">
+            <router-link to="/admin" class="headline link">
+              Administración /
+            </router-link>                
               <span class="headline" v-if="!isEdit">Crear nueva ruta</span>
               <br />
               <span  v-if="isEdit"  class="subheading negrita">Código de la ruta</span>
@@ -1342,7 +1345,7 @@ export default {
 };
 
 </script>
-<style>
+<style scoped>
 .stops-list-header {
   background: #fff;
   /*margin: 30px 0 40px 0;*/

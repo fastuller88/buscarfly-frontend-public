@@ -106,7 +106,7 @@
 </template>
 <script>
 // import ViewCardRoute from './ViewCardRoute'
-import Menu from '../Menu'
+import Menu from '../MainMenu'
 import MenuVertical from './Menu'
 import axios from 'axios'
 import {APIENDPOINT, HTTP, MBOX_ACC_TOKEN } from '../../../app.config'

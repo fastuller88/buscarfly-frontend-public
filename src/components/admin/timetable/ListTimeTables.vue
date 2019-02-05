@@ -6,6 +6,9 @@
 				<v-layout row wrap justify-center align-center>
 					<v-flex xs12 mb-3>
 						<div class="subhead">
+	            <router-link to="/admin" class="headline link">
+	              Administración /
+	            </router-link>  							
 							<span class="headline">Planificación de horarios</span><br />
 							<span class="gris--text subheading"
 								>Listado de horarios planificados registrados</span

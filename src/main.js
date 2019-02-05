@@ -19,6 +19,11 @@ import 'vuetify/dist/vuetify.min.css' // Ensure you are using css-loader
 
 import '../static/theme-purple/index.css'
 import 'vue-material-design-icons/styles.css'
+
+//graficos estadísticos
+import 'chartist/dist/chartist.min.css'
+Vue.use(require('vue-chartist'))
+
 Vue.use(VueI18n)
 
 Vue.use(ElementUI, { locale })

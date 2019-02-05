@@ -15,7 +15,7 @@
     max-width: 1200px;
     margin-right: auto;
     margin-left: auto;
-  }  
+  }
   .texto-subtitulos-filtros{
     display: block;
     color: #596981;
@@ -123,6 +123,19 @@ border-radius: 5px ! important;
 .link:hover {
 
 /*  font-weight: 700;*/
+  color: #0366d6 !important;
+}
+
+
+.link-blue {
+  text-decoration: none;
+  color: #0366d6 !important;
+}
+
+.link-blue:hover {
+
+/*  font-weight: 700;*/
+  text-decoration: underline;
   color: #0366d6 !important;
 }
 

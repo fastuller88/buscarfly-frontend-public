@@ -4,6 +4,9 @@
 			<div>
 				<v-layout row wrap pt-4>
 					<v-flex xs12>
+						<router-link to="/admin" class="headline link">
+							Administración /
+						</router-link>						
 						<router-link to="/admin/routes/list-routes" class="headline link">
 							Mis Rutas /
 						</router-link>

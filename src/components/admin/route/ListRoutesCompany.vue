@@ -6,6 +6,9 @@
 				<v-layout row wrap justify-center align-center>
 					<v-flex xs12 mb-3>
 						<div class="subhead">
+            <router-link to="/admin" class="headline link">
+              Administración /
+            </router-link>  							
 							<span class="headline">Rutas</span><br />
 							<span class="gris--text subheading"
 								>Listado de rutas que has ingresado</span
@@ -177,6 +180,6 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
 
 </style>

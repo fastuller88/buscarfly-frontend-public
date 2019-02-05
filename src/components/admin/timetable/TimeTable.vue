@@ -6,6 +6,9 @@
 				<v-container py-3 pl-4>
 					<v-layout row wrap>
 						<v-flex xs12>
+            <router-link to="/admin" class="headline link">
+              Administración /
+            </router-link>  							
 							<router-link to="/admin/timetable/list-timetable"  class="headline link">
 								Mis Planificaciones /
 							</router-link>

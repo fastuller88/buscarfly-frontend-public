@@ -9,6 +9,9 @@
 			>
 				<v-flex xs12 mb-3>
 					<div class="subhead">
+            <router-link to="/admin" class="headline link">
+              Administración /
+            </router-link>  						
 						<span class="headline">Plantillas de un día</span><br/>
 						<span class="gris--text subheading">Una plantilla de día es un conjunto de rutinas de recorrido que representan un día típico</span><br/>
 					</div>
