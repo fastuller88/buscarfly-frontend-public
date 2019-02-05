@@ -8,7 +8,7 @@
             <MenuVertical active="0"></MenuVertical>
           </v-flex>
           <v-flex md9>
-            <v-layout row wrap ml-2>
+            <v-layout row wrap ml-3>
             <v-flex xs12>
               <div class="subhead">
                 <span class="headline">General</span>
@@ -165,7 +165,7 @@ export default {
   }
 };
 </script>
-<style>
+<style scoped>
 .avatar-uploader .el-upload {
   border: 1px dashed #d9d9d9;
   border-radius: 6px;

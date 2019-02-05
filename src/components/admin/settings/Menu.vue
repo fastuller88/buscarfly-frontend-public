@@ -1,17 +1,14 @@
 <template>
-  <v-card>
-  <v-navigation-drawer permanent>
-    <v-toolbar flat>
-      <v-list>
-        <v-list-tile>
-          <v-list-tile-title class="body-1 font-weight-regular">
+  <div class="card-busqueda">
+    <v-toolbar flat color="greygit gris--text " height=44 class="pl-0">
+      <v-toolbar-title  class="pl-0 ml-0">
+          <span class="body-1 font-weight-bold">
             Configuraciones
-          </v-list-tile-title>
-        </v-list-tile>
-      </v-list>
+          </span>        
+      </v-toolbar-title>
+
     </v-toolbar>
     <v-divider></v-divider>
-
         <v-list dense>
           <template v-for="(item, index) in items">
             <v-list-tile
@@ -29,8 +26,7 @@
             ></v-divider>
           </template>
         </v-list>
-  </v-navigation-drawer>
-</v-card>
+</div>
 </template>
 <script>
   require('../../../../static/css/style.css');
@@ -57,3 +53,8 @@
     }
   };
 </script>
+<style>
+.v-toolbar__content{
+  padding: 0 18px !important;
+}
+</style>

@@ -8,7 +8,7 @@
             <MenuVertical active="1"></MenuVertical>
           </v-flex>
           <v-flex md9>
-            <v-layout row wrap ml-2>
+            <v-layout row wrap ml-3>
             <v-flex xs12>
               <div class="subhead">
                 <span class="headline">Información de la empresa</span>
