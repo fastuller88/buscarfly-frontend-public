@@ -1,0 +1,195 @@
+<template>
+	<div id="panelTours">
+		<v-card flat class="transparent">
+	    <v-card-title>
+	    	<v-layout row wrap>
+	    		<v-flex xs12  my-3>
+	      		<span class="headline font-weight-thin">Horarios del día de hoy</span><br/>
+					</v-flex>
+					<v-flex xs6 mb-1>
+						<el-input
+							placeholder="Buscar horario..."
+							v-model="searchInput"
+							size="small"
+							style="width:100%"
+							clearable
+						></el-input>
+					</v-flex>
+				</v-layout>
+	    </v-card-title>
+  			<v-card-text class="py-0">
+           <v-timeline align-top dense>
+              <v-timeline-item
+              	:color="tour.status == 'let' ? 'grey' : tour.color"
+              	small
+              	:icon="tour.status == 'let' ? 'close' : ''"
+              	v-for="tour in tours">
+                <v-layout pt-3>
+                  <v-flex xs3>
+                  	<div>
+                    	<strong class="negro--text">{{tour.departure}} - {{getArrivalTime(tour.arrival_time)}}</strong>
+                  	</div>
+                  	<div>
+                  	 	<v-icon small :color="tour.unity ? tour.unity.color : ''">fas fa-rocket</v-icon>
+                    	<span class="negro--text caption font-weight-black">{{tour.unity ? tour.unity.number : ''}}</span><br/>
+                    	<small>{{tour.unity ? tour.unity.owner : ''}}</small>
+                  	</div>
+                  </v-flex>
+                  <v-flex xs6>
+									<router-link :to="link(tour)" class="link-blue">
+										 <strong>{{tour.tramo}}</strong>
+									</router-link>
+
+                    <div class="caption">{{tour.tramo_corto}}</div>
+                    <div>
+                  	 	<v-icon small>event_seat</v-icon>
+                    	<span class="negro--text caption">{{tour.amount_seats_booking}}/{{tour.amount_seats_unity}}</span>
+                    </div>
+                    <div>
+                    	<v-icon small>people</v-icon>
+											<router-link :to="link(tour)" class="link">
+												 <span class="caption">Lista de pasajeros</span>
+											</router-link>
+                    </div>
+                  </v-flex>
+                  <v-flex>
+                  			<v-card color="white" elevation="0">
+                  				<v-layout row wrap pa-2>
+                  					<v-flex xs6>
+															<router-link :to="link(tour)" class="link">
+																 <span class="font-weight-thin">Locales</span>
+															</router-link>
+                  					</v-flex>
+                  					<v-flex xs6 text-xs-right>
+															<span class="subheading font-weight-thin">$ 200.20</span>
+                  					</v-flex>
+                  					<v-flex xs6>
+															<router-link :to="link(tour)" class="link">
+																 <span class="font-weight-thin">Internet</span>
+															</router-link>
+                  					</v-flex>
+                  					<v-flex xs6 text-xs-right>
+															<span class="subheading font-weight-thin">$ 200.20</span>
+                  					</v-flex>
+                  					<v-flex xs12>
+                  						<v-divider></v-divider>
+                  					</v-flex>
+                  					<v-flex xs6>
+															<router-link :to="link(tour)" class="link">
+																 <span class="font-weight-thin">Total</span>
+															</router-link>
+                  					</v-flex>
+                  					<v-flex xs6 text-xs-right>
+															<span class="subheading font-weight-thin">$ 200.20</span>
+                  					</v-flex>
+                  				</v-layout>
+                  			</v-card>
+
+
+                  </v-flex>
+                </v-layout>
+              </v-timeline-item>
+            </v-timeline>
+          </v-card-text>
+     </v-card>
+     <v-container>
+     	<v-layout>
+					<v-flex xs12 pa-2>
+						<v-layout
+							v-if="!isCompleted"
+							my-3
+							justify-center
+							align-center
+							row
+							wrap
+						>
+							<v-flex xs12 text-xs-center>
+								<v-progress-circular
+								 	:size="20"
+								 	:width="2"
+									indeterminate
+									color="gris"
+								></v-progress-circular>
+								<v-flex xs12 text-xs-center mt-1>
+									<small class="gris--text">Cargado datos...</small>
+								</v-flex>
+							</v-flex>
+						</v-layout>
+					</v-flex>
+     	</v-layout>
+     </v-container>
+</div>
+</template>
+
+<script>
+  require('../../../../static/css/style.css');
+	import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';
+	import store from '../../../store'
+	import moment from 'moment'
+
+  var _ = require('lodash');
+	export default {
+		isCompleted: true,
+		name: 'panel-tours',
+		components: {
+
+		},
+		data () {
+	    	return {
+	    		tours:'',
+	    		dialog:false,
+	    		searchInput: "",
+	    		tourOriginal: ''
+	    	}
+	  },
+	watch: {
+		searchInput(val) {
+			this.tours = _.filter(this.tourOriginal, function(o) {
+				//busqueda tipo like
+				return o.tramo.toLowerCase().indexOf(val.toLowerCase()) > -1;
+			});
+		}
+	},
+	  computed: {
+
+	  },
+    methods: {
+    	getArrivalTime(val){
+    		 return val.substring(0, 5)
+    	},
+	  	link: function (tour) {
+	  		return '/admin/booking/tour/' + tour.idTour+'/track/'+tour.id
+	  	}
+    },
+
+	  created(){
+	  	this.isCompleted = false;
+	  	let companyId = localStorage.getItem('companyId');
+
+      let fechaEnviar = moment().format("DD-MM-YYYY")
+      let data = {
+        companyId: companyId,
+        date_salida: fechaEnviar
+      }
+
+      HTTP.post('schedule/find/oneday', data)
+        .then(response => {
+          this.tours = response.data
+          this.tourOriginal = this.tours;
+          console.log(this.tours)
+          this.isCompleted = true;
+
+        })
+        .catch(e => {
+          console.log(e)
+           this.isCompleted = true;
+
+        })
+
+
+	  }
+	};
+</script>
+
+<style scoped>
+</style>

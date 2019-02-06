@@ -288,7 +288,14 @@ export default {
   },
   methods: {
     next(){
-      this.$router.push('?step=2');
+      if(this.pasajeros.length>0 && this.pasajeros[0].valid) this.$router.push('?step=2');
+      else{
+        this.$notify({
+          title: "Oops",
+          message: "Selecciona los asientos y completa la información de los pasajeros",
+          type: "warning"
+        });
+      }
     },
     putUnityInTour(){
       this.$Progress.start();
@@ -505,7 +512,7 @@ export default {
           isValidPajsaros = true;
           isValidPajsaros = isValidPajsaros && this.pasajeros[0].valid;
 
-         
+
       }
 
         if(isValidPajsaros)
