@@ -1,18 +1,18 @@
 <template>
   <div id="mainMenu" class="negro">
-<!--       <v-toolbar  flat class="negro container-lg" dark>     -->
-      <v-toolbar  flat class="negro" dark>
-        <v-toolbar-title  class="ma-0 pa-0">
-          <router-link to="/dashboard">
-            <span class="logo">RRutas</span>
-          </router-link>
-        </v-toolbar-title>
-        <v-toolbar-items class="hidden-sm-and-down ma-0 pa-0 text-xs-left">
-        </v-toolbar-items>
-        <v-spacer></v-spacer>
-<!--       <h1 v-show="horario.logo" class="title gris--text mb-0">{{ horario.cooperativa }}</h1> -->
-        <el-dropdown class="ma-0 pa-0">
-          <div class="el-dropdown-link">
+    <!--       <v-toolbar  flat class="negro container-lg" dark>     -->
+    <v-toolbar flat class="negro" dark>
+      <v-toolbar-title class="ma-0 pa-0">
+        <router-link to="/dashboard" class="link">
+          <span class="logo">RRutas</span>
+        </router-link>
+      </v-toolbar-title>
+      <v-toolbar-items class="hidden-sm-and-down ma-0 pa-0 text-xs-left">
+      </v-toolbar-items>
+      <v-spacer></v-spacer>
+      <!--       <h1 v-show="horario.logo" class="title gris--text mb-0">{{ horario.cooperativa }}</h1> -->
+      <el-dropdown class="ma-0 pa-0">
+        <div class="el-dropdown-link">
           <img v-show="isLogo" height="35px"  :src="logo"  class="avatar-logo"></img>
           <v-icon color="white">expand_more</v-icon>
         </div>
@@ -36,46 +36,47 @@
             </el-dropdown-item>
           </div>
         </el-dropdown-menu>
-        </el-dropdown>
-      </v-toolbar>
+      </el-dropdown>
+    </v-toolbar>
   </div>
 </template>
-
 <style>
-
 /*  @import '../../../static/css/style.css'*/
 
-  .el-dropdown-link {
-    cursor: pointer;
-    color: white;
-  }
-  .el-icon-arrow-down {
-    font-size: 14px;
-  }
+.el-dropdown-link {
+  cursor: pointer;
+  color: white;
+}
 
-  .el-dropdown-menu__item{
-    font-family: Helvetica Neue,Helvetica,PingFang SC,Hiragino Sans GB,Microsoft YaHei,SimSun,sans-serif;
-    list-style-type: none;
-  }
-  .avatar-logo{
-    border-radius: 3px;
-    vertical-align: middle;
-    display: inline-block;
-    overflow: hidden;
-    line-height: 1;
-  }
-  .item{
-    font-family: Helvetica Neue,Helvetica,PingFang SC,Hiragino Sans GB,Microsoft YaHei,SimSun,sans-serif;
-    list-style-type: none;
-  }
-  .dropdown-divider{
-    height: 1px;
-    margin: 8px 1px;
-    background-color: #e1e4e8;
-  }
-  li{
+.el-icon-arrow-down {
+  font-size: 14px;
+}
 
-  }
+.el-dropdown-menu__item {
+  font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, SimSun, sans-serif;
+  list-style-type: none;
+}
+
+.avatar-logo {
+  border-radius: 3px;
+  vertical-align: middle;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.item {
+  font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, SimSun, sans-serif;
+  list-style-type: none;
+}
+
+.dropdown-divider {
+  height: 1px;
+  margin: 8px 1px;
+  background-color: #e1e4e8;
+}
+
+li {}
 
 .logo {
   font-family: 'Montserrat', sans-serif;
@@ -88,34 +89,34 @@
 }
 
 </style>
+<script>
+import { URLWEB } from "../../app.config"
 
-<script >
-  import {URLWEB} from "../../app.config"
 
+require('../../../static/css/style.css')
 
-  require('../../../static/css/style.css')
-
-  import BuscarflyIcon from "../../../static/img/icons/buscarfly.vue"
-  export default {
-    components: {
-      BuscarflyIcon,
+import BuscarflyIcon from "../../../static/img/icons/buscarfly.vue"
+export default {
+  components: {
+    BuscarflyIcon,
+  },
+  data: () => ({
+    logo: '',
+    isLogo: true,
+    userEmail: localStorage.getItem('userEmail')
+  }),
+  methods: {
+    goToSettigns() {
+      this.$router.push('/admin/settings/profile')
     },
-    data: () => ({
-      logo: '',
-      isLogo: true,
-      userEmail: localStorage.getItem('userEmail')
-    }),
-    methods: {
-      goToSettigns(){
-        this.$router.push('/admin/settings/profile')
-      },
-      logout(){
-        this.$store.dispatch('logout')
-        this.session = this.$store.getters.isAuthenticated
-      }
-    },
-    mounted(){
-      this.logo = URLWEB+"/upload/" + localStorage.getItem('logo');
+    logout() {
+      this.$store.dispatch('logout')
+      this.session = this.$store.getters.isAuthenticated
     }
-  };
+  },
+  mounted() {
+    this.logo = URLWEB + "/upload/" + localStorage.getItem('logo');
+  }
+};
+
 </script>
