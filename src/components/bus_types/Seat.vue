@@ -73,6 +73,7 @@ export default {
             name: this.data.tramo,
             is_local_sale: true,
             is_payment: false,
+            status: 'checking',
             seller: this.userId,
             code: this.data.code
           }]

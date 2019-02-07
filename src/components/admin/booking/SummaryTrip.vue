@@ -102,9 +102,9 @@ export default {
     },
     valorPagar: function() {
       // `this` points to the vm instance
-      return this.valorTotal + this.horario.valor_servicio
+      let valor = this.valorTotal + this.horario.valor_servicio;
+      return valor;
     },
-
     fechaSalidaConvert: function() {
       //console.log("fecha  "+this.horario.fecha_salida)
       // const fecha = moment(this.horario.fecha_salida).format('DD-MM-YYYY');
@@ -138,6 +138,8 @@ export default {
       this.valorTotal = _.reduce(this.listPrices, (memo, item, idx) => {
         return memo + (item.price * item.amount)
       }, 0);
+
+      this.$emit("updateTotalToPay", this.valorTotal);
 
       this.textTypesPassanger = _.reduce(this.listPrices, (memo, item, idx) => {
 

@@ -159,7 +159,7 @@
           </v-layout>
         </v-flex>
         <v-flex xs12 sm12 md12 lg4 xl4 order-xs1 class="mt-4 pt-3">
-          <SummaryTrip :key="idSummaryTrip" v-if="showSummary" :horario="horario" :passangers="pasajeros"></SummaryTrip>
+          <SummaryTrip :key="idSummaryTrip" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros"></SummaryTrip>
           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block color="buscar white--text" @click.native="next" class="hidden-md-and-down">Continuar</v-btn>
           <v-btn :loading="isCompleted" v-if="paso != 1" large block color="buscar white--text" @click.native="submit" class="hidden-md-and-down">Pagar</v-btn>
         </v-flex>
@@ -262,6 +262,7 @@ export default {
       totalPasajeros: 0,
       totalSeats: 0,
       idSummaryTrip: 1,
+      totalToPay: 0,
 
 
 
@@ -287,6 +288,11 @@ export default {
     }
   },
   methods: {
+    updateTotalToPay(value){
+      console.log("total a pagar ++++ " + value);
+      this.totalToPay = value;
+
+    },
     next(){
       if(this.pasajeros.length>0 && this.pasajeros[0].valid) this.$router.push('?step=2');
       else{
@@ -409,6 +415,26 @@ export default {
     submit(){
       this.isCompleted = true;
       this.$Progress.start();
+
+
+      let typesPrices = this.horario.prices.types[0].types;
+      let types = Object.keys(typesPrices);
+      let typesValuePrices = Object.keys(typesPrices).map(i => typesPrices[i]);
+
+
+      // console.log("vamos a sacar los valores por cada tipo -------------")
+      // console.log(typesPrices);
+      // console.log(typesValuePrices);
+
+      this.pasajeros = _.map(this.pasajeros, pasajero=>{
+        let valor = 0;
+        _.each(types, (type, index)=>{
+          if(type == pasajero.tipo_pasajero) valor = typesValuePrices[index];
+        })
+        pasajero.value = valor;
+        return pasajero;
+      });
+
       let passangers = _.map(this.pasajeros, pasajero=>{
           let pass = {
             name: pasajero.nombre,
@@ -419,7 +445,8 @@ export default {
             country: pasajero.pais,
             identity_type: pasajero.tipo_identificacion,
             identity_number: pasajero.identifiacion,
-            type_passanger: pasajero.tipo_pasajero
+            type_passanger: pasajero.tipo_pasajero,
+            value: pasajero.value
           }
           return pass;
       });
@@ -430,10 +457,22 @@ export default {
           return passanger;
       });
 
+
+      const payer = passangers[0];
+      const payment = {
+        total: this.totalToPay,
+        payer: payer,
+        agent: this.userId,
+        channel: 'ventanilla'
+      };
+
+
       const formData = {
         tourId: this.idTour,
         track: this.tramo,
-        passangers: passangers
+        trackCities: this.tramoCities,
+        passangers: passangers,
+        payment: payment
       };
 
 
@@ -474,7 +513,7 @@ export default {
 
     },
     newPassanger(seat){
-     let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat, valid: false, tipo_identificacion: "", identifiacion: "", tipo_pasajero: "adult"};
+     let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat, valid: false, tipo_identificacion: "", identifiacion: "", tipo_pasajero: "adult", value: 0};
      this.pasajeros.push(newPassanger);
     },
     deletePassager(seat){
@@ -569,6 +608,7 @@ export default {
 				this.asientos = response.data.seats;
 				this.tramo = response.data.tramo;
         this.horario = response.data.track;
+        this.tramoCities = response.data.tramo_cities;
         //console.log(this.horario)
         //this.prices = response.data.prices;
         this.horario.tourId = idTour;
