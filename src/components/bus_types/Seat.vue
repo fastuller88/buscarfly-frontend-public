@@ -71,6 +71,7 @@ export default {
           number: this.data.numero,
           booking_tracks: [{
             name: this.data.tramo,
+            track: this.data.cities,
             is_local_sale: true,
             is_payment: false,
             status: 'checking',

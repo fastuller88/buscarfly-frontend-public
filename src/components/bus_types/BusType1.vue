@@ -36,7 +36,8 @@ export default {
     'fechaSalida',
     'horario',
     'code',
-    'selecteds'
+    'selecteds',
+    'cities'
   ],
   data() {
     return {
@@ -84,7 +85,7 @@ export default {
       let isPar = totalAsiento % 2 == 0
       console.log("es par +++" + isPar);
       if (!isPar)
-        this.listSeats.push({ nombre: "seat" + totalAsiento + 1, isOcupado: true, numero: totalAsiento + 1, horario: "", tramo: "", visible: false });
+        this.listSeats.push({ nombre: "seat" + totalAsiento + 1, isOcupado: true, numero: totalAsiento + 1, horario: "", tramo: "", visible: false, cities:"" });
       this.listSeats.reverse();
       this.numeroFilas = this.listSeats.length / 4;
       this.numeroFilas = math.floor(this.numeroFilas) + 1;
@@ -160,6 +161,7 @@ export default {
       for (var i = 0; i < totalSeats; i++) {
         this.listSeats[i].horario = this.horario.tourId;
         this.listSeats[i].tramo = this.tramo;
+        this.listSeats[i].cities = this.cities;
         this.listSeats[i].code = this.code;
       }
     }

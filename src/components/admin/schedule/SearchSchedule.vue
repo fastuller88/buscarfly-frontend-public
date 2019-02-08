@@ -710,20 +710,9 @@ export default {
   width: 30px;
 }
 
-.el-autocomplete-suggestion li {
-  font-family: 'Roboto', sans-serif !important;
-  font-size: 14px !important;
-  font-weight: 500;
-}
-
-.el-autocomplete-suggestion {
-  width: 250px !important;
-}
-
-.el-picker-panel__body-wrapper {
-  font-family: 'Roboto', sans-serif !important;
-  font-size: 14px !important;
-  font-weight: 500;
+.subhead {
+  padding-bottom: 16px;
+  border-bottom: 1px #e1e4e8 solid;
 }
 
 .texto-opaco {
@@ -735,21 +724,6 @@ export default {
   border-width: 1px;
   border-color: rgba(0, 0, 0, .2) ! important;
   border-radius: 5px;
-}
-
-.title-dialog {
-  font-size: 25px;
-  line-height: 24px;
-  font-weight: ;
-  color: #484848;
-  font-weight: 600 !important;
-  font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;
-  text-align: left;
-}
-
-.subhead {
-  padding-bottom: 16px;
-  border-bottom: 1px #e1e4e8 solid;
 }
 
 .slider__thumb--label {}

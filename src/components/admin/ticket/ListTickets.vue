@@ -1,7 +1,7 @@
 <template>
   <div id="listUnityCompany">
     <Menu class="mb-4"></Menu>
-    <div class="container-xl">
+    <div class="container-xxl">
       <v-container grid-list-md>
         <v-layout row wrap justify-center align-center>
           <v-flex xs12 mb-1>
@@ -11,7 +11,7 @@
             </router-link>
               <span class="headline">Boletos</span><br />
               <span class="gris--text subheading">Listado boletos</span><br />
-              <span class="negro--text subheading highlighted">Boletos</span><span class="ml-1 counter">{{listTickets.length}}</span>            
+              <span class="negro--text subheading highlighted">Boletos</span><span class="ml-1 counter">{{listTickets.length}}</span>
             </div>
           </v-flex>
 
@@ -22,7 +22,7 @@
             <v-card flat>
               <v-layout row wrap px-2>
                 <v-flex xs1><span class="font-weight-medium">Boleto</span></v-flex>
-                <v-flex xs3 text-xs-center><span class="font-weight-medium">Fecha de Reserva</span></v-flex>
+                <v-flex xs2 text-xs-center><span class="font-weight-medium">Fecha de Reserva</span></v-flex>
                 <v-flex xs1><span class="font-weight-medium">N° Asiento</span></v-flex>
                 <v-flex xs2><span class="font-weight-medium">Trayecto</span></v-flex>
                 <v-flex xs1><span class="font-weight-medium">Estado</span></v-flex>
@@ -39,15 +39,15 @@
             <v-card flat color="gris3" class="card-resultado">
               <v-layout row wrap pa-2>
                 <v-flex xs1>
-                  <el-input v-model="searchInput" size='small' style="width:100%" clearable></el-input>
+                  <el-input v-model="codeTicket" size='small' style="width:100%" clearable></el-input>
                 </v-flex>
-                <v-flex xs3>
+                <v-flex xs2>
                   <v-layout row wrap>
-                    <v-flex xs6>
+                    <v-flex xs12>
                       <el-date-picker style="width:100%" size='small' v-model="desde" type="date" placeholder="Desde" format="dd-MM-yyyy"  value-format="dd-MM-yyyy">
                       </el-date-picker>
                     </v-flex>
-                    <v-flex xs6>
+                    <v-flex xs12>
                       <el-date-picker style="width:100%" size='small' v-model="hasta" type="date" placeholder="Hasta" format="dd-MM-yyyy" value-format="dd-MM-yyyy">
                       </el-date-picker>
                     </v-flex>
@@ -55,17 +55,27 @@
                 </v-flex>
                 <v-flex xs1></v-flex>
                 <v-flex xs2>
-                    <el-input v-model="searchInput" size='small' style="width:100%" clearable></el-input>
+                  <el-select clearable v-model="trackSeleted" filterable size='small' placeholder="Trayecto"  style="width:100%">
+                    <el-option
+                      v-for="item, index in listTracks"
+                      :key="index"
+                      :label="item"
+                      :value="item">
+                    </el-option>
+                  </el-select>
                 </v-flex>
                 <v-flex xs1>
 
                 </v-flex>
                 <v-flex xs2>
-                    <el-input v-model="searchInput" size='small' style="width:100%" clearable></el-input>
+                    <el-input v-model="passanger" size='small' style="width:100%" clearable></el-input>
                 </v-flex>
                 <v-flex xs2>
                     <el-input v-model="searchInput" size='small' style="width:100%" clearable></el-input>
                 </v-flex>
+                <v-flex xs1 text-xs-right>
+                  <el-button @click="getData()" style='height:38px, width:100%' type="danger" class='body-2 pa-2'>Buscar</el-button>
+                </v-flex>                
 <!--                 <v-flex xs1></v-flex> -->
 <!--                 <v-flex xs1></v-flex> -->
               </v-layout>
@@ -87,6 +97,7 @@
 </template>
 <script>
 // import ViewCardRoute from './ViewCardRoute'
+import moment from 'moment'
 import Menu from '../Menu';
 import TicketViewCard from './TicketViewCard';
 import axios from 'axios';
@@ -102,13 +113,18 @@ export default {
   },
   data() {
     return {
-      desde:'',
-      hasta:'',
+      passanger: '',
+      trackSeleted:'',
+      desde:null,
+      hasta:null,
       dialog: false,
       searchInput: '',
       isCompleted: true,
       companyId:'',
       listTickets: '',
+      listTicketsOriginal: '',
+      listTracks:[],
+      codeTicket:''
 
     }
   },
@@ -129,17 +145,46 @@ export default {
     }
   },
   methods: {
-    loadData() {
+    filtrarPassanger(){
+      let result = _.filter(this.listTickets,
+        function(o) {
+          return o.owner.toLowerCase().indexOf(val.toLowerCase()) > -1 || String(o.number).indexOf(String(val)) > -1
+        }
+      )
+      this.listTickets = result      
+    },
+    getData() {
+      let traksNames = [];
       this.$Progress.start();
       this.companyId = localStorage.getItem('companyId')
+      console.log(this.desde)
+      if(!this.desde){
+        this.desde = new Date();
+      }
+      if(!this.hasta){
+        this.hasta = new Date();
+      }      
+
       let filters = {
-        companyId : this.companyId
+        companyId : this.companyId,
+        since: moment(this.desde, "DD-MM-YYYY").format("DD-MM-YYYY"),
+        until: moment(this.hasta, "DD-MM-YYYY").format("DD-MM-YYYY"),
+        track: this.trackSeleted,
+        codeTicket: this.codeTicket,
+        passanger: this.passanger
       }
       HTTP.post('admin/tickets/find', filters)
         .then(response => {
            let result = response.data;
            this.listTickets = result;
-           console.log(result);
+           //console.log(result);
+           if(this.listTracks.length==0){
+             _.each(this.listTickets, ticket=>{
+              traksNames.push(ticket.track)
+             });
+             this.listTracks = _.uniq(traksNames);            
+           }
+
            this.$Progress.finish();
            this.isCompleted= false;
           //console.log(response)
@@ -154,7 +199,11 @@ export default {
     }
   },
   created() {
-    this.loadData()
+    this.desde = new Date();
+    this.hasta = new Date();
+    this.getData()
+
+
   },
   mouted() {
 

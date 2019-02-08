@@ -3,16 +3,19 @@
 		<v-card flat class="font-weight-thin">
 			<v-layout row wrap px-2>
 				<v-flex xs1>
-					<span >{{data.status == 'paid' ? 'Imprimir' : ''}}</span>
+					<el-button  type="text">
+						<span class="blue--text font-weight-thin text-uppercase" >{{data.status == 'paid' ? data.ticket_code : ''}}</span>
+					</el-button>
 				</v-flex>
-				<v-flex xs3 text-xs-center>
+				<v-flex xs2 text-xs-center>
 					<span>{{convertDate(data.date_created)}}</span>
 				</v-flex>
 				<v-flex xs1 text-xs-center>
 					<span>{{data.number}}</span>
 				</v-flex>
 				<v-flex xs2>
-					<span>{{data.name}}</span>
+					<span>{{data.track}}</span><br/>
+					<small class="gris--text">{{data.name}}</small>
 				</v-flex>
 				<v-flex xs1>
 					<span :class="getColorStatus(data.status)">{{getStatus(data.status)}}</span>
@@ -23,15 +26,25 @@
 				<v-flex xs2>
 					<span>{{}}</span>
 				</v-flex>
+				<v-flex xs1>
+	        <v-btn color="transparent" flat small @click="showDetail=!showDetail">
+	          <v-icon small class="px-2" color="gris2">edit</v-icon><span class="gris2--text caption">editar</span>
+	        </v-btn>
+				</v-flex>
 <!-- 				<v-flex xs1>
 					<span>{{getType()}}</span>
 				</v-flex> -->
 <!-- 				<v-flex xs1>
 					<span>{{getValue()}}</span>
 				</v-flex> -->
+        <v-slide-y-transition>
+          <v-card-text v-show="showDetail">
+            I'm a thing. But, like most politicians, he promised more than he could deliver. You won't have time for sleeping, soldier, not with all the bed making you'll be doing. Then we'll go with that data file! Hey, you add a one and two zeros to that or we walk! You're going to do his laundry? I've got to find a way to escape.
+          </v-card-text>
+        </v-slide-y-transition>
 				<v-flex xs12>
 					<v-divider></v-divider>
-				</v-flex>
+				</v-flex>        
 			</v-layout>
 		</v-card>
 	</div>
@@ -41,7 +54,9 @@
   export default {
 		props: ['data'],
 		data () {
-			return {}
+			return {
+				showDetail: false,
+			}
 		},
 		methods: {
 			getType(){

@@ -79,7 +79,7 @@
             </v-flex>
             <v-flex xs12 md5 text-xs-center v-show="paso == 1 && transporteAsigado"  >
               <v-slide-y-transition>
-                <BusType1 :key="idBusType" :selecteds="seatsSelected"  @addOrRemoveSeat="updatePassangers($event)"  :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="100" :tramo="tramo"  :fechaSalida="horario.fecha_salida">
+                <BusType1 :key="idBusType" :selecteds="seatsSelected"  @addOrRemoveSeat="updatePassangers($event)"  :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="100" :tramo="tramo"  :fechaSalida="horario.fecha_salida" :cities="tramoCities">
                 </BusType1>
               </v-slide-y-transition>
             </v-flex>
@@ -470,6 +470,7 @@ export default {
       const formData = {
         tourId: this.idTour,
         track: this.tramo,
+        companyId: localStorage.getItem('companyId'),
         trackCities: this.tramoCities,
         passangers: passangers,
         payment: payment
