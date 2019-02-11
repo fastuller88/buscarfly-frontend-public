@@ -44,7 +44,7 @@
           <PanelTours></PanelTours>
         </v-flex>
         <v-flex md3 class="" pr-3>
-          <v-card class="mx-auto card-resultado my-3" max-width="400" flat>
+<!--           <v-card class="mx-auto card-resultado my-3" max-width="400" flat>
             <v-card-title>
               <span class="subheading font-weight-bold">Actividad reciente</span>
             </v-card-title>
@@ -52,7 +52,7 @@
             <span class="body-1 font-weight-bold">Ruta creada Cuenaca-Gualaquiza</span><br/>
             <small class="gris--text">Alguna información extra -</small> <small class="gris--text"> Otra mierda</small>
             </v-card-text>
-          </v-card>
+          </v-card> -->
           <v-card class="mt-5 mx-auto card-resultado" max-width="350" flat>
             <v-sheet class="v-sheet--offset mx-auto " color="gris3" elevation="0" max-width="calc(100% - 32px)">
               <v-sparkline height=100 :labels="labels" :value="value" color="#431195" line-width="2" padding="16"></v-sparkline>

@@ -453,7 +453,7 @@ export default {
             identity_number: pasajero.identifiacion,
             type_passanger: pasajero.tipo_pasajero,
             id_ticket: pasajero.id_ticket,
-            value: pasajero.value
+            value: pasajero.value,
           }
           return pass;
       });
@@ -480,7 +480,7 @@ export default {
         companyId: localStorage.getItem('companyId'),
         trackCities: this.tramoCities,
         passangers: passangers,
-        payment: payment
+        payment: payment,
       };
 
 

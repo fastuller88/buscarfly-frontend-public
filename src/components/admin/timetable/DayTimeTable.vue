@@ -180,7 +180,7 @@
                         </v-btn>
                       </v-flex>
                       <v-flex xs1 text-xs-center mt-4>
-                        <router-link to="/admin/timetable/list-timetable" class="link primary--text">
+                        <router-link :to="'/admin/tickets?tour='+tour._id" class="link primary--text">
                           Boletos ({{getTicketsBooked(tour)}})
                         </router-link>
                       </v-flex>

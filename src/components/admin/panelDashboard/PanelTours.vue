@@ -36,7 +36,7 @@
                 </div>
                 <div>
                   <v-icon small>people</v-icon>
-                  <router-link :to="link(tour)" class="link">
+                  <router-link :to="'/admin/tickets?tour='+tour.idTour" class="link">
                     <span class="caption">Lista de pasajeros</span>
                   </router-link>
                 </div>
@@ -50,7 +50,7 @@
                       </router-link>
                     </v-flex>
                     <v-flex xs6 text-xs-right>
-                      <span class="subheading font-weight-thin">$ 200.20</span>
+                      <span class="subheading font-weight-thin">$ {{tour.sales.local}}</span>
                     </v-flex>
                     <v-flex xs6>
                       <router-link :to="link(tour)" class="link">
@@ -58,7 +58,7 @@
                       </router-link>
                     </v-flex>
                     <v-flex xs6 text-xs-right>
-                      <span class="subheading font-weight-thin">$ 200.20</span>
+                      <span class="subheading font-weight-thin">$  {{tour.sales.internet}}</span>
                     </v-flex>
                     <v-flex xs12>
                       <v-divider></v-divider>
@@ -69,7 +69,7 @@
                       </router-link>
                     </v-flex>
                     <v-flex xs6 text-xs-right>
-                      <span class="subheading font-weight-thin">$ 200.20</span>
+                      <span class="subheading font-weight-thin">$ {{sumTotal(tour)}}</span>
                     </v-flex>
                   </v-layout>
                 </v-card>
@@ -113,7 +113,8 @@ export default {
       tours: '',
       dialog: false,
       searchInput: "",
-      tourOriginal: ''
+      tourOriginal: '',
+      isCompletedSales: true,
     }
   },
   watch: {
@@ -128,14 +129,41 @@ export default {
 
   },
   methods: {
+    sumTotal(tour){
+      return tour.sales.local + tour.sales.internet;
+    },
+    getLocalSales(){
+        var total = 0.00;
+        let listParseTours = [];
+        _.each(this.tours, tour=>{
+          HTTP.get(`admin/payment/company/tour/${tour.id_company}/${tour.idTour}`)
+            .then(response => {
+              let payments = response.data;
+              _.each(payments, payment=>{
+                  total = _.reduce(payment.detail, function(memo, detail){
+                  if(detail.track_detail_name == tour.tramo_corto)
+                    return parseFloat(memo) + (detail.total ? parseFloat(detail.total) : 0.00)
+                  else
+                    return parseFloat(memo) + 0.00;
+                }, total);
+                if(payments.indexOf(payment) + 1 == payments.length){
+                  tour.sales.local = total;
+                  listParseTours.push(tour);
+                }
+              });
+            })
+            .catch(e => {
+              console.log(e)
+            })
+            if(this.tours.indexOf(tour) + 1 == this.tours.length){
+              this.tours = listParseTours;
+            }
+      });
+    },
     utilisation(tour) {
       let porcertUtilisation = tour.amount_seats_booking / tour.amount_seats_unity
-      return porcertUtilisation < 0.4 ? 'gris--text caption' : porcertUtilisation < 0.8 ? 'green--text caption' 
+      return porcertUtilisation < 0.4 ? 'gris--text caption' : porcertUtilisation < 0.8 ? 'green--text caption'
       : porcertUtilisation <= 1  ? 'fly--text caption' : 'red--text caption';
-
-
-
-
     },
     getArrivalTime(val) {
       return val.substring(0, 5)
@@ -158,9 +186,10 @@ export default {
     HTTP.post('schedule/find/oneday', data)
       .then(response => {
         this.tours = response.data
-        this.tourOriginal = this.tours;
         console.log(this.tours)
+        this.tourOriginal = this.tours;
         this.isCompleted = true;
+        this.getLocalSales();
 
       })
       .catch(e => {
@@ -168,7 +197,6 @@ export default {
         this.isCompleted = true;
 
       })
-
 
   }
 };

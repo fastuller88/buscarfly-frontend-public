@@ -1,12 +1,15 @@
 <template>
   <div class="seat" v-if="data.visible">
     <v-icon :color="getColor()" x-large @click.stop="change">event_seat</v-icon>
-    <!--     <div style="margin-top: -13px">
-      <small  class="gris2--text strong">{{data.numero}}</small>
-    </div>   -->
+    <div style="margin-top: -13px">
+      <small  :class="getColor()+'--text'">{{data.numero}}</small>
+    </div>  
   </div>
 </template>
 <style>
+.color-number{
+  color: #58606991
+}
 .seat {
   background-color: transparent;
   margin-bottom: 0px;
@@ -43,7 +46,7 @@ export default {
       show: false,
       colorsTransition: ["secondary", "greengit"],
       color: "secondary",
-      colorBussy: "grey lighten-1",
+      colorBussy: "gris4",
       colorIsWatching: "applecore2",
       positionColor: 0,
       idBooking: '',

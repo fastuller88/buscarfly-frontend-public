@@ -75,7 +75,7 @@
                 </v-flex>
                 <v-flex xs1 text-xs-right>
                   <el-button @click="getData()" style='height:38px, width:100%' type="danger" class='body-2 pa-2'>Buscar</el-button>
-                </v-flex>                
+                </v-flex>
 <!--                 <v-flex xs1></v-flex> -->
 <!--                 <v-flex xs1></v-flex> -->
               </v-layout>
@@ -86,6 +86,27 @@
           </v-flex>
           <v-flex xs12 v-for="ticket in listTickets">
               <TicketViewCard :data="ticket"></TicketViewCard>
+          </v-flex>
+          <v-flex xs12 pa-2>
+            <v-layout
+              v-if="!isCompleted"
+              my-3
+              justify-center
+              align-center
+              row
+              wrap
+              class="box-no-result"
+            >
+              <v-flex xs12 text-xs-center>
+                <v-progress-circular
+                  indeterminate
+                  color="gris"
+                ></v-progress-circular>
+                <v-flex xs12 text-xs-center mt-1>
+                  <span class="gris--text">Cargado datos...</span>
+                </v-flex>
+              </v-flex>
+            </v-layout>
           </v-flex>
 
 
@@ -113,6 +134,7 @@ export default {
   },
   data() {
     return {
+      isCompleted: false,
       passanger: '',
       trackSeleted:'',
       desde:null,
@@ -151,9 +173,12 @@ export default {
           return o.owner.toLowerCase().indexOf(val.toLowerCase()) > -1 || String(o.number).indexOf(String(val)) > -1
         }
       )
-      this.listTickets = result      
+      this.listTickets = result
     },
     getData() {
+      //FIXME: la recuperación de tickets tiene que ser arreglada en el back porque no devuelve todos los tickets
+      this.isCompleted= false;
+      let tourId = this.$route.query.tour ? this.$route.query.tour : '';
       let traksNames = [];
       this.$Progress.start();
       this.companyId = localStorage.getItem('companyId')
@@ -163,7 +188,7 @@ export default {
       }
       if(!this.hasta){
         this.hasta = new Date();
-      }      
+      }
 
       let filters = {
         companyId : this.companyId,
@@ -171,7 +196,8 @@ export default {
         until: moment(this.hasta, "DD-MM-YYYY").format("DD-MM-YYYY"),
         track: this.trackSeleted,
         codeTicket: this.codeTicket,
-        passanger: this.passanger
+        passanger: this.passanger,
+        tour : tourId,
       }
       HTTP.post('admin/tickets/find', filters)
         .then(response => {
@@ -182,18 +208,18 @@ export default {
              _.each(this.listTickets, ticket=>{
               traksNames.push(ticket.track)
              });
-             this.listTracks = _.uniq(traksNames);            
+             this.listTracks = _.uniq(traksNames);
            }
 
            this.$Progress.finish();
-           this.isCompleted= false;
+           this.isCompleted= true;
           //console.log(response)
 
         })
         .catch(e => {
           console.log(e)
            this.$Progress.fail();
-            this.isCompleted= false;
+            this.isCompleted= true;
         })
 
     }

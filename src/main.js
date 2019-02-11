@@ -110,7 +110,8 @@ Vue.use(Vuetify, {
     info2: '#586069',
     btndialog: '#666666',
     header: '#fafbfc',
-    greengit: '#28a745'
+    greengit: '#28a745',
+    gris4: '#bdbdbd'
   }
 })
 

@@ -15,7 +15,8 @@
 				</v-flex>
 				<v-flex xs2>
 					<span>{{data.track}}</span><br/>
-					<small class="gris--text">{{data.name}}</small>
+					<small class="gris--text">{{data.name}}</small><br/>
+					<small class="gris--text">Hora: {{data.departure}}</small>
 				</v-flex>
 				<v-flex xs1>
 					<span :class="getColorStatus(data.status)">{{getStatus(data.status)}}</span>
@@ -24,7 +25,7 @@
 					<span>{{getName()}}</span>
 				</v-flex>
 				<v-flex xs2>
-					<span>{{}}</span>
+					<span>{{data.agent.name}}</span>
 				</v-flex>
 				<v-flex xs1>
 	        <v-btn color="transparent" flat small @click="showDetail=!showDetail">
