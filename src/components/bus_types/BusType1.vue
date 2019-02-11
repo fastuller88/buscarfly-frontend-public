@@ -109,6 +109,7 @@ export default {
       return this.countSeatSelected > 0;
     },
     configSeats() {
+      console.log("=+++++++++++++= reconfigurar asientos")
       let numberSeats = [];
       let totalSeats = 0;
       //console.log(this.horario)

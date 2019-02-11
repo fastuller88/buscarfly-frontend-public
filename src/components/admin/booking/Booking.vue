@@ -368,8 +368,14 @@ export default {
         // vista de los otros usuarios sin perder sus propios selecionados
         if(data.number){
           let isTrackPartOfPath = this.isTrackPartOfPath(this.tramo, data.booking_tracks);
-          if(data.booking_tracks[0].code!=this.codeView && isTrackPartOfPath){
+
+                      //alert(data.booking_tracks[0].code + "   " + this.codeView);
+
+          //FIXME: porque tiene ser diferente el usuario?????
+          //if(data.booking_tracks[0].code!=this.codeView && isTrackPartOfPath){
+          if(isTrackPartOfPath){
             this.asientos.push(data);
+
             this.totalSeats = this.horario.unity.seats[0].number - this.asientos.length - this.seatsSelected.length;
             this.idBusType++;
           }
@@ -446,6 +452,7 @@ export default {
             identity_type: pasajero.tipo_identificacion,
             identity_number: pasajero.identifiacion,
             type_passanger: pasajero.tipo_pasajero,
+            id_ticket: pasajero.id_ticket,
             value: pasajero.value
           }
           return pass;
@@ -499,7 +506,7 @@ export default {
       let seatRecived = seat;
       if(seat.isAdd){
       	this.totalPasajeros++
-        this.newPassanger(seat.seat.number);
+        this.newPassanger(seat);
         this.seatsSelected.push(seat.seat);
         this.sendSeat(seat);
         this.totalSeats--
@@ -514,7 +521,9 @@ export default {
 
     },
     newPassanger(seat){
-     let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat, valid: false, tipo_identificacion: "", identifiacion: "", tipo_pasajero: "adult", value: 0};
+     let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat.seat.number, valid: false, tipo_identificacion: "", identifiacion: "", tipo_pasajero: "adult", value: 0, id_ticket:seat.seat.id_ticket};
+     console.log("nuevo pasajeros")
+     console.log(seat)
      this.pasajeros.push(newPassanger);
     },
     deletePassager(seat){

@@ -89,7 +89,8 @@ export default {
           // Marcar tramo en la base de datos
           HTTP.post('admin/seat/booking', formData)
             .then(response => {
-              //console.log(response)
+              //console.log(response.data.data.booking_tracks[0].id_ticket)
+              formData.seat.id_ticket = response.data.data.booking_tracks[0].id_ticket;
               this.positionColor = 1;
               this.color = this.colorsTransition[this.positionColor]
               let seatToSend = { isAdd: true, seat: formData.seat }
