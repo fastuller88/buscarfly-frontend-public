@@ -8,16 +8,17 @@
 						<div class="subhead">
 	            <router-link to="/admin" class="headline link">
 	              Administración /
-	            </router-link>  							
-							<span class="headline">Planificación de horarios</span><br />
+	            </router-link>
+							<span class="headline">Planificación de recorridos</span><br />
 							<span class="gris--text subheading"
-								>Listado de horarios planificados registrados</span
+								>Listado de recorridos planificados registrados</span
 							><br />
+							<small class="gris--text">Las planifcaciones ayudan a organizar tus recorridos. Dependiendo de la cantidad recorridos diarios te puede convenir hacerlo semanal, mensual, trimestral, etc., o puedes organizarte por ruta  </small>
 						</div>
 					</v-flex>
 					<v-flex xs7>
 						<el-input
-							placeholder="Buscar programación..."
+							placeholder="Buscar planificación..."
 							v-model="searchInput"
 							size="medium"
 							style="width:100%"
@@ -69,10 +70,19 @@
 						</v-card>
 						<v-divider class="mt-3"></v-divider>
 					</v-flex>
+					<v-flex xs12>
+						<v-layout row wrap>
+							<el-radio-group v-model="isCollapse" style="margin-bottom: 20px;">
+							  <el-radio-button :label="false">Activos</el-radio-button>
+							  <el-radio-button :label="true">Archivados</el-radio-button>
+							</el-radio-group>
+						</v-layout>
+					</v-flex>
 					<v-flex xs12 v-for="timetable in data" :key="timetable._id">
 						<ViewCardTimeTable
 							:data="timetable"
 							@delete="deleteTimeTable($event)"
+							@archive="archiveTimeTable($event)"
 						></ViewCardTimeTable>
 					</v-flex>
 					<v-flex xs12 pa-2>
@@ -107,7 +117,7 @@
 						>
 							<v-flex xs6 text-xs-center>
 								<span class="title gris--text"
-									>Ninguna planificación de horarios encontrada</span
+									>Ninguna planificación de recorridos encontrada</span
 								>
 							</v-flex>
 						</v-layout>
@@ -157,6 +167,7 @@ export default {
 	},
 	data() {
 		return {
+			isCollapse: false,
 			isEmpty: false,
 			isCompleted: false,
 			data: [],
@@ -180,22 +191,76 @@ export default {
 		}
 	},
 	watch: {
+		isCollapse(val){
+			return this.filterTimeTables(val);
+		},
 		searchInput(val) {
-			let result = _.filter(this.listDataOriginal, function(o) {
-				return (
-					o.name.toLowerCase().indexOf(val.toLowerCase()) > -1 ||
-					String(o.name).indexOf(String(val)) > -1
-				);
-			});
-			this.data = result;
-			this.isEmpty = this.data.length < 1;
+				this.data = _.filter(this.listDataOriginal, timetable=>{
+					return timetable.active == !this.isCollapse
+					&& (timetable.name.toLowerCase().indexOf(val.toLowerCase()) > -1 ||
+					String(timetable.name).indexOf(String(val)) > -1)
+				})
+				this.isEmpty = this.data.length < 1;
 		}
 	},
 	methods: {
+		filterTimeTables(val){
+			if(val){
+				this.data = _.filter(this.listDataOriginal, timetable=>{
+					return timetable.active == false;
+				})
+			}else{
+				this.data = _.filter(this.listDataOriginal, timetable=>{
+					return timetable.active == true;
+				});
+			}
+			this.isEmpty = this.data.length < 1;
+
+		},
+		archiveTimeTable(val){
+				console.log(val)
+    		this.$Progress.start();
+				let data = {
+					companyId: this.companyId,
+					timetableId: val._id,
+					status: !val.status
+				};
+				HTTP.post("admin/timetable/changeStatus", data)
+					.then(res => {
+						if (res.status == 200) {
+							this.cargarData();
+							this.$Progress.finish();
+						}
+					})
+					.catch(err => {
+						this.isCompleted = false;
+						console.log(err);
+						this.$Progress.fail();
+					});
+
+		},
 		deleteTimeTable(val){
-			console.log(val)
-			this.toDelete = val;
-			this.dialog = true;
+				console.log(val)
+    		this.$Progress.start();
+				let data = {
+					companyId: this.companyId,
+					timetableId: val._id,
+				};
+				HTTP.post("admin/timetable/deleteEmpty", data)
+					.then(res => {
+						if (res.status == 200) {
+							this.cargarData();
+							this.$Progress.finish();
+						}
+					})
+					.catch(err => {
+						this.isCompleted = false;
+						console.log(err);
+						this.$Progress.fail();
+					});
+
+
+
 		},
 		cancel() {
 			this.isVisbleNew = false;
@@ -227,18 +292,6 @@ export default {
 				});
 			}
 		},
-		querySearch(queryString, cb) {
-			var t = this.trayectos;
-
-			//console.log(t)
-
-			var results = queryString ? this.createFilter(queryString) : t;
-			cb(results);
-		},
-		createFilter(queryString) {
-			return ["a", "b"];
-		},
-		handleSelect(item) {},
 		deleteRoute(trayecto) {
 			this.toDelete = trayecto;
 			this.dialog = true;
@@ -269,6 +322,7 @@ export default {
 					this.listDataOriginal = this.data;
 					this.isCompleted = true;
 					this.isEmpty = this.data ? false : true;
+					this.filterTimeTables(false);
 					//console.log(this.data)
 					this.$Progress.finish();
 				})

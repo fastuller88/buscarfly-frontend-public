@@ -136,7 +136,7 @@
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
-                            <span class="title negro--text ml-2 font-weight-medium">Plantillas y Planificación de horarios</span><br />
+                            <span class="title negro--text ml-2 font-weight-medium">Plantillas y Planificación de recorridos</span><br />
                             <v-btn small outline color="negro" dark to="admin/template/list-templates">
                               Plantilla de rutinas<v-icon class="ml-2">list</v-icon>
                             </v-btn>

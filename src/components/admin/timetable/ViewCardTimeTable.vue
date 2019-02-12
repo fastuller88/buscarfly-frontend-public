@@ -7,7 +7,7 @@
         wrap
         mt-1
 			 >
-				<v-flex xs11 mb-1>
+				<v-flex xs10 mb-1>
 					<router-link  :to="link" class="headline link">
 					 {{data.name}}
 					</router-link>
@@ -16,11 +16,16 @@
 					<span class="headline negro--text">{{data.name}}</span> -->
 					<!-- <code class="ml-3">{{data.active == true ? 'activo' : 'desactivo'}}</code><br/> -->
 				</v-flex>
-				<v-flex xs1 text-xs-right>
+				<v-flex text-xs-right v-if="data.active">
 	       	<v-btn class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
 	         		<v-icon color="negro">{{ isVisibleDetalles ?  'keyboard_arrow_up' : 'keyboard_arrow_down'  }}</v-icon>
 	       	</v-btn>
 				</v-flex>
+				<v-flex text-xs-right  v-else>
+		       	<v-btn small  @click.native="archive">
+		         		<v-icon small color="negro" class="mr-1">unarchive</v-icon><span class="negro--text">Desarchivar</span>
+		       	</v-btn>				
+				</v-flex>				
 				<v-flex xs12 mt-0>
 			      <span  class="counter-tramos">{{data.total}}</span>
  						<span class="mr-3 highlighted gris--text">Horarios en total</span>
@@ -33,7 +38,7 @@
         pa-0
         ma-0
 				v-if="isVisibleDetalles">
-				<v-flex xs12 mt-4>
+				<v-flex xs12 mt-4 >
 						<v-card flat class="pa-5 card-resultado" color="greygit">
 										<v-flex xs12 text-xs-left>
 											<span class="subheading gris--text">Horarios de hoy</span>
@@ -75,14 +80,14 @@
 				      </v-card>
 
 				</v-flex>
-			<v-flex xs12 text-xs-right>
+			<v-flex xs12 text-xs-right  v-if="data.active">
 	       	<v-btn small  @click.native="edit(link)">
 	         		<v-icon small color="negro" class="mr-1">edit</v-icon ><span class="negro--text">Editar</span>
 	       	</v-btn>
-	       	<v-btn small  @click.native="eliminar">
+	       	<v-btn small v-if="data.total>0"  @click.native="archive">
 	         		<v-icon small color="negro" class="mr-1">archive</v-icon><span class="negro--text">Archivar</span>
-	       	</v-btn>	       	
-	       	<v-btn small  @click.native="eliminar">
+	       	</v-btn>
+	       	<v-btn small v-if="data.total==0"  @click.native="eliminar">
 	         		<v-icon small color="negro" class="mr-1">delete</v-icon><span class="negro--text">ELiminar</span>
 	       	</v-btn>
 			</v-flex>
@@ -137,7 +142,9 @@
 	  	}
 	  },
     methods: {
-
+    	archive(){
+				this.$emit("archive", this.data);    		
+    	},
     	eliminar(){
 				this.$emit("delete", this.data);
     	},

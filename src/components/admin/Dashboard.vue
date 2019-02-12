@@ -43,7 +43,9 @@
         <v-flex md6 class="text-xs-left" px-2>
           <PanelTours></PanelTours>
         </v-flex>
-        <v-flex md3 class="" pr-3>
+        <v-flex md3 class="" pr-3 mt-4>
+        <PanelStatistics></PanelStatistics>
+
 <!--           <v-card class="mx-auto card-resultado my-3" max-width="400" flat>
             <v-card-title>
               <span class="subheading font-weight-bold">Actividad reciente</span>
@@ -53,18 +55,7 @@
             <small class="gris--text">Alguna información extra -</small> <small class="gris--text"> Otra mierda</small>
             </v-card-text>
           </v-card> -->
-          <v-card class="mt-5 mx-auto card-resultado" max-width="350" flat>
-            <v-sheet class="v-sheet--offset mx-auto " color="gris3" elevation="0" max-width="calc(100% - 32px)">
-              <v-sparkline height=100 :labels="labels" :value="value" color="#431195" line-width="2" padding="16"></v-sparkline>
-            </v-sheet>
-            <v-card-text class="pt-0">
-              <div class="title font-weight-light mb-2">Ventas globales en este día</div>
-              <v-divider></v-divider>
-            </v-card-text>
-            <v-card-actions class="justify-center">
-                <v-btn small block flat>Ir al reporte</v-btn>
-              </v-card-actions>
-          </v-card>
+
         </v-flex>
       </v-layout>
     </div>
@@ -75,6 +66,7 @@ require('../../../static/css/style.css')
 import PanelRoutes from './panelDashboard/PanelRoutes';
 import PanelTimeTables from './panelDashboard/PanelTimeTables';
 import PanelTours from './panelDashboard/PanelTours';
+import PanelStatistics from './panelDashboard/PanelStatistics';
 import store from '../../store'
 import { APIENDPOINT, URLWEB, HTTP } from '../../app.config';
 import Menu from './MainMenu'
@@ -84,7 +76,8 @@ export default {
     Menu,
     PanelRoutes,
     PanelTimeTables,
-    PanelTours
+    PanelTours,
+    PanelStatistics
   },
   data() {
     return {
@@ -98,26 +91,6 @@ export default {
       urlLogos: "./upload/",
       showUpload: false,
       imageUrl: '',
-      labels: [
-        '12am',
-        '3am',
-        '6am',
-        '9am',
-        '12pm',
-        '3pm',
-        '6pm',
-        '9pm'
-      ],
-      value: [
-        200,
-        675,
-        410,
-        390,
-        310,
-        460,
-        250,
-        240
-      ]
     }
   },
   methods: {

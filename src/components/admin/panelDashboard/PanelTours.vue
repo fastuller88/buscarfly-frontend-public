@@ -29,7 +29,7 @@
                 <router-link :to="link(tour)" class="link-blue">
                   <strong>{{tour.tramo}}</strong>
                 </router-link>
-                <div class="caption">{{tour.tramo_corto}}</div>
+                <div class="caption">{{tour.tramo_extendido}}</div>
                 <div>
                   <v-icon :color="utilisation(tour)" small>event_seat</v-icon>
                   <span :class="utilisation(tour)">{{tour.amount_seats_booking}}/{{tour.amount_seats_unity}}</span>
@@ -50,15 +50,15 @@
                       </router-link>
                     </v-flex>
                     <v-flex xs6 text-xs-right>
-                      <span class="subheading font-weight-thin">$ {{tour.sales.local}}</span>
+                      <span class="subheading font-weight-thin">$ {{getSales(tour, 'ventanilla')}}</span>
                     </v-flex>
-                    <v-flex xs6>
+                    <v-flex xs6 v-show="tour.sales.internet > 0">
                       <router-link :to="link(tour)" class="link">
                         <span class="font-weight-thin">Internet</span>
                       </router-link>
                     </v-flex>
-                    <v-flex xs6 text-xs-right>
-                      <span class="subheading font-weight-thin">$  {{tour.sales.internet}}</span>
+                    <v-flex xs6 text-xs-right xs6 v-show="tour.sales.internet > 0">
+                      <span class="subheading font-weight-thin">$  {{getSales(tour, 'internet')}}</span>
                     </v-flex>
                     <v-flex xs12>
                       <v-divider></v-divider>
@@ -129,44 +129,63 @@ export default {
 
   },
   methods: {
+    getSales(tour, channel){
+      var total = parseFloat(0.0);
+      _.each(tour.seats, seat=>{
+        total = _.reduce(seat.booking_tracks, function(memo, bkt){
+          if (bkt.name == tour.tramo_extendido){
+            let payment = _.filter(bkt.payments, payment=>{ return payment.status == 'successful' && payment.channel == channel});
+            payment = payment[0]
+            if(payment){
+              let sum = parseFloat(memo) + parseFloat(payment.total);
+              return sum
+            }else return parseFloat(memo) + parseFloat(0.00);
+          } else return parseFloat(memo) + parseFloat(0.00);
+        }, total)
+      })
+      if(channel=='ventanilla')
+        tour.sales.local =  total;
+      else tour.sales.internet =  total;
+      return total;
+    },
     sumTotal(tour) {
       return tour.sales.local + tour.sales.internet;
     },
-    getLocalSales() {
-      var total = 0.00;
-      let listParseTours = [];
-      _.each(this.tours, tour => {
-        HTTP.get(`admin/payment/company/tour/${tour.id_company}/${tour.idTour}`)
-          .then(response => {
-            let payments = response.data;
-            console.log(payments)
-            if (payments.length > 0) {
-              _.each(payments, payment => {
-                total = _.reduce(payment.detail, function(memo, detail) {
-                  if (detail.track_detail_name == tour.tramo_corto)
-                    return parseFloat(memo) + (detail.total ? parseFloat(detail.total) : 0.00)
-                  else
-                    return parseFloat(memo) + 0.00;
-                }, total);
-                if (payments.indexOf(payment) + 1 == payments.length) {
-                  tour.sales.local = total;
-                  listParseTours.push(tour);
-                }
-              });
-            } else {
-              tour.sales.local = 0.00;
-              listParseTours.push(tour);
+    // getLocalSales() {
+    //   var total = 0.00;
+    //   let listParseTours = [];
+    //   _.each(this.tours, tour => {
+    //     HTTP.get(`admin/payment/company/tour/${tour.id_company}/${tour.idTour}`)
+    //       .then(response => {
+    //         let payments = response.data;
+    //         console.log(payments)
+    //         if (payments.length > 0) {
+    //           _.each(payments, payment => {
+    //             total = _.reduce(payment.detail, function(memo, detail) {
+    //               if (detail.track_detail_name == tour.tramo_corto)
+    //                 return parseFloat(memo) + (detail.total ? parseFloat(detail.total) : 0.00)
+    //               else
+    //                 return parseFloat(memo) + 0.00;
+    //             }, total);
+    //             if (payments.indexOf(payment) + 1 == payments.length) {
+    //               tour.sales.local = total;
+    //               listParseTours.push(tour);
+    //             }
+    //           });
+    //         } else {
+    //           tour.sales.local = 0.00;
+    //           listParseTours.push(tour);
 
-            }
-          })
-          .catch(e => {
-            console.log(e)
-          })
-        if (this.tours.indexOf(tour) + 1 == this.tours.length) {
-          this.tours = listParseTours;
-        }
-      });
-    },
+    //         }
+    //       })
+    //       .catch(e => {
+    //         console.log(e)
+    //       })
+    //     if (this.tours.indexOf(tour) + 1 == this.tours.length) {
+    //       this.tours = listParseTours;
+    //     }
+    //   });
+    // },
     utilisation(tour) {
       let porcertUtilisation = tour.amount_seats_booking / tour.amount_seats_unity
       return porcertUtilisation < 0.4 ? 'gris--text caption' : porcertUtilisation < 0.8 ? 'green--text caption' :
@@ -193,10 +212,9 @@ export default {
     HTTP.post('schedule/find/oneday', data)
       .then(response => {
         this.tours = response.data
-        console.log(this.tours)
+        //console.log(this.tours)
         this.tourOriginal = this.tours;
         this.isCompleted = true;
-        this.getLocalSales();
 
       })
       .catch(e => {
