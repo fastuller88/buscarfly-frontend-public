@@ -129,41 +129,48 @@ export default {
 
   },
   methods: {
-    sumTotal(tour){
+    sumTotal(tour) {
       return tour.sales.local + tour.sales.internet;
     },
-    getLocalSales(){
-        var total = 0.00;
-        let listParseTours = [];
-        _.each(this.tours, tour=>{
-          HTTP.get(`admin/payment/company/tour/${tour.id_company}/${tour.idTour}`)
-            .then(response => {
-              let payments = response.data;
-              _.each(payments, payment=>{
-                  total = _.reduce(payment.detail, function(memo, detail){
-                  if(detail.track_detail_name == tour.tramo_corto)
+    getLocalSales() {
+      var total = 0.00;
+      let listParseTours = [];
+      _.each(this.tours, tour => {
+        HTTP.get(`admin/payment/company/tour/${tour.id_company}/${tour.idTour}`)
+          .then(response => {
+            let payments = response.data;
+            console.log(payments)
+            if (payments.length > 0) {
+              _.each(payments, payment => {
+                total = _.reduce(payment.detail, function(memo, detail) {
+                  if (detail.track_detail_name == tour.tramo_corto)
                     return parseFloat(memo) + (detail.total ? parseFloat(detail.total) : 0.00)
                   else
                     return parseFloat(memo) + 0.00;
                 }, total);
-                if(payments.indexOf(payment) + 1 == payments.length){
+                if (payments.indexOf(payment) + 1 == payments.length) {
                   tour.sales.local = total;
                   listParseTours.push(tour);
                 }
               });
-            })
-            .catch(e => {
-              console.log(e)
-            })
-            if(this.tours.indexOf(tour) + 1 == this.tours.length){
-              this.tours = listParseTours;
+            } else {
+              tour.sales.local = 0.00;
+              listParseTours.push(tour);
+
             }
+          })
+          .catch(e => {
+            console.log(e)
+          })
+        if (this.tours.indexOf(tour) + 1 == this.tours.length) {
+          this.tours = listParseTours;
+        }
       });
     },
     utilisation(tour) {
       let porcertUtilisation = tour.amount_seats_booking / tour.amount_seats_unity
-      return porcertUtilisation < 0.4 ? 'gris--text caption' : porcertUtilisation < 0.8 ? 'green--text caption'
-      : porcertUtilisation <= 1  ? 'fly--text caption' : 'red--text caption';
+      return porcertUtilisation < 0.4 ? 'gris--text caption' : porcertUtilisation < 0.8 ? 'green--text caption' :
+        porcertUtilisation <= 1 ? 'fly--text caption' : 'red--text caption';
     },
     getArrivalTime(val) {
       return val.substring(0, 5)
