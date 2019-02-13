@@ -1,7 +1,7 @@
 <template>
   <div id="mainMenu" class="negro">
     <!--       <v-toolbar  flat class="negro container-lg" dark>     -->
-    <v-toolbar flat class="negro" dark>
+    <v-toolbar flat color="negro" dark>
       <v-toolbar-title class="ma-0 pa-0">
         <router-link to="/dashboard" class="link">
           <span class="logo">RRutas</span>

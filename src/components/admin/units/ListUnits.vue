@@ -20,7 +20,7 @@
             <span class="negro--text subheading highlighted">Vehículos</span><span class="ml-1 counter">{{listUnitys.length}}</span>
           </v-flex>
           <v-flex xs3 ma-0 pa-0 text-xs-right>
-            <v-btn medium @click="newUnity" color="primaryold" dark>Nuevo vehículo</v-btn>
+            <v-btn medium @click="newUnity"  class="button-primary justify-end" dark>Nuevo vehículo</v-btn>
           </v-flex>
           <v-flex xs12 mb-3>
             <v-divider></v-divider>
@@ -117,7 +117,7 @@
               <v-card-actions>
                 <v-spacer></v-spacer>
                 <v-btn color="gris3" @click="props.expanded = !props.expanded">Cancelar</v-btn>
-                <v-btn class="white--text" color="fly" @click="submitUpdate(props)">Guardar cambios</v-btn>
+                <v-btn class="white--text" color="buscar" @click="submitUpdate(props)">Guardar cambios</v-btn>
               </v-card-actions>
             </v-form>
             </v-card>

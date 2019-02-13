@@ -77,13 +77,13 @@
 				</v-flex>
 
 				<v-flex xs12 text-xs-right>
-					<v-btn small @click.native="editar">
-						<v-icon small color="negro" class="mr-1">edit</v-icon
+					<v-btn class="button-secondary" @click.native="editar" >
+						<v-icon small  color="negro" class="mr-1">edit</v-icon
 						><span class="negro--text">Editar</span>
 					</v-btn>
-					<v-btn small @click.native="eliminar">
-						<v-icon small color="negro" class="mr-1">delete</v-icon
-						><span class="negro--text">ELiminar</span>
+					<v-btn  @click.native="eliminar" class="button-destruction" dark>
+						<v-icon small class="mr-1">delete</v-icon
+						><span>Eliminar</span>
 					</v-btn>
 				</v-flex>
 			</v-layout>

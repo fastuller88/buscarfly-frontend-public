@@ -4,7 +4,7 @@
       <v-card-title>
         <v-layout row wrap>
           <v-flex xs12 my-3>
-            <span class="headline font-weight-thin">Horarios del día de hoy</span><br />
+            <span class="headline font-weight-thin">Recorridos del día de hoy</span><br />
           </v-flex>
           <v-flex xs6 mb-1>
             <el-input placeholder="Buscar horario..." v-model="searchInput" size="small" style="width:100%" clearable></el-input>

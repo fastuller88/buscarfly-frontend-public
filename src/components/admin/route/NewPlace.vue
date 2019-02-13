@@ -66,13 +66,15 @@
 						<v-card-actions>
 							<v-btn
 								v-if="!isEdit"
-								color="buscar white--text"
+								large
+								class="button-completion"
 								@click="submit(true)"
 								>Crear Lugar</v-btn
 							>
 							<v-btn
 								v-if="isEdit"
-								color="buscar white--text"
+								large
+								class="button-completion"
 								@click="beforeUpdate"
 								>Actualizar Lugar</v-btn
 							>

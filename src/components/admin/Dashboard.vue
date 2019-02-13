@@ -15,11 +15,11 @@
                       <span class="subheading font-weight-bold" >Boletería</span>
                     </v-flex>
                     <v-flex xs12 text-xs-left>
-                      <v-btn small color="buscar" dark to="admin/schedule/search">
-                        Horarios<v-icon class="ml-2">search</v-icon>
+                      <v-btn    class="button-primary" dark to="admin/schedule/search">
+                       Recorridos <v-icon class="ml-2">search</v-icon>
                       </v-btn>
-                      <v-btn small color="fly" dark to="admin/tickets">
-                        Reservas<v-icon class="ml-2">fas fa-ticket-alt</v-icon>
+                      <v-btn    class="button-secondary" dark to="admin/tickets">
+                        Boletos<v-icon class="ml-2">fas fa-ticket-alt</v-icon>
                       </v-btn>
                     </v-flex>
                   </v-layout>

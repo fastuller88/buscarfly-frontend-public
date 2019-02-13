@@ -33,7 +33,7 @@
 							dark
 							medium
 							@click.native="$router.push('/admin/routes/new')"
-							color="primaryold"
+							class="button-primary"
 							>Nueva Ruta</v-btn
 						>
 					</v-flex>

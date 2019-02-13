@@ -16,7 +16,7 @@
 						<span v-if="data.tracks[0].prices"  class="mr-3 highlighted gris--text">{{data.tracks[0].length === 1 ? 'Modelos de precios' : 'Modelo de precios'}}</span>
 				</v-flex>
 				<v-spacer></v-spacer>
-				<v-btn :to="'/admin/route/'+data._id+'/prices/new'" class="justify-end" color="primaryold white--text" small>Nuevo modelo de precios</v-btn>
+				<v-btn :to="'/admin/route/'+data._id+'/prices/new'"  class="button-primary justify-end" color="primaryold white--text" small>Nuevo modelo de precios</v-btn>
 
 			</v-layout>
 				<v-flex xs12 mt-3>

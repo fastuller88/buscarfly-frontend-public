@@ -30,7 +30,7 @@
 					<span class="negro--text subheading highlighted">Plantillas</span><span class="ml-1 counter">{{listData.length}}</span>
 				</v-flex>
 				<v-flex xs3 ma-0 pa-0 text-xs-right>
-	       	 <v-btn medium to="new-template" color="primaryold" class="white--text">Nueva Plantilla</v-btn>
+	       	 <v-btn medium to="new-template"  class="button-primary" dark >Nueva Plantilla</v-btn>
 				</v-flex>
 				<v-flex xs12 mb-3>
 					<v-divider></v-divider>

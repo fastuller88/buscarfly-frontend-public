@@ -241,10 +241,10 @@
 							<v-flex xs12 my-3> <v-divider></v-divider> </v-flex>
 							<v-card-actions>
 								<v-spacer></v-spacer>
-								<v-btn v-if="!isEdit" class="white--text" color="buscar" @click="submit">
+								<v-btn large v-if="!isEdit" class="button-completion" @click="submit">
 										Crear Plantilla
 								</v-btn>
-								<v-btn v-else class="white--text" color="buscar" @click="submitUpdate">
+								<v-btn large v-else class="button-completion"@click="submitUpdate">
 										Actualizar Plantilla
 								</v-btn>
 							</v-card-actions>

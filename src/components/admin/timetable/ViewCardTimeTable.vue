@@ -81,14 +81,14 @@
 
 				</v-flex>
 			<v-flex xs12 text-xs-right  v-if="data.active">
-	       	<v-btn small  @click.native="edit(link)">
+	       	<v-btn class="button-secondary"  @click.native="edit(link)">
 	         		<v-icon small color="negro" class="mr-1">edit</v-icon ><span class="negro--text">Editar</span>
 	       	</v-btn>
-	       	<v-btn small v-if="data.total>0"  @click.native="archive">
+	       	<v-btn class="button-secondary" v-if="data.total>0"  @click.native="archive">
 	         		<v-icon small color="negro" class="mr-1">archive</v-icon><span class="negro--text">Archivar</span>
 	       	</v-btn>
-	       	<v-btn small v-if="data.total==0"  @click.native="eliminar">
-	         		<v-icon small color="negro" class="mr-1">delete</v-icon><span class="negro--text">ELiminar</span>
+	       	<v-btn class="button-destruction" v-if="data.total==0"  @click.native="eliminar">
+	         		<v-icon small class="mr-1">delete</v-icon><span>ELiminar</span>
 	       	</v-btn>
 			</v-flex>
 			</v-layout>

@@ -297,8 +297,8 @@
 							<v-card-actions class="mt-2">
 								<v-spacer></v-spacer>
 								<!--    <v-btn  color="gris3"  @click="cancel()">Cancelar</v-btn> -->
-								<v-btn v-if="!isEdit" class="white--text" color="buscar" @click="submit">Crear Precios</v-btn>
-								<v-btn :loading="loading" v-else class="white--text" color="buscar" @click="submitEdit">Actualizar Precios</v-btn>
+								<v-btn large v-if="!isEdit" class="button-completion" @click="submit">Crear Precios</v-btn>
+								<v-btn large :loading="loading" v-else class="button-completion" @click="submitEdit">Actualizar Precios</v-btn>
 							</v-card-actions>
 						</v-card>
 					</v-flex>

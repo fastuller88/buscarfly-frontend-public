@@ -37,7 +37,7 @@
                 <span class="subheading gris--text">{{company.data.telefono}}</span>
               </v-flex>
               <v-flex text-xs-center>
-                <v-btn color="gris3" block @click.stop="isUpdateCompany=true">Editar</v-btn>
+                <v-btn class="button-secondary"  block @click.stop="isUpdateCompany=true">Editar</v-btn>
               </v-flex>
             </div>
             <div v-show="isUpdateCompany">
@@ -64,135 +64,143 @@
         <v-card flat color="greygit">
           <v-container fluid grid-list-lg>
             <v-layout wrap>
-              <v-flex xs12 mb-3>
-                <v-card to="" hover color="carbon" max-width="600">
-                  <v-layout row wrap py-1 px-4>
+              <v-flex xs12>
+
+                  <v-layout row wrap py-1 px-4 class="transparent">
                     <v-flex xs2 text-xs-left>
-                      <img src="static/img/ilustraciones/undraw_map_primary.svg" height="60px" />
+                      <img src="static/img/ilustraciones/undraw_map_light_6ttm.svg" height="70px" />
 											</v-flex>
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
                             <span class="title negro--text ml-2 font-weight-medium">Rutas</span><br/>
-                            <v-btn small outline color="negro" dark to="admin/routes/new">
+                            <v-btn  class="button-primary"  dark to="admin/routes/new">
                               Nueva<v-icon class="ml-2">add</v-icon>
                             </v-btn>
-                            <v-btn outline small color="negro" dark to="admin/routes/list-routes">
+                            <v-btn class="button-secondary"  dark to="admin/routes/list-routes">
                               Mis Rutas<v-icon class="ml-2">list</v-icon>
                             </v-btn>
                           </v-flex>
                         </v-layout>
                       </v-flex>
                   </v-layout>
-                </v-card>
+ 
               </v-flex>
-              <v-flex xs12 mb-3>
-                <v-card to="" hover color="applecore2" max-width="600">
+              <v-flex>
+                <v-divider></v-divider>
+              </v-flex>
+              <v-flex xs12>
                   <v-layout row wrap py-1 px-4>
                     <v-flex xs2 text-xs-left>
-                      <img src="static/img/ilustraciones/undraw_maker_launch_crhe.svg" height="60px" />
+                      <img src="static/img/ilustraciones/undraw_maker_launch_crhe.svg" height="70px" />
 											</v-flex>
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
                             <span class="title negro--text ml-2 font-weight-medium">Unidades de transporte</span><br />
-                            <v-btn small outline color="negro" dark to="/admin/units/list-unit">
+                            <v-btn  class="button-secondary"  dark to="/admin/units/list-unit">
                               Mis Unidades<v-icon class="ml-2">list</v-icon>
                             </v-btn>
                           </v-flex>
                         </v-layout>
                       </v-flex>
                   </v-layout>
-                </v-card>
               </v-flex>
-              <v-flex xs12 mb-3>
-                <v-card to="" hover color="turquoise" max-width="600">
+              <v-flex>
+                <v-divider></v-divider>
+              </v-flex>              
+              <v-flex xs12>
                   <v-layout row wrap py-1 px-4>
                     <v-flex xs2 text-xs-left>
-                      <img src="static/img/ilustraciones/undraw_wallet_aym5.svg" height="60px" />
+                      <img src="static/img/ilustraciones/undraw_wallet_aym55.svg" height="70px" />
 											</v-flex>
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
                             <span class="title negro--text ml-2 font-weight-medium">Precios</span><br />
-                            <v-btn small outline color="negro" dark to="admin/price/new-price">
+                            <v-btn class="button-primary" dark to="admin/price/new-price">
                               Nuevo<v-icon class="ml-2">add</v-icon>
                             </v-btn>
-                            <v-btn small outline color="negro" dark to="admin/price/list-prices">
+                            <v-btn  class="button-secondary"  dark to="admin/price/list-prices">
                               Mis Precios<v-icon class="ml-2">list</v-icon>
                             </v-btn>
                           </v-flex>
                         </v-layout>
                       </v-flex>
                   </v-layout>
-                </v-card>
               </v-flex>
+              <v-flex>
+                <v-divider></v-divider>
+              </v-flex>              
               <v-flex xs12 mb-3>
-                <v-card to="" hover color="marine" max-width="600">
                   <v-layout row wrap py-1 px-4>
                     <v-flex xs2 text-xs-left>
-                      <img src="static/img/ilustraciones/undraw_schedule_pnbk.svg" height="60px" />
+                      <img src="static/img/ilustraciones/undraw_schedule_pnbk.svg" height="70px" />
 											</v-flex>
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
                             <span class="title negro--text ml-2 font-weight-medium">Plantillas y Planificación de recorridos</span><br />
-                            <v-btn small outline color="negro" dark to="admin/template/list-templates">
+                            <v-btn class="button-secondary"  dark to="admin/template/list-templates">
                               Plantilla de rutinas<v-icon class="ml-2">list</v-icon>
                             </v-btn>
-                            <v-btn small outline color="negro" dark to="admin/timetable/list-timetable">
+                            <v-btn  class="button-secondary"  dark to="admin/timetable/list-timetable">
                               Planificaciones<v-icon class="ml-2">calendar_today</v-icon>
                             </v-btn>
                           </v-flex>
                         </v-layout>
                       </v-flex>
                   </v-layout>
-                </v-card>
               </v-flex>
-              <v-flex xs12 mb-3>
-                <v-card to="" hover color="applecore" max-width="600">
+              <v-flex>
+                <v-divider></v-divider>
+              </v-flex>              
+              <v-flex xs12>
                   <v-layout row wrap py-1 px-4>
                     <v-flex xs2 text-xs-left>
-                      <img src="static/img/ilustraciones/undraw_team_ih79.svg" height="60px" />
+                      <img src="static/img/ilustraciones/undraw_team_ih79.svg" height="70px" />
 											</v-flex>
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
                             <span class="title negro--text ml-2 font-weight-medium">Usuarios</span><br />
-                            <v-btn small outline color="negro" dark to="admin/routes/new">
+                            <v-btn  class="button-primary"  dark to="admin/routes/new">
                               Ventanilla<v-icon class="ml-2">add</v-icon>
                             </v-btn>
-                            <v-btn small outline color="negro" dark to="admin/routes/new">
+                            <v-btn class="button-secondary" dark to="admin/routes/new">
                               AGENCIAS<v-icon class="ml-2">add</v-icon>
                             </v-btn>
                           </v-flex>
                         </v-layout>
                       </v-flex>
                   </v-layout>
-                </v-card>
               </v-flex>
-              <v-flex xs12 mb-3>
-                <v-card to="" hover color="citrus" max-width="600">
+              <v-flex>
+                <v-divider></v-divider>
+              </v-flex>                
+              <v-flex xs12>
                   <v-layout row wrap py-1 px-4>
                     <v-flex xs2 text-xs-left>
-                      <img src="static/img/ilustraciones/undraw_printing_invoices_5r4r.svg" height="60px" />
+                      <img src="static/img/ilustraciones/undraw_printing_invoices_5r4r.svg" height="70px" />
 											</v-flex>
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
                             <span class="title negro--text ml-2 font-weight-medium">Boletería</span><br />
-                            <v-btn small outline color="negro" dark to="admin/schedule/search">
-                              Vender<v-icon class="ml-2">check</v-icon>
+                            <v-btn class="button-secondary"  dark to="admin/schedule/search">
+                              Recorridos<v-icon class="ml-2">search</v-icon>
                             </v-btn>
-                            <v-btn small outline color="negro" dark to="admin/tickets">
+                            <v-btn class="button-secondary"  dark to="admin/tickets">
                               Boletos<v-icon class="ml-2">fas fa-ticket-alt</v-icon>
                             </v-btn>
                           </v-flex>
                         </v-layout>
                       </v-flex>
                   </v-layout>
-                </v-card>
               </v-flex>
+              <v-flex>
+                <v-divider></v-divider>
+              </v-flex>              
             </v-layout>
           </v-container>
         </v-card>

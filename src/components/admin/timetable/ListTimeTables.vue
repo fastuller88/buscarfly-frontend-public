@@ -34,7 +34,7 @@
 						<v-btn
 							medium
 							@click.native="isVisbleNew = !isVisbleNew"
-							color="primaryold"
+							class="button-primary"
 							dark
 							>Nueva Planificación</v-btn
 						>

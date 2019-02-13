@@ -176,3 +176,43 @@ border-radius: 5px ! important;
   font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;
   text-align: left;
 }
+
+.button-primary{
+  background-image:linear-gradient(to bottom, rgba(81,81,201,0), #5151c9 97%),linear-gradient(#5468ff, #5468ff);
+  border-color: #5151c9;
+    background-clip:padding-box;
+  box-shadow: 0 2px 3px -2px rgba(35,37,51,0.2), inset 0 1px 0 0 rgba(255,255,255,0.1);
+  background-clip:padding-box;
+  text-transform: capitalize !important;
+  font-size: 15px ! important;
+}
+
+.button-secondary{
+  background-image: linear-gradient(to bottom, rgba(255,255,255,0.1), #edeef0),linear-gradient(#fff, #fff);
+  border-color: rgba(35,37,51,0.2);
+  background-clip:padding-box;
+  box-shadow: 0 2px 3px -2px rgba(35,37,51,0.2), inset 0 1px 0 0 rgba(255,255,255,0.1);
+  color:#232533 ! important;
+  text-transform: capitalize !important;
+  font-size: 15px ! important;
+}
+.button-completion{
+  border-color:#4fab5e;
+    background-clip:padding-box;
+  background-image:linear-gradient(to bottom, rgba(79,171,94,0), #4fab5e 97%),linear-gradient(#6dc55a, #6dc55a);
+  color: #fff !important;
+  box-shadow: 0 2px 3px -2px rgba(35,37,51,0.2), inset 0 1px 0 0 rgba(255,255,255,0.1);
+  text-transform: capitalize !important;
+  font-size: 15px ! important;
+}
+.button-destruction{
+  border-color:#ad3d51;
+    background-clip:padding-box;
+  box-shadow:0 2px 3px -2px rgba(35,37,51,0.2), inset 0 1px 0 0 rgba(255,255,255,0.1);
+  background-image:linear-gradient(to bottom, rgba(173,61,81,0), #ad3d51 97%),linear-gradient(#e04f69, #e04f69);
+  color:#fff!important;
+  text-transform: capitalize !important;
+  font-size: 15px ! important;
+
+}
+

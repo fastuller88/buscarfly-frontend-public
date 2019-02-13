@@ -15,7 +15,8 @@
 										small
 										@click.native="$router.push('/admin/routes/new')"
 										color="primaryold"
-										>Nueva</v-btn>
+										flat
+										><v-icon class="mr-2">add</v-icon>Nueva</v-btn>
 							</v-layout>
 					</v-flex>
 					<v-flex my-3>

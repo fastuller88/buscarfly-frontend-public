@@ -75,13 +75,17 @@ const i18n = new VueI18n({
 
 Vue.use(Vuetify, {
   theme: {
-    primaryold: '#431195',
-    primary: '#007eff',
+    //primaryold: '#431195',
+    primaryold: '#5151c9',
+    //primary: '#007eff',
+    primary: '#5151c9',
     secondary: '#79589F',
     accent: '#6b6bbe',
     // error: '#ff595e',
-    error: '#ff595e',
+    error: '#e04f69',
+    //error: '#ff595e',
     info: '#408FEC',
+
     success: '#50514F',
     warning: '#307eb5',
     gris: '#666666',
