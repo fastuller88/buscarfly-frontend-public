@@ -79,7 +79,7 @@
 
 .texto-segmento{
 	font-size: 14px;
-	color: #666666;
+	color: #132968;
 	text-align: center;
 	justify-content: space-between;
 	align-items: center;
@@ -87,7 +87,7 @@
 
 .texto-segmento-abajo{
 	font-size: 13px;
-	color: #666666;
+	color: #132968;
 	text-align: center;
 	justify-content: space-between;
 	align-items: center;
@@ -101,7 +101,7 @@ ul {
 }
 
 li {
-  background: #666666;
+  background: #132968;
   color: white;
   content: '';
   display: flex;
@@ -118,7 +118,7 @@ li {
 
 li::before {
   color: white;
-  background: #fd9426;
+  background: #5151c9;
   border-radius: 50%;
   content: "";
   height: 1em;

@@ -56,10 +56,9 @@
 									></v-text-field>
 								</v-flex>
 								<v-flex text-xs-right>
-									<v-btn color="gris3" @click="cancel">Cancelar</v-btn>
+									<v-btn class="button-secondary" color="gris3" @click="cancel">Cancelar</v-btn>
 									<v-btn
-										class="white--text"
-										color="buscar"
+										class="button-completion"
 										@click="submit"
 										:disabled="!isValid"
 										>Guardar</v-btn

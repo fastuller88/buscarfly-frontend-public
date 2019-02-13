@@ -560,7 +560,7 @@ export default {
             coordinates: [this.placeOriginSelected.latlng.lng, this.placeOriginSelected.latlng.lat]
           },
           properties: {
-            'marker-color': '#fd9426',
+            'marker-color': '#5151c9',
             'marker-size': 'small',
             'marker-symbol': 'bus'
           }
@@ -572,7 +572,7 @@ export default {
             coordinates: [this.placeFinishSelected.latlng.lng, this.placeFinishSelected.latlng.lat]
           },
           properties: {
-            'marker-color': '#fd9426',
+            'marker-color': '#5151c9',
             'marker-size': 'small',
             'marker-symbol': 'marker'
           }

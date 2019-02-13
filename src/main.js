@@ -115,7 +115,8 @@ Vue.use(Vuetify, {
     btndialog: '#666666',
     header: '#fafbfc',
     greengit: '#28a745',
-    gris4: '#bdbdbd'
+    gris4: '#bdbdbd',
+    textalgolia: '#132968'
   }
 })
 

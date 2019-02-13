@@ -53,8 +53,8 @@
               </v-layout>
               <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn color="gris3" @click="cancel()">Cancelar</v-btn>
-                <v-btn class="white--text" color="buscar" @click="submit">Crear Unidad</v-btn>
+                <v-btn class="button-secondary" @click="cancel()">Cancelar</v-btn>
+                <v-btn class="button-completion" @click="submit">Crear Vehículo</v-btn>
               </v-card-actions>
             </v-form>
             </v-card>

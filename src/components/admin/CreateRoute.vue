@@ -140,24 +140,27 @@
                             </v-timeline-item>
                           </v-timeline>
                         </v-card>
+                        <v-flex px-2>
+                          <v-divider></v-divider>
+                        </v-flex>                             
                         <v-flex px-2 mt-3>
-                          <span class="title gris--text">Duraciones</span>
+                          <span class="headline negro--text font-weight-black">Duraciones</span>
                         </v-flex>
                         <v-form v-model="validHoras" ref="formHoras" lazy-validation>
-                          <v-card flat class="citrus pl-2 pr-4 py-3 px-4">
+                          <v-card flat  class="pl-2 pr-4 py-3 px-4">
                             <v-layout row wrap class="mb-1">
                               <v-flex md2>
                               </v-flex>
                               <v-flex md4 class="text-md-center">
-                                <span class="white--text subheading ">Duración</span>
+                                <span class="negro--text subheading">Duración</span>
                               </v-flex>
                               <v-flex md2>
                               </v-flex>
                               <v-flex md2 class="text-md-center">
-                                <span class="white--text subheading" v-show="stopsList.length > 2">Tiempo de espera</span>
+                                <span class="negro--text subheading" v-show="stopsList.length > 2">Tiempo de espera</span>
                               </v-flex>
                               <v-flex md2 class="text-md-center">
-                                <!-- 																<span class="white--text subheading">Reservable
+                                <!-- 																<span class="negro--text subheading">Reservable
 														   </span>
 														    <v-tooltip bottom
 														    >
@@ -175,21 +178,21 @@
                               <v-flex x12 sm12 md12>
                                 <v-layout row wrap>
                                   <v-flex xs12 sm12 md2>
-                                    <span class="subheading negrita white--text">{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br />
-                                    <span class="caption white--text">Lugar: {{route.lugar_origen.name}}</span>
+                                    <span class="subheading negrita negro--text">{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br />
+                                    <span class="caption negro--text">Lugar: {{route.lugar_origen.name}}</span>
                                   </v-flex>
                                   <v-flex xs12 sm12 md2>
-                                    <v-text-field class="mt-1" solo @change="handeChangeTime" label="" suffix="hrs" prepend-inner-icon="timer" @blur="route.duracion_horas = minutesFormat(route.duracion_horas)" mask="###" value="000" v-model="route.duracion_horas" :rules="[rules.required]"></v-text-field>
+                                    <v-text-field  class="mt-1"  single-line outline @change="handeChangeTime" label="" suffix="hrs" prepend-inner-icon="timer" @blur="route.duracion_horas = minutesFormat(route.duracion_horas)" mask="###" value="000" v-model="route.duracion_horas" :rules="[rules.required]"></v-text-field>
                                   </v-flex>
                                   <v-flex xs12 sm12 md2>
-                                    <v-text-field class="mt-1" solo label="" @change="handeChangeTime" prepend-inner-icon="timer" mask="##" suffix="min" value="00" @blur="route.duracion_minutos = minutesFormat(route.duracion_minutos)" v-model="route.duracion_minutos" :rules="[rules.required, rules.minutes]"></v-text-field>
+                                    <v-text-field class="mt-1" single-line outline label="" @change="handeChangeTime" prepend-inner-icon="timer" mask="##" suffix="min" value="00" @blur="route.duracion_minutos = minutesFormat(route.duracion_minutos)" v-model="route.duracion_minutos" :rules="[rules.required, rules.minutes]"></v-text-field>
                                   </v-flex>
                                   <v-flex xs2 pl-4>
-                                    <span class="subheading negrita white--text">{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br />
-                                    <span class="caption white--text">Lugar: {{route.lugar_destino.name}}</span>
+                                    <span class="subheading negrita negro--text">{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br />
+                                    <span class="caption negro--text">Lugar: {{route.lugar_destino.name}}</span>
                                   </v-flex>
                                   <v-flex xs12 sm12 md2>
-                                    <v-text-field v-if="stopsList.length > 2 && route.lugar_destino.value != stopsList[stopsList.length-1].value" class="mt-1" solo label="" @change="handeChangeTime" suffix="min" @blur="route.tiempo_espera = minutesFormat(route.tiempo_espera)" prepend-inner-icon="timelapse" v-model="route.tiempo_espera" :rules="[rules.required]"></v-text-field>
+                                    <v-text-field v-if="stopsList.length > 2 && route.lugar_destino.value != stopsList[stopsList.length-1].value" class="mt-1" single-line outline label="" @change="handeChangeTime" suffix="min" @blur="route.tiempo_espera = minutesFormat(route.tiempo_espera)" prepend-inner-icon="timelapse" v-model="route.tiempo_espera" :rules="[rules.required]"></v-text-field>
                                   </v-flex>
                                   <v-flex xs12 sm12 md2>
                                     <!-- <v-switch  v-model="route.isreservable" color="fly" dark label="" class="ml-5"></v-switch> -->
@@ -205,26 +208,32 @@
                             </v-layout>
                           </v-card>
                         </v-form>
-                        <v-card flat class="sand py-3 mt-3 px-4" v-show="stopsList.length > 2">
+                        <v-flex px-2>
+                          <v-divider></v-divider>
+                        </v-flex>                          
+                        <v-flex px-2 mt-3 v-show="stopsList.length > 2">
+                          <span class="headline negro--text font-weight-black">Duraciones calculadas</span>
+                        </v-flex>                        
+                        <v-card flat class="py-3 mt-3 px-4" v-show="stopsList.length > 2">
                           <v-flex xs12 mb-3 class="text-xs-center">
-                            <span v-show="stopsList.length > 3" class="subheading white--text">Rutas entre los distintos tramos</span>
+                            <span v-show="stopsList.length > 3" class="subheading negro--text">Rutas entre los distintos tramos</span>
                           </v-flex>
                           <v-layout row wrap v-for="(route, index) in routesList" :key="route._id" v-show="route.tramo_secuencial == false" class="mb-1">
                             <v-flex x12 sm12 md12>
                               <v-layout row wrap>
                                 <v-flex xs12 sm12 md2>
-                                  <span class="subheading negrita white--text">{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br />
-                                  <span class="caption white--text">Lugar: {{route.lugar_origen.name}}</span>
+                                  <span class="subheading negrita negro--text">{{route.lugar_origen.type == 'city' ? route.lugar_origen.name : route.lugar_origen.city}}</span><br />
+                                  <span class="caption negro--text">Lugar: {{route.lugar_origen.name}}</span>
                                 </v-flex>
                                 <v-flex xs12 sm12 md2>
-                                  <v-text-field class="mt-1" solo label="" :disabled="route.tramo_secuencial == false" suffix="hrs" prepend-inner-icon="timer" mask="###" value="000" v-model="route.duracion_horas" :rules="[rules.required]"></v-text-field>
+                                  <v-text-field class="mt-1" single-line outline label="" :disabled="route.tramo_secuencial == false" suffix="hrs" prepend-inner-icon="timer" mask="###" value="000" v-model="route.duracion_horas" :rules="[rules.required]"></v-text-field>
                                 </v-flex>
                                 <v-flex xs12 sm12 md2>
-                                  <v-text-field class="mt-1" solo label="" prepend-inner-icon="timer" :disabled="route.tramo_secuencial == false" mask="##" suffix="min" value="00" v-model="route.duracion_minutos" :rules="[rules.required, rules.minutes]"></v-text-field>
+                                  <v-text-field class="mt-1" single-line outline label="" prepend-inner-icon="timer" :disabled="route.tramo_secuencial == false" mask="##" suffix="min" value="00" v-model="route.duracion_minutos" :rules="[rules.required, rules.minutes]"></v-text-field>
                                 </v-flex>
                                 <v-flex xs2 pl-4>
-                                  <span class="subheading negrita white--text">{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br />
-                                  <span class="caption white--text">Lugar: {{route.lugar_destino.name}}</span>
+                                  <span class="subheading negrita negro--text">{{route.lugar_destino.type == 'city' ? route.lugar_destino.name : route.lugar_destino.city}}</span><br />
+                                  <span class="caption negro--text">Lugar: {{route.lugar_destino.name}}</span>
                                 </v-flex>
                                 <v-flex xs12 sm12 md2>
                                   <v-text-field </v-flex> <v-flex xs12 sm12 md2>
@@ -242,7 +251,7 @@
 													    ></v-switch> -->
                                     <v-tooltip bottom v-show="route.lugar_destino.value == stopsList[stopsList.length-1].value &&
 												          					 route.lugar_origen.value == stopsList[0].value">
-                                      <v-icon class="ml-5 pt-3" slot="activator" color="white" dark>info</v-icon>
+                                      <v-icon class="ml-5 pt-3" slot="activator" color="primary" dark>info</v-icon>
                                       <span>Ruta principal</span>
                                     </v-tooltip>
                                 </v-flex>
@@ -250,6 +259,9 @@
                             </v-flex>
                           </v-layout>
                         </v-card>
+                        <v-flex px-2 v-show="stopsList.length > 2">
+                          <v-divider></v-divider>
+                        </v-flex>                        
                         <v-flex xs12 sm12 md6 lg5 text-xs-left mt-3>
                           <span class="red--text" v-if="showErrorMessage">Cierre la edición de parada antes de continuar<br/></span>
                           <v-btn large block class="button-completion" @click="$router.push('?step=2')" :disabled="!validHoras">Continuar</v-btn>
@@ -859,7 +871,7 @@ export default {
               coordinates: [stop.latlng.lng, stop.latlng.lat]
             },
             properties: {
-              'marker-color': '#fd9426',
+              'marker-color': '#5151c9',
               'marker-size': 'small',
               'marker-symbol': 'bus'
             }
@@ -876,7 +888,7 @@ export default {
                 ]
               },
               properties: {
-                "stroke": "#fd9426",
+                "stroke": "#5151c9",
                 "stroke-opacity": 1,
                 "stroke-width": 3
               }

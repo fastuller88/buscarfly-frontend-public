@@ -110,7 +110,7 @@ li {
 
 li::before {
   color: white;
-  background: #fd9426;
+  background: #5151c9;
   border-radius: 50%;
   content: "";
   height: 1em;

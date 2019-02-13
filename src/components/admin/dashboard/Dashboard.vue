@@ -8,10 +8,10 @@
         <span class="gris--text subheading">Administra fácilmente tu flota de tranporte. <strong>Algúnas secciones se irán habilitando según lo vayas configurando</strong></span><br/>
       </div>
     </v-flex>
-    <v-flex xs12 mb-1>
+    <v-flex xs12 mb-3>
       <v-divider></v-divider>
     </v-flex>
-      <v-flex xs12 sm12 md5 lg4 mt-3 hidden-xs-only>
+  <!--     <v-flex xs12 sm12 md5 lg4 mt-3 hidden-xs-only>
         <v-card class="white pa-4" max-width="370">
           <v-flex xs12 text-xs-center layout align-center justify-center mb-3 v-if="!showUpload">
             <img style="max-width:100%; max-height:80px" :src="urlLogos+company.data.logo" >
@@ -59,8 +59,8 @@
               </v-flex>
             </div>
         </v-card>
-      </v-flex>
-      <v-flex xs12 sm12 md7 lg8>
+      </v-flex> -->
+      <v-flex xs12 sm12 md12 lg12>
         <v-card flat color="greygit">
           <v-container fluid grid-list-lg>
             <v-layout wrap>
@@ -132,7 +132,7 @@
               <v-flex>
                 <v-divider></v-divider>
               </v-flex>              
-              <v-flex xs12 mb-3>
+              <v-flex xs12>
                   <v-layout row wrap py-1 px-4>
                     <v-flex xs2 text-xs-left>
                       <img src="static/img/ilustraciones/undraw_schedule_pnbk.svg" height="70px" />

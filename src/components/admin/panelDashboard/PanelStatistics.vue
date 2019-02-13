@@ -2,7 +2,7 @@
   <div id="panelStastistics">
   <v-card  class="mx-auto card-resultado" max-width="350" flat>
     <v-card-title class="gris3">
-      <v-sparkline :smooth="16" stroke-linecap="round" height=100 :labels="labels" :value="values" color="#431195" line-width="2" padding="16"></v-sparkline>
+      <v-sparkline :smooth="16" stroke-linecap="round" height=100 :labels="labels" :value="values" color="#5151c9" line-width="2" padding="16"></v-sparkline>
     </v-card-title>
     <v-flex text-xs-center py-2>
       <div class="subheading font-weight-light mb-2">Ventas para los horarios de este día</div>

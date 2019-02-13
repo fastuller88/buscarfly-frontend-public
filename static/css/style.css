@@ -216,3 +216,12 @@ border-radius: 5px ! important;
 
 }
 
+.theme--light.v-text-field--outline>.v-input__control>.v-input__slot{
+  border-width: 1.2px ! important;
+}
+
+.button-completion:disabled{
+  border-color:#d3edcd;
+  background: #d3edcd;
+}
+

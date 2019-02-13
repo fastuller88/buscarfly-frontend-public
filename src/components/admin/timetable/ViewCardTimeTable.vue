@@ -22,7 +22,7 @@
 	       	</v-btn>
 				</v-flex>
 				<v-flex text-xs-right  v-else>
-		       	<v-btn small  @click.native="archive">
+		       	<v-btn class="button-secondary" @click.native="archive">
 		         		<v-icon small color="negro" class="mr-1">unarchive</v-icon><span class="negro--text">Desarchivar</span>
 		       	</v-btn>				
 				</v-flex>				
