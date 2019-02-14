@@ -52,7 +52,7 @@
                             <v-layout row wrap>
                               <v-flex xs12>
                                 <section class="stops-list-header transparent">
-                                  <footer class="header">
+                                  <footer>
                                     <v-layout wrap row>
                                       <v-flex xs12 mt-2 v-if="!isEdit">
                                         <v-layout row wrap justify-center justify-space-between>
@@ -500,6 +500,15 @@ export default {
     //console.log( store.state.companyId)
     //this.$refs.lugares.focus();
     this.mboxMap = L.mapbox.map('map', 'mapbox.streets').setView([0, 0], 1);
+
+    // var mboxMap = L.map('map', {
+    //   center: [0, 0],
+    //   zoom: 1
+    // });
+
+    //L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/streets-v11/tiles/{z}/{x}/{y}?access_token='+MBOX_ACC_TOKEN).addTo(mboxMap);
+
+
     HTTP.get('company/places/' + localStorage.getItem('companyId'))
       .then(response => {
         //console.log(response)

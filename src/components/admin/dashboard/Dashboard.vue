@@ -65,6 +65,32 @@
           <v-container fluid grid-list-lg>
             <v-layout wrap>
               <v-flex xs12>
+                  <v-layout row wrap py-1 px-4 class="transparent">
+                    <v-flex xs2 text-xs-left>
+                      <img src="static/img/ilustraciones/undraw_travelers_qlt1.svg" height="70px" />
+                      </v-flex>
+                      <v-flex xs10 text-xs-left class="white--text" pl-5>
+                        <v-layout row wrap>
+                          <v-flex xs12 text-xs-left>
+                            <span class="title negro--text pl-2 font-weight-medium">Lugares</span><br/>
+                            <div class="pl-2 ">
+                            <span class="gris--text font-weight-thin">Terminales, aeropuertos, estaciones o paradas de subida y bajada de pasajeros</span><br/>
+                          </div>
+                            <v-btn  class="button-primary"  dark to="admin/places/new">
+                              Nuevo<v-icon class="pl-2">add</v-icon>
+                            </v-btn>
+                            <v-btn class="button-secondary"  dark to="admin/routes/list-routes">
+                              Mis Rutas<v-icon class="pl-2">list</v-icon>
+                            </v-btn>
+                          </v-flex>
+                        </v-layout>
+                      </v-flex>
+                  </v-layout>
+              </v-flex>
+              <v-flex>
+                <v-divider></v-divider>
+              </v-flex>
+              <v-flex xs12>
 
                   <v-layout row wrap py-1 px-4 class="transparent">
                     <v-flex xs2 text-xs-left>
@@ -73,18 +99,19 @@
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
-                            <span class="title negro--text ml-2 font-weight-medium">Rutas</span><br/>
+                            <span class="title negro--text pl-2 font-weight-medium">Rutas</span><br/>
+                            <span class="gris--text pl-2 font-weight-thin">Conexión entre lugares</span><br/>
                             <v-btn  class="button-primary"  dark to="admin/routes/new">
-                              Nueva<v-icon class="ml-2">add</v-icon>
+                              Nueva<v-icon class="pl-2">add</v-icon>
                             </v-btn>
                             <v-btn class="button-secondary"  dark to="admin/routes/list-routes">
-                              Mis Rutas<v-icon class="ml-2">list</v-icon>
+                              Mis Rutas<v-icon class="pl-2">list</v-icon>
                             </v-btn>
                           </v-flex>
                         </v-layout>
                       </v-flex>
                   </v-layout>
- 
+
               </v-flex>
               <v-flex>
                 <v-divider></v-divider>
@@ -97,9 +124,10 @@
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
-                            <span class="title negro--text ml-2 font-weight-medium">Unidades de transporte</span><br />
+                            <span class="title negro--text pl-2 font-weight-medium">Unidades de transporte</span><br />
+                            <span class="gris--text pl-2 font-weight-thin">Buses, busetas, aviones o trenes</span><br/>
                             <v-btn  class="button-secondary"  dark to="/admin/units/list-unit">
-                              Mis Unidades<v-icon class="ml-2">list</v-icon>
+                              Mis Unidades<v-icon class="pl-2">list</v-icon>
                             </v-btn>
                           </v-flex>
                         </v-layout>
@@ -108,7 +136,7 @@
               </v-flex>
               <v-flex>
                 <v-divider></v-divider>
-              </v-flex>              
+              </v-flex>
               <v-flex xs12>
                   <v-layout row wrap py-1 px-4>
                     <v-flex xs2 text-xs-left>
@@ -117,12 +145,13 @@
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
-                            <span class="title negro--text ml-2 font-weight-medium">Precios</span><br />
+                            <span class="title negro--text pl-2 font-weight-medium">Precios</span><br />
+                            <span class="gris--text pl-2 font-weight-thin">Precios diferenciales por tramos de la ruta</span><br/>
                             <v-btn class="button-primary" dark to="admin/price/new-price">
-                              Nuevo<v-icon class="ml-2">add</v-icon>
+                              Nuevo<v-icon class="pl-2">add</v-icon>
                             </v-btn>
                             <v-btn  class="button-secondary"  dark to="admin/price/list-prices">
-                              Mis Precios<v-icon class="ml-2">list</v-icon>
+                              Mis Precios<v-icon class="pl-2">list</v-icon>
                             </v-btn>
                           </v-flex>
                         </v-layout>
@@ -131,7 +160,7 @@
               </v-flex>
               <v-flex>
                 <v-divider></v-divider>
-              </v-flex>              
+              </v-flex>
               <v-flex xs12>
                   <v-layout row wrap py-1 px-4>
                     <v-flex xs2 text-xs-left>
@@ -140,12 +169,35 @@
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
-                            <span class="title negro--text ml-2 font-weight-medium">Plantillas y Planificación de recorridos</span><br />
-                            <v-btn class="button-secondary"  dark to="admin/template/list-templates">
-                              Plantilla de rutinas<v-icon class="ml-2">list</v-icon>
-                            </v-btn>
+                            <span class="title negro--text pl-2 font-weight-medium">Plantillas</span><br />
+                              <div class="pl-2">
+                             <span class="gris--text font-weight-thin">Una plantilla es un conjunto de "prototipos" de recorrido que representan un día típico. Se pueden aplicar a un número mayor de días en el calendario de planificación de recorridos</span><br/>
+                              </div>
                             <v-btn  class="button-secondary"  dark to="admin/timetable/list-timetable">
-                              Planificaciones<v-icon class="ml-2">calendar_today</v-icon>
+                              Planificaciones<v-icon class="pl-2">calendar_today</v-icon>
+                            </v-btn>
+                          </v-flex>
+                        </v-layout>
+                      </v-flex>
+                  </v-layout>
+              </v-flex>
+              <v-flex>
+                <v-divider></v-divider>
+              </v-flex>
+              <v-flex xs12>
+                  <v-layout row wrap py-1 px-4>
+                    <v-flex xs2 text-xs-left>
+                      <img src="static/img/ilustraciones/undraw_calendar_dutt.svg" height="70px" />
+                      </v-flex>
+                      <v-flex xs10 text-xs-left class="white--text" pl-5>
+                        <v-layout row wrap>
+                          <v-flex xs12 text-xs-left>
+                            <span class="title negro--text pl-2 font-weight-medium">Recorridos</span><br />
+                            <div class="pl-2">
+                             <span class="gris--text font-weight-thin">Planifición flexible de tus recorridos. Simplemente crea cada recorrido en el momento de su salida real, sin preocuparse por las reglas y los patrones del calendario. Si tus recorridos son recurrentes y siguen un patrón puedes aplicar una plantilla fácilmente</span><br/>
+                           </div>
+                            <v-btn  class="button-secondary"  dark to="admin/timetable/list-timetable">
+                              Planificaciones<v-icon class="pl-2">calendar_today</v-icon>
                             </v-btn>
                           </v-flex>
                         </v-layout>
@@ -163,12 +215,12 @@
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
-                            <span class="title negro--text ml-2 font-weight-medium">Usuarios</span><br />
+                            <span class="title negro--text pl-2 font-weight-medium">Usuarios</span><br />
                             <v-btn  class="button-primary"  dark to="admin/routes/new">
-                              Ventanilla<v-icon class="ml-2">add</v-icon>
+                              Ventanilla<v-icon class="pl-2">add</v-icon>
                             </v-btn>
                             <v-btn class="button-secondary" dark to="admin/routes/new">
-                              AGENCIAS<v-icon class="ml-2">add</v-icon>
+                              AGENCIAS<v-icon class="pl-2">add</v-icon>
                             </v-btn>
                           </v-flex>
                         </v-layout>
@@ -177,7 +229,7 @@
               </v-flex>
               <v-flex>
                 <v-divider></v-divider>
-              </v-flex>                
+              </v-flex>
               <v-flex xs12>
                   <v-layout row wrap py-1 px-4>
                     <v-flex xs2 text-xs-left>
@@ -186,12 +238,12 @@
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
-                            <span class="title negro--text ml-2 font-weight-medium">Boletería</span><br />
+                            <span class="title negro--text pl-2 font-weight-medium">Boletería</span><br />
                             <v-btn class="button-secondary"  dark to="admin/schedule/search">
-                              Recorridos<v-icon class="ml-2">search</v-icon>
+                              Recorridos<v-icon class="pl-2">search</v-icon>
                             </v-btn>
                             <v-btn class="button-secondary"  dark to="admin/tickets">
-                              Boletos<v-icon class="ml-2">fas fa-ticket-alt</v-icon>
+                              Boletos<v-icon class="pl-2">fas fa-ticket-alt</v-icon>
                             </v-btn>
                           </v-flex>
                         </v-layout>
@@ -200,7 +252,7 @@
               </v-flex>
               <v-flex>
                 <v-divider></v-divider>
-              </v-flex>              
+              </v-flex>
             </v-layout>
           </v-container>
         </v-card>

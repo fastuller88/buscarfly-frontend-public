@@ -1,0 +1,275 @@
+<template>
+	<div id="newPlace">
+    <Menu class="mb-4"></Menu>
+    <div class="container-lg container-cero">
+      <v-container grid-list-md>
+        <v-layout row wrap justify-left align-center>
+          <v-flex xs12 mb-3>
+            <div class="subhead">
+            <router-link to="/admin" class="headline link">
+              Administración /
+            </router-link>
+              <span class="headline">Lugares</span><br />
+              <span class="gris--text subheading">Listado de lugares agregados</span><br />
+            </div>
+          </v-flex>
+          <v-flex xs7>
+            <el-input placeholder="Buscar unidad..." v-model="searchInput" size='medium' style="width:100%" clearable>ƒ</el-input>
+          </v-flex>
+          <v-flex xs2 text-xs-left pl-5>
+            <span class="negro--text subheading highlighted">Lugares</span><span class="ml-1 counter">{{placesList.length}}</span>
+          </v-flex>
+          <v-flex xs3 ma-0 pa-0 text-xs-right>
+            <v-btn medium @click="goto"  class="button-primary justify-end" dark>Nuevo lugar</v-btn>
+          </v-flex>
+          <v-flex xs12 mb-3>
+            <v-divider></v-divider>
+          </v-flex>
+          <v-flex xs6>
+          	<v-layout row wrap >
+          		<v-flex  xs12 v-for="place in placesList" mb-1>
+	          		<v-card hover class="pa-3 corner">
+	          			<v-layout row wrap>
+	          			<v-flex xs9>
+	          				<v-layout row wrap align-center>
+		          			<v-flex xs12>
+		          				<v-icon color="primary">{{getIcon(place.type)}}</v-icon>
+		          				<span class="subheading ml-2 highlighted">{{place.type}}</span>
+		          			</v-flex>
+		          			<v-flex xs12>
+		          				<span>{{place.label}}</span>
+		          			</v-flex>
+		          			<v-flex xs12 v-if="place.street">
+		          				<strong class="gris--text">Calle: </strong><span class="gris--text">{{place.street}}</span>
+		          			</v-flex>
+		          			<v-flex xs12>
+		          				<strong class="gris--text">Decripción: </strong><span class="gris--text">{{place.description}}</span>
+		          			</v-flex>
+		          			</v-layout>
+	          			</v-flex>
+	          			<v-flex xs3  text-xs-right>
+		          				<v-btn  @click="$router.push('/admin/places/new?place='+place._id)" class="button-secondary">Editar</v-btn>
+	          			</v-flex>
+	          		</v-layout>
+	          		</v-card>
+          	</v-flex>
+          	</v-layout>
+          </v-flex>
+          <v-flex xs6 class="align-top">
+							<v-card flat>
+								<div id="mapNewPlace"></div>
+							</v-card>
+					</v-flex>
+				</v-layout>
+			</v-container>
+		</div>
+	</div>
+</template>
+
+<script>
+require("../../../../static/css/style.css");
+import Menu from '../Menu'
+import {
+	HTTP,
+	MBOX_ACC_TOKEN,
+	PLACES_ALGOLIA_TOKEN,
+	PLACES_ALGOLIA_API_ID
+} from "../../../app.config";
+import store from "../../../store";
+import { _ } from "underscore";
+import Places from "vue-places";
+import LeafletGeocoder from "leaflet-control-geocoder";
+
+export default {
+	components: {
+		Places,
+		Menu
+	},
+	data() {
+		return {
+			searchInput: '',
+			alert: false,
+			placesList:[],
+			placesListOriginal: [],
+			data: null,
+			dialog: false,
+			isEdit: false,
+			place: {},
+			geojson:[],
+			markers:[],
+			form: {
+				label: null,
+				data: {}
+			},
+			optionsPlaces: {
+				apiKey: PLACES_ALGOLIA_TOKEN,
+				aroundLatLngViaIP: true,
+				language: "es",
+				appId: PLACES_ALGOLIA_API_ID
+			},
+			mboxMapNewPlace: null,
+			descripcion: null,
+			estacion: null,
+			itemsTipoParadas: ["Terminal Terrestre", "Oficina", "Aeropuerto",'Parada'],
+			isVisible: false,
+			isValid: false,
+			totalName: "",
+			rules: {
+				required: value => !!value || "Requerido",
+				max40: v => (v ? v.length <= 40 || "Máximo 40 caracteres" : true)
+			}
+		};
+	},
+  watch: {
+    searchInput(val) {
+      let result = _.filter(this.placesListOriginal,
+        function(o) {
+          return o.label.toLowerCase().indexOf(val.toLowerCase()) > -1
+        }
+      )
+      this.placesList = result;
+
+    	let point = this.generatePoint(place);
+	    this.geojson = [];
+	    this.geojson.push(point);  
+      if(this.placesList.length >0){
+      	this.findBestZoom()
+      }else {
+				this.clearMap();
+      }
+    }
+  },
+	computed: {
+		formIsValid() {
+			return (
+				this.place.type && this.place.nameStation && this.place.description
+			);
+		}
+	},
+	mounted() {
+		 this.$Progress.start();
+			this.mboxMapNewPlace = L.mapbox
+			.map("mapNewPlace", "mapbox.streets")
+			.setView([0, 0], 1);
+	    HTTP.get('company/places/' + localStorage.getItem('companyId'))
+	      .then(response => {
+	        console.log(response)
+	        this.placesList = response.data;
+	        this.placesListOriginal = this.placesList;
+	        _.each(this.placesList, place=>{
+	        		let point = this.generatePoint(place);
+	        		this.geojson.push(point);
+	        });
+	        this.updateLocationToMap(this.geojson);
+	        this.findBestZoom();
+	        this.$Progress.finish();
+	      })
+	      .catch(e => {
+	        console.log(e)
+	        this.$Progress.fail();
+	      })
+	},
+	created() {
+		L.mapbox.accessToken = MBOX_ACC_TOKEN;
+	},
+	methods: {
+		clearMap(){
+	    this.mboxMapNewPlace.setView(new L.LatLng(0, 0), 1);
+	    this.markers.forEach(this.removeMarker);
+			this.estacion.clearLayers();
+		},
+ 		removeMarker(marker) {
+ 			console.log("removiendo");
+    		this.mboxMapNewPlace.removeLayer(marker);
+  	},
+	  findBestZoom() {
+	  	this.markers = _.map(this.placesList, place=>{return L.marker(place.latlng, {opacity: .4});});
+	    let featureGroup = L.featureGroup(this.markers);
+	    this.mboxMapNewPlace.fitBounds(featureGroup.getBounds().pad(0.5), {animate: false});
+	    	//this.mboxMapNewPlace.fitBounds([[bounds._ne], [bounds._sw]]);
+	  },
+		getIcon(type){
+			console.log(type)
+			return type == "Aeropuerto" ? 'local_airport' : type == 'Terminal Terrestre' ? 'directions_bus' : type == 'Oficina' ? 'domain' : 'place'
+		},
+		goto(){
+			this.$router.push('/admin/places/new')
+		},
+		generatePoint(stop){
+			let point = {
+				type: "Feature",
+				geometry: {
+					type: "Point",
+					coordinates: [stop.latlng.lng, stop.latlng.lat]
+				},
+				properties: {
+					"marker-color": "#fd9426",
+					"marker-size": "small",
+					"marker-symbol": "bus"
+				}
+			};		
+			return point;	
+		},
+
+		updateLocationToMap(points) {
+			this.estacion = L.mapbox
+				.featureLayer()
+				.setGeoJSON(points)
+				.addTo(this.mboxMapNewPlace);
+		},
+	}
+};
+</script>
+
+<style>
+#mapNewPlace {
+	width: 100% !important;
+	/*height: 100vh;*/
+	height: 350px !important;
+}
+.ap-dropdown-menu ap-with-places {
+	z-index: 10000 !important;
+}
+.leaflet-bottom,
+.leaflet-top {
+	z-index: 20 !important;
+}
+
+/* The sidebar menu */
+.sidenav {
+		display: block;
+		position: relative;
+		overflow: hidden;
+		max-width: 480px;
+}
+
+/* The navigation menu links */
+.sidenav a {
+  padding: 6px 8px 6px 16px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: block;
+}
+
+/* When you mouse over the navigation links, change their color */
+.sidenav a:hover {
+  color: #f1f1f1;
+}
+
+/* Style page content */
+.main {
+  margin-left: 160px; /* Same as the width of the sidebar */
+  padding: 0px 10px;
+}
+
+/* On smaller screens, where height is less than 450px, change the style of the sidebar (less padding and a smaller font size) */
+@media screen and (max-height: 450px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 18px;}
+}
+.corner{
+	border-radius:6px !important;
+}
+
+</style>

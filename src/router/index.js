@@ -57,6 +57,16 @@ const routerOptions = [
 
 	},
 	{
+		path: '/admin/places/new',
+		component: 'admin/places/NewPlace',
+
+	},
+	{
+		path: '/admin/places',
+		component: 'admin/places/ListPlaces',
+
+	},
+	{
 		path: '/admin/office/new',
 		component: 'admin/office/NewOffice',
 	},
