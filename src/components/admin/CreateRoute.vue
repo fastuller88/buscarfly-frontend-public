@@ -262,9 +262,9 @@
                         <v-flex px-2 v-show="stopsList.length > 2">
                           <v-divider></v-divider>
                         </v-flex>                        
-                        <v-flex xs12 sm12 md6 lg5 text-xs-left mt-3>
+                        <v-flex xs12 sm12 md12 lg12 text-xs-right mt-3>
                           <span class="red--text" v-if="showErrorMessage">Cierre la edición de parada antes de continuar<br/></span>
-                          <v-btn large block class="button-completion" @click="$router.push('?step=2')" :disabled="!validHoras">Continuar</v-btn>
+                          <v-btn large class="button-completion" @click="$router.push('?step=2')" :disabled="!validHoras">Continuar</v-btn>
                         </v-flex>
                       </v-flex>
                     </v-layout>
@@ -298,7 +298,7 @@
             <Ruta :journey="journey"></Ruta>
             <hr />
           </v-flex>
-          <v-flex v-if="paso==2" xs12 sm12 md6 lg6 text-xs-left mt-3>
+          <v-flex v-if="paso==2" xs12 sm12 md12 lg12 text-xs-right mt-3>
             <v-btn v-if="!isEdit" large class="button-completion" @click.native="saveNewRecord()">Crear ruta {{journeyNameStr}}</v-btn>
             <v-btn v-if="isEdit" large class="button-completion" @click.native="saveEditRecord()">Actualizar ruta</v-btn>
           </v-flex>

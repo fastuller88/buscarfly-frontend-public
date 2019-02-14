@@ -1,52 +1,49 @@
 <template>
-	<div id="ruta">
-		<v-layout row wrap align-content-center justify-center mx-5>
-			<v-flex xs12 d-flex text-xs-left>
-				<div class="texto-segmento subheading" v-for="(route, index) in journey" v-show="route.pair[1] != undefined || index > journey.length-2">
-						<span>{{route.pair[0].city}}</span><br/>
-						<span v-if="route.pair[0].city!= route.pair[0].name" class="caption gris--text">{{route.pair[0].name}}</span>
-						<span v-else class="caption gris--text">Ciudad</span>
-						<br/>
-						<div v-if="index > 0 && index < journey.length - 1">
-							<v-icon small>timelapse</v-icon>
-							<span v-if="index > 0 && index < journey.length - 1" class="gris--text subheading">{{journey[index-1].tiempo_espera}} min</span>
-						</div>
-				</div>
-			</v-flex>
-			<v-flex xs10>
-				<div>
-					<ul>
-					  <li v-for="(route, index) in journey" v-show="route.pair[1] != undefined || index == journey.length-1"></li>
-					</ul>
-				</div>
-			</v-flex>
-			<v-flex xs10 d-flex>
-				<div class="texto-segmento-abajo" v-for="(route, index) in journey" v-show="route.pair[1] != undefined">
-					<v-icon small>directions_bus</v-icon><br/>
-					<span class="subheading" v-show="route.pair[1] != undefined">{{route.duracion}} h</span><br/>
-					<!-- <span class="subheading green--text" v-show="route.pair[1] != undefined">$ {{route.precio}}</span> -->
-				</div>
-			</v-flex>
-		</v-layout>
-	</div>
+  <div id="ruta">
+    <v-layout row wrap align-content-center justify-center mx-5>
+      <v-flex xs12 d-flex text-xs-left>
+        <div class="texto-segmento subheading" v-for="(route, index) in journey" v-show="route.pair[1] != undefined || index > journey.length-2">
+          <span>{{route.pair[0].city}}</span><br />
+          <span v-if="route.pair[0].city!= route.pair[0].name" class="caption gris--text">{{route.pair[0].name}}</span>
+          <span v-else class="caption gris--text">Ciudad</span>
+          <br />
+          <div v-if="index > 0 && index < journey.length - 1">
+            <v-icon small>timelapse</v-icon>
+            <span v-if="index > 0 && index < journey.length - 1" class="gris--text subheading">{{journey[index-1].tiempo_espera}} min</span>
+          </div>
+        </div>
+      </v-flex>
+      <v-flex xs10>
+        <div>
+          <ul>
+            <li v-for="(route, index) in journey" v-show="route.pair[1] != undefined || index == journey.length-1"></li>
+          </ul>
+        </div>
+      </v-flex>
+      <v-flex xs10 d-flex>
+        <div class="texto-segmento-abajo" v-for="(route, index) in journey" v-show="route.pair[1] != undefined">
+          <v-icon small>directions_bus</v-icon><br />
+          <span class="subheading" v-show="route.pair[1] != undefined">{{route.duracion}} h</span><br />
+          <!-- <span class="subheading green--text" v-show="route.pair[1] != undefined">$ {{route.precio}}</span> -->
+        </div>
+      </v-flex>
+    </v-layout>
+  </div>
 </template>
-
 <script scoped>
-	export default {
-		components: {
-		},
-		props: ["journey"],
-	    data () {
-	    	return {
+export default {
+  components: {},
+  props: ["journey"],
+  data() {
+    return {
 
-	    	}
-	    },
-	    mounted(){
-	    }
-	  }
+    }
+  },
+  mounted() {}
+};
+
 </script>
 <style scoped>
-
 /*	.segmento{
 		display: inline-block;
 		border: solid 2px #2a84b7;
@@ -77,20 +74,20 @@
 		text-align: center;
 	}	*/
 
-.texto-segmento{
-	font-size: 14px;
-	color: #132968;
-	text-align: center;
-	justify-content: space-between;
-	align-items: center;
+.texto-segmento {
+  font-size: 14px;
+  color: #666666;
+  text-align: center;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.texto-segmento-abajo{
-	font-size: 13px;
-	color: #132968;
-	text-align: center;
-	justify-content: space-between;
-	align-items: center;
+.texto-segmento-abajo {
+  font-size: 13px;
+  color: #666666;
+  text-align: center;
+  justify-content: space-between;
+  align-items: center;
 }
 
 ul {
@@ -101,12 +98,12 @@ ul {
 }
 
 li {
-  background: #132968;
+  background: #666666;
   color: white;
   content: '';
   display: flex;
   flex-grow: 1;
-  height: .2em;
+  height: .13em;
   line-height: 1em;
   margin: 0;
   position: relative;
@@ -135,11 +132,11 @@ li.active {
   background-color: lightblue;
 }
 
-li.active ~ li {
+li.active~li {
   background-color: lightblue;
 }
 
-li.active ~ li::before {
+li.active~li::before {
   background-color: lightblue;
 }
 
@@ -178,7 +175,8 @@ ul.triangle li:first-child::before {
   left: 0;
 }
 
-ul.triangle li.active ~ li::before {
+ul.triangle li.active~li::before {
   border-bottom-color: lightblue;
 }
+
 </style>
