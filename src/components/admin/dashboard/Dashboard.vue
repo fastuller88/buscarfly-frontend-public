@@ -67,7 +67,7 @@
               <v-flex xs12>
                   <v-layout row wrap py-1 px-4 class="transparent">
                     <v-flex xs2 text-xs-left>
-                      <img src="static/img/ilustraciones/undraw_travelers_qlt1.svg" height="70px" />
+                      <img src="static/img/ilustraciones/undraw_Lighthouse_frb8.svg" height="70px" />
                       </v-flex>
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
@@ -76,11 +76,12 @@
                             <div class="pl-2 ">
                             <span class="gris--text font-weight-thin">Terminales, aeropuertos, estaciones o paradas de subida y bajada de pasajeros</span><br/>
                           </div>
+                          
                             <v-btn  class="button-primary"  dark to="admin/places/new">
                               Nuevo<v-icon class="pl-2">add</v-icon>
                             </v-btn>
-                            <v-btn class="button-secondary"  dark to="admin/routes/list-routes">
-                              Mis Rutas<v-icon class="pl-2">list</v-icon>
+                            <v-btn class="button-secondary"  dark to="admin/places">
+                              Mis Lugares<v-icon class="pl-2">list</v-icon>
                             </v-btn>
                           </v-flex>
                         </v-layout>

@@ -1,9 +1,9 @@
 <template>
 	<div id="newPlace">
     <Menu class="mb-4"></Menu>
-    <div class="container-lg container-cero">
+    <div class="container-xl container-cero">
       <v-container grid-list-md>
-        <v-layout row wrap justify-left align-center>
+        <v-layout row wrap justify-left>
           <v-flex xs12 mb-3>
             <div class="subhead">
             <router-link to="/admin" class="headline link">
@@ -31,7 +31,7 @@
 	          		<v-card hover class="pa-3 corner">
 	          			<v-layout row wrap>
 	          			<v-flex xs9>
-	          				<v-layout row wrap align-center>
+	          				<v-layout row wrap>
 		          			<v-flex xs12>
 		          				<v-icon color="primary">{{getIcon(place.type)}}</v-icon>
 		          				<span class="subheading ml-2 highlighted">{{place.type}}</span>
@@ -48,7 +48,8 @@
 		          			</v-layout>
 	          			</v-flex>
 	          			<v-flex xs3  text-xs-right>
-		          				<v-btn  @click="$router.push('/admin/places/new?place='+place._id)" class="button-secondary">Editar</v-btn>
+		          				<v-btn block @click="$router.push('/admin/places/new?place='+place._id)" class="button-secondary">Editar</v-btn>
+		          				<v-btn block outline class="text-capitalize" color="error"  @click="$router.push('/admin/places/new?place='+place._id)">Eliminar</v-btn>
 	          			</v-flex>
 	          		</v-layout>
 	          		</v-card>
@@ -129,9 +130,13 @@ export default {
       )
       this.placesList = result;
 
-    	let point = this.generatePoint(place);
-	    this.geojson = [];
-	    this.geojson.push(point);  
+      this.geojson = [];
+      _.each(this.placesList, place=>{
+      		let point = this.generatePoint(place);
+      		this.geojson.push(point);
+      });
+      this.updateLocationToMap(this.geojson);
+
       if(this.placesList.length >0){
       	this.findBestZoom()
       }else {
@@ -191,11 +196,16 @@ export default {
 		getIcon(type){
 			console.log(type)
 			return type == "Aeropuerto" ? 'local_airport' : type == 'Terminal Terrestre' ? 'directions_bus' : type == 'Oficina' ? 'domain' : 'place'
+
 		},
 		goto(){
 			this.$router.push('/admin/places/new')
 		},
 		generatePoint(stop){
+			let type = stop.type;
+
+			let icon = type == "Aeropuerto" ? 'airport' : type == 'Terminal Terrestre' ? 'bus' : type == 'Oficina' ? 'place-of-worship' : 'marker'			
+
 			let point = {
 				type: "Feature",
 				geometry: {
@@ -203,19 +213,24 @@ export default {
 					coordinates: [stop.latlng.lng, stop.latlng.lat]
 				},
 				properties: {
-					"marker-color": "#fd9426",
-					"marker-size": "small",
-					"marker-symbol": "bus"
+					"marker-color": "#5151c9",
+					// "marker-size": "small",
+					"marker-symbol": icon
 				}
 			};		
 			return point;	
 		},
 
 		updateLocationToMap(points) {
+			if (this.estacion) this.estacion.clearLayers();
+			if(this.geojson.length>0){
 			this.estacion = L.mapbox
 				.featureLayer()
 				.setGeoJSON(points)
 				.addTo(this.mboxMapNewPlace);
+			}else{
+				this.clearMap();
+			}
 		},
 	}
 };
