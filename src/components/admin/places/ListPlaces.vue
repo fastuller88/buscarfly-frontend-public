@@ -28,7 +28,7 @@
           <v-flex xs6>
           	<v-layout row wrap >
           		<v-flex  xs12 v-for="place in placesList" mb-1>
-	          		<v-card hover class="pa-3 corner">
+	          		<v-card hover  class="pa-3 corner" @click="zoomToPlace(place)">
 	          			<v-layout row wrap>
 	          			<v-flex xs9>
 	          				<v-layout row wrap>
@@ -49,7 +49,7 @@
 	          			</v-flex>
 	          			<v-flex xs3  text-xs-right>
 		          				<v-btn block @click="$router.push('/admin/places/new?place='+place._id)" class="button-secondary">Editar</v-btn>
-		          				<v-btn block outline class="text-capitalize" color="error"  @click="$router.push('/admin/places/new?place='+place._id)">Eliminar</v-btn>
+		          				<v-btn block outline class="text-capitalize" color="error"  @click="askDelete(place)">Eliminar</v-btn>
 	          			</v-flex>
 	          		</v-layout>
 	          		</v-card>
@@ -57,13 +57,24 @@
           	</v-layout>
           </v-flex>
           <v-flex xs6 class="align-top">
-							<v-card flat>
+							<v-card>
 								<div id="mapNewPlace"></div>
 							</v-card>
 					</v-flex>
 				</v-layout>
 			</v-container>
 		</div>
+    <v-dialog v-model="dialog" max-width="300" persistent>
+      <v-card>
+        <v-card-title class="headline"><v-icon x-large color="error" class="mr-2">info</v-icon>Aviso</v-card-title>
+        <v-card-text><span>¿Estas seguro de elimnar este lugar?</span></v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="btndialog" flat="flat" @click.native="dialog=false">Cancelar</v-btn>
+          <v-btn color="error" flat="flat" @click.native="confirmDelete">Aceptar</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>		
 	</div>
 </template>
 
@@ -88,6 +99,7 @@ export default {
 	},
 	data() {
 		return {
+			toDelete: '',
 			searchInput: '',
 			alert: false,
 			placesList:[],
@@ -156,6 +168,43 @@ export default {
 			this.mboxMapNewPlace = L.mapbox
 			.map("mapNewPlace", "mapbox.streets")
 			.setView([0, 0], 1);
+
+			this.mboxMapNewPlace.on('click', function (e) {
+				try{
+					var coordinates = e.features[0].geometry.coordinates.slice();
+					var description = e.features[0].properties.description;
+					// Ensure that if the map is zoomed out such that multiple
+					// copies of the feature are visible, the popup appears
+					// over the copy being pointed to.
+					while (Math.abs(e.lngLat.lng - coordinates[0]) > 180) {
+						coordinates[0] += e.lngLat.lng > coordinates[0] ? 360 : -360;
+					}
+					 
+					new L.mapboxs.Popup()
+						.setLngLat(coordinates)
+						.setHTML(description)
+						.addTo(map);
+				}catch(e){
+					console.log(e)
+				}
+				
+			});
+
+			this.loadData();
+			// this.mboxMapNewPlace.on('mouseover', function(e) {
+			//     e.layer.openPopup();
+			// });
+			// this.mboxMapNewPlace.on('mouseout', function(e) {
+			//     e.layer.closePopup();
+			// });
+
+
+	},
+	created() {
+		L.mapbox.accessToken = MBOX_ACC_TOKEN;
+	},
+	methods: {
+		loadData(){
 	    HTTP.get('company/places/' + localStorage.getItem('companyId'))
 	      .then(response => {
 	        console.log(response)
@@ -165,19 +214,44 @@ export default {
 	        		let point = this.generatePoint(place);
 	        		this.geojson.push(point);
 	        });
-	        this.updateLocationToMap(this.geojson);
-	        this.findBestZoom();
+	        if(this.placesList.length>0){
+		        this.updateLocationToMap(this.geojson);
+		        this.findBestZoom();
+		      }
 	        this.$Progress.finish();
 	      })
 	      .catch(e => {
 	        console.log(e)
 	        this.$Progress.fail();
 	      })
-	},
-	created() {
-		L.mapbox.accessToken = MBOX_ACC_TOKEN;
-	},
-	methods: {
+		},
+		askDelete(place){
+			this.toDelete = place;
+			this.dialog = true;
+		},
+		confirmDelete(){
+			 this.$Progress.start();
+			HTTP.post("places/delete", {
+				companyId: localStorage.getItem('companyId'),
+				place: this.toDelete
+			})
+				.then(res => {
+					this.loadData();
+					 this.$Progress.finish();
+					 this.dialog = false;
+				})
+				.catch(err => {
+					console.log(err);
+					 this.$Progress.fail();
+					 this.dialog = false;
+				});			
+		},
+		zoomToPlace(place){
+			console.log(place.latlng)
+	  	let locationPlace = [L.marker(place.latlng, {opacity: .4})]
+	    let featureGroup = L.featureGroup(locationPlace);
+	    this.mboxMapNewPlace.fitBounds(featureGroup.getBounds().pad(0.5), {animate: true});			
+		},		
 		clearMap(){
 	    this.mboxMapNewPlace.setView(new L.LatLng(0, 0), 1);
 	    this.markers.forEach(this.removeMarker);
@@ -190,7 +264,7 @@ export default {
 	  findBestZoom() {
 	  	this.markers = _.map(this.placesList, place=>{return L.marker(place.latlng, {opacity: .4});});
 	    let featureGroup = L.featureGroup(this.markers);
-	    this.mboxMapNewPlace.fitBounds(featureGroup.getBounds().pad(0.5), {animate: false});
+	    this.mboxMapNewPlace.fitBounds(featureGroup.getBounds().pad(0.5), {animate: true});
 	    	//this.mboxMapNewPlace.fitBounds([[bounds._ne], [bounds._sw]]);
 	  },
 		getIcon(type){
@@ -213,9 +287,12 @@ export default {
 					coordinates: [stop.latlng.lng, stop.latlng.lat]
 				},
 				properties: {
+					title: stop.city,
 					"marker-color": "#5151c9",
 					// "marker-size": "small",
-					"marker-symbol": icon
+					"marker-symbol": icon,
+					"description": stop.name,
+					html: stop.city,
 				}
 			};		
 			return point;	

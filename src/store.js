@@ -11,14 +11,16 @@ export default new Vuex.Store({
     idToken: null,
     userId: null,
     companyId: null,
-    user: null
+    user: null,
+    domain: null
   },
   mutations: {
     authUser(state, userData) {
       state.idToken = userData.token
       state.userId = userData.userId
       state.companyId = userData.companyId
-      state.logo = userData.logo
+      state.logo = userData.logo,
+      state.domain  = userData.domain
     },
     storeUser(state, user) {
       state.user = user
@@ -29,6 +31,7 @@ export default new Vuex.Store({
       state.companyId = null
       state.logo = null
       state.userEmail = null
+      state.domain = null
     }
   },
   actions: {
@@ -56,6 +59,7 @@ export default new Vuex.Store({
           localStorage.setItem('companyId', res.data.companyId)
           localStorage.setItem('logo', res.data.logo)
           localStorage.setItem('userEmail', res.data.userEmail)
+          localStorage.setItem('domain', res.data.domain)
           // dispatch('storeUser', authData)
           //dispatch('setLogoutTimer', res.data.expiresIn)
           router.replace('/admin')
@@ -75,10 +79,12 @@ export default new Vuex.Store({
             localStorage.setItem('companyId', res.data.companyId)
             localStorage.setItem('logo', res.data.logo)
             localStorage.setItem('userEmail', res.data.userEmail)
+            localStorage.setItem('domain', res.data.domain)
             commit('authUser', {
               token: res.data.idToken,
               userId: res.data.localId,
-              companyId: res.data.companyId
+              companyId: res.data.companyId,
+              domain: res.data.domain
             })
             dispatch('setLogoutTimer', res.data.expiresIn)
             router.replace('/admin')
@@ -101,12 +107,14 @@ export default new Vuex.Store({
       const companyId = localStorage.getItem('companyId')
       const logo = localStorage.getItem('logo')
       const userEmail = localStorage.getItem('userEmail')
+      const domain = localStorage.getItem('domain');
       commit('authUser', {
         token: token,
         userId: userId,
         companyId: companyId,
         logo: logo,
-        userEmail: userEmail
+        userEmail: userEmail,
+        domain: domain
       })
       // router.replace('/admin')
     },
@@ -119,6 +127,7 @@ export default new Vuex.Store({
       localStorage.removeItem('companyId')
       localStorage.removeItem('logo')
       localStorage.removeItem('userEmail')
+      localStorage.removeItem('domain')
       router.replace('/')
     },
     storeUser({ commit, state }, userData) {
@@ -155,6 +164,9 @@ export default new Vuex.Store({
     },
     isAuthenticated(state) {
       return state.idToken !== null
+    },
+    domain(state){
+      return state.domain
     }
   }
 })

@@ -271,7 +271,8 @@ export default {
 					", " +
 					this.place.country;
 				//const valPlacae =  this.place.value;
-				this.place.value = this.place.city;
+				//this.place.value = this.place.city;
+				this.place.value = this.place.label;
 
 				if (isNew) {
 					HTTP.post("places/new", {

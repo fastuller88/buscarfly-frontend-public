@@ -4,6 +4,7 @@ import store from '../store'
 
 Vue.use(Router)
 
+
 const routerOptions = [
 	{
   	path: '/',
@@ -170,10 +171,10 @@ const routes = routerOptions.map(route => {
 	}
 })
 
-
+//let domain = localStorage.getItem('domain') !=null ? ('/' + localStorage.getItem('domain')): 'nada';
 
 export default new Router({
 	routes,
-	base: '/',
+	base:'/',
 	mode: 'history'
 })

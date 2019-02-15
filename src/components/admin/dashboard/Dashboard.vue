@@ -174,8 +174,8 @@
                               <div class="pl-2">
                              <span class="gris--text font-weight-thin">Una plantilla es un conjunto de "prototipos" de recorrido que representan un día típico. Se pueden aplicar a un número mayor de días en el calendario de planificación de recorridos</span><br/>
                               </div>
-                            <v-btn  class="button-secondary"  dark to="admin/timetable/list-timetable">
-                              Planificaciones<v-icon class="pl-2">calendar_today</v-icon>
+                            <v-btn  class="button-secondary"  dark to="admin/template/list-templates">
+                              Plantillas<v-icon class="pl-2">calendar_view_day</v-icon>
                             </v-btn>
                           </v-flex>
                         </v-layout>

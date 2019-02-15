@@ -137,7 +137,7 @@ router.beforeEach(function(to, from, next) {
     path == "/about-us" ||
     path == "/terms" ||
     path == "/timeout" ||
-    path == "//account/reset-password" ||
+    path == "/account/reset-password" ||
     path == "/account/reset" ||
     path == "*" ||
     resolved.route.name == '404';

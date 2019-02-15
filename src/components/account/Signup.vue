@@ -4,7 +4,7 @@
       <!--  <v-layout row wrap style="padding-top:75px">  -->
       <v-layout row wrap justify-center py-5>
         <v-flex xs12 md4 hidden-xs-only></v-flex>
-        <v-flex xs12 md3>
+        <v-flex xs12 md4>
           <v-card class="elevation-3">
             <v-form v-model="valid" ref="form" lazy-validation>
               <v-layout row wrap pa-4>
@@ -15,7 +15,28 @@
                   </div>
                 </v-flex>
                 <v-flex xs12>
+                  <v-text-field label="Nombre del usuario" v-model="registro.user" :rules="[rules.required, rules.nombre]"></v-text-field>
+                </v-flex>
+                <v-flex xs12>
                   <v-text-field label="Nombre de la empresa de transporte" v-model="registro.nombre" :rules="[rules.required, rules.nombre]"></v-text-field>
+                </v-flex>
+                <v-flex xs12>
+                  <v-text-field mask="nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn" label="Dominio de la empresa" prefix="https://rrutas.com/" v-model="registro.domain" :rules="[rules.required, rules.nombre,  rules.domain_unico]"></v-text-field>
+                </v-flex>
+                <v-flex xs12>
+                <v-autocomplete
+                  v-model="country"
+                  :loading="loading"
+                  :rules="[rules.required]"
+                  :items="items"
+                  item-text="name"
+                  no-data-text=""
+                  item-value="name"
+                  :search-input.sync="search"
+                  cache-items
+                  label="País"
+                  return-object
+                ></v-autocomplete>
                 </v-flex>
                 <v-flex xs12>
                   <v-text-field label="Correo electrónico" v-model="registro.email" :rules="[rules.required, rules.email, rules.email_unico]"></v-text-field>
@@ -52,6 +73,10 @@ import { HTTP } from '../../app.config';
 export default {
   data() {
     return {
+      country: '',
+      items:[],
+      search:null,
+      loading: false,
       error: false,
       mascara_ci: '##########',
       email_existe: true,
@@ -61,6 +86,9 @@ export default {
       e2: true,
       valid: true,
       registro: {
+        country:'',
+        domain: '',
+        user: '',
         nombre: '',
         apellido: '',
         ci: '',
@@ -73,6 +101,7 @@ export default {
       error: null,
       errors: [],
       mensaje: '',
+      validacionDomain: false,
       rules: {
         required: (value) => !!value || 'Requerido',
         email_existe: (value) => this.email_existe || 'El correo tiene que existir',
@@ -87,8 +116,18 @@ export default {
         email_unico: (v) => {
           if (v) this.consultarEmail();
           return v && this.validacion_email || 'El email ya existe'
-        }
+        },
+        domain_unico: (v) => {
+          if (v) this.consultarDomain();
+          return v  && this.validacionDomain || 'Este dominio ya está tomado'
+        },
+        domain: (v) => {v && v.length === 10 || 'Tamaño 10 caracteres'},
       }
+    }
+  },
+  watch: {
+    search (val) {
+      this.getCountries(val);
     }
   },
   computed: {
@@ -100,12 +139,17 @@ export default {
     submit() {
       if (this.$refs.form.validate()) {
         const formData = {
+          domain: this.registro.domain.trim(),
           email: this.registro.email.trim(),
           ci: this.registro.ci.trim(),
           password: this.registro.clave.trim(),
-          nombre: this.registro.nombre.trim(),
+          name: this.registro.nombre.trim(),
           apellido: this.registro.apellido.trim(),
-          telefono: this.registro.telefono.trim()
+          telefono: this.registro.telefono.trim(),
+          user: this.registro.user.trim(),
+          country: this.country.name,
+          timezone: this.country.timezones,
+          currencies: this.country.currencies
         }
         this.error = false;
         this.$store.dispatch('signup', formData);
@@ -127,6 +171,38 @@ export default {
           this.validacion_email = false;
         })
 
+    },
+    consultarDomain() {
+      console.log( this.registro.domain.trim())
+      HTTP.get('user/auth/domain/name/' + this.registro.domain.trim())
+        .then(response => {
+          if (response.data.message === "ok")
+            this.validacionDomain = true;
+          else this.validacionDomain = false;
+        })
+        .catch(e => {
+          console.log("Dominio tomado");
+          console.log(this.errors)
+          this.validacionDomain = false;
+        })
+    },
+    getCountries(query) {
+       var vm = this;
+      if (query !== '') {
+        this.loading = true;
+        axios.get('https://restcountries.eu/rest/v2/name/' + query)
+          .then(function(response) {
+            console.log(response);
+            vm.items  = response.data
+            vm.loading = false;
+          })
+          .catch(function(error) {
+            console.log(error);
+          });
+
+      } else {
+        this.options4 = [];
+      }
     }
   }
 };
