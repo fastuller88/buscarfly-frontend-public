@@ -75,8 +75,6 @@
 
 <style scoped>
   .footer{
-    background-image : linear-gradient(#fff, #fff);
-
     box-shadow: 0 -85px 50px rgba(0,0,0,0.025);
     padding-top:80px;
     padding-bottom: 40px;
@@ -94,7 +92,7 @@
     color: #431195
   }
   a:hover{
-    color:#007D83 !important;
+    color:#5151c9 !important;
     text-decoration: none;
   }
   a{

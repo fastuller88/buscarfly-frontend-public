@@ -141,7 +141,6 @@ export default {
         const formData = {
           domain: this.registro.domain.trim(),
           email: this.registro.email.trim(),
-          ci: this.registro.ci.trim(),
           password: this.registro.clave.trim(),
           name: this.registro.nombre.trim(),
           apellido: this.registro.apellido.trim(),
@@ -149,7 +148,9 @@ export default {
           user: this.registro.user.trim(),
           country: this.country.name,
           timezone: this.country.timezones,
-          currencies: this.country.currencies
+          currencies: this.country.currencies,
+          languages: this.country.languages,
+          altSpellings: this.altSpellings
         }
         this.error = false;
         this.$store.dispatch('signup', formData);
@@ -208,7 +209,7 @@ export default {
 };
 
 </script>
-<style scoped>
+<style>
 .header {
   /*background-image:linear-gradient(to bottom right,#7753eb,#4264fb) !important;*/
   /*background-color: #4264fb!important;*/

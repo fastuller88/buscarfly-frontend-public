@@ -1,253 +1,359 @@
 <template>
-	<div>
-	 	<section class="header">
-			<v-layout
-	        row
-	        wrap
-	        full-width
-	        justify-center
-	        style="padding-top:95px"
-	        class="pb-5 container-info"
-	       >
-	       		<v-flex xs12 sm12 md7 lg6 xl6 px-3 order-xs2 oreder-md1>
-	       			<br/>
-	       			<span class="title-head">Acercate a nuevos clientes vendiendo boletos de transporte con Buscarfly</span>
-							<br/>
-							<br/>
-		          <a href="/account/signup">
-		            <v-btn large dark style="height:50px; width:300px" color="buscar">Comenzar</v-btn>
-		          </a>
+  <div class="page">
+    <app_menu></app_menu>
+    <section class="header">
+      <v-layout row wrap style="padding-top:210px">
+        <v-flex xs12 justify-center text-xs-center>
+          	<span class="display-3 spa textpres--text font-weight-black">ADMINISTRA TU FLOTA DE TRANSPORTE</span><br/>
+          	<span class="display-2 spa textpres--text font-weight-black">Y VENDE BOLETOS POR INTERNET</span><br/>
+        </v-flex>
+        <v-flex xs12 text-xs-center mt-3>
+		    	<v-btn large round @click="$router.push('/account/signup')"dark style="height:50px; width:300px" class="btn-pri">Únete a Rrutas</v-btn> 
+        </v-flex>
+        <v-flex xs12 text-xs-center mt-5>
+        	<v-icon x-large class="px-3">fas fa-bus</v-icon>
+        	<v-icon x-large class="px-3">fas fa-plane</v-icon>
+        	<v-icon x-large class="px-3">fas fa-train</v-icon>
+        	<v-icon x-large class="px-3">fas fa-ship</v-icon>
+        </v-flex>
+<!--         <v-flex xs12 sm12 md5 lg6 xl6 mt-5 order-xs1 order-md2 hidden-sm-and-down>
+          <img height="100%" width="100%" src="static/img/ilustraciones/undraw_agreement_aajr.svg"></img>
+        </v-flex>
+        <v-flex xs12 order-md2 hidden-md-and-up mt-5 text-xs-center style="max-height:260px">
+          <img height="100%" width="100%" src="static/img/ilustraciones/undraw_agreement_aajr.svg"></img>
+        </v-flex> -->
+      </v-layout>
+    </section>
 
-	       		</v-flex>
-	       		<v-flex xs12 sm12 md5 lg6 xl6 mt-5 order-xs1 order-md2 hidden-sm-and-down>
-	       			<img height="100%" width="100%" src="static/img/ilustraciones/undraw_agreement_aajr.svg"></img>
-	       		</v-flex>
-	       		<v-flex xs12 order-md2 hidden-md-and-up mt-5 text-xs-center style="max-height:260px">
-	       			<img height="100%" width="100%" src="static/img/ilustraciones/undraw_agreement_aajr.svg"></img>
-	       		</v-flex>
-	    	</v-layout>
-	  	</section>
-	 	<section>
-	    	<div class="container-lg mx-auto">
-			   <v-layout
-		        row
-		        wrap
-		        full-width
-		        justify-center
-		        class="text-xs-left pt-5 mx-3"
-		       >
-		       		<v-flex xs12 sm12 md4 lg4 xl4 pr-4 mb-5>
-		       			<span class="title-why">¿Por qué vender boletos con Buscarfly?</span>
-		       			<br/><br/>
-		       			<span class="text-why">Si tu empresa ofrece un servicio de transporte interurbano, Buscarfly te ayuda a encontrar nuevos clientes en el mundo y a mejorar tu servicio de ventas de forma simple y segura.</span>
-		       		</v-flex>
-		       		<v-flex xs12 sm12 md4 lg4 xl4 pr-4 mb-5>
-		       			<span class="title-why">Es flexible</span>
-		       			<br/><br/>
-		       			<span class="text-why">Buscarfly se ajusta a tu negocio ofreciéndote un sistema muy fácil de usar para la administración de tu flota y ventas. Si ya tienes un sistema, te brindamos un servicios que facilita las ventas por internet usando la información de tu flota.</span>
-		       		</v-flex>
-		       		<v-flex xs12 sm12 md4 lg4 xl4 mb-5>
-		       			<span class="title-why">Cuenta con nosotros</span>
-		       			<br/><br/>
-		       			<span class="text-why">Cualquiera que sean tu requerimientos, Buscarfly te puede ayudar durante todo el proceso. Si te viene cualquier duda puedes contactarnos a través de <a>smtp-user@example.invalid</a> y estaremos encantados de ayudarte en todo lo que necesites.</span>
-		       		</v-flex>
+    <section class="mt-3">
+      <div class="container-xl mx-auto">
+        <v-layout row wrap full-width justify-center class="text-xs-left pt-5 mx-3">
+          <v-flex xs12 sm12 md4 lg4 xl4 pr-5 mb-5>
+            <span class="title-why textpres2--text">¿Por qué RRutas?</span>
+            <br /><br />
+            <span class="text-why textpres3--text font-weight-thin">Si tu empresa ofrece un servicio de transporte de pasajeros, RRutas te ayuda a encontrar nuevos clientes en el mundo y a mejorar tu servicio de ventas de forma simple y segura.</span>
+          </v-flex>
+          <v-flex xs12 sm12 md4 lg4 xl4 pr-5 mb-5>
+            <span class="title-why textpres2--text">Es flexible</span>
+            <br /><br />
+            <span class="text-why textpres2--text font-weight-thin">RRutas se ajusta a tu negocio ofreciéndote un sistema muy fácil de usar para la administración de tu flota de transporte y ventas</span>
+          </v-flex>
+          <v-flex xs12 sm12 md4 lg4 xl4 mb-5>
+            <span class="title-why textpres2--text">Cuenta con nosotros</span>
+            <br /><br />
+            <span class="text-why textpres3--text font-weight-thin">Cualquiera que sean tu requerimientos, RRutas te puede ayudar durante todo el proceso. Si te viene cualquier duda puedes contactarnos a través de <a>service@rrutas.com</a> y estaremos encantados de ayudarte en todo lo que necesites.</span>
+          </v-flex>
+        </v-layout>
+      </div>
+    </section>
 
-		       </v-layout>
-	    	</div>
-	   	</section>
-	 	<section>
-	    	<div class="container-lg mx-auto">
-			   <v-layout
-		        row
-		        wrap
-		        full-width
-		        justify-center
-		        class="text-xs-left mx-3"
-		       >
-		       		<v-flex xs12 text-xs-left mt-5 mb-5>
-		       			<span class="title-why-h2">¿Cómo vender boletos en Buscarfly?</span>
-		       		</v-flex>
-
-		       		<v-flex xs12 sm4 md4 lg4 xl4 text-xs-left mt-5 hidden-xs-only>
-		       			<img height="90%" width="90%" src="static/img/ilustraciones/undraw_hello.svg"></img>
-		       		</v-flex>
-		       		<v-flex xs12 sm1 md1 mt-5 text-xs-center>
-		       			<span class="display-4 fly--text">1</span><br/><br/>
-		       		</v-flex>
-		       		<v-flex xs12 sm7 md7 mt-5>
-		       			<span class="title-why">Crea una cuenta</span><br/><br/>
-		       			<span class="text-why">Crear una cuenta en Buscarfly es gratis y fácil. Registra información básica como el nombre de tu empresa, tipo de transporte, dirección, logo, etc.<br/><br/>
+    <section class="steps mt-3">
+      <div class="container-xl mx-auto ">
+        <v-layout row wrap full-width justify-center class="text-xs-left mx-3">
+          <v-flex xs12 text-xs-left mt-5 mb-5>
+            <span class="title-why-h2 textpres2--text">¿Cómo administrar tu flota y vender boletos?</span>
+          </v-flex>
+          <v-flex xs12 sm4 md4 lg4 xl4 text-xs-left mt-5 hidden-xs-only>
+            <img height="80%" width="80%" src="static/img/ilustraciones/undraw_hello_aeia.svg"></img>
+          </v-flex>
+          <v-flex xs12 sm1 md1 mt-5 text-xs-center pa-2>
+            <span class="display-4 primary--text font-weight-black">1</span><br /><br />
+          </v-flex>
+          <v-flex xs12 sm7 md7 mt-5 pa-2>
+            <span class="title-why textpres2--text">Crea una cuenta</span><br /><br />
+            <span class="text-why textpres2--text">Crear una cuenta en RRutas es <strong>gratis</strong> y fácil. Registra información básica como tu nombre, el nombre de tu empresa y correo electrónico.<br/><br/>
 		       			</span>
-		       		</v-flex>
+          </v-flex>
+          <v-flex xs12 sm1 mt-5 text-xs-center pa-2>
+            <span class="display-4 primary--text font-weight-black">2</span><br /><br />
+          </v-flex>
+          <v-flex xs12 sm7 mt-5 pa-2>
+            <span class="title-why textpres2--text">Configura tus recorridos</span><br /><br />
+            <span class="text-why textpres2--text">Agrega paradas, las conexiones entre ellas y los horarios de servicio. RRutas te ayuda de forma muy flexible a llevar la planificación de tus recorridos.</span>
+          </v-flex>
+          <v-flex xs12 sm4 md4 lg4 xl4 text-xs-left mt-5 hidden-xs-only>
+            <img height="80%" width="80%" src="static/img/ilustraciones/undraw_map_li.svg"></img>
+          </v-flex>
+          <v-flex xs4 sm4 md4 lg4 xl4text-xs-left mt-5 hidden-xs-only>
+            <img height="80%" width="80%" src="static/img/ilustraciones/undraw_credit_card_pay.svg"></img>
+          </v-flex>
+          <v-flex xs12 sm1 mt-5 text-xs-center pa-2>
+            <span class="display-4 primary--text font-weight-black">3</span><br /><br />
+          </v-flex>
+          <v-flex xs12 sm7 mt-5 pa-2>
+            <span class="title-why textpres2--text">Empieza a vender por todos lados</span><br /><br />
+            <span class="text-why textpres2--text">RRutas de ofrece la posibilidad de vender en <strong>ventanilla</strong> como en <strong>internet</strong>. Tú decides que recorridos deseas vender. Si activas la venta por internet, tus clientes, estén donde estén, podrán realizar la compra y ellos recibirán su boleto por correo electrónico.</span>
+          </v-flex>
+          <v-flex xs12 sm1 mt-5 text-xs-center pa-2>
+            <span class="display-4 primary--text font-weight-black">4</span><br /><br />
+          </v-flex>
+          <v-flex xs12 sm7 mt-5 pa-2>
+            <span class="title-why textpres2--text">Recibe el dinero</span><br /><br />
+            <span class="text-why textpres2--text">RRutas transferirá el valor de todas la ventas en línea a una cuenta bancaria de tu empresa que hayas registrado.</span>
+          </v-flex>
+          <v-flex xs12 sm4 md4 lg4 xl4 text-xs-left mt-5 pb-5 hidden-xs-only>
+            <img height="80%" width="80%" src="static/img/ilustraciones/undraw_confirmation_2uy0.svg"></img>
+          </v-flex>
+        </v-layout>
+      </div>
+    </section>
+    <section class="seguridades">
+      <div class="container-xl mx-auto">
+        <v-layout row wrap full-width justify-center class="text-xs-left pt-5 pb-5 mx-3">
+          <v-flex xs12 text-xs-center mt-5 mb-5>
+            <span class="title-why-h2 textpres2--text">Seguridad de RRutas</span>
+          </v-flex>
+          <v-flex xs12 sm12 md6 lg6 xl6 pr-4 mb-5 text-xs-center pt-3>
+            <span class="title-why textpres2--text">Confianza</span><br /><br />
+            <img height="70%" width="70%" src="static/img/ilustraciones/undraw_Security_on_s9ym.svg"></img>
+          </v-flex>
+          <v-flex xs12 sm12 md6 lg6 xl6 mb-5>
+            <br /><br />
+            <span class="text-why textpres2--text">Para seguridad de todos los usuarios de RRutas, las cuentas creadas serán verificadas antes de la publicación de sus recorridos.</span>
+          </v-flex>
+        </v-layout>
+      </div>
+    </section>
+    <section class="options mt-5 pa-5">
+      <div class="container-xl">
+        <v-layout align-center justify-space-between row wrap fill-height class="pt-5 pb-5" >
+					<v-flex xs12 text-xs-center mb-5>
+						<span class="title-why-h2 textpres2--text">Nos encargamos de todo</span>
+					</v-flex>
+        	<v-flex xs12 md4 pa-2>
+	        	<v-card class="radius" height=350>
+	        		<v-layout row wrap full-width justify-center class="pa-4">
+       					<v-flex xs12 mt-3>
+	        				<span class="greealg--text">Lo último</span>
+	        			</v-flex>	 	        			
+	        			<v-flex xs12 text-xs-center>
+	        				<v-icon color="greealg" x-large>fas fa-terminal</v-icon>
+	        			</v-flex>
+       					<v-flex xs12 mt-3>
+	        				<span class="title textpres2--text">Actualizaciones</span>
+	        			</v-flex>	 	        			
+			          <v-flex xs12 mt-3>
+			            <span class="text-idea textpres3--text">Nosotros realizamos el mantenimiento del servidor y nos encargamos de las actualizaciones de seguridad y del sistema. También recibiras las últimas mejoras automáticamente.</span>
+			          </v-flex>
+	        		</v-layout>
+	        	</v-card>
 
-		       		<v-flex xs12 sm1 mt-5 text-xs-center>
-		       			<span class="display-4 fly--text">2</span><br/><br/>
-		       		</v-flex>
-		       		<v-flex xs12 sm7 mt-5>
-		       			<span class="title-why">Ingresa tus rutas</span><br/><br/>
-		       			<span class="text-why">Para que los usuarios te conozcan, indica cuales son los lugares y horarios que tu empresa cubre y estos automáticamente se publicarán y estarán visibles para tus nuevos usuarios.</span>
-		       		</v-flex>
-		       		<v-flex xs12 sm4 md4 lg4 xl4 text-xs-left mt-5 hidden-xs-only>
-		       			<img height="90%" width="90%" src="static/img/ilustraciones/undraw_map_light.svg"></img>
-		       		</v-flex>
+	        </v-flex>		 
+        	<v-flex xs12 md4 pa-2>
 
+	        	<v-card class="radius" height=350>
+	        		<v-layout row wrap full-width justify-center class="pa-4">
+       					<v-flex xs12 mt-3>
+	        				<span class="violetalg--text">Visibilidad</span>
+	        			</v-flex>	 	        			
+	        			<v-flex xs12 text-xs-center>
+	        				<v-icon color="violetalg" x-large>fas fa-terminal</v-icon>
+	        			</v-flex>
+       					<v-flex xs12 mt-3>
+	        				<span class="title textpres2--text">Marketing</span>
+	        			</v-flex>	 	        			
+			          <v-flex xs12 mt-3>
+			            <span class="text-idea textpres3--text">Te ayudamos a ampliar tu mercado a través de nuestros aliados de marketing y buscadores globales. Ellos podrán acceder a tus recorridos y vender los boletos por tí.</span>
+			          </v-flex>
+	        		</v-layout>
+	        	</v-card>
 
-
-		       		<v-flex xs4 sm4 md4 lg4 xl4text-xs-left mt-5 hidden-xs-only>
-		       			<img height="90%" width="90%" src="static/img/ilustraciones/undraw_startman.svg"></img>
-		       		</v-flex>
-		       		<v-flex xs12 sm1 mt-5 text-xs-center>
-		       			<span class="display-4 fly--text">3</span><br/><br/>
-		       		</v-flex>
-		       		<v-flex xs12 sm7 mt-5>
-		       			<span class="title-why">Empieza a vender por todos lados</span><br/><br/>
-		       			<span class="text-why">Tú decides que horarios y rutas deseas vender. Tus usuarios, estén donde estén, podrán realizar la compra; así, tú les ayudarás a organizar mejor su viaje. Ellos recibirán su boleto de abordaje por correo electrónico.</span>
-		       		</v-flex>
-
-
-		       		<v-flex xs12 sm1 mt-5 text-xs-center>
-		       			<span class="display-4 fly--text">4</span><br/><br/>
-		       		</v-flex>
-		       		<v-flex xs12 sm7 mt-5 >
-		       			<span class="title-why">Recibe tu pago</span><br/><br/>
-		       			<span class="text-why">Buscarfly transferirá el valor de las ventas a una cuenta bancaria de tu empresa que hayas registrado.</span>
-		       		</v-flex>
-		       		<v-flex xs12 sm4 md4 lg4 xl4 text-xs-left mt-5 pb-5 hidden-xs-only>
-		       			<img height="90%" width="90%" src="static/img/ilustraciones/undraw_cloud_sync.svg"></img>
-		       		</v-flex>
-
-		       </v-layout>
-	    	</div>
-	   	</section>
-
-
-	 	<section>
-	    	<div class="container-lg mx-auto">
-			   <v-layout
-		        row
-		        wrap
-		        full-width
-		        justify-center
-		        class="text-xs-left pt-5 pb-5 mx-3"
-		       >
-		       		<v-flex xs12 text-xs-center mt-5 mb-5>
-		       			<span class="title-why-h2">Seguridad de Buscarfly</span>
-		       		</v-flex>
-		       		<v-flex xs12 sm12 md6 lg6 xl6 pr-4 mb-5 text-xs-center pt-3>
-		       			<span class="title-why">Confianza</span><br/><br/>
-								<img height="70%" width="70%" src="static/img/ilustraciones/undraw_security.svg"></img>
-
-		       		</v-flex>
-		       		<v-flex xs12 sm12 md6 lg6 xl6 mb-5>
-		       			<br/><br/>
-		       			<span class="text-why">Para seguridad de todos los usuarios de Buscarfly, las cuentas creadas de transportistas serán verificadas a través de contacto directo, vía teléfono o correo electrónico.</span>
-		       		</v-flex>
-		       </v-layout>
-	    	</div>
-	   	</section>
-
-
-		  <section class="color-caja-infocom" >
-		    <v-container class="container-lg mx-auto">
-		      <v-layout row wrap align-center justify-center>
-		        <v-flex xs12 sm6 md6 text-xs-center order-xs2>
-		          <span class="mt-4 white--text title-head">Empieza a crear tu cuenta</span>
-		          <br/><br/>
-		          <a href="/account/signup">
-		            <v-btn outline large dark style="height:50px; width:300px" color="white">Comenzar</v-btn>
-		          </a>
+	        	
+	        </v-flex>	
+        	<v-flex xs12 md4 pa-2>
+	        	<v-card class="radius" height=350>
+	        		<v-layout row wrap full-width justify-center class="pa-4">
+       					<v-flex xs12 mt-3>
+	        				<span class="yellowalg--text">Cómodo</span>
+	        			</v-flex>	 	        			
+	        			<v-flex xs12 text-xs-center>
+	        				<v-icon color="yellowalg" x-large>fas fa-credit-card</v-icon>
+	        			</v-flex>
+       					<v-flex xs12 mt-3>
+	        				<span class="title textpres2--text">Pagos</span>
+	        			</v-flex>	 	        			
+			          <v-flex xs12 mt-3>
+			            <span class="text-idea textpres3--text">Tranferimos al método de pago que hayas registrado todas las ventas que se hayan realizado en línea.</span>
+			          </v-flex>
+	        		</v-layout>
+	        	</v-card>
+	        </v-flex>		
+	        <v-flex xs12 text-xs-center mt-5>
+		            <v-btn large @click="$router.push('/account/signup')" round class="button-secondary " large dark style="height:60px; width:300px; text-transform: uppercase !important" color="white">Ver todas las catateríticas</v-btn>	        	
+	        </v-flex>	        		               
+        </v-layout>
+      </div>
+    </section>    
+    <section class="color-caja-infocom start pa-5">
+      <v-container fill-height class="container-xl mx-auto pa-5">
+        <v-layout  fill-height  row wrap  justify-center align-center justify-space-between >
+          <v-flex xs12 sm6 md6 text-xs-center order-xs2>
+            <span class="mt-4 white--text title-head">Empieza a crear tu cuenta</span>
+            <br /><br />
+		            <v-btn @click="$router.push('/account/signup')" round class="button-secondary" large dark style="height:50px; width:300px" color="white">Comenzar</v-btn>
+          </v-flex>
+          <v-flex xs12 sm6 md6 class="text-xs-center" order-xs1>
+            <img height="55%" width="55%" src="static/img/ilustraciones/undraw_content_creator_xeju.svg" />
 		        </v-flex>
-		        <v-flex xs12 sm6 md6 class="text-xs-center" order-xs1>
-		          <img height="55%" width="55%" src="static/img/ilustraciones/undraw_mission_impossible_ye.svg" />
-		        </v-flex>
-		      </v-layout>
-		    </v-container>
-		  </section>
-	 </div>
+        </v-layout>
+      </v-container>
+    </section>
+    <app_footer></app_footer>
+  </div>
 </template>
-
 <script>
-  require('../../static/css/style.css')
-	export default {
-	    data() {
-			return {
-				isVisibleDetalles: false,
-			}
-	    },
-	    created() {
-	        // Scrolls to top when view is displayed
-			window.scrollTo(0, 0);
-	    }
-	}
+
+require('../../static/css/style.css')
+import app_menu from './Menu'
+import app_footer from './Footer'
+export default {
+  components: { app_menu, app_footer },
+  data() {
+    return {
+      isVisibleDetalles: false,
+    }
+  },
+  created() {
+    // Scrolls to top when view is displayed
+    window.scrollTo(0, 0);
+  }
+};
+
 </script>
+<style>
+.start{
+	background-image:url(/static/img/ilustraciones/bg_shape.png);
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: left top;	
+}
 
+.options {
+/*  background-image:url(/static/img/ilustraciones/hero-e8c015ff.svg);*/
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
 
-<style scoped>
-	.header{
-	  color: #484848 !important;
-	  background:radial-gradient(farthest-corner at 30% 20%, #B4E5E6 20%, #BFECE4 60%, #B5F0E9) !important;
-	  background-repeat: no-repeat;
-	  min-height: 750px;
-	  background-size: cover;
-	  background-position: center;
-	  margin-top: -75px;
-	  font-weight: bold;
-	  line-height: 56px !important;
-	  letter-spacing: -0.8px !important;
-	}
-	 /*color: #484848 !important;*/
-	.steps-box{
-		max-width:75%;
-		text-align: left;
-		margin:auto;
-	}
+.seguridades {
+  background-image:url(/static/img/ilustraciones/hero-e5374f0e.svg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+.steps {
+  background-image:url(/static/img/ilustraciones/hero-4dce6e5e.svg);
+}
+.page {
+background-image: linear-gradient(to top, #e9eeff, #fff);
+}
 
-	.text-why{
-		font-size: 18px;
-		line-height: 24px;
-		color: #484848;
-		font-weight: 300 !important;
-		font-family: Circular,-apple-system,BlinkMacSystemFont,Roboto,Helvetica Neue,sans-serif !important;
-		text-align: left;
-	}
-  .title-why {
-		font-size: 30px;
-		line-height: 24px;
-		font-weight: ;
-		color: #484848;
-		font-weight: 600 !important;
-		font-family: Circular,-apple-system,BlinkMacSystemFont,Roboto,Helvetica Neue,sans-serif !important;
-		text-align: left;
-  }
-  .title-head {
-		font-size: 50px;
-		line-height: 24px;
-		color: #484848;
-		font-weight: 500 !important;
-		font-family: Circular,-apple-system,BlinkMacSystemFont,Roboto,Helvetica Neue,sans-serif !important;
-		text-align: left;
-  }
-  .title-why-h2 {
-		font-size: 40px;
-		line-height: 24px;
-		font-weight: ;
-		color: #484848;
-		font-weight: 600 !important;
-		font-family: Circular,-apple-system,BlinkMacSystemFont,Roboto,Helvetica Neue,sans-serif !important;
-		text-align: left;
-  }
-  a{
-    text-decoration-line: none;
-  }
-  .color-caja-infocom{
-    background-color: #4264fb!important
-  }
-  .container-info{
-  	max-width: 1200px;
-  	margin:auto;
-  }
-  .container{
-    max-width: 1012px !important;
-  }
+.header {
+  color: #484848 !important;
+  
+  background-repeat: no-repeat;
+  min-height: 750px;
+  background-size: cover;
+  background-position: center;
+  margin-top: -75px;
+  font-weight: bold;
+  line-height: 42px !important;
+  letter-spacing: -0.8px !important;
+  background-image:url(/static/img/ilustraciones/swoosh-background.svg);
+}
+
+/*color: #484848 !important;*/
+.-box {
+  max-width: 75%;
+  text-align: left;
+  margin: auto;
+}
+
+.text-why {
+  font-size: 18px;
+  line-height: 24px;
+  color: #484848;
+  font-weight: 300 !important;
+  font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;
+  text-align: left;
+}
+
+.text-idea{
+  font-size: 17px;
+  line-height: 24px;
+  color: #484848;
+  font-weight: 300 !important;
+  font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;
+  text-align: left;
+}
+
+.title-why {
+  font-size: 30px;
+  line-height: 24px;
+  color: #484848;
+  font-weight: 700 !important;
+  font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;
+  text-align: left;
+}
+
+.title-head {
+  font-size: 50px;
+  line-height: 24px;
+  color: #484848;
+  font-weight: 600 !important;
+  font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;
+  text-align: left;
+}
+
+.title-why-h2 {
+  font-size: 40px;
+  line-height: 24px;
+  font-weight: ;
+  color: #484848;
+  font-weight: 600 !important;
+  font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;
+  text-align: left;
+}
+
+a {
+  text-decoration-line: none;
+}
+
+.color-caja-infocom {
+  background-color: #5151c9 !important;
+}
+
+.container-info {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.container {
+  max-width: 1012px !important;
+}
+.btn-pri{
+	background:linear-gradient(#aeb7ff, #5468ff);
+	box-shadow:0 7px 13px -3px rgba(45,35,66,0.3), 0 2px 4px 0 rgba(45,35,66,0.4), inset 0 -2px 0 0 #4b58ba;
+	text-shadow:0 1px 0 #4b5ef0;
+/*	border-radius:9999px;*/
+}
+.titulo{
+    display: block;
+    font-size: 2em;
+    margin-block-start: 0.67em;
+    margin-block-end: 0.67em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    font-weight: bold;	
+}
+.spa{
+	letter-spacing:-0.04em !important;
+	line-height: 24px !important;
+	
+}
+.radius{
+	border-radius: 5px;
+}
 </style>
-
