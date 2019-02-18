@@ -49,6 +49,7 @@
 								</v-flex>
 								<v-flex xs5>
 									<v-text-field
+										single-line
 										placeholder="Ej. Enero 2019 o Año 2019"
 										v-model="name"
 										:rules="[rules.required, rules.max]"
@@ -166,6 +167,7 @@ export default {
 	},
 	data() {
 		return {
+			COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
 			isCollapse: false,
 			isEmpty: false,
 			isCompleted: false,
@@ -283,7 +285,7 @@ export default {
 					if (res.status == 200) {
 						let id = res.data.data._id;
 						//this.isVisbleNew = false
-						this.$router.push("/admin/timetable/" + id + "/edit");
+						this.$router.push(this.COMPANY_DOMAIN+"/admin/timetable/" + id + "/edit");
 					}
 				})
 				.catch(err => {

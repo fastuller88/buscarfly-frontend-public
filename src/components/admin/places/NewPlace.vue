@@ -6,10 +6,10 @@
         <v-layout row wrap justify-left align-center>
           <v-flex xs12>
             <div class="subhead">
-            <router-link to="/admin" class="headline link">
+            <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
               Administración /
             </router-link>
-            <router-link to="/admin/places" class="headline link">
+            <router-link :to="COMPANY_DOMAIN+'/admin/places'" class="headline link">
               Lugares /
             </router-link>
               <span class="headline">Nuevo Lugar</span><br />
@@ -123,7 +123,7 @@
         <v-card-text>Su lugar ha sido creado</v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn color="btndialog" flat="flat" @click.native="$router.push('/admin/places')">Aceptar</v-btn>
+          <v-btn color="btndialog" flat="flat" @click.native="$router.push(COMPANY_DOMAIN+'/admin/places')">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -151,6 +151,7 @@ export default {
 	},
 	data() {
 		return {
+			COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),			
 			placesList:[],
 			alert: false,
 			data: null,

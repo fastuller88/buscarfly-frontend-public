@@ -114,6 +114,7 @@
 		props: ['data'],
 		data () {
 	    	return {
+	    		COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
 	    		dialog:false,
 	    		isVisibleDetalles: false,
 	        headersSub: [
@@ -138,7 +139,7 @@
 	  },
 	  computed: {
 	  	link: function () {
-	  		return '/admin/timetable/' + this.data._id+'/edit'
+	  		return this.COMPANY_DOMAIN+'/admin/timetable/' + this.data._id+'/edit'
 	  	}
 	  },
     methods: {

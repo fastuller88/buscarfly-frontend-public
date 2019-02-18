@@ -16,7 +16,7 @@
 						<span v-if="data.tracks[0].prices"  class="mr-3 highlighted gris--text">{{data.tracks[0].length === 1 ? 'Modelos de precios' : 'Modelo de precios'}}</span>
 				</v-flex>
 				<v-spacer></v-spacer>
-				<v-btn :to="'/admin/route/'+data._id+'/prices/new'"  class="button-primary justify-end" color="primaryold white--text" small>Nuevo modelo de precios</v-btn>
+				<v-btn :to="COMPANY_DOMAIN+'/admin/route/'+data._id+'/prices/new'"  class="button-primary justify-end" color="primaryold white--text" small>Nuevo modelo de precios</v-btn>
 
 			</v-layout>
 				<v-flex xs12 mt-3>
@@ -28,7 +28,7 @@
 								<v-flex xs12 mb-5 v-if="data.tracks">
 									<v-layout  row wrap v-for="price, index in data.tracks[0].prices"	align-center justify-center class="mb-2">
 										<v-flex xs9>
-											<router-link  :to="'/admin/route/'+data._id+'/price/'+price._id" class="title link">
+											<router-link  :to="COMPANY_DOMAIN+'/admin/route/'+data._id+'/price/'+price._id" class="title link">
 											{{price.name}}
 											</router-link>
 										</v-flex>
@@ -36,7 +36,7 @@
 											<!-- 	       	<v-btn class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
 								         		<v-icon color="negro">{{ isVisibleDetalles ?  'keyboard_arrow_up' : 'keyboard_arrow_down'  }}</v-icon>
 								       	</v-btn> -->
-											<v-btn small flat :to="'/admin/route/'+data._id+'/prices/new?price='+price._id">
+											<v-btn small flat :to="COMPANY_DOMAIN+'/admin/route/'+data._id+'/prices/new?price='+price._id">
 												<v-icon class="px-2" small color="gris2">edit</v-icon
 												><span class="gris2--text caption">Editar</span>
 											</v-btn>
@@ -99,6 +99,7 @@
 		},
 		data () {
 	    	return {
+	    		COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
 	    		dialog: false,
 	    		data: [],
 	    		toDelete: "",

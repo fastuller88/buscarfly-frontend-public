@@ -67,7 +67,7 @@
               <v-flex xs12>
                   <v-layout row wrap py-1 px-4 class="transparent">
                     <v-flex xs2 text-xs-left>
-                      <img src="static/img/ilustraciones/undraw_Lighthouse_frb8.svg" height="70px" />
+                      <img src="/static/img/ilustraciones/undraw_Lighthouse_frb8.svg" height="70px" />
                       </v-flex>
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
@@ -95,7 +95,7 @@
 
                   <v-layout row wrap py-1 px-4 class="transparent">
                     <v-flex xs2 text-xs-left>
-                      <img src="static/img/ilustraciones/undraw_map_light_6ttm.svg" height="70px" />
+                      <img src="/static/img/ilustraciones/undraw_map_light_6ttm.svg" height="70px" />
 											</v-flex>
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
@@ -120,14 +120,14 @@
               <v-flex xs12>
                   <v-layout row wrap py-1 px-4>
                     <v-flex xs2 text-xs-left>
-                      <img src="static/img/ilustraciones/undraw_maker_launch_crhe.svg" height="70px" />
+                      <img src="/static/img/ilustraciones/undraw_maker_launch_crhe.svg" height="70px" />
 											</v-flex>
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
                             <span class="title negro--text pl-2 font-weight-medium">Unidades de transporte</span><br />
                             <span class="gris--text pl-2 font-weight-thin">Buses, busetas, aviones o trenes</span><br/>
-                            <v-btn  class="button-secondary"  dark to="/admin/units/list-unit">
+                            <v-btn  class="button-secondary"  dark to="admin/units/list-unit">
                               Mis Unidades<v-icon class="pl-2">list</v-icon>
                             </v-btn>
                           </v-flex>
@@ -141,7 +141,7 @@
               <v-flex xs12>
                   <v-layout row wrap py-1 px-4>
                     <v-flex xs2 text-xs-left>
-                      <img src="static/img/ilustraciones/undraw_wallet_aym55.svg" height="70px" />
+                      <img src="/static/img/ilustraciones/undraw_wallet_aym55.svg" height="70px" />
 											</v-flex>
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
@@ -165,7 +165,7 @@
               <v-flex xs12>
                   <v-layout row wrap py-1 px-4>
                     <v-flex xs2 text-xs-left>
-                      <img src="static/img/ilustraciones/undraw_schedule_pnbk.svg" height="70px" />
+                      <img src="/static/img/ilustraciones/undraw_schedule_pnbk.svg" height="70px" />
 											</v-flex>
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
@@ -188,7 +188,7 @@
               <v-flex xs12>
                   <v-layout row wrap py-1 px-4>
                     <v-flex xs2 text-xs-left>
-                      <img src="static/img/ilustraciones/undraw_calendar_dutt.svg" height="70px" />
+                      <img src="/static/img/ilustraciones/undraw_calendar_dutt.svg" height="70px" />
                       </v-flex>
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
@@ -211,7 +211,7 @@
               <v-flex xs12>
                   <v-layout row wrap py-1 px-4>
                     <v-flex xs2 text-xs-left>
-                      <img src="static/img/ilustraciones/undraw_team_ih79.svg" height="70px" />
+                      <img src="/static/img/ilustraciones/undraw_team_ih79.svg" height="70px" />
 											</v-flex>
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>
@@ -234,7 +234,7 @@
               <v-flex xs12>
                   <v-layout row wrap py-1 px-4>
                     <v-flex xs2 text-xs-left>
-                      <img src="static/img/ilustraciones/undraw_printing_invoices_5r4r.svg" height="70px" />
+                      <img src="/static/img/ilustraciones/undraw_printing_invoices_5r4r.svg" height="70px" />
 											</v-flex>
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
                         <v-layout row wrap>

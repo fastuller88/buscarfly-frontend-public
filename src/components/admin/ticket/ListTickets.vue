@@ -6,7 +6,7 @@
         <v-layout row wrap justify-center align-center>
           <v-flex xs12 mb-1>
             <div class="subhead">
-            <router-link to="/admin" class="headline link">
+            <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
               Administración /
             </router-link>
               <span class="headline">Boletos</span><br />
@@ -134,6 +134,7 @@ export default {
   },
   data() {
     return {
+      COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       isCompleted: false,
       passanger: '',
       trackSeleted:'',

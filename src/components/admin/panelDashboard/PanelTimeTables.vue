@@ -4,7 +4,7 @@
 					<v-flex xs12>
 							<v-layout row wrap align-center>
 								<v-flex>
-									<router-link to="/admin/timetable/list-timetable" class="link">
+									<router-link to="admin/timetable/list-timetable" class="link">
 										<span class="subheading font-weight-bold">Planificación de horarios</span>
 									</router-link>
 								</v-flex>
@@ -119,7 +119,7 @@ export default {
 	},
 	methods: {
 		link: function(id) {
-			return "/admin/timetable/" + id+'/edit';
+			return "admin/timetable/" + id+'/edit';
 		},
 		deleteTimeTable(val){
 			console.log(val)

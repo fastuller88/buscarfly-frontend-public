@@ -6,7 +6,7 @@
         <v-layout row wrap justify-left>
           <v-flex xs12 mb-3>
             <div class="subhead">
-            <router-link to="/admin" class="headline link">
+            <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
               Administración /
             </router-link>
               <span class="headline">Lugares</span><br />
@@ -99,6 +99,7 @@ export default {
 	},
 	data() {
 		return {
+			COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
 			toDelete: '',
 			searchInput: '',
 			alert: false,
@@ -273,7 +274,7 @@ export default {
 
 		},
 		goto(){
-			this.$router.push('/admin/places/new')
+			this.$router.push(this.COMPANY_DOMAIN+'/admin/places/new')
 		},
 		generatePoint(stop){
 			let type = stop.type;

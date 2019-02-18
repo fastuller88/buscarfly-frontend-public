@@ -73,6 +73,7 @@
 		},
 		data () {
 	    	return {
+	    		COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
 	    		color: ['#00A0B0','#CC333F','#EB6841','#EDC951','#42C916', '#9FF9F0', '#F77692','#4AE2BC','#54FFB4','#BCE2FF','#F7B2CE','#5EED78','#2EEAE1','#BA13DB','#F271DA','#29AD3D','#1B79B7','#F7DC62','#8437D6','#22B5A8','#5698B1','#FDB8BD','#FF4D9A','#D92976','#22B857','#151FD2','#8A50F9','#E4DB7A','#3064F7','#C225A3'],
 	    		backgroundChip: 'citrus',
 	    		isVisbleNew: false,
@@ -140,7 +141,7 @@
 	 	methods: {
 		editElement(element){
 			console.log(element)
-			this.$router.push("/admin/template/new-template?template="+element._id)
+			this.$router.push(this.COMPANY_DOMAIN+"/admin/template/new-template?template="+element._id)
 		},	 		
 		deleteElement(element) {
 			this.toDelete = element;

@@ -3,8 +3,8 @@
     <!--       <v-toolbar  flat class="negro container-lg" dark>     -->
     <v-toolbar flat color="negro" dark>
       <v-toolbar-title class="ma-0 pa-0">
-        <router-link to="/dashboard" class="link">
-          <span class="logo">RRutas</span>
+        <router-link :to="COMPANY_DOMAIN+'/dashboard'" class="link">
+          <span class="logo">{{APP_NAME}}</span>
         </router-link>
       </v-toolbar-title>
       <v-toolbar-items class="hidden-sm-and-down ma-0 pa-0 text-xs-left">
@@ -24,9 +24,9 @@
               <el-button @click="goToSettigns" type="text">Configuraciones</el-button>
             </el-dropdown-item>
           </div>
-          <div @click="$router.push('/admin')">
+          <div @click="$router.push(COMPANY_DOMAIN+'/admin')">
             <el-dropdown-item>
-              <el-button @click="$router.push('/admin')" type="text">Administración</el-button>
+              <el-button @click="$router.push(COMPANY_DOMAIN+'/admin')" type="text">Administración</el-button>
             </el-dropdown-item>
           </div>
           <li class="item dropdown-divider"></li>
@@ -90,7 +90,7 @@ li {}
 
 </style>
 <script>
-import { URLWEB } from "../../app.config"
+import { URLWEB, APP_NAME } from "../../app.config"
 
 
 require('../../../static/css/style.css')
@@ -101,13 +101,15 @@ export default {
     BuscarflyIcon,
   },
   data: () => ({
+    APP_NAME: APP_NAME,
+    COMPANY_DOMAIN: '/'+localStorage.getItem('domain'),
     logo: '',
     isLogo: true,
     userEmail: localStorage.getItem('userEmail')
   }),
   methods: {
     goToSettigns() {
-      this.$router.push('/admin/settings/profile')
+      this.$router.push(this.COMPANY_DOMAIN+'/admin/settings/profile')
     },
     logout() {
       this.$store.dispatch('logout')
@@ -115,7 +117,10 @@ export default {
     }
   },
   mounted() {
-    this.logo = URLWEB + "/upload/" + localStorage.getItem('logo');
+    this.logo = URLWEB + "upload/" +  this.logo;
+  },
+  created(){
+    this.logo = localStorage.getItem('logo') ? localStorage.getItem('logo') : 'company_default.svg';
   }
 };
 

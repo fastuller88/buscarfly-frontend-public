@@ -10,7 +10,7 @@
 			>
 				<v-flex xs12 mb-2>
 					<div>
-            <router-link to="/admin" class="headline link">
+            <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
               Administración /
             </router-link>  						
 						<span class="headline">Precios</span><br/>
@@ -97,6 +97,7 @@ export default {
 },
   data () {
 	    	return {
+	    		COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
         	rules: {
           		required: (value) => !!value || 'Requerido',
 		          existe_codigo: (v) => this.existeCodigo(v) || 'Ya existe este código',
@@ -127,7 +128,7 @@ export default {
      handleChangeRoute () {
      	console.log(this.rutaSelectedCombo)
  			this.routeSelected = this.rutaSelectedCombo;
- 			this.$router.push('/admin/route/'+this.rutaSelectedCombo._id+'/prices')
+ 			this.$router.push(this.COMPANY_DOMAIN+'/admin/route/'+this.rutaSelectedCombo._id+'/prices')
   	},
 
 

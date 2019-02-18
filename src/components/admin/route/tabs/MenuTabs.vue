@@ -4,10 +4,10 @@
 			<div>
 				<v-layout row wrap pt-4>
 					<v-flex xs12>
-						<router-link to="/admin" class="headline link">
+						<router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
 							Administración /
 						</router-link>						
-						<router-link to="/admin/routes/list-routes" class="headline link">
+						<router-link :to="COMPANY_DOMAIN+'/admin/routes/list-routes'" class="headline link">
 							Mis Rutas /
 						</router-link>
 						<router-link to="#" class="title highlighted link">
@@ -73,12 +73,13 @@ export default {
 	components: {},
 	data() {
 		return {
+			COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
 			activeted: this.active
 		};
 	},
 	methods: {
 		goto(link) {
-			this.$router.push(link);
+			this.$router.push(this.COMPANY_DOMAIN+link);
 		}
 	}
 };

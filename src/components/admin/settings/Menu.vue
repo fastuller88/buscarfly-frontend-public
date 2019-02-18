@@ -38,8 +38,8 @@
         classActive: 'negro--text body-1 font-weight-regular',
         classList: 'azul2--text body-1 font-weight-thin',
         items: [
-          { title: 'General', icon: 'question_answer', url: '/admin/settings/profile' },
-          { title: 'Empresa', icon: 'question_answer', url: '/admin/settings/company' },
+          { title: 'General', icon: 'question_answer', url: 'profile' },
+          { title: 'Empresa', icon: 'question_answer', url: 'company' },
           { title: 'Método de pago', icon: 'question_answer' },
           { title: 'Servicios externos', icon: 'question_answer' },
         ],

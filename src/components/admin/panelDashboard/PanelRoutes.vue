@@ -4,7 +4,7 @@
 					<v-flex xs12>
 							<v-layout row wrap align-center>
 								<v-flex>
-									<router-link to="/admin/routes/list-routes" class="link">
+									<router-link to="admin/routes/list-routes" class="link">
 										<span class="subheading font-weight-bold">Rutas</span>
 									</router-link>
 								</v-flex>
@@ -13,7 +13,7 @@
 										class="text-align-right"
 										dark
 										small
-										@click.native="$router.push('/admin/routes/new')"
+										@click.native="$router.push('admin/routes/new')"
 										color="primaryold"
 										flat
 										><v-icon class="mr-2">add</v-icon>Nueva</v-btn>
@@ -77,7 +77,7 @@ export default {
 	},
 	methods: {
 		link: function(id) {
-			return "/admin/route/" + id;
+			return "admin/route/" + id;
 		},
 		querySearch(queryString, cb) {
 			var t = this.trayectos;

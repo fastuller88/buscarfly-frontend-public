@@ -9,7 +9,7 @@
         <v-list dense>
           <v-list-tile @click="$router.push('/')">
             <v-list-tile-content>
-              <v-list-tile-title class="body-2 gris--text">RRutas</v-list-tile-title>
+              <v-list-tile-title class="body-2 gris--text">{{APP_NAME}}</v-list-tile-title>
             </v-list-tile-content>
           </v-list-tile>
           <v-list-tile @click="$router.push('/infocom')">
@@ -31,14 +31,14 @@
           <v-layout wrap justify-space-between align-center>
             <!-- Para dispositivos moviles          -->
             <v-flex ma-0 pa-0 hidden-sm-and-up><a v-if="$route.path == '/' || $route.path == '/about-us'" class="caja-logo-pequeno" href="/">
-              <span class="logo-small">RRutas</span></a>
+              <span class="logo-small">{{APP_NAME}}</span></a>
             </v-flex>
             <v-flex style="margin:auto" hidden-xs-only><a v-if="$route.path == '/' || $route.path == '/about-us'" class="caja-logo2" href="/">
-              <span class="logo">RRutas</span>
+              <span class="logo">{{APP_NAME}}</span>
             </a>
             </v-flex>
             <a v-if="!($route.path == '/' || $route.path == '/about-us')" class="caja-logo2" href="/">
-              <span class="logonegativo">RRutas</span>
+              <span class="logonegativo">{{APP_NAME}}</span>
             </a>
           </v-layout>
         </v-toolbar-title>
@@ -201,13 +201,14 @@ a {
 </style>
 <script>
 require('../../static/css/style.css')
-import { URLWEB } from '../app.config';
+import { URLWEB, APP_NAME } from '../app.config';
 import store from '../store'
 
 export default {
   data() {
     return {
       url: URLWEB,
+      APP_NAME: APP_NAME,
       drawer: false,
       idiomaSeleccionado: "Español",
       session: false,

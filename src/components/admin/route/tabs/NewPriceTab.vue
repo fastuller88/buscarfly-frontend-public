@@ -339,6 +339,7 @@ export default {
 	},
 	data() {
 		return {
+			COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
 			loading: false,
 			isEdit: false,
 			dataMenu: [],
@@ -411,7 +412,7 @@ export default {
 	methods: {
 		goto() {
 			this.dialog = false;
-			this.$router.push(`/admin/route/${this.routeSelected._id}/prices`);
+			this.$router.push(this.COMPANY_DOMAIN+`/admin/route/${this.routeSelected._id}/prices`);
 		},
 		handleActiveChanel(type) {
 			//console.log(type)

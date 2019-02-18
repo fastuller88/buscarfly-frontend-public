@@ -10,7 +10,7 @@
           </v-flex>
           <v-flex xs12 mb-3 v-if="!isEdit" mt-4>
             <div class="subhead">
-            <router-link to="/admin" class="headline link">
+            <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
               Administración /
             </router-link>                
               <span class="headline" v-if="!isEdit">Crear nueva ruta</span>
@@ -385,6 +385,7 @@ export default {
   },
   data() {
     return {
+  COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       color: ['#00A0B0', '#CC333F', '#EB6841', '#EDC951', '#42C916', '#9FF9F0', '#F77692', '#4AE2BC', '#54FFB4', '#BCE2FF', '#F7B2CE', '#5EED78', '#2EEAE1', '#BA13DB', '#F271DA', '#29AD3D', '#1B79B7', '#F7DC62', '#8437D6', '#22B5A8', '#5698B1', '#FDB8BD', '#FF4D9A', '#D92976', '#22B857', '#151FD2', '#8A50F9', '#E4DB7A', '#3064F7', '#C225A3'],
       backgroundChip: 'citrus',
       journeyNameStr: '',
@@ -529,9 +530,9 @@ export default {
     afterSave() {
       this.dialog = false;
       if (this.isEdit)
-        this.$router.push('/admin/route/' + this.routeToEdit._id);
+        this.$router.push(this.COMPANY_DOMAIN+'/admin/route/' + this.routeToEdit._id);
       else
-        this.$router.push('/admin/routes/list-routes');
+        this.$router.push(this.COMPANY_DOMAIN+'/admin/routes/list-routes');
     },
     closePlace() {
       this.dialogPlaces = false;

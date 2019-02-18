@@ -114,6 +114,7 @@ export default {
   props: ['adultos', 'horario', 'fechaSalida'],
   data() {
     return {
+      COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       isVisibleDetalles: false,
       url: "../../upload/",
       companyId: '',
@@ -126,7 +127,7 @@ export default {
     goToBooking() {
       const idTour = this.horario.idTour;
       const idTrack = this.horario.id;
-      this.$router.push(`/admin/booking/tour/${idTour}/track/${idTrack}`);
+      this.$router.push(this.COMPANY_DOMAIN+`/admin/booking/tour/${idTour}/track/${idTrack}`);
 
     }
   },

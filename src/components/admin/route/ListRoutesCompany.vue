@@ -6,9 +6,9 @@
 				<v-layout row wrap justify-center align-center>
 					<v-flex xs12 mb-3>
 						<div class="subhead">
-            <router-link to="/admin" class="headline link">
+            <router-link :to="'/'+COMPANY_DOMAIN+'/admin'" class="headline link">
               Administración /
-            </router-link>  							
+            </router-link>
 							<span class="headline">Rutas</span><br />
 							<span class="gris--text subheading"
 								>Listado de rutas que has ingresado</span
@@ -32,7 +32,7 @@
 						<v-btn
 							dark
 							medium
-							@click.native="$router.push('/admin/routes/new')"
+							@click.native="$router.push('/'+COMPANY_DOMAIN+'/admin/routes/new')"
 							class="button-primary"
 							>Nueva Ruta</v-btn
 						>
@@ -101,6 +101,7 @@ export default {
 	},
 	data() {
 		return {
+			COMPANY_DOMAIN: localStorage.getItem('domain'),
 			dialog: false,
 			trayectos: [],
 			trayectosOriginal: [],

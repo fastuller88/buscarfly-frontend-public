@@ -36,7 +36,7 @@
                 </div>
                 <div>
                   <v-icon small>people</v-icon>
-                  <router-link :to="'/admin/tickets?tour='+tour.idTour" class="link">
+                  <router-link :to="'admin/tickets?tour='+tour.idTour" class="link">
                     <span class="caption">Lista de pasajeros</span>
                   </router-link>
                 </div>
@@ -195,7 +195,7 @@ export default {
       return val.substring(0, 5)
     },
     link: function(tour) {
-      return '/admin/booking/tour/' + tour.idTour + '/track/' + tour.id
+      return 'admin/booking/tour/' + tour.idTour + '/track/' + tour.id
     }
   },
 

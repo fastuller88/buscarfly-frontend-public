@@ -6,13 +6,13 @@
         <v-container py-3>
           <v-layout row wrap>
             <v-flex xs12>
-            <router-link to="/admin" class="headline link">
+            <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
               Administración /
             </router-link>
-              <router-link to="/admin/timetable/list-timetable" class="headline link">
+              <router-link :to="COMPANY_DOMAIN+'/admin/timetable/list-timetable'" class="headline link">
                 Mis Planificaciones /
               </router-link>
-              <router-link :to="link" class="headline link">
+              <router-link :to="COMPANY_DOMAIN+link" class="headline link">
                 {{ data.name }} /
               </router-link>
               <router-link to="#" class="headline link">
@@ -180,7 +180,7 @@
                         </v-btn>
                       </v-flex>
                       <v-flex xs1 text-xs-center mt-4>
-                        <router-link :to="'/admin/tickets?tour='+tour._id" class="link primary--text">
+                        <router-link :to="COMPANY_DOMAIN+'/admin/tickets?tour='+tour._id" class="link primary--text">
                           Boletos ({{getTicketsBooked(tour)}})
                         </router-link>
                       </v-flex>
@@ -303,6 +303,7 @@ export default {
   },
   data() {
     return {
+      COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       rules: {
         required: value => !!value || "Requerido",
         listRequired: value => {
@@ -510,7 +511,7 @@ export default {
     },
     goBack() {
       this.dialog = false;
-      this.$router.push("/admin/timetable/" + this.timeTableId + "/edit");
+      this.$router.push(this.COMPANY_DOMAIN+"/admin/timetable/" + this.timeTableId + "/edit");
     },
     generateOneTours(date, tour) {
       let start = moment(date, "DD-MM-YYYY");

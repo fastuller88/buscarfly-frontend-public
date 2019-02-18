@@ -7,7 +7,7 @@
           <v-layout row wrap justify-center>
             <div style="max-width:850px;">
               <span class="display-3 spa textpres2--text font-weight-bold text-uppercase">LLEVA UN MEJOR CONTROL DE TU FLOTA DE TRANSPORTE</span><br />
-              <p class="headline spa textpres3--text">Sin importar el tamaño de tu empresa con Rrutas tendrás funcionando en pocos minutos un sistema completo de reservas y pagos en línea</p><br />
+              <p class="headline spa textpres3--text">Sin importar el tamaño de tu empresa con {{APP_NAME}} tendrás funcionando en pocos minutos un sistema completo de reservas y pagos en línea</p><br />
             </div>
           </v-layout>
         </v-flex>
@@ -23,7 +23,7 @@
       <div class="container-xl mx-auto mt-5">
         <v-layout row wrap justify-center align-center>
           <v-flex xs12 text-xs-center class="my-5">
-                <p class="title-why textpres2--text text-xs-center">De inicio a fin Rrutas te brinda importantes caraterísticas</p><br />
+                <p class="title-why textpres2--text text-xs-center">De inicio a fin {{APP_NAME}} te brinda importantes caraterísticas</p><br />
           </v-flex>        
         <v-flex xs12 md6 pa-2>
               <v-card class="radius transparent" flat >            
@@ -39,7 +39,7 @@
                   <span class="textpres2--text title text-weigth-bold">Gratis</span>
                 </v-flex>                  
                   <v-flex xs12 mt-3>
-                    <span class="text-idea textpres3--text">Todas las caraterísticas de RRutas son gratis.</span>
+                    <span class="text-idea textpres3--text">Todas las caraterísticas de {{APP_NAME}} son gratis.</span>
                   </v-flex>
                 </v-layout>
               </v-card>          
@@ -134,11 +134,13 @@
 require('../../static/css/style.css')
 import app_menu from './Menu'
 import app_footer from './Footer'
+import { APP_NAME } from '../app.config';
 
 export default {
   components: { app_menu, app_footer },
   data() {
     return {
+      APP_NAME: APP_NAME,
       isVisibleDetalles: false,
     }
   },

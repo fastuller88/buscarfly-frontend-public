@@ -62,7 +62,7 @@ export default new Vuex.Store({
           localStorage.setItem('domain', res.data.domain)
           // dispatch('storeUser', authData)
           //dispatch('setLogoutTimer', res.data.expiresIn)
-          router.replace('/admin')
+          router.replace('/'+res.data.domain+'/admin')
         })
         .catch(error => console.log(error))
     },
@@ -87,7 +87,7 @@ export default new Vuex.Store({
               domain: res.data.domain
             })
             dispatch('setLogoutTimer', res.data.expiresIn)
-            router.replace('/admin')
+             router.replace('/'+res.data.domain+'/admin')
           })
           .catch(error => console.log(error))
         setTimeout(function() { resolve() }, 5000)

@@ -8,7 +8,7 @@
           	<span class="display-2 spa textpres2--text font-weight-bold">Y VENDE BOLETOS POR INTERNET</span><br/>
         </v-flex>
         <v-flex xs12 text-xs-center mt-3>
-		    	<v-btn large round @click="$router.push('/account/signup')"dark style="height:50px; width:300px" class="btn-pri">Únete a Rrutas</v-btn> 
+		    	<v-btn large round @click="$router.push('/account/signup')"dark style="height:50px; width:300px" class="btn-pri">Únete a {{APP_NAME}}</v-btn> 
         </v-flex>
         <v-flex xs12 text-xs-center mt-5>
         	<v-icon x-large color="textpres3" class="px-3">fas fa-bus</v-icon>
@@ -29,19 +29,19 @@
       <div class="container-xl mx-auto">
         <v-layout row wrap full-width justify-center class="text-xs-left pt-5 mx-3">
           <v-flex xs12 sm12 md4 lg4 xl4 pr-5 mb-5>
-            <span class="title-why textpres2--text">¿Por qué RRutas?</span>
+            <span class="title-why textpres2--text">¿Por qué {{APP_NAME}}?</span>
             <br /><br />
-            <span class="text-why textpres3--text font-weight-thin">Si tu empresa ofrece un servicio de transporte de pasajeros, RRutas te ayuda a encontrar nuevos clientes en el mundo y a mejorar tu servicio de ventas de forma simple y segura.</span>
+            <span class="text-why textpres3--text font-weight-thin">Si tu empresa ofrece un servicio de transporte de pasajeros, {{APP_NAME}} te ayuda a encontrar nuevos clientes en el mundo y a mejorar tu servicio de ventas de forma simple y segura.</span>
           </v-flex>
           <v-flex xs12 sm12 md4 lg4 xl4 pr-5 mb-5>
             <span class="title-why textpres2--text">Es flexible</span>
             <br /><br />
-            <span class="text-why textpres2--text font-weight-thin">RRutas se ajusta a tu negocio ofreciéndote un sistema muy fácil de usar para la administración de tu flota de transporte y ventas</span>
+            <span class="text-why textpres2--text font-weight-thin">{{APP_NAME}} se ajusta a tu negocio ofreciéndote un sistema muy fácil de usar para la administración de tu flota de transporte y ventas</span>
           </v-flex>
           <v-flex xs12 sm12 md4 lg4 xl4 mb-5>
             <span class="title-why textpres2--text">Cuenta con nosotros</span>
             <br /><br />
-            <span class="text-why textpres3--text font-weight-thin">Cualquiera que sean tu requerimientos, RRutas te puede ayudar durante todo el proceso. Si te viene cualquier duda puedes contactarnos a través de <a>service@rrutas.com</a> y estaremos encantados de ayudarte en todo lo que necesites.</span>
+            <span class="text-why textpres3--text font-weight-thin">Cualquiera que sean tu requerimientos, {{APP_NAME}} te puede ayudar durante todo el proceso. Si te viene cualquier duda puedes contactarnos a través de <a>service@{{APP_NAME}}.com</a> y estaremos encantados de ayudarte en todo lo que necesites.</span>
           </v-flex>
         </v-layout>
       </div>
@@ -61,7 +61,7 @@
           </v-flex>
           <v-flex xs12 sm7 md7 mt-5 pa-2>
             <span class="title-why textpres2--text">Crea una cuenta</span><br /><br />
-            <span class="text-why textpres2--text">Crear una cuenta en RRutas es <strong>gratis</strong> y fácil. Registra información básica como tu nombre, el nombre de tu empresa y correo electrónico.<br/><br/>
+            <span class="text-why textpres2--text">Crear una cuenta en {{APP_NAME}} es <strong>gratis</strong> y fácil. Registra información básica como tu nombre, el nombre de tu empresa y correo electrónico.<br/><br/>
 		       			</span>
           </v-flex>
           <v-flex xs12 sm1 mt-5 text-xs-center pa-2>
@@ -69,7 +69,7 @@
           </v-flex>
           <v-flex xs12 sm7 mt-5 pa-2>
             <span class="title-why textpres2--text">Configura tus recorridos</span><br /><br />
-            <span class="text-why textpres2--text">Agrega paradas, las conexiones entre ellas y los horarios de servicio. RRutas te ayuda de forma muy flexible a llevar la planificación de tus recorridos.</span>
+            <span class="text-why textpres2--text">Agrega paradas, las conexiones entre ellas y los horarios de servicio. {{APP_NAME}} te ayuda de forma muy flexible a llevar la planificación de tus recorridos.</span>
           </v-flex>
           <v-flex xs12 sm4 md4 lg4 xl4 text-xs-left mt-5 hidden-xs-only>
             <img height="80%" width="80%" src="static/img/ilustraciones/undraw_map_li.svg"></img>
@@ -82,14 +82,14 @@
           </v-flex>
           <v-flex xs12 sm7 mt-5 pa-2>
             <span class="title-why textpres2--text">Empieza a vender por todos lados</span><br /><br />
-            <span class="text-why textpres2--text">RRutas de ofrece la posibilidad de vender en <strong>ventanilla</strong> como en <strong>internet</strong>. Tú decides que recorridos deseas vender. Si activas la venta por internet, tus clientes, estén donde estén, podrán realizar la compra y ellos recibirán su boleto por correo electrónico.</span>
+            <span class="text-why textpres2--text">{{APP_NAME}} de ofrece la posibilidad de vender en <strong>ventanilla</strong> como en <strong>internet</strong>. Tú decides que recorridos deseas vender. Si activas la venta por internet, tus clientes, estén donde estén, podrán realizar la compra y ellos recibirán su boleto por correo electrónico.</span>
           </v-flex>
           <v-flex xs12 sm1 mt-5 text-xs-center pa-2>
             <span class="display-4 primary--text font-weight-black">4</span><br /><br />
           </v-flex>
           <v-flex xs12 sm7 mt-5 pa-2>
             <span class="title-why textpres2--text">Recibe el dinero</span><br /><br />
-            <span class="text-why textpres2--text">RRutas transferirá el valor de todas la ventas en línea a una cuenta bancaria de tu empresa que hayas registrado.</span>
+            <span class="text-why textpres2--text">{{APP_NAME}} transferirá el valor de todas la ventas en línea a una cuenta bancaria de tu empresa que hayas registrado.</span>
           </v-flex>
           <v-flex xs12 sm4 md4 lg4 xl4 text-xs-left mt-5 pb-5 hidden-xs-only>
             <img height="80%" width="80%" src="static/img/ilustraciones/undraw_confirmation_2uy0.svg"></img>
@@ -101,7 +101,7 @@
       <div class="container-xl mx-auto">
         <v-layout row wrap full-width justify-center class="text-xs-left pt-5 pb-5 mx-3">
           <v-flex xs12 text-xs-center mt-5 mb-5>
-            <span class="title-why-h2 textpres2--text">Seguridad de RRutas</span>
+            <span class="title-why-h2 textpres2--text">Seguridad de {{APP_NAME}}</span>
           </v-flex>
           <v-flex xs12 sm12 md6 lg6 xl6 pr-4 mb-5 text-xs-center pt-3>
             <span class="title-why textpres2--text">Confianza</span><br /><br />
@@ -109,7 +109,7 @@
           </v-flex>
           <v-flex xs12 sm12 md6 lg6 xl6 mb-5>
             <br /><br />
-            <span class="text-why textpres2--text">Para seguridad de todos los usuarios de RRutas, las cuentas creadas serán verificadas antes de la publicación de sus recorridos.</span>
+            <span class="text-why textpres2--text">Para seguridad de todos los usuarios de {{APP_NAME}}, las cuentas creadas serán verificadas antes de la publicación de sus recorridos.</span>
           </v-flex>
         </v-layout>
       </div>
@@ -203,6 +203,7 @@
 </template>
 <script>
 require('../../static/css/style.css')
+import {APP_NAME } from "../app.config"
 import app_menu from './Menu'
 import app_footer from './Footer'
 
@@ -211,6 +212,8 @@ export default {
   data() {
     return {
       isVisibleDetalles: false,
+      APP_NAME: APP_NAME,
+
     }
   },
   created() {

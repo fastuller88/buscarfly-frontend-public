@@ -29,7 +29,7 @@ const routerOptions = [
 		component: 'Companies'
 	},
 	{
-		path: '/admin/booking/tour/:idTour/track/:idTrack',
+		path: '/:company/admin/booking/tour/:idTour/track/:idTrack',
 		component: 'admin/booking/Booking'
 	},
 	{
@@ -46,99 +46,99 @@ const routerOptions = [
 		component: 'ResultadoBusqueda'
 	},
 	{
-		path: '/dashboard',
+		path: '/:company/dashboard',
 		component: 'admin/Dashboard',
 	},
 	{
-		path: '/admin',
+		path: '/:company/admin',
 		component: 'admin/dashboard/Dashboard',
 	},
 	{
-		path: '/admin/routes/new',
+		path: '/:company/admin/routes/new',
 		component: 'admin/CreateRoute',
 	},
 	{
-		path: '/admin/schedule/search',
+		path: '/:company/admin/schedule/search',
 		component: 'admin/schedule/SearchSchedule',
 
 	},
 	{
-		path: '/admin/places/new',
+		path: '/:company/admin/places/new',
 		component: 'admin/places/NewPlace',
 
 	},
 	{
-		path: '/admin/places',
+		path: '/:company/admin/places',
 		component: 'admin/places/ListPlaces',
 
 	},
 	{
-		path: '/admin/office/new',
+		path: '/:company/admin/office/new',
 		component: 'admin/office/NewOffice',
 	},
 	{
-		path: '/admin/routes/list-routes',
+		path: '/:company/admin/routes/list-routes',
 		component: 'admin/route/ListRoutesCompany',
 	},
 	{
-		path: '/admin/units/list-unit',
+		path: '/:company/admin/units/list-unit',
 		component: 'admin/units/ListUnits',
 	},
 	{
-		path: '/admin/template/list-templates',
+		path: '/:company/admin/template/list-templates',
 		component: 'admin/template/ListTemplates',
 	},
 	{
-		path: '/admin/template/new-template',
+		path: '/:company/admin/template/new-template',
 		component: 'admin/template/NewTemplate',
 	},
 
 	{
-		path: '/admin/price/list-prices',
+		path: '/:company/admin/price/list-prices',
 		component: 'admin/price/ListPrices',
 	},
 	{
-		path: '/admin/price/new-price',
+		path: '/:company/admin/price/new-price',
 		component: 'admin/price/NewPrice',
 	},
 	{
-		path: '/admin/route/:route',
+		path: '/:company/admin/route/:route',
 		component: 'admin/route/tabs/RouteTab',
 	},
 	{
-		path: '/admin/route/:route/prices',
+		path: '/:company/admin/route/:route/prices',
 		component: 'admin/route/tabs/PriceTab',
 	},
 	{
-		path: '/admin/route/:route/price/:id',
+		path: '/:company/admin/route/:route/price/:id',
 		component: 'admin/route/tabs/ViewPriceTab',
 	},
 	{
-		path: '/admin/route/:route/prices/new',
+		path: '/:company/admin/route/:route/prices/new',
 		component: 'admin/route/tabs/NewPriceTab',
 	},
 	{
-		path: '/admin/timetable/list-timetable',
+		path: '/:company/admin/timetable/list-timetable',
 		component: 'admin/timetable/ListTimeTables',
 	},
 	{
-		path: '/admin/timetable/:id/edit',
+		path: '/:company/admin/timetable/:id/edit',
 		component: 'admin/timetable/TimeTable',
 	},
 	{
-		path: '/admin/timetable/:id/day/:date',
+		path: '/:company/admin/timetable/:id/day/:date',
 		component: 'admin/timetable/DayTimeTable',
 	},
 	{
-		path: '/admin/tickets',
+		path: '/:company/admin/tickets',
 		component: 'admin/ticket/ListTickets',
 	},
 	{
-		path: '/admin/settings/profile',
+		path: '/:company/admin/settings/profile',
 		component: 'admin/settings/ProfileSettings',
 	},
 	{
-		path: '/admin/settings/company',
+		path: '/:company/admin/settings/company',
 		component: 'admin/settings/CompanySettings',
 	},
 	{

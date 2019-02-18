@@ -17,7 +17,7 @@ import VueI18n from 'vue-i18n'
 
 import 'vuetify/dist/vuetify.min.css' // Ensure you are using css-loader
 
-import '../static/theme-purple/index.css'
+import '../static/theme-primary/index.css'
 import 'vue-material-design-icons/styles.css'
 
 //graficos estadísticos
@@ -129,12 +129,15 @@ Vue.use(Vuetify, {
 
 Vue.config.productionTip = false
 
+
+
 router.beforeEach(function(to, from, next) {
   let path = to.path;
   let resolved = router.resolve(path)
-
+  //document.title = to.meta.title(to);
+  document.title = path.slice(1, path.length);
   console.log(resolved)
-  let isFree = 
+  let isFree =
   	path == "/account/login" ||
   	path == "/" ||
     path == "/account/signup" ||

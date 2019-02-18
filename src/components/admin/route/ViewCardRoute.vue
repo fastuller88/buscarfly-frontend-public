@@ -118,6 +118,7 @@ export default {
 	props: ["trayecto"],
 	data() {
 		return {
+			COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
 			dialog: false,
 			isVisibleDetalles: false,
 			daysOfWeek: [
@@ -133,7 +134,7 @@ export default {
 	},
 	computed: {
 		link: function() {
-			return "/admin/route/" + this.trayecto[0]._id;
+			return this.COMPANY_DOMAIN+"/admin/route/" + this.trayecto[0]._id;
 		}
 	},
 	methods: {
@@ -154,7 +155,7 @@ export default {
 			this.$emit("delete", data);
 		},
 		editar() {
-			this.$router.push("/admin/routes/new?route=" + this.trayecto[0]._id);
+			this.$router.push(this.COMPANY_DOMAIN+"/admin/routes/new?route=" + this.trayecto[0]._id);
 		}
 	},
 

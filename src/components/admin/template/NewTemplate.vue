@@ -6,10 +6,10 @@
 				<v-layout row wrap justify-center align-center>
 					<v-flex xs12 mb-2>
 						<div>
-            <router-link to="/admin" class="headline link">
+            <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
               Administración /
             </router-link>  
-            <router-link to="/admin/template/list-templates" class="headline link">
+            <router-link :to="COMPANY_DOMAIN+'/admin/template/list-templates'" class="headline link">
               Plantillas de un día /
             </router-link>              							
 							<span v-if="!isEdit" class="headline">Nueva plantilla</span>
@@ -264,7 +264,7 @@
 						flat="flat"
 						@click.native="
 							dialog = false;
-							$router.push('/admin/template/list-templates');
+							$router.push(COMPANY_DOMAIN+'/admin/template/list-templates');
 						"
 						>Aceptar</v-btn
 					>
@@ -290,6 +290,7 @@ export default {
 	},
 	data() {
 		return {
+			COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
 			rules: {
 				required: value => !!value || "Requerido",
 				numero_unico: v => this.existeNumero(v) || "Ya existe este número",

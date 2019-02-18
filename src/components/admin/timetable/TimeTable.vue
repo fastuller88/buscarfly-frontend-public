@@ -6,10 +6,10 @@
 				<v-container py-3 pl-4>
 					<v-layout row wrap>
 						<v-flex xs12>
-            <router-link to="/admin" class="headline link">
+            <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
               Administración /
             </router-link>  							
-							<router-link to="/admin/timetable/list-timetable"  class="headline link">
+							<router-link :to="COMPANY_DOMAIN+'/admin/timetable/list-timetable'"  class="headline link">
 								Mis Planificaciones /
 							</router-link>
 							<router-link to="#"  class="headline link">
@@ -250,6 +250,7 @@ export default {
 	},
 	data() {
 		return {
+			COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
 			dayClk: '',
 			justOneDay: false,
 			isCompleted: true,
@@ -409,7 +410,7 @@ export default {
 	methods: {
 		linkToDay(){
 			console.log(`/admin/timetable/${this.timeTableId}/day/${this.dayClk}`)
-			this.$router.push(`/admin/timetable/${this.timeTableId}/day/${this.dayClk}`);
+			this.$router.push(this.COMPANY_DOMAIN+`/admin/timetable/${this.timeTableId}/day/${this.dayClk}`);
 		},
 		cancelDelete() {
 			this.dialogDelete = false;
@@ -568,7 +569,7 @@ export default {
 				if(moment(event.start._date).format("DD-MM-YYYY") == moment().format("DD-MM-YYYY")
 					|| moment(event.start._date).isAfter(moment())){
 					this.$router.push(
-						`/admin/timetable/${this.timeTableId}/day/${dayClicked}`
+						this.COMPANY_DOMAIN+`/admin/timetable/${this.timeTableId}/day/${dayClicked}`
 					);
 				}
 			}

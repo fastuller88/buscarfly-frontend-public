@@ -7,8 +7,8 @@
           <v-container fill-height>
             <v-layout row wrap full-width justify-center style="padding-top:75px">
               <v-flex xs12 pt-5 class="text-xs-center">
-                <span class="display-3 spa textpres2--text font-weight-bold">ACERCA DE RRUTAS</span><br />
-                <span class="headline spa textpres3--text font-weight-thin">RRutas es la mejor manera de administrar tu flota de transporte</span><br />
+                <span class="display-3 spa textpres2--text font-weight-bold">ACERCA DE {{APP_NAME}}</span><br />
+                <span class="headline spa textpres3--text font-weight-thin">{{APP_NAME}} es la mejor manera de administrar tu flota de transporte</span><br />
               </v-flex>
             </v-layout>
           </v-container>
@@ -37,7 +37,7 @@
           </v-flex>
           <v-flex xs12>
             <blockquote class="blockquote mx-0 px-0 mb-5 textpres3--text">
-              Volviendo a Ecuador después de unos años de estudio en España, Francia y Reino Unido y de varios viajes por Europa, quisimos planificar un viaje por Sudamérica, empezando por Ecuador para que podamos descubrir algunas de sus maravillas. Pero rápidamente se volvió complicado: no sabíamos como llegar a los lugares y que transporte nos convenía debido a que pocos horarios estaban en internet. Así, hemos empezado a pensar en un sitio web de fácil de uso, para comprar boletos de todos los modos de transportes posibles (bus, busetas, auto compartido, avión, etc). Pero vimos otro problema: varias compañías de autobuses no tienen sistema de reservación; por eso, queremos ofrecerles a las compañías de transporte una plataforma totalmente gratuita donde puedan publicar sus horarios en línea y vender boletos de la forma más sencilla posible. Así nació Buscarfly.
+              Volviendo a Ecuador después de unos años de estudio en España, Francia y Reino Unido y de varios viajes por Europa, quisimos planificar un viaje por Sudamérica, empezando por Ecuador para que podamos descubrir algunas de sus maravillas. Pero rápidamente se volvió complicado: no sabíamos como llegar a los lugares y que transporte nos convenía debido a que pocos horarios estaban en internet. Así, hemos empezado a pensar en un sitio web de fácil de uso, para comprar boletos de todos los modos de transportes posibles (bus, busetas, auto compartido, avión, etc). Pero vimos otro problema: varias compañías de autobuses no tienen sistema de reservación; por eso, queremos ofrecerles a las compañías de transporte una plataforma totalmente gratuita donde puedan publicar sus horarios en línea y vender boletos de la forma más sencilla posible. Así nació {{APP_NAME}}.
             </blockquote>
           </v-flex>
           <v-flex xs12>
@@ -48,7 +48,7 @@
           </v-flex>
           <v-flex xs12>
             <blockquote class="blockquote mx-0 px-0 mb-5 textpres3--text">
-              Buscarfly es la única plataforma de este ámbito que esté de libre uso para las compañías de transporte y que es totalmente gratuita.
+              {{APP_NAME}} es la única plataforma de este ámbito que esté de libre uso para las compañías de transporte y que es totalmente gratuita.
             </blockquote>
           </v-flex>
         </v-layout>
@@ -61,11 +61,13 @@
 require('../../../static/css/style.css')
 import app_menu from '../Menu'
 import app_footer from '../Footer'
+import {APP_NAME } from "../../app.config"
 
 export default {
   components: { app_menu, app_footer },
   data() {
     return {
+      APP_NAME:APP_NAME,
       isVisibleDetalles: false,
     }
   },
