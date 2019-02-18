@@ -4,17 +4,17 @@
     <section class="header">
       <v-layout row wrap style="padding-top:210px">
         <v-flex xs12 justify-center text-xs-center>
-          	<span class="display-3 spa textpres--text font-weight-black">ADMINISTRA TU FLOTA DE TRANSPORTE</span><br/>
-          	<span class="display-2 spa textpres--text font-weight-black">Y VENDE BOLETOS POR INTERNET</span><br/>
+          	<span class="display-3 spa textpres2--text font-weight-bold">ADMINISTRA TU FLOTA DE TRANSPORTE</span><br/>
+          	<span class="display-2 spa textpres2--text font-weight-bold">Y VENDE BOLETOS POR INTERNET</span><br/>
         </v-flex>
         <v-flex xs12 text-xs-center mt-3>
 		    	<v-btn large round @click="$router.push('/account/signup')"dark style="height:50px; width:300px" class="btn-pri">Únete a Rrutas</v-btn> 
         </v-flex>
         <v-flex xs12 text-xs-center mt-5>
-        	<v-icon x-large class="px-3">fas fa-bus</v-icon>
-        	<v-icon x-large class="px-3">fas fa-plane</v-icon>
-        	<v-icon x-large class="px-3">fas fa-train</v-icon>
-        	<v-icon x-large class="px-3">fas fa-ship</v-icon>
+        	<v-icon x-large color="textpres3" class="px-3">fas fa-bus</v-icon>
+        	<v-icon x-large color="textpres3" class="px-3">fas fa-plane</v-icon>
+        	<v-icon x-large color="textpres3" class="px-3">fas fa-train</v-icon>
+        	<v-icon x-large color="textpres3" class="px-3">fas fa-ship</v-icon>
         </v-flex>
 <!--         <v-flex xs12 sm12 md5 lg6 xl6 mt-5 order-xs1 order-md2 hidden-sm-and-down>
           <img height="100%" width="100%" src="static/img/ilustraciones/undraw_agreement_aajr.svg"></img>
@@ -121,12 +121,12 @@
 						<span class="title-why-h2 textpres2--text">Nos encargamos de todo</span>
 					</v-flex>
         	<v-flex xs12 md4 pa-2>
-	        	<v-card class="radius" height=350>
+	        	<v-card class="radius" height=370>
 	        		<v-layout row wrap full-width justify-center class="pa-4">
        					<v-flex xs12 mt-3>
-	        				<span class="greealg--text">Lo último</span>
+	        				<span class="greealg--text">Te mantemos al día</span>
 	        			</v-flex>	 	        			
-	        			<v-flex xs12 text-xs-center>
+	        			<v-flex xs12 text-xs-center mt-3>
 	        				<v-icon color="greealg" x-large>fas fa-terminal</v-icon>
 	        			</v-flex>
        					<v-flex xs12 mt-3>
@@ -141,13 +141,13 @@
 	        </v-flex>		 
         	<v-flex xs12 md4 pa-2>
 
-	        	<v-card class="radius" height=350>
+	        	<v-card class="radius" height=370>
 	        		<v-layout row wrap full-width justify-center class="pa-4">
        					<v-flex xs12 mt-3>
-	        				<span class="violetalg--text">Visibilidad</span>
+	        				<span class="violetalg--text">Pasamos la voz</span>
 	        			</v-flex>	 	        			
-	        			<v-flex xs12 text-xs-center>
-	        				<v-icon color="violetalg" x-large>fas fa-terminal</v-icon>
+	        			<v-flex xs12 text-xs-center mt-3>
+	        				<v-icon color="violetalg" x-large>fas fa-bullhorn</v-icon>
 	        			</v-flex>
        					<v-flex xs12 mt-3>
 	        				<span class="title textpres2--text">Marketing</span>
@@ -161,25 +161,25 @@
 	        	
 	        </v-flex>	
         	<v-flex xs12 md4 pa-2>
-	        	<v-card class="radius" height=350>
+	        	<v-card class="radius" height=370>
 	        		<v-layout row wrap full-width justify-center class="pa-4">
        					<v-flex xs12 mt-3>
-	        				<span class="yellowalg--text">Cómodo</span>
+	        				<span class="yellowalg--text">Gestionamos los pagos</span>
 	        			</v-flex>	 	        			
-	        			<v-flex xs12 text-xs-center>
+	        			<v-flex xs12 text-xs-center mt-3>
 	        				<v-icon color="yellowalg" x-large>fas fa-credit-card</v-icon>
 	        			</v-flex>
        					<v-flex xs12 mt-3>
 	        				<span class="title textpres2--text">Pagos</span>
 	        			</v-flex>	 	        			
 			          <v-flex xs12 mt-3>
-			            <span class="text-idea textpres3--text">Tranferimos al método de pago que hayas registrado todas las ventas que se hayan realizado en línea.</span>
+			            <span class="text-idea textpres3--text">Transferimos al método de pago que hayas registrado todas las ventas que se hayan realizado en línea.</span>
 			          </v-flex>
 	        		</v-layout>
 	        	</v-card>
 	        </v-flex>		
 	        <v-flex xs12 text-xs-center mt-5>
-		            <v-btn large @click="$router.push('/account/signup')" round class="button-secondary " large dark style="height:60px; width:300px; text-transform: uppercase !important" color="white">Ver todas las catateríticas</v-btn>	        	
+		            <v-btn large @click="$router.push('/features')" round class="button-secondary " large dark style="height:60px; width:300px; text-transform: uppercase !important" color="white">saber más</v-btn>	        	
 	        </v-flex>	        		               
         </v-layout>
       </div>
@@ -202,10 +202,10 @@
   </div>
 </template>
 <script>
-
 require('../../static/css/style.css')
 import app_menu from './Menu'
 import app_footer from './Footer'
+
 export default {
   components: { app_menu, app_footer },
   data() {
@@ -350,7 +350,9 @@ a {
 }
 .spa{
 	letter-spacing:-0.04em !important;
-	line-height: 24px !important;
+	line-height: 32px !important;
+	font-family:  'Poppins', sans-serif !important;
+  letter-spacing: -0.1px !important;
 	
 }
 .radius{

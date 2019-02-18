@@ -1,13 +1,14 @@
 <template>
-  <div id="reset_password" class="mt-4" style="max-width: 800px; margin: auto;">
+  <div class="header2">
+  <div id="reset_password" class="mt-4" style="max-width: 400px; margin: auto;">
     <div class="text-xs-center mb-4 mt-5">
-      <BuscarflyIcon size="120px" fillColor="#431195"></BuscarflyIcon><br />
-      <span class="headline" >Restablecer tu contraseña</span>
+      <BuscarflyIcon size="120px" fillColor="#fff"></BuscarflyIcon><br />
+      <span class="headline white--text font-weight-bold">Restablecer tu contraseña</span>
     </div>
     <v-form v-model="valid" ref="form" lazy-validation>
-      <v-card class="ma-2">
-        <v-container style="max-width: 400px;" fluid grid-list-md>
-          <v-layout justify-center row wrap ma-3>
+      <v-card width="400">
+        <v-container fluid grid-list-md style="max-width: 400px;" > 
+          <v-layout justify-center row wrap pa-3>
             <v-flex xs12 class="primary--text text-xs-center">
               <span class="body-2 priamry--text">
                     Ingresa tu correo electrónico y te enviaremos los pasos para restablecer tu contraseña
@@ -23,7 +24,7 @@
               <v-flex></v-flex>
             </v-flex>
             <v-flex class="text-xs-center" xs12 sm12>
-              <v-btn block color="btn-buscar large white--text" @click="submit" :disabled="!valid">enviar</v-btn>
+              <v-btn large round block color="btn-buscar large white--text" @click="submit" :disabled="!valid">enviar</v-btn>
             </v-flex>
           </v-layout>
         </v-container>
@@ -44,6 +45,7 @@
         </v-card>
       </v-dialog>
     </v-layout>
+  </div>
   </div>
 </template>
 <script>
@@ -104,7 +106,18 @@ export default {
 };
 
 </script>
-<style>
+<style scoped>
+.header2 {
+  /*background-image:linear-gradient(to bottom right,#7753eb,#4264fb) !important;*/
+  /*background-color: #4264fb!important;*/
+  /*background-image: url(/static/img/ilustraciones/home-top-grid-xl.svg);*/
+  background: linear-gradient(302deg, #060f2c, #3e3a6b) ! important;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  -webkit-font-smoothing: antialiased;
+  min-height: 1000px !important;
+}
 .btn-buscar {
   color: #fff;
   background-color: #28a745;

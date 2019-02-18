@@ -1,18 +1,5 @@
 <template>
-  <div id="footer"
-  v-if="$route.path != '/booking' && $route.path != '/timeout'
-    && $route.path != '/account/reset-password'
-    && $route.path != '/account/login' && $route.path != '/admin'
-    && $route.path != '/admin/routes/new'
-    && $route.path != '/account/reset'
-    && $route.path != '/admin/schedule/search'
-    && $route.path != '/admin/routes/list-routes'
-    && $route.path != '/admin/units/list-unit'
-    && $route.path != '/admin/template/list-templates'
-    && $route.path != '/admin/template/new-template'
-    && $route.path != '/admin/price/list-prices'
-    && $route.path != '/admin/price/new-price'
-    " >
+  <div id="footer">
     <v-container  grid-list-gl fluid fill-height class="footer">
       <v-layout
         row
@@ -22,41 +9,41 @@
       >
         <v-flex md1></v-flex>
         <v-flex xs12 sm12 md2 mb-5 pr-3>
-           <span class="logonegativo">buscarfly</span><br />
+           <span class="logonegativo">RRutas</span><br />
            © 2018 <br/>
            <!-- <div class="subheading highlighted color-texto">Hecho con <v-icon color='buscar'>favorite</v-icon> en Cuenca</div> -->
         </v-flex>
         <v-flex md2 sm4 pr-3 pb-5>
-          <span class="subheading highlighted">Empresa</span>
+          <span class="subheading highlighted textpres2--text">Empresa</span>
           <ul class="mt-4">
-              <li><a href="/about-us">Nosotros</a></li>
+              <li><router-link to="/about-us">Nosotros</router-link></li>
+              <li><router-link to="/terms">Políticas y privacidad</router-link></li>
               <!-- <li><router-link to="/infocom">Empresas Asociadas</router-link></li>    -->
-              <li><a href="/terms">Políticas y privacidad</a></li>
+              <!-- <li><a href="/terms">Políticas y privacidad</a></li> -->
           </ul>
         </v-flex>
 
         <v-flex md2 sm4 pr-3 pb-5>
-          <span class="subheading highlighted">Viajeros</span>
+          <span class="subheading highlighted textpres2--text ">Saber más</span>
           <ul class="mt-4">
-              <li><router-link to="#">Preguntas frecuentes</router-link></li>
-              <!-- <li><router-link to="/infocom">Destinos destacados</router-link></li>  -->
-              <!-- <li><router-link to="/infocom">Póximos eventos</router-link></li>     -->
+              <li><router-link to="#">Características</router-link></li>
+              <li><router-link to="#">Documentación</router-link></li>
           </ul>
         </v-flex>
 
         <v-flex md2 sm4 pr-3 pb-5>
-          <span class="subheading highlighted">Transportistas</span>
+          <span class="subheading highlighted textpres2--text ">Transportistas</span>
           <ul class="mt-4">
-              <li><a href="/infocom">Vende tus boletos</a></li>
+              <li><router-link to="çinfocom">Preguntas frecuentes</router-link></li>
               <!-- <li><router-link to="/infocom">Preguntas frecuentes</router-link></li>     -->
           </ul>
         </v-flex>
 
 
         <v-flex md2 sm4 pr-3 pb-5>
-          <span class="subheading highlighted">Contacto</span>
+          <span class="subheading highlighted textpres2--text ">Contacto</span>
           <ul class="mt-4">
-              <li><router-link to="#">smtp-user@example.invalid</router-link></li>
+              <li><router-link to="#">service@rrutas.com</router-link></li>
               <li>
                 <facebookIco class="icon"/>
                 <instagramIco class="icon"/>
@@ -89,7 +76,7 @@
     letter-spacing: -.07em;
     font-weight: bold;
     font-style: italic;
-    color: #431195
+    color: #5468FF
   }
   a:hover{
     color:#5151c9 !important;

@@ -12,6 +12,11 @@ const routerOptions = [
 
 	},
 	{
+  	path: '/features',
+		component: 'Features'
+
+	},	
+	{
   	path: '/about',
   	component: 'we/About'
 	},

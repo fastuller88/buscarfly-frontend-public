@@ -1,19 +1,19 @@
 <template>
-  <v-content>
-    <v-container fluid fill-height grid-list-md class="header">
-      <!--  <v-layout row wrap style="padding-top:75px">  -->
-      <v-layout row wrap justify-center py-5>
-        <v-flex xs12 md4 hidden-xs-only></v-flex>
-        <v-flex xs12 md4>
-          <v-card class="elevation-3">
+  <div class="header2">
+    <!--  <v-layout row wrap style="padding-top:75px">  -->
+    <v-layout row wrap justify-center align-center py-5>
+      <v-flex xs12 text-xs-center>
+        <v-layout row wrap justify-center align-center>
+               <v-flex xs12 text-xs-center >
+                    <span class="display-1 white--text">Únete a Rrutas</span><br />
+                    <span class="subheading grey--text">Administra tu flota de transporte y vende boletos por internet</span><br />
+                </v-flex>  
+        </v-layout>        
+        <v-layout row wrap justify-center align-center mt-4>          
+          <v-card width=400>
             <v-form v-model="valid" ref="form" lazy-validation>
               <v-layout row wrap pa-4>
-                <v-flex xs12>
-                  <div class="text-xs-left">
-                    <span class="headline">Únete a Rrutas</span><br />
-                    <span class="subheading grey--text">Administra tu flota de transporte y vende boletos por internet</span><br />
-                  </div>
-                </v-flex>
+ 
                 <v-flex xs12>
                   <v-text-field label="Nombre del usuario" v-model="registro.user" :rules="[rules.required, rules.nombre]"></v-text-field>
                 </v-flex>
@@ -24,19 +24,7 @@
                   <v-text-field mask="nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn" label="Dominio de la empresa" prefix="https://rrutas.com/" v-model="registro.domain" :rules="[rules.required, rules.nombre,  rules.domain_unico]"></v-text-field>
                 </v-flex>
                 <v-flex xs12>
-                <v-autocomplete
-                  v-model="country"
-                  :loading="loading"
-                  :rules="[rules.required]"
-                  :items="items"
-                  item-text="name"
-                  no-data-text=""
-                  item-value="name"
-                  :search-input.sync="search"
-                  cache-items
-                  label="País"
-                  return-object
-                ></v-autocomplete>
+                  <v-autocomplete v-model="country" :loading="loading" :rules="[rules.required]" :items="items" item-text="name" no-data-text="" item-value="name" :search-input.sync="search" cache-items label="País" return-object></v-autocomplete>
                 </v-flex>
                 <v-flex xs12>
                   <v-text-field label="Correo electrónico" v-model="registro.email" :rules="[rules.required, rules.email, rules.email_unico]"></v-text-field>
@@ -52,30 +40,30 @@
                     El correo electrónico debe existir
                   </v-alert>
                 </v-flex>
-                <v-flex class="text-xs-left" xs12>
-                  <v-btn block large class="btn-buscar white--text" @click="submit">
+                <v-flex class="text-xs-left" xs12 mt-2>
+                  <v-btn block round large class="btn-buscar white--text" @click="submit">
                     Crear cuenta
                   </v-btn>
                 </v-flex>
               </v-layout>
             </v-form>
           </v-card>
-        </v-flex>
-        <v-flex xs12 md4></v-flex>
-      </v-layout>
-    </v-container>
-  </v-content>
+        </v-layout>
+      </v-flex>
+    </v-layout>
+  </div>
 </template>
-<script>
+<script scoped>
 import axios from 'axios';
 import { HTTP } from '../../app.config';
+require('../../../static/css/style.css');
 
 export default {
   data() {
     return {
       country: '',
-      items:[],
-      search:null,
+      items: [],
+      search: null,
       loading: false,
       error: false,
       mascara_ci: '##########',
@@ -86,7 +74,7 @@ export default {
       e2: true,
       valid: true,
       registro: {
-        country:'',
+        country: '',
         domain: '',
         user: '',
         nombre: '',
@@ -119,14 +107,14 @@ export default {
         },
         domain_unico: (v) => {
           if (v) this.consultarDomain();
-          return v  && this.validacionDomain || 'Este dominio ya está tomado'
+          return v && this.validacionDomain || 'Este dominio ya está tomado'
         },
-        domain: (v) => {v && v.length === 10 || 'Tamaño 10 caracteres'},
+        domain: (v) => { v && v.length === 10 || 'Tamaño 10 caracteres' },
       }
     }
   },
   watch: {
-    search (val) {
+    search(val) {
       this.getCountries(val);
     }
   },
@@ -174,7 +162,7 @@ export default {
 
     },
     consultarDomain() {
-      console.log( this.registro.domain.trim())
+      console.log(this.registro.domain.trim())
       HTTP.get('user/auth/domain/name/' + this.registro.domain.trim())
         .then(response => {
           if (response.data.message === "ok")
@@ -188,13 +176,13 @@ export default {
         })
     },
     getCountries(query) {
-       var vm = this;
+      var vm = this;
       if (query !== '') {
         this.loading = true;
         axios.get('https://restcountries.eu/rest/v2/name/' + query)
           .then(function(response) {
             console.log(response);
-            vm.items  = response.data
+            vm.items = response.data
             vm.loading = false;
           })
           .catch(function(error) {
@@ -209,14 +197,18 @@ export default {
 };
 
 </script>
-<style>
-.header {
+<style scoped>
+.header2 {
   /*background-image:linear-gradient(to bottom right,#7753eb,#4264fb) !important;*/
   /*background-color: #4264fb!important;*/
+  /*background-image: url(/static/img/ilustraciones/home-top-grid-xl.svg);*/
+  background: linear-gradient(302deg, #060f2c, #3e3a6b) ! important;
+
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  min-height: 680px;
+  -webkit-font-smoothing: antialiased;
+  min-height: 1000px !important;
 }
 
 a {
