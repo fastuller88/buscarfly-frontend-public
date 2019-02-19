@@ -11,7 +11,7 @@
             <v-layout row wrap ml-3>
             <v-flex xs12>
               <div class="subhead">
-                <span class="headline">Información de la empresa</span>
+                <span class="headline">Empresa</span>
               </div>
             </v-flex>
             <v-flex xs12 mb-4>
@@ -19,70 +19,81 @@
             </v-flex>
             <v-flex md12>
                <v-layout row wrap>
-                <v-flex md9>
-                    <v-layout row wrap>
+                <v-flex md10>
+                  <el-form :model="data" :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm">
+                    <v-layout row wrap v-if="data">
                       <v-flex xs12>
-                        <span class="body-2">Nombre de la empresa</span>
+                        <span class="body-2">Nombre Legal</span><br/>
                       </v-flex>
                       <v-flex xs12>
-                        <el-input  v-model="nameCompany"></el-input>
-                        <br/><small class="gris--text">Nombre completo y legal de tu empresa</small>
-                      </v-flex>
-                      <v-flex xs12>
-                        <span class="body-2">RUC de la empresa</span>
-                      </v-flex>
-                      <v-flex xs12>
-                        <el-input  v-model="identifyCompany"></el-input>
-                        <br/><small class="gris--text">Número de identificación de tu empresa</small>
+                          <el-input  v-model="data.legal_name"></el-input>
+                          <small class="gris--text">Nombre completo y legal de tu empresa</small>
                       </v-flex>
                       <v-flex xs12 mt-3>
-                        <span class="body-2">Dirección</span>
+                        <span class="body-2">RUC de la empresa</span><br/>
                       </v-flex>
                       <v-flex xs12>
-                        <el-input v-model="addressCompany"></el-input>
-                        <br/><small class="gris--text">Dirección en dónde se encuentra tu empresa de transporte.</small>
+                        <el-input  v-model="data.number_indetification"></el-input>
+                        <small class="gris--text">Número de identificación de tu empresa</small>
+                      </v-flex>
+
+                      <v-flex xs12 mt-3>
+                        <span class="body-2">Dirección</span><br/>
+                      </v-flex>
+                      <v-flex xs12>
+                          <el-input  v-model="data.address"></el-input>
+                          <small class="gris--text">Dirección en dónde se encuentra tu empresa de transporte.</small>
                       </v-flex>
                       <v-flex xs12 mt-3>
-                        <span class="body-2">País</span>
+                        <span class="body-2">País</span><br/>
                       </v-flex>
                       <v-flex xs12>
-                        <el-input v-model="country"></el-input>
-                        <br/><small class="gris--text">El país dónde se encuentra la oficina principal de tu empresa</small>
+                        <el-input disabled  v-model="data.country"></el-input>
+                         <br/><small class="gris--text">El país donde se encuentra la oficina principal de tu empresa</small>
                       </v-flex>
                       <v-flex xs12 mt-3>
                         <span class="body-2">Número de teléfono</span>
                       </v-flex>
                       <v-flex xs12>
-                        <el-input v-model="phone"></el-input>
+                        <el-input v-model="data.phone"></el-input>
                         <br/><small class="gris--text">Contacto telefónico al cual tus clientes pueden llamar</small>
                       </v-flex>
                       <v-flex xs12 mt-3>
-                        <span class="body-2">Correo electrónico</span>
+                        <span class="body-2">Correo electrónico de soporte</span>
                       </v-flex>
                       <v-flex xs12>
-                        <el-input v-model="email"></el-input>
-                        <br/><small class="gris--text">Dirección de correo electrónicoal cual tus clientes pueden escribirte</small>
+                        <el-form-item  label-width="0" prop="email_support">
+                          <el-input  v-model="data.email_support"></el-input>
+                        </el-form-item>
+                        <small class="gris--text">Dirección de correo electrónico al cual tus clientes pueden escribirte</small>
                       </v-flex>
                       <v-flex xs12 mt-3>
                         <span class="body-2">Página web</span>
                       </v-flex>
                       <v-flex xs12>
-                        <el-input v-model="web"></el-input>
-                        <br/><small class="gris--text">Tus clientes podrán ver tu página web</small>
+                <!--         <el-form-item  label-width="0" prop="web"> -->
+                          <el-input  v-model="data.web"></el-input>
+                     <!--    </el-form-item> -->
+                        <small class="gris--text">Tus clientes podrán ver tu página web</small>
                       </v-flex>
                       <v-flex xs12 mt-3>
                         <span class="body-2">Correo para notificaciones</span>
                       </v-flex>
                       <v-flex xs12>
-                        <el-input v-model="emailNotify"></el-input>
-                        <br/><small class="gris--text">Rrutas te enviará notificaciones a este correo electrónico</small>
+                        <el-form-item  label-width="0" prop="email_notifications">
+                          <el-input  v-model="data.email_notifications"></el-input>
+                        </el-form-item>
+                        <small class="gris--text">{{APP_NAME}} te enviará notificaciones a este correo electrónico</small>
                       </v-flex>
                       <v-flex xs12 mt-3>
-                        <v-btn class="buscar white--text">Actualizar información</v-btn>
+                        <v-btn  @click="updateInfoCompany" class="button-completion">Actualizar información</v-btn>
+                      </v-flex>
+                      <v-flex xs12>
+                        <v-divider></v-divider>
                       </v-flex>
                     </v-layout>
+                  </el-form>
                 </v-flex>
-
                </v-layout>
 
             </v-flex>
@@ -91,17 +102,6 @@
         </v-layout>
       </v-container>
     </div>
-    <v-dialog v-model="dialog" max-width="500" persistent>
-      <v-card>
-        <v-card-title class="headline"><v-icon x-large color="info2" class="mr-2">info</v-icon>Aviso</v-card-title>
-        <v-card-text><span>¿Esta seguro de elimnar la unidad de trasporte </span><span class="highlighted">{{toDelete.number}}</span><span class="body-1">? Si ya se han asignado horarios a esta unidad de transporte estos permacerán igual.</span></v-card-text>
-        <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn color="btndialog" flat="flat" @click.native="dialog=false">Cancelar</v-btn>
-          <v-btn color="btndialog" flat="flat" @click.native="confirmDelete">Aceptar</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
   </div>
 </template>
 <script>
@@ -109,7 +109,7 @@
 import Menu from '../MainMenu'
 import MenuVertical from './Menu'
 import axios from 'axios'
-import {APIENDPOINT, HTTP, MBOX_ACC_TOKEN } from '../../../app.config'
+import {APIENDPOINT, APP_NAME, HTTP, MBOX_ACC_TOKEN } from '../../../app.config'
 import store from '../../../store'
 require('../../../../static/css/style.css')
 var _ = require('lodash')
@@ -120,30 +120,40 @@ export default {
     MenuVertical
   },
   data() {
+      var validateDomain = (rule, value, callback) => {
+        if (value === '') {
+          callback(new Error('Requerido'));
+        } else {
+          let isValid = this.validDomain(value);
+          if(!isValid)  callback(new Error('No poner mayúsculas, espacios ni caracteres especiales'));
+          else{
+            if(value.trim() != this.originalDomain.trim()){
+              HTTP.get('user/auth/domain/name/' + value.trim())
+                .then(response => {
+                  if (response.data.message != "ok")
+                    callback(new Error('Dominio ya está tomado'));
+                  else  callback();
+                })
+                .catch(e => {
+                  console.log("Dominio tomado");
+                  console.log(this.errors)
+                  callback(new Error('Dominio ya está tomado'));
+                  this.validacionDomain = false;
+                })
+            } else callback();
+          }
+        }
+      };
     return {
-      identifyCompany: '',
-      emailNotify: '',
-      web: '',
-      email: '',
-      phone: '',
-      country: '',
-      nameFile:'',
-      imageUrl: '',
-      logoDefault: "company_default.svg",
-      logo: '',
-      showUpload: false,
-      urlEndPoint: APIENDPOINT + 'upload',
-      urlLogos: "./upload/",
-      addressCompany: "Español",
-      currency: "USD",
-      timeZone: "Ecuador",
-      visibility: false,
-      nameCompany: '',
+      APP_NAME: APP_NAME,
+      data: null,
       dialog: false,
-      listUnitysOriginal: [],
-      searchInput: '',
-      toDelete: '',
-      companyId: null
+      companyId: null,
+      rules: {
+        email_notifications: [{ type: "email", message: 'Correo inválido' }],
+        email_support: [{ type: "email", message: 'Correo inválido' }],
+        //web: [{ type: "web", message: 'Web inválida' }],
+      }
     }
   },
   filters: {
@@ -155,20 +165,63 @@ export default {
   watch: {
   },
   methods: {
+    showInfo(message){
+      this.$notify({
+        title: "Exitoso",
+        message: message,
+        type: "success"
+        // offset: 50,
+        // position: 'top-left'
+      });
+    },
+    validDomain(value){
+      console.log(value)
+      const pattern = /^[a-z0-9]*$/;
+      let isvalid = pattern.test(value.trim())
+      return isvalid ;
+    },
+    updateInfoCompany() {
+      this.$refs["ruleForm"].validate((valid) => {
+        if (valid) {
+          let data = {
+            id: this.data._id,
+            data: {
+              legal_name: this.data.legal_name,
+              number_indetification: this.data.number_indetification,
+              address: this.data.address,
+              country: this.data.country,
+              phone: this.data.phone,
+              email_notifications: this.data.email_notifications,
+              email_support: this.data.email_support,
+              web: this.data.web
+
+            }
+          }
+          HTTP.post('admin/company', data)
+            .then(response => {
+              console.log(response)
+              this.showInfo("Cambios realizados");
+            })
+        }
+      });
+    },
     loadData() {
       this.$Progress.start();
-      HTTP.get(`company/find/${this.companyId}`)
+      HTTP.get('admin/company/' + this.companyId)
         .then(response => {
-          let company = response.data
-          if (company.logo == "") {
-            this.logo = this.logoDefault
-          } else this.logo = company.logo;
+          this.data = response.data.company
+          console.log(this.data)
+          this.originalDomain =  this.data.domain;
+          if (this.data.logo == "") {
+            this.data.logo = this.logoDefault
+            this.logo = this.logoDefault;
+            localStorage.setItem('logo', this.logoDefault)
+          }
           this.$Progress.finish();
-        })
-        .catch(e => {
+        }).catch(e => {
           console.log(e)
           this.$Progress.fail();
-        })
+        });
     }
   },
   created() {
@@ -217,6 +270,7 @@ export default {
   color: white;
   padding: 5px
 }
+
 
 .el-dropdown-link2 {
   cursor: pointer;

@@ -24,26 +24,45 @@
         <v-layout row wrap justify-center align-center>
           <v-flex xs12 text-xs-center class="my-5">
                 <p class="title-why textpres2--text text-xs-center">De inicio a fin {{APP_NAME}} te brinda importantes caraterísticas</p><br />
-          </v-flex>        
+          </v-flex>
         <v-flex xs12 md6 pa-2>
-              <v-card class="radius transparent" flat >            
+              <v-card class="radius transparent" flat >
                 <v-layout row wrap class="pa-4">
-                  <img height="200px" src="static/img/ilustraciones/undraw_team_page_pgpr.svg"></img>              
+                  <img height="200px" src="static/img/ilustraciones/undraw_team_page_pgpr.svg"></img>
                 </v-layout>
-              </v-card>          
+              </v-card>
         </v-flex>
         <v-flex xs12 md6 pa-2>
-              <v-card class="radius">            
+              <v-card class="radius">
                 <v-layout row wrap full-width justify-center class="pa-4">
                 <v-flex xs12 mt-3>
                   <span class="textpres2--text title text-weigth-bold">Gratis</span>
-                </v-flex>                  
+                </v-flex>
                   <v-flex xs12 mt-3>
                     <span class="text-idea textpres3--text">Todas las caraterísticas de {{APP_NAME}} son gratis.</span>
                   </v-flex>
                 </v-layout>
-              </v-card>          
-        </v-flex>        
+              </v-card>
+        </v-flex>
+        <v-flex xs12 md6 pa-2>
+              <v-card class="radius transparent" flat >
+                <v-layout row wrap class="pa-4">
+                  <img height="200px" src="static/img/ilustraciones/undraw_team_page_pgpr.svg"></img>
+                </v-layout>
+              </v-card>
+        </v-flex>
+        <v-flex xs12 md6 pa-2>
+              <v-card class="radius">
+                <v-layout row wrap full-width justify-center class="pa-4">
+                <v-flex xs12 mt-3>
+                  <span class="textpres2--text title text-weigth-bold">Gratis</span>
+                </v-flex>
+                  <v-flex xs12 mt-3>
+                    <span class="text-idea textpres3--text">Agrega fácilmente nuevos puntos de ventas postpago</span>
+                  </v-flex>
+                </v-layout>
+              </v-card>
+        </v-flex>
         </v-layout>
       </div>
     </section>

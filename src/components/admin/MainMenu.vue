@@ -19,16 +19,16 @@
         <el-dropdown-menu slot="dropdown" class="my-2">
           <li class="item px-3">{{userEmail}}</li>
           <li class="item dropdown-divider"></li>
-          <div @click="goToSettigns">
-            <el-dropdown-item>
-              <el-button @click="goToSettigns" type="text">Configuraciones</el-button>
-            </el-dropdown-item>
-          </div>
           <div @click="$router.push(COMPANY_DOMAIN+'/admin')">
             <el-dropdown-item>
               <el-button @click="$router.push(COMPANY_DOMAIN+'/admin')" type="text">Administración</el-button>
             </el-dropdown-item>
           </div>
+          <div @click="goToSettigns">
+            <el-dropdown-item>
+              <el-button @click="goToSettigns" type="text">Configuraciones</el-button>
+            </el-dropdown-item>
+          </div>          
           <li class="item dropdown-divider"></li>
           <div @click="logout">
             <el-dropdown-item>

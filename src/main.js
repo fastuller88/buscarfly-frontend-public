@@ -84,7 +84,7 @@ Vue.use(Vuetify, {
     // error: '#ff595e',
     error: '#e04f69',
     //error: '#ff595e',
-    info: '#408FEC',
+    info: '#dbedff',
 
     success: '#50514F',
     warning: '#307eb5',

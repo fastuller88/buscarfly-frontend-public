@@ -20,7 +20,7 @@
             <v-flex md12>
                <v-layout row wrap>
                 <v-flex md8>
-                  <el-form :model="data" status-icon :rules="rules" ref="ruleForm" label-width="120px" class="demo-ruleForm">
+                  <el-form :model="data" status-icon :rules="rules" ref="ruleForm" label-width="120px">
                     <v-layout row wrap v-if="data">
                       <v-flex xs12>
                         <span class="body-2">Nombre</span><br/>
@@ -33,16 +33,18 @@
                       </v-flex>
                       <v-flex xs12>
                         <span class="body-2">Dominio</span><br/>
-                        <small class="gris--text text-lowercase">Como te econtrarán tus clientes. https://{{APP_NAME}}.com/<strong>{{data.domain}}</strong></small>
+                        <small  class="gris--text">Como te econtrarán tus clientes. </small><small class="gris--text text-lowercase">https://{{APP_NAME}}.com/<strong>{{data.domain}}</strong></small>
                       </v-flex>
                       <v-flex xs12>
                         <el-form-item  label-width="0" prop="domain">
-                          <el-input  v-model="data.domain">
+                          <el-input :disabled="enabledDomain" v-model="data.domain">
                              <template slot="prepend"><span  class="text-lowercase">https://{{APP_NAME}}.com/</span></template>
                           </el-input>
                         </el-form-item>
-                      </v-flex>                      
-                      <v-flex xs12>
+                        <el-button size="small" @click="changeEditDomain" type="text">{{enabledDomain == true ? 'Editar dominio' : 'Cancelar edición dominio'}}</el-button><br/>
+                        <small class="gris--text">Editar tu dominio puede tener efectos negativos, como la ruptura de enlaces ya direccionados al nombre previamente elegido. <strong>Cámbialo solomante si aún no lo has hecho público</strong>  </small>
+                      </v-flex>
+                      <v-flex xs12 mt-3>
                         <span class="body-2">Idioma</span>
                       </v-flex>
                       <v-flex xs12>
@@ -71,6 +73,12 @@
                          <br/><small class="gris--text">La zona horaria predeterminada de tu empresa. Sin embargo, esta zona horaria se refiere solo a las marcas de tiempo que se muestran en el área de administración. Las zonas horarias para los horarios de salida / llegada están vinculadas a la estación correspondiente.</small>
                       </v-flex>
                       <v-flex xs12 mt-3>
+                        <v-btn  @click="updateInfoCompany" class="button-completion">Actualizar información</v-btn>
+                      </v-flex>
+                      <v-flex xs12>
+                        <v-divider></v-divider>
+                      </v-flex>
+                      <v-flex xs12 mt-4>
                         <span class="body-2">Visibilidad</span>
                       </v-flex>
                       <v-flex xs12>
@@ -81,7 +89,7 @@
                          <br/><small class="gris--text">Si su tienda estará o no disponible para los clientes. Útil para hacer su tienda "privada" hasta que todo esté configurado.</small>
                       </v-flex>
                       <v-flex xs12 mt-3>
-                        <v-btn class="button-completion">Actualizar información</v-btn>
+                        <v-btn  @click="updatePrivacyCompany" class="button-secondary">Actualizar visibilidad</v-btn>
                       </v-flex>
                     </v-layout>
                   </el-form>
@@ -157,8 +165,10 @@ export default {
             } else callback();
           }
         }
-      }; 
+      };
     return {
+      enabledDomain: true,
+      snackbar: false,
       APP_NAME: APP_NAME,
       validacionDomain :false,
       data: null,
@@ -190,9 +200,23 @@ export default {
   watch: {
   },
   methods: {
+    showInfo(message){
+      this.$notify({
+        title: "Exitoso",
+        message: message,
+        type: "success"
+        // offset: 50,
+        // position: 'top-left'
+      });
+    },
+    changeEditDomain(){
+      this.enabledDomain=!this.enabledDomain;
+      if(this.enabledDomain)
+        this.data.domain = this.originalDomain;
+    },
     consultarDomain(value) {
 
-    },    
+    },
     validDomain(value){
       console.log(value)
       const pattern = /^[a-z0-9]*$/;
@@ -200,10 +224,41 @@ export default {
       return isvalid ;
     },
     updateInfoCompany() {
-      HTTP.post('admin/company', this.company)
+      this.$refs["ruleForm"].validate((valid) => {
+         if (valid) {
+          let data = {
+            id: this.data._id,
+            data: {
+              name: this.data.name,
+              domain: this.data.domain,
+              languages: this.data.languages,
+              timezones: this.data.timezones,
+              //private: this.data.private,
+              coutry: this.data.country,
+              currencies: this.data.currencies,
+            }
+          }
+          HTTP.post('admin/company', data)
+            .then(response => {
+              console.log(response)
+              this.originalDomain = this.data.domain;
+              this.enabledDomain = true;
+              this.showInfo("Cambios realizados");
+              this.isUpdateCompany = false
+            })
+        }
+      });
+    },
+    updatePrivacyCompany() {
+      let data = {
+        id: this.data._id,
+        data: {
+          private: this.data.private,
+        }
+      }
+      HTTP.post('admin/company', data)
         .then(response => {
-          console.log(response)
-          this.isUpdateCompany = false
+          this.showInfo("Has cambiado la visibilidad de tu empresa");
         })
     },
     updateLogoCompany() {

@@ -142,6 +142,10 @@ const routerOptions = [
 		component: 'admin/settings/CompanySettings',
 	},
 	{
+		path: '/:company/admin/settings/content',
+		component: 'admin/settings/ContentSettings',
+	},	
+	{
 		path: '/timeout',
 		component: 'Timeout'
 	},

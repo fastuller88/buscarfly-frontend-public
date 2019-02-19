@@ -225,3 +225,17 @@ border-radius: 5px ! important;
   background: #d3edcd;
 }
 
+.el-notification__title {
+    font-family: 'Roboto', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 700 ! important;
+  }
+
+  .el-notification__content {
+    font-family: 'Roboto', sans-serif !important;
+    font-size: 14px;
+    line-height: 21px;
+    margin: 6px 0 0;
+    color: #606266;
+    text-align: justify;
+  }
