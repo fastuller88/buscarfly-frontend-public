@@ -1,8 +1,9 @@
 <template>
-  <div class="page">
+  <div class="page" >
     <app_menu></app_menu>
+    <div>
     <section class="header mb-5">
-      <v-layout row wrap style="padding-top:210px">
+      <v-layout row wrap class="space-top-info">
         <v-flex xs12 justify-center text-xs-center>
           <v-layout row wrap justify-center>
             <div style="max-width:850px;">
@@ -25,14 +26,14 @@
           <v-flex xs12 text-xs-center class="my-5">
                 <p class="title-why textpres2--text text-xs-center">De inicio a fin {{APP_NAME}} te brinda importantes caraterísticas</p><br />
           </v-flex>
-        <v-flex xs12 md6 pa-2>
+        <v-flex xs12 md6 py-3>
               <v-card class="radius transparent" flat >
                 <v-layout row wrap class="pa-4">
                   <img height="200px" src="static/img/ilustraciones/undraw_team_page_pgpr.svg"></img>
                 </v-layout>
               </v-card>
         </v-flex>
-        <v-flex xs12 md6 pa-2>
+        <v-flex xs12 md6 px- py-3>
               <v-card class="radius">
                 <v-layout row wrap full-width justify-center class="pa-4">
                 <v-flex xs12 mt-3>
@@ -44,14 +45,7 @@
                 </v-layout>
               </v-card>
         </v-flex>
-        <v-flex xs12 md6 pa-2>
-              <v-card class="radius transparent" flat >
-                <v-layout row wrap class="pa-4">
-                  <img height="200px" src="static/img/ilustraciones/undraw_team_page_pgpr.svg"></img>
-                </v-layout>
-              </v-card>
-        </v-flex>
-        <v-flex xs12 md6 pa-2>
+        <v-flex xs12 md6 px- py-3>
               <v-card class="radius">
                 <v-layout row wrap full-width justify-center class="pa-4">
                 <v-flex xs12 mt-3>
@@ -63,6 +57,13 @@
                 </v-layout>
               </v-card>
         </v-flex>
+        <v-flex xs12 md6 px- py-3>
+              <v-card class="radius transparent" flat >
+                <v-layout row wrap class="pa-4">
+                  <img height="200px" src="static/img/ilustraciones/undraw_team_page_pgpr.svg"></img>
+                </v-layout>
+              </v-card>
+        </v-flex>        
         </v-layout>
       </div>
     </section>
@@ -72,7 +73,7 @@
           <v-flex xs12 text-xs-center mb-5>
             <span class="title-why-h2 textpres2--text">Nos encargamos de todo</span>
           </v-flex>
-          <v-flex xs12 md4 pa-2>
+          <v-flex xs12 md4 px- py-3>
             <v-card class="radius" height=370>
               <v-layout row wrap full-width justify-center class="pa-4">
                 <v-flex xs12 mt-3>
@@ -90,7 +91,7 @@
               </v-layout>
             </v-card>
           </v-flex>
-          <v-flex xs12 md4 pa-2>
+          <v-flex xs12 md4 px- py-3>
             <v-card class="radius" height=370>
               <v-layout row wrap full-width justify-center class="pa-4">
                 <v-flex xs12 mt-3>
@@ -108,7 +109,7 @@
               </v-layout>
             </v-card>
           </v-flex>
-          <v-flex xs12 md4 pa-2>
+          <v-flex xs12 md4 px- py-3>
             <v-card class="radius" height=370>
               <v-layout row wrap full-width justify-center class="pa-4">
                 <v-flex xs12 mt-3>
@@ -126,26 +127,11 @@
               </v-layout>
             </v-card>
           </v-flex>
-          <v-flex xs12 text-xs-center mt-5>
-            <v-btn large @click="$router.push('/account/signup')" round class="button-secondary " large dark style="height:60px; width:300px; text-transform: uppercase !important" color="white">saber más</v-btn>
-          </v-flex>
+
         </v-layout>
       </div>
     </section>
-    <section class="color-caja-infocom start pa-5">
-      <v-container fill-height class="container-xl mx-auto pa-5">
-        <v-layout fill-height row wrap justify-center align-center justify-space-between>
-          <v-flex xs12 sm6 md6 text-xs-center order-xs2>
-            <span class="mt-4 white--text title-head">Empieza a crear tu cuenta</span>
-            <br /><br />
-            <v-btn @click="$router.push('/account/signup')" round class="button-secondary" large dark style="height:50px; width:300px" color="white">Comenzar</v-btn>
-          </v-flex>
-          <v-flex xs12 sm6 md6 class="text-xs-center" order-xs1>
-            <img height="55%" width="55%" src="static/img/ilustraciones/undraw_content_creator_xeju.svg" />
-            </v-flex>
-        </v-layout>
-      </v-container>
-    </section>
+    </div>
     <app_footer></app_footer>
   </div>
 </template>

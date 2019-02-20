@@ -1,16 +1,30 @@
 <template>
   <v-app class="white">
-    <router-view />
+    <router-view style="min-height:650px" />
     <!-- set progressbar -->
     <vue-progress-bar></vue-progress-bar>
+    <app_footer v-if="showFooter()"></app_footer>
   </v-app>
+
 </template>
 requiere('materialize-css')
 <script>
-
+import app_footer from './components/admin/Footer';
 
 export default {
+  components: {app_footer },
   name: 'app',
+  data() {
+    return {
+    }
+  },
+  methods: {
+      showFooter(){
+        let isPublic = this.$route.meta == 'public' ? true : false;
+        return !isPublic;
+        
+      }
+  },
   created() {
     this.$store.dispatch('tryAutoLogin')
   }

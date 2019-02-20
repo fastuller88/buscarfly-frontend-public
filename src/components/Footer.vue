@@ -9,7 +9,7 @@
       >
         <v-flex md1></v-flex>
         <v-flex xs12 sm12 md2 mb-5 pr-3>
-           <span class="logonegativo">RRutas</span><br />
+           <span class="logonegativo link-blue">RRutas</span><br />
            © 2018 <br/>
            <!-- <div class="subheading highlighted color-texto">Hecho con <v-icon color='buscar'>favorite</v-icon> en Cuenca</div> -->
         </v-flex>

@@ -354,7 +354,7 @@ export default {
           //console.log(company)
           this.listUnitys = company.transports
           this.listUnitysOriginal = this.listUnitys;
-          this.company = company.cooperativa;
+          this.company = company.name;
           this.$Progress.finish();
         })
         .catch(e => {

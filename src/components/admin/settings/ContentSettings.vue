@@ -11,7 +11,8 @@
             <v-layout row wrap ml-3>
             <v-flex xs12>
               <div class="subhead">
-                <span class="headline">Contendido</span>
+                <span class="headline">Términos del Servicio</span><br/>
+                <span class="gris--text">Detalla los términos y condiciones de tu servicio de transporte</span>
               </div>
             </v-flex>
             <v-flex xs12 mb-4>

@@ -58,7 +58,7 @@
                         <v-btn  color="buscar" dark  @click.native="putUnityInTour">ASIGNAR TRANSPORTE</v-btn>
                       </v-flex>
                         <v-flex xs12 mt-3>
-                          <span class="gris--text">Si aún no has decidido que unidad de transporte es la que se asignará a este vieje, es buena idea seleccionar <router-link to="/admin/units/list-unit">(o crear si aún no lo has hecho)</router-link> un transporte temporal con un número de asientos discreto para evitar la sobre venta.</span>
+                          <span class="gris--text">Si aún no has decidido que unidad de transporte es la que se asignará a este vieje, es buena idea seleccionar <router-link :to="COMPANY_DOMAIN+'/admin/units/list-unit'">(o crear si aún no lo has hecho)</router-link> un transporte temporal con un número de asientos discreto para evitar la sobre venta.</span>
                         </v-flex>
                       </v-layout>
                     </v-flex>
@@ -233,6 +233,7 @@ export default {
   },
   data() {
     return {
+      COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
     	prices:{},
     	dialogTimeout: false,
       idBusType:1,
@@ -619,7 +620,7 @@ export default {
 				this.tramo = response.data.tramo;
         this.horario = response.data.track;
         this.tramoCities = response.data.tramo_cities;
-        //console.log(this.horario)
+        console.log(this.horario)
         //this.prices = response.data.prices;
         this.horario.tourId = idTour;
         if(this.horario.unity){

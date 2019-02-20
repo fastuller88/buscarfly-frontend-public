@@ -993,7 +993,7 @@ export default {
         })
         codeStops = codeStops + codeOneStope;
       });
-      this.journeyNameStr = this.journeyNameStr + ' [' + codeStops + ']';
+      // this.journeyNameStr = this.journeyNameStr + ' [' + codeStops + ']';
       if (this.stopsList.length != 0) {
         const indexes = _.map(this.stopsList, (place, i) => { return i });
 
@@ -1341,7 +1341,7 @@ export default {
         })
         codeStops = codeStops + codeOneStope;
       });
-      this.journeyNameStr = this.journeyNameStr + ' [' + codeStops + ']';
+      // this.journeyNameStr = this.journeyNameStr + ' [' + codeStops + ']';
 
       this.routeToEdit.name = this.journeyNameStr;
       this.routeToEdit.stops = this.stopsList;

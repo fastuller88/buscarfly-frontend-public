@@ -88,7 +88,7 @@
                         <v-text-field single-line outline label="Hora Salida" type="time" suffix="24h" v-model="tour.departure" :rules="[rules.required]"></v-text-field>
                       </v-flex>
                       <v-flex md2>
-                        <v-autocomplete :disabled="getTicketsBooked(tour) > 0" single-line @input="handleChangeRoute(tour)" outline :rules="[rules.listRequired]" :items="listRoutes" return-object v-model="tour.route" item-text="name" label="Ruta ...">
+                        <v-autocomplete :disabled="getTicketsBooked(tour) > 0" single-line @input="handleChangeRoute(tour)" outline :rules="[rules.listRequired]" :items="listRoutes" return-object v-model="tour.route" item-text="trayecto" item-value="_id" label="Ruta ...">
                           <template slot="no-data">
                             <v-list-tile>
                               <v-list-tile-title>
@@ -101,8 +101,7 @@
                               {{ item.name ? item.name.charAt(0) : "" }}
                             </v-list-tile-avatar>
                             <v-list-tile-content>
-                              <v-list-tile-title v-text="item.name"></v-list-tile-title>
-                              <v-list-tile-sub-title v-text="item.trayecto"></v-list-tile-sub-title>
+                              <v-list-tile-title v-text="item.trayecto"></v-list-tile-title>
                               <v-list-tile-sub-title class="caption" v-text="item.trayecto_corto"></v-list-tile-sub-title>
                             </v-list-tile-content>
                             <v-list-tile-action>
@@ -588,7 +587,7 @@ export default {
       //console.log(tour.route);
       if (tour.route) {
         let route = _.filter(this.listRoutes, route => {
-          return route.name == tour.route.name;
+          return route._id == tour.route._id;
         });
         return route[0] ? route[0].prices : [];
       }

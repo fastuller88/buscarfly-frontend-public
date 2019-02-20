@@ -30,12 +30,14 @@
 					</v-flex>
 					<v-flex text-xs-right my-3>
 						<span class="negro--text small highlighted">Total</span>
-						<span class="ml-1 counter samll">{{ trayectos.length }}</span>
+						<span class="ml-1 counter small">{{ trayectos.length }}</span>
 					</v-flex>
 					<v-flex xs12 v-for="trayecto in trayectos" :key="trayecto._id" py-1>
 						<router-link :to="link(trayecto[0]._id)" class="link-blue">
-								<span class="body-2">{{trayecto[0].name}}</span>
+								<span class="body-2">{{trayecto[0].trayecto}}</span>
 						</router-link>
+						<br/>
+						<small class="gris--text text-capitalize">{{trayecto[0].trayecto_corto}}</small>
 					</v-flex>
 					<v-flex xs12 my-3>
 						<v-divider></v-divider>

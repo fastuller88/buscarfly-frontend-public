@@ -51,7 +51,7 @@
               <v-flex xs12 class="text-xs-left mt-3" style="margin-bottom:-10px;" hidden-xs-only>
                 <v-layout row wrap>
                   <v-flex xs6 mt-2>
-                    <span class="caption gris--text">Ruta: {{horario.tramo_corto}}</span>
+                    <span class="caption gris--text text-capitalize">Ruta: {{horario.tramo_corto}}</span>
                   </v-flex>
                   <v-flex xs6 mt-2 text-xs-right>
                     <span class="subheading gris--text"><span class="strong font-weight-black">{{horario. amount_seats_unity - horario.amount_seats_booking}}</span> asientos <br/>disponibles</span>

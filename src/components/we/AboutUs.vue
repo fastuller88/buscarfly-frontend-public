@@ -2,7 +2,7 @@
   <div class="page">
     <app_menu></app_menu>
     <section class="steps">
-      <v-layout row wrap style="padding-top:120px">
+      <v-layout row wrap class="space-top-info">
         <div class="container-lg">
           <v-container fill-height>
             <v-layout row wrap full-width justify-center style="padding-top:75px">
@@ -15,7 +15,7 @@
         </div>
       </v-layout>
     </section>
-    <section class="header pa-5">
+    <section class="header">
       <v-container fill-height>
         <v-layout row wrap justify-center class="container-lg">
           <v-flex xs12 mt-5>

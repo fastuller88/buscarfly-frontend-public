@@ -41,9 +41,9 @@
           { title: 'General', icon: 'question_answer', url: 'profile' },
           { title: 'Empresa', icon: 'question_answer', url: 'company' },
           { title: 'Método de pago', icon: 'question_answer' },
-          { title: 'Contenido', icon: 'question_answer',  url: 'content'  },
-          { title: 'Apariencia', icon: 'question_answer' },
-          { title: 'Servicios externos', icon: 'question_answer' },
+          { title: 'Términos del Servicio', icon: 'question_answer',  url: 'content'  },
+          // { title: 'Apariencia', icon: 'question_answer' },
+          // { title: 'Servicios externos', icon: 'question_answer' },
         ],
         right: null
       }

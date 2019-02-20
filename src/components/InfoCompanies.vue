@@ -2,7 +2,7 @@
   <div class="page">
     <app_menu></app_menu>
     <section class="header">
-      <v-layout row wrap style="padding-top:210px">
+      <v-layout row wrap class="space-top-info">
         <v-flex xs12 justify-center text-xs-center>
           	<span class="display-3 spa textpres2--text font-weight-bold">ADMINISTRA TU FLOTA DE TRANSPORTE</span><br/>
           	<span class="display-2 spa textpres2--text font-weight-bold">Y VENDE BOLETOS POR INTERNET</span><br/>
@@ -27,7 +27,7 @@
 
     <section class="mt-3">
       <div class="container-xl mx-auto">
-        <v-layout row wrap full-width justify-center class="text-xs-left pt-5 mx-3">
+        <v-layout row wrap full-width justify-center class="text-xs-left pt-5 ">
           <v-flex xs12 sm12 md4 lg4 xl4 pr-5 mb-5>
             <span class="title-why textpres2--text">¿Por qué {{APP_NAME}}?</span>
             <br /><br />
@@ -49,7 +49,7 @@
 
     <section class="steps mt-3">
       <div class="container-xl mx-auto ">
-        <v-layout row wrap full-width justify-center class="text-xs-left mx-3">
+        <v-layout row wrap full-width justify-center class="text-xs-left ">
           <v-flex xs12 text-xs-left mt-5 mb-5>
             <span class="title-why-h2 textpres2--text">¿Cómo administrar tu flota y vender boletos?</span>
           </v-flex>
@@ -99,7 +99,7 @@
     </section>
     <section class="seguridades">
       <div class="container-xl mx-auto">
-        <v-layout row wrap full-width justify-center class="text-xs-left pt-5 pb-5 mx-3">
+        <v-layout row wrap full-width justify-center class="text-xs-left pt-5 pb-5 ">
           <v-flex xs12 text-xs-center mt-5 mb-5>
             <span class="title-why-h2 textpres2--text">Seguridad de {{APP_NAME}}</span>
           </v-flex>
@@ -114,7 +114,7 @@
         </v-layout>
       </div>
     </section>
-    <section class="options mt-5 pa-5">
+    <section class="options mt-5">
       <div class="container-xl">
         <v-layout align-center justify-space-between row wrap fill-height class="pt-5 pb-5" >
 					<v-flex xs12 text-xs-center mb-5>
@@ -185,8 +185,8 @@
       </div>
     </section>    
     <section class="color-caja-infocom start pa-5">
-      <v-container fill-height class="container-xl mx-auto pa-5">
-        <v-layout  fill-height  row wrap  justify-center align-center justify-space-between >
+      <v-container class="container-xl mx-auto pa-5">
+        <v-layout  row wrap  justify-center align-center justify-space-between >
           <v-flex xs12 sm6 md6 text-xs-center order-xs2>
             <span class="mt-4 white--text title-head">Empieza a crear tu cuenta</span>
             <br /><br />
@@ -227,7 +227,6 @@ export default {
 .start{
 	background-image:url(/static/img/ilustraciones/bg_shape.png);
   width: 100%;
-  height: 100%;
   background-size: cover;
   background-repeat: no-repeat;
   background-position: left top;	

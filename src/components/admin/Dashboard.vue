@@ -40,7 +40,7 @@
             </v-layout>
           </v-card>
         </v-flex>
-        <v-flex md6 class="text-xs-left" px-2>
+        <v-flex md6 class="text-xs-left panel-tours" px-2>
           <PanelTours></PanelTours>
         </v-flex>
         <v-flex md3 class="" pr-3 mt-4>
@@ -124,5 +124,7 @@ export default {
   top: -24px;
   position: relative;
 }
-
+.panel-tours{
+  min-height: 700px;
+}
 </style>

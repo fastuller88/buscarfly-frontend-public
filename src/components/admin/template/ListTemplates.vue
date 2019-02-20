@@ -9,7 +9,7 @@
 			>
 				<v-flex xs12 mb-3>
 					<div class="subhead">
-            <router-link to="/admin" class="headline link">
+            <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
               Administración /
             </router-link>  						
 						<span class="headline">Plantillas de un día</span><br/>

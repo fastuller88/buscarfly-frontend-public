@@ -7,25 +7,30 @@ Vue.use(Router)
 
 const routerOptions = [
 	{
-  	path: '/',
+  		path: '/',
+  		meta: 'public',
 		component: 'InfoCompanies'
 
 	},
 	{
-  	path: '/features',
+  		path: '/features',
+  		meta: 'public',
 		component: 'Features'
 
 	},	
 	{
-  	path: '/about',
-  	component: 'we/About'
+	  	path: '/about',
+	  	meta: 'public',
+	  	component: 'we/About'
 	},
 	{
 		path: '/infocom',
+		meta: 'public',
 		component: 'InfoCompanies'
 	},
 	{
 		path: '/companies',
+		meta: 'public',
 		component: 'Companies'
 	},
 	{
@@ -34,10 +39,12 @@ const routerOptions = [
 	},
 	{
 		path: '/about-us',
+		meta: 'public',
 		component: 'we/AboutUs'
 	},
 	{
 		path: '/terms',
+		meta: 'public',
 		component: 'we/Terms'
 	},
 	{
@@ -151,19 +158,23 @@ const routerOptions = [
 	},
 	{
 		path: '/account/signup',
+		meta: 'public',
 		component: 'account/Signup'
 
 	},
 	{
 		path: '/account/login',
+		meta: 'public',
 		component: 'account/Login'
 	},
 	{
 		path: '/account/reset-password',
+		meta: 'public',
 		component: 'account/ResetPassword'
 	},
 	{
 		path: '/account/reset',
+		meta: 'public',
 		component: 'account/ConfirmReset',
 	},
 	{

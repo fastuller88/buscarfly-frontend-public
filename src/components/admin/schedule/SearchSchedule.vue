@@ -18,13 +18,35 @@
             <v-card flat style='background-color:#fafbfc' class='pa-1 elevation-0'>
               <v-layout row wrap>
                 <v-flex xs12 sm3 md3 lg2>
-                  <el-autocomplete clearable popper-class="my-autocomplete" placeholder="Desde: Ciudad O Lugar" v-model="seleccionado_lugar_desde" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectOrigin" size='large' style="width:100%"></el-autocomplete>
+<!--                   <el-autocomplete clearable popper-class="my-autocomplete" placeholder="Desde: Ciudad O Lugar" v-model="seleccionado_lugar_desde" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectOrigin" size='large' style="width:100%"></el-autocomplete> -->
+
+              <el-select size='large' filterable  style="width:100%" v-model="seleccionado_lugar_desde" placeholder="Desde: Ciudad O Lugar">
+                <el-option
+                  v-for="item in resultado_lugares"
+                  :key="item.value"
+                  :label="item.city"
+                  :value="item.value">
+                  <span style="float: left">{{ item.city }}</span>
+                  <span style="float: right; color: #8492a6; font-size: 13px">{{ item.country }}</span>                  
+                </el-option>
+              </el-select>
                 </v-flex>
-                <v-icon @click="invertPlaces" color="secondary">compare_arrows
+                <v-icon @click="invertPlaces" color="primary">compare_arrows
                 </v-icon>
                 <v-flex xs12 sm3 md3 lg2>
-                  <el-autocomplete clearable v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad O Lugar" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectFinish" style="width:100%"></el-autocomplete>
-                </v-flex>
+<!--                   <el-autocomplete clearable v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad O Lugar" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectFinish" style="width:100%"></el-autocomplete>
+                 -->
+                <el-select size='large' filterable  style="width:100%" v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad O Lugar">
+                  <el-option
+                    v-for="item in resultado_lugares"
+                    :key="item.value"
+                    :label="item.city"
+                    :value="item.value">
+                    <span style="float: left">{{ item.city }}</span>
+                    <span style="float: right; color: #8492a6; font-size: 13px">{{ item.country }}</span>                  
+                  </el-option>
+                </el-select>        
+              </v-flex>        
                 <v-flex xs12 sm2 md2 lg2>
                   <el-date-picker v-model="dateSalida" type="date" style='width:100%' placeholder="Ida" format="dddd dd MMM" value-format="dd-MM-yyyy" :picker-options="pickerOptionsSalida">
                   </el-date-picker>
@@ -78,19 +100,19 @@
                     <span class="texto-titulos-filtros body-2">TERMINALES</span>
                   </v-flex>
                   <v-flex xs12>
-                    <span class="texto-titulos-filtros body-2">{{placeOriginSelected !=null ? placeOriginSelected.city : ''}}</span>
+                    <span class="texto-titulos-filtros body-2 text-capitalize">{{placeOriginSelected !=null ? placeOriginSelected.city : ''}}</span>
                   </v-flex>
                   <v-flex xs12 mb-1 py-0>
                     <div v-for="item in salidas" style="max-width: 200px;" class="pr-2">
-                      <el-checkbox v-model="salidas.length == 1 ? true: item.checked" @change="filtrarTodo" :disabled="salidas.length == 1 ? true : false"></el-checkbox><span class="caption gris--text"> {{item.lugar_origen.name}}</span>
+                      <el-checkbox v-model="salidas.length == 1 ? true: item.checked" @change="filtrarTodo" :disabled="salidas.length == 1 ? true : false"></el-checkbox><span class="caption gris--text text-capitalize"> {{item.lugar_origen.name}}</span>
                     </div>
                   </v-flex>
                   <v-flex xs12>
-                    <span class="texto-titulos-filtros body-2">{{placeFinishSelected!=null ? placeFinishSelected.city : ''}}</span>
+                    <span class="texto-titulos-filtros body-2 text-capitalize">{{placeFinishSelected!=null ? placeFinishSelected.city : ''}}</span>
                   </v-flex>
                   <v-flex xs12 mb-1 py-0>
                     <div v-for="item in llegadas" style="max-width: 200px;" class="pr-2">
-                      <el-checkbox v-model="llegadas.length == 1 ? true: item.checked" @change="filtrarTodo" :disabled="llegadas.length == 1 ? true : false"></el-checkbox><span class="caption gris--text"> {{item.lugar_destino.name}}</span>
+                      <el-checkbox v-model="llegadas.length == 1 ? true: item.checked" @change="filtrarTodo" :disabled="llegadas.length == 1 ? true : false"></el-checkbox><span class="caption gris--text text-capitalize"> {{item.lugar_destino.name}}</span>
                     </div>
                   </v-flex>
                   <v-flex>

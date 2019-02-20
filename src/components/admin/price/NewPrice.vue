@@ -36,7 +36,8 @@
 									:rules="[rules.required]"
 				          :items="listRoutes"
 				          v-model="rutaSelectedCombo"
-				          item-text="name"
+				          item-text="trayecto"
+				          item-value="_id"
 				          label="Ruta ..."
 				          clearable
 					       >
@@ -58,8 +59,7 @@
 							          {{ item.name ?  item.name.charAt(0)  : ''}}
 							        </v-list-tile-avatar>
 							        <v-list-tile-content>
-							          <v-list-tile-title v-text="item.name"></v-list-tile-title>
-							          <v-list-tile-sub-title v-text="item.trayecto"></v-list-tile-sub-title>
+							          <v-list-tile-title v-text="item.trayecto"></v-list-tile-title>
 							          <v-list-tile-sub-title class="caption" v-text="item.trayecto_corto"></v-list-tile-sub-title>
 							        </v-list-tile-content>
 							        <v-list-tile-action>

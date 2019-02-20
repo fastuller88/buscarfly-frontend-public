@@ -10,8 +10,8 @@
 						<router-link :to="COMPANY_DOMAIN+'/admin/routes/list-routes'" class="headline link">
 							Mis Rutas /
 						</router-link>
-						<router-link to="#" class="title highlighted link">
-							{{ data.name }}
+						<router-link to="#" class="headline highlighted link">
+							{{ data.trayecto }}
 						</router-link>
 						<br/>
 						<span v-for="(stop, index) in data.stops">

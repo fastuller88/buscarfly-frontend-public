@@ -107,6 +107,9 @@
 												></v-text-field>
 											</v-flex>
 											<v-flex md3>
+
+
+
 												<v-autocomplete
 													single-line
 													@input="handleChangeRoute(tour)"
@@ -115,7 +118,8 @@
 													:items="listRoutes"
 													return-object
 													v-model="tour.route"
-													item-text="name"
+													item-value="_id"
+													item-text="trayecto"
 													label="Ruta ..."
 												>
 													<template slot="no-data">
@@ -134,11 +138,11 @@
 														</v-list-tile-avatar>
 														<v-list-tile-content>
 															<v-list-tile-title
-																v-text="item.name"
-															></v-list-tile-title>
-															<v-list-tile-sub-title
 																v-text="item.trayecto"
-															></v-list-tile-sub-title>
+															></v-list-tile-title>
+<!-- 															<v-list-tile-sub-title
+																v-text="item.trayecto"
+															></v-list-tile-sub-title> -->
 															<v-list-tile-sub-title
 																class="caption"
 																v-text="item.trayecto_corto"
