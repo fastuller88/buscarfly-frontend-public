@@ -1,6 +1,6 @@
 <template>
   <div id="companySettings">
-    <Menu></Menu>
+    <Menu :key="keyMenu"></Menu>
     <div class="container-lg">
       <v-container grid-list-md>
         <v-layout row wrap >
@@ -94,11 +94,11 @@
                     </v-layout>
                   </el-form>
                 </v-flex>
-                <v-flex md4>
+                <v-flex md4 pl-3>
                   <v-card flat>
                     <v-layout row wrap>
-                      <v-flex xs12 text-xs-center layout align-center justify-center v-if="!showUpload">
-                          <img style="max-width:100%; max-height:230px" :src="urlLogos+logo" >
+                      <v-flex xs12 text-xs-center layout align-center justify-center v-if="!showUpload" class="px-3">
+                          <img style="max-width:100%; max-height:200px; border-radius:4px;" :src="urlLogos+logo">
                       </v-flex>
                       <v-flex text-xs-center v-if="!showUpload">
                         <el-button type="text" @click="showUpload=true; nameFile=''; imageUrl=''">Cambiar imagen</el-button>
@@ -167,6 +167,7 @@ export default {
         }
       };
     return {
+      keyMenu :'1',
       enabledDomain: true,
       snackbar: false,
       APP_NAME: APP_NAME,
@@ -266,11 +267,13 @@ export default {
       HTTP.post('admin/company', data)
         .then(response => {
           this.showUpload = false
-          this.company.data.logo = this.nameFile
+          this.data.logo = this.nameFile
+          this.logo = this.nameFile;
+          this.keyMenu = this.keyMenu + 1;
           localStorage.setItem('logo', this.nameFile)
           console.log(this.nameFile)
           if (this.nameFile == "") {
-            this.company.data.logo = this.logoDefault
+            this.data.logo = this.logoDefault
             localStorage.setItem('logo', this.logoDefault)
           }
         })
@@ -290,6 +293,8 @@ export default {
             this.data.logo = this.logoDefault
             this.logo = this.logoDefault;
             localStorage.setItem('logo', this.logoDefault)
+          }else{
+            this.logo = this.data.logo;
           }
           this.$Progress.finish();
         }).catch(e => {
@@ -333,6 +338,7 @@ export default {
   width: 178px;
   height: 178px;
   display: block;
+  border-radius: 4px ! important;
 }
 
 .logo {

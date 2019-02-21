@@ -1,5 +1,5 @@
 <template>
-  <div id="dashboardAdmin" class="greygit">
+  <div id="dashboardAdmin" class="">
     <Menu></Menu>
     <v-layout row wrap class="container-lg" align-content-center align-content-space-between justify-center>
     <v-flex xs12 mt-3 mb-2>
@@ -61,7 +61,7 @@
         </v-card>
       </v-flex> -->
       <v-flex xs12 sm12 md12 lg12>
-        <v-card flat color="greygit">
+        <v-card flat color="">
           <v-container fluid grid-list-lg>
             <v-layout wrap>
               <v-flex xs12>
