@@ -210,13 +210,6 @@ export default {
       HTTP.get('admin/company/' + this.companyId)
         .then(response => {
           this.data = response.data.company
-          console.log(this.data)
-          this.originalDomain =  this.data.domain;
-          if (this.data.logo == "") {
-            this.data.logo = this.logoDefault
-            this.logo = this.logoDefault;
-            localStorage.setItem('logo', this.logoDefault)
-          }
           this.$Progress.finish();
         }).catch(e => {
           console.log(e)
@@ -234,44 +227,6 @@ export default {
 };
 </script>
 <style>
-.avatar-uploader .el-upload {
-  border: 1px dashed #d9d9d9;
-  border-radius: 6px;
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-}
-
-.avatar-uploader .el-upload:hover {
-  border-color: #409EFF;
-}
-
-.avatar-uploader-icon {
-  font-size: 28px;
-  color: #8c939d;
-  width: 178px;
-  height: 178px;
-  line-height: 178px ! important;
-  text-align: center;
-}
-
-.avatar {
-  width: 178px;
-  height: 178px;
-  display: block;
-}
-
-.logo {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 32px;
-  letter-spacing: -.07em;
-  font-weight: bold;
-  font-style: italic;
-  color: white;
-  padding: 5px
-}
-
-
 .el-dropdown-link2 {
   cursor: pointer;
   color: white;

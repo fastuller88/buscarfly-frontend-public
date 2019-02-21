@@ -5,7 +5,7 @@
       <v-layout row wrap class="space-top-info">
         <div class="container-lg">
           <v-container fill-height>
-            <v-layout row wrap full-width justify-center style="padding-top:75px">
+            <v-layout row wrap full-width justify-center>
               <v-flex xs12 pt-5 class="text-xs-center">
                 <span class="display-3 spa textpres2--text font-weight-bold">ACERCA DE {{APP_NAME}}</span><br />
                 <span class="headline spa textpres3--text font-weight-thin">{{APP_NAME}} es la mejor manera de administrar tu flota de transporte</span><br />

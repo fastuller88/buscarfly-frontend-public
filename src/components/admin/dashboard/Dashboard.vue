@@ -2,11 +2,11 @@
   <div id="dashboardAdmin" class="">
     <Menu></Menu>
     <v-layout row wrap class="container-lg" align-content-center align-content-space-between justify-center>
-    <v-flex xs12 mt-3 mb-2>
-      <div>
+    <v-flex xs12 mt-3 mb-2 px-3>
+
         <span class="headline">Administración</span><br/>
         <span class="gris--text subheading">Administra fácilmente tu flota de tranporte. <strong>Algúnas secciones se irán habilitando según lo vayas configurando</strong></span><br/>
-      </div>
+
     </v-flex>
     <v-flex xs12 mb-3>
       <v-divider></v-divider>

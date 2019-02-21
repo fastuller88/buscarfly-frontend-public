@@ -125,6 +125,6 @@ export default {
   position: relative;
 }
 .panel-tours{
-  min-height: 700px;
+  /*min-height: 700px;*/
 }
 </style>

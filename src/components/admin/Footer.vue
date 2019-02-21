@@ -11,13 +11,13 @@
         </v-flex>
         <v-flex md1></v-flex>
         <v-flex md2 sm4 pr-3 pb-5>
-           <router-link to="/" class="link-blue">
+           <router-link to="/docs" class="link-blue">
               <span class="caption font-weight-thin">Documentación</span>
             </router-link>
         </v-flex>
 
         <v-flex md2 sm4 pr-3 pb-5>
-          <router-link to="/" class="link-blue">
+          <router-link to="/terms" class="link-blue">
               <span class="caption font-weight-thin">Términos</span>
           </router-link>
         </v-flex>
@@ -26,12 +26,12 @@
            <!-- <div class="color-texto">Hecho con <v-icon color='buscar'>favorite</v-icon> en Cuenca</div> -->
         </v-flex>
         <v-flex md2 sm4 pr-3 pb-5>
-          <router-link to="/" class="link-blue">
+          <router-link to="/contact" class="link-blue">
               <span class=" caption font-weight-thin">Contactar {{APP_NAME}}</span>
           </router-link>
         </v-flex>
         <v-flex md2 sm4 pr-3 pb-5>
-          <router-link to="/" class="link-blue">
+          <router-link to="/about-us" class="link-blue">
           <span class=" caption font-weight-thin">Acerca de</span>
         </router-link>
         </v-flex>

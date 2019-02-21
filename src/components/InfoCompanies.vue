@@ -29,17 +29,17 @@
       <div class="container-xl mx-auto">
         <v-layout row wrap full-width justify-center class="text-xs-left pt-5 ">
           <v-flex xs12 sm12 md4 lg4 xl4 pr-5 mb-5>
-            <span class="title-why textpres2--text">¿Por qué {{APP_NAME}}?</span>
+            <span class="title-why display-1 textpres2--text">¿Por qué {{APP_NAME}}?</span>
             <br /><br />
             <span class="text-why textpres3--text font-weight-thin">Si tu empresa ofrece un servicio de transporte de pasajeros, {{APP_NAME}} te ayuda a encontrar nuevos clientes en el mundo y a mejorar tu servicio de ventas de forma simple y segura.</span>
           </v-flex>
           <v-flex xs12 sm12 md4 lg4 xl4 pr-5 mb-5>
-            <span class="title-why textpres2--text">Es flexible</span>
+            <span class="title-why display-1 textpres2--text">Es flexible</span>
             <br /><br />
             <span class="text-why textpres2--text font-weight-thin">{{APP_NAME}} se ajusta a tu negocio ofreciéndote un sistema muy fácil de usar para la administración de tu flota de transporte y ventas</span>
           </v-flex>
           <v-flex xs12 sm12 md4 lg4 xl4 mb-5>
-            <span class="title-why textpres2--text">Cuenta con nosotros</span>
+            <span class="title-why display-1 textpres2--text">Cuenta con nosotros</span>
             <br /><br />
             <span class="text-why textpres3--text font-weight-thin">Cualquiera que sean tu requerimientos, {{APP_NAME}} te puede ayudar durante todo el proceso. Si te viene cualquier duda puedes contactarnos a través de <a>service@{{APP_NAME}}.com</a> y estaremos encantados de ayudarte en todo lo que necesites.</span>
           </v-flex>
@@ -51,24 +51,26 @@
       <div class="container-xl mx-auto ">
         <v-layout row wrap full-width justify-center class="text-xs-left ">
           <v-flex xs12 text-xs-left mt-5 mb-5>
-            <span class="title-why-h2 textpres2--text">¿Cómo administrar tu flota y vender boletos?</span>
+            <span class="title-why-h2 display-2 textpres2--text">¿Cómo administrar tu flota y vender boletos?</span>
           </v-flex>
           <v-flex xs12 sm4 md4 lg4 xl4 text-xs-left mt-5 hidden-xs-only>
             <img height="80%" width="80%" src="static/img/ilustraciones/undraw_hello_aeia.svg"></img>
           </v-flex>
-          <v-flex xs12 sm1 md1 mt-5 text-xs-center pa-2>
+          <v-flex xs12 sm1 md1 mt-5 text-xs-center pa-2 hidden-xs-only>
             <span class="display-4 primary--text font-weight-black">1</span><br /><br />
           </v-flex>
           <v-flex xs12 sm7 md7 mt-5 pa-2>
-            <span class="title-why textpres2--text">Crea una cuenta</span><br /><br />
+            <span class="title-why display-1 textpres2--text hidden-sm-and-up">1. </span>
+            <span class="title-why display-1 textpres2--text">Crea una cuenta</span><br /><br />
             <span class="text-why textpres2--text">Crear una cuenta en {{APP_NAME}} es <strong>gratis</strong> y fácil. Registra información básica como tu nombre, el nombre de tu empresa y correo electrónico.<br/><br/>
 		       			</span>
           </v-flex>
-          <v-flex xs12 sm1 mt-5 text-xs-center pa-2>
+          <v-flex xs12 sm1 mt-5 text-xs-center pa-2 hidden-xs-only>
             <span class="display-4 primary--text font-weight-black">2</span><br /><br />
           </v-flex>
           <v-flex xs12 sm7 mt-5 pa-2>
-            <span class="title-why textpres2--text">Configura tus recorridos</span><br /><br />
+            <span class="title-why display-1 textpres2--text hidden-sm-and-up">2. </span>
+            <span class="title-why display-1 textpres2--text">Configura tus recorridos</span><br /><br />
             <span class="text-why textpres2--text">Agrega paradas, las conexiones entre ellas y los horarios de servicio. {{APP_NAME}} te ayuda de forma muy flexible a llevar la planificación de tus recorridos.</span>
           </v-flex>
           <v-flex xs12 sm4 md4 lg4 xl4 text-xs-left mt-5 hidden-xs-only>
@@ -77,18 +79,20 @@
           <v-flex xs4 sm4 md4 lg4 xl4text-xs-left mt-5 hidden-xs-only>
             <img height="80%" width="80%" src="static/img/ilustraciones/undraw_credit_card_pay.svg"></img>
           </v-flex>
-          <v-flex xs12 sm1 mt-5 text-xs-center pa-2>
+          <v-flex xs12 sm1 mt-5 text-xs-center pa-2 hidden-xs-only>
             <span class="display-4 primary--text font-weight-black">3</span><br /><br />
           </v-flex>
           <v-flex xs12 sm7 mt-5 pa-2>
-            <span class="title-why textpres2--text">Empieza a vender por todos lados</span><br /><br />
+            <span class="title-why display-1 textpres2--text hidden-sm-and-up">3. </span>
+            <span class="title-why display-1 textpres2--text">Empieza a vender por todos lados</span><br /><br />
             <span class="text-why textpres2--text">{{APP_NAME}} de ofrece la posibilidad de vender en <strong>ventanilla</strong> como en <strong>internet</strong>. Tú decides que recorridos deseas vender. Si activas la venta por internet, tus clientes, estén donde estén, podrán realizar la compra y ellos recibirán su boleto por correo electrónico.</span>
           </v-flex>
-          <v-flex xs12 sm1 mt-5 text-xs-center pa-2>
+          <v-flex xs12 sm1 mt-5 text-xs-center pa-2 hidden-xs-only>
             <span class="display-4 primary--text font-weight-black">4</span><br /><br />
           </v-flex>
           <v-flex xs12 sm7 mt-5 pa-2>
-            <span class="title-why textpres2--text">Recibe el dinero</span><br /><br />
+            <span class="title-why display-1 textpres2--text hidden-sm-and-up">4. </span>
+            <span class="title-why display-1 textpres2--text">Recibe el dinero</span><br /><br />
             <span class="text-why textpres2--text">{{APP_NAME}} transferirá el valor de todas la ventas en línea a una cuenta bancaria de tu empresa que hayas registrado.</span>
           </v-flex>
           <v-flex xs12 sm4 md4 lg4 xl4 text-xs-left mt-5 pb-5 hidden-xs-only>
@@ -97,11 +101,11 @@
         </v-layout>
       </div>
     </section>
-    <section class="seguridades">
+    <section>
       <div class="container-xl mx-auto">
-        <v-layout row wrap full-width justify-center class="text-xs-left pt-5 pb-5 ">
-          <v-flex xs12 text-xs-center mt-5 mb-5>
-            <span class="title-why-h2 textpres2--text">Seguridad de {{APP_NAME}}</span>
+        <v-layout row wrap full-width justify-center class="text-xs-left pt-5">
+          <v-flex xs12 text-xs-center>
+            <span class="title-why-h2 display-2 textpres2--text">Seguridad de {{APP_NAME}}</span>
           </v-flex>
           <v-flex xs12 sm12 md6 lg6 xl6 pr-4 mb-5 text-xs-center pt-3>
             <span class="title-why textpres2--text">Confianza</span><br /><br />
@@ -116,9 +120,9 @@
     </section>
     <section class="options mt-5">
       <div class="container-xl">
-        <v-layout align-center justify-space-between row wrap fill-height class="pt-5 pb-5" >
+        <v-layout align-center justify-space-between row wrap fill-height class="pb-5" >
 					<v-flex xs12 text-xs-center mb-5>
-						<span class="title-why-h2 textpres2--text">Nos encargamos de todo</span>
+						<span class="title-why-h2 display-2 textpres2--text">Nos encargamos de todo</span>
 					</v-flex>
         	<v-flex xs12 md4 pa-2>
 	        	<v-card class="radius" height=370>
@@ -184,13 +188,13 @@
         </v-layout>
       </div>
     </section>    
-    <section class="color-caja-infocom start pa-5">
+    <section class="color-caja-infocom start">
       <v-container class="container-xl mx-auto pa-5">
         <v-layout  row wrap  justify-center align-center justify-space-between >
           <v-flex xs12 sm6 md6 text-xs-center order-xs2>
-            <span class="mt-4 white--text title-head">Empieza a crear tu cuenta</span>
+            <span class="mt-4 white--text title-head display-2">Empieza a crear tu cuenta</span>
             <br /><br />
-		            <v-btn @click="$router.push('/account/signup')" round class="button-secondary" large dark style="height:50px; width:300px" color="white">Comenzar</v-btn>
+		            <v-btn @click="$router.push('/account/signup')" round class="button-secondary" large dark style="height:50px; width:200px" color="white">Comenzar</v-btn>
           </v-flex>
           <v-flex xs12 sm6 md6 class="text-xs-center" order-xs1>
             <img height="55%" width="55%" src="static/img/ilustraciones/undraw_content_creator_xeju.svg" />
@@ -240,7 +244,7 @@ export default {
 }
 
 .seguridades {
-  background-image:url(/static/img/ilustraciones/hero-e5374f0e.svg);
+/*  background-image:url(/static/img/ilustraciones/hero-e5374f0e.svg);*/
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
@@ -292,7 +296,6 @@ background-image: linear-gradient(to top, #e9eeff, #fff);
 }
 
 .title-why {
-  font-size: 30px;
   line-height: 24px;
   color: #484848;
   font-weight: 700 !important;
@@ -300,8 +303,7 @@ background-image: linear-gradient(to top, #e9eeff, #fff);
   text-align: left;
 }
 
-.title-head {
-  font-size: 50px;
+.title-head display-2 {
   line-height: 24px;
   color: #484848;
   font-weight: 600 !important;
@@ -310,9 +312,7 @@ background-image: linear-gradient(to top, #e9eeff, #fff);
 }
 
 .title-why-h2 {
-  font-size: 40px;
   line-height: 24px;
-  font-weight: ;
   color: #484848;
   font-weight: 600 !important;
   font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;
@@ -359,5 +359,18 @@ a {
 }
 .radius{
 	border-radius: 5px;
+}
+
+.display-4{
+  font-size: calc(14px + 4vw) ! important;
+}
+.display-3{
+  font-size: calc(14px + 3vw) ! important;
+}
+.display-2{
+  font-size: calc(14px + 2vw) ! important;
+}
+.display-1{
+  font-size: calc(14px + 1vw) ! important;
 }
 </style>

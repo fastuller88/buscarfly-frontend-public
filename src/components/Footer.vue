@@ -1,6 +1,6 @@
 <template>
   <div id="footer">
-    <v-container  grid-list-gl fluid fill-height class="footer">
+    <v-container  grid-list-lg fluid fill-height class="footer">
       <v-layout
         row
         wrap
@@ -9,8 +9,11 @@
       >
         <v-flex md1></v-flex>
         <v-flex xs12 sm12 md2 mb-5 pr-3>
-           <span class="logonegativo link-blue">RRutas</span><br />
+          <router-link to="/" class="link-blue">
+           <span class="logonegativo ">RRutas</span><br />
+         </router-link>
            © 2018 <br/>
+
            <!-- <div class="subheading highlighted color-texto">Hecho con <v-icon color='buscar'>favorite</v-icon> en Cuenca</div> -->
         </v-flex>
         <v-flex md2 sm4 pr-3 pb-5>
@@ -26,15 +29,15 @@
         <v-flex md2 sm4 pr-3 pb-5>
           <span class="subheading highlighted textpres2--text ">Saber más</span>
           <ul class="mt-4">
-              <li><router-link to="#">Características</router-link></li>
-              <li><router-link to="#">Documentación</router-link></li>
+              <li><router-link to="/features">Características</router-link></li>
+              <li><router-link to="/docs">Documentación</router-link></li>
           </ul>
         </v-flex>
 
         <v-flex md2 sm4 pr-3 pb-5>
           <span class="subheading highlighted textpres2--text ">Transportistas</span>
           <ul class="mt-4">
-              <li><router-link to="çinfocom">Preguntas frecuentes</router-link></li>
+              <li><router-link to="infocom">Preguntas frecuentes</router-link></li>
               <!-- <li><router-link to="/infocom">Preguntas frecuentes</router-link></li>     -->
           </ul>
         </v-flex>
@@ -62,7 +65,7 @@
 
 <style scoped>
   .footer{
-    box-shadow: 0 -85px 50px rgba(0,0,0,0.025);
+/*    box-shadow: 0 -85px 50px rgba(0,0,0,0.025);*/
     padding-top:80px;
     padding-bottom: 40px;
     margin: auto;

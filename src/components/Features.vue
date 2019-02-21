@@ -157,14 +157,6 @@ export default {
 
 </script>
 <style>
-.start {
-  background-image: url(/static/img/ilustraciones/bg_shape.png);
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: left top;
-}
 
 .options {
   /*  background-image:url(/static/img/ilustraciones/hero-e8c015ff.svg);*/
@@ -258,9 +250,6 @@ a {
   text-decoration-line: none;
 }
 
-.color-caja-infocom {
-  background-color: #5151c9 !important;
-}
 
 .container-info {
   max-width: 1200px;
@@ -300,4 +289,17 @@ a {
   border-radius: 5px;
 }
 
+
+.display-4{
+  font-size: calc(14px + 4vw) ! important;
+}
+.display-3{
+  font-size: calc(14px + 3vw) ! important;
+}
+.display-2{
+  font-size: calc(14px + 2vw) ! important;
+}
+.display-1{
+  font-size: calc(14px + 1vw) ! important;
+}
 </style>

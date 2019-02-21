@@ -1,28 +1,41 @@
 <template>
   <div id="menu">
     <div class="head">
-      <v-navigation-drawer fixed v-model="drawer" app disable-resize-watcher>
-        <v-layout wrap justify-space-between align-center>
-          <v-flex class="caja-logo-navigation" text-xs-center>
+      <v-navigation-drawer fixed v-model="drawer" app disable-resize-watcher class="color-fondo">
+        <v-layout wrap justify-space-between align-center pa-3>
+          <v-flex class="caja-logo-navigation" text-xs-center my-auto>
+             <span class="logo white--text">{{APP_NAME}}</span>
           </v-flex>
-        </v-layout>
-        <v-list dense>
-          <v-list-tile @click="$router.push('/')">
+          <v-flex xs12 text-xs-center>
+            <v-list-tile @click="$router.push('/')">
+              <v-list-tile-content class="text-xs-center">
+                <v-list-tile-title class="title white--text text-xs-center">INICIO</v-list-tile-title>
+              </v-list-tile-content>
+            </v-list-tile>
+          </v-flex>
+
+        <v-flex xs12 text-xs-center>
+          <v-list-tile @click="$router.push('/features')">
             <v-list-tile-content>
-              <v-list-tile-title class="body-2 gris--text">{{APP_NAME}}</v-list-tile-title>
+              <v-list-tile-title class="title white--text text-xs-center">SABER MÁS</v-list-tile-title>
             </v-list-tile-content>
           </v-list-tile>
-          <v-list-tile @click="$router.push('/infocom')">
+        </v-flex>
+        <v-flex xs12 text-xs-center>
+          <v-list-tile @click="$router.push('/account/signup')">
             <v-list-tile-content>
-              <v-list-tile-title class="body-2 gris--text">¿Eres una empresa de transporte?</v-list-tile-title>
+              <v-list-tile-title class="title white--text text-xs-center">REGISTRARME</v-list-tile-title>
             </v-list-tile-content>
           </v-list-tile>
-          <v-list-tile @click="">
+        </v-flex>
+        <v-flex xs12 text-xs-center>
+          <v-list-tile @click="$router.push('/account/login')">
             <v-list-tile-content>
-              <v-list-tile-title class="body-2 gris--text">Idioma</v-list-tile-title>
+              <v-list-tile-title class="title white--text text-xs-center">INICIAR SESIÓN</v-list-tile-title>
             </v-list-tile-content>
           </v-list-tile>
-        </v-list>
+        </v-flex>
+      </v-layout>
       </v-navigation-drawer>
       <v-toolbar height="75px" style="margin:auto; background-color:transparent" class="elevation-0 pr-2" v-if="$route.path != '/account/login' && $route.path != '/account/reset-password'
       && $route.path != '/account/reset'
@@ -30,16 +43,19 @@
         <v-toolbar-title>
           <v-layout wrap justify-space-between align-center>
             <!-- Para dispositivos moviles          -->
-            <v-flex ma-0 pa-0 hidden-sm-and-up><a v-if="$route.path == '/' || $route.path == '/about-us'" class="caja-logo-pequeno" href="/">
+<!--             <v-flex ma-0 pa-0 hidden-sm-and-up><a v-if="$route.path == '/' || $route.path == '/about-us'" class="caja-logo-pequeno" href="/">
               <span class="logo-small">{{APP_NAME}}</span></a>
+            </v-flex> -->
+            <v-flex style="margin:auto">
+
+                 <router-link to="/" class="caja-logo2">
+                  <span class="logo">{{APP_NAME}}</span>
+                </router-link>
+
             </v-flex>
-            <v-flex style="margin:auto" hidden-xs-only><a v-if="$route.path == '/' || $route.path == '/about-us'" class="caja-logo2" href="/">
-              <span class="logo">{{APP_NAME}}</span>
-            </a>
-            </v-flex>
-            <a v-if="!($route.path == '/' || $route.path == '/about-us')" class="caja-logo2" href="/">
+<!--             <a v-if="!($route.path == '/' || $route.path == '/about-us')" class="caja-logo2" href="/">
               <span class="logonegativo">{{APP_NAME}}</span>
-            </a>
+            </a> -->
           </v-layout>
         </v-toolbar-title>
         <v-spacer></v-spacer>
@@ -59,7 +75,7 @@
               <v-btn @click="$router.push('/account/signup')" class="textpres--text" flat>Registrar</v-btn>
               <v-btn @click="$router.push('/account/login')" class="textpres--text" flat>Iniciar sesión</v-btn>
             </v-toolbar-items>
-         </v-toolbar>            
+         </v-toolbar>
  <!--            <el-dropdown class="ml-3">
               <a href="/account/login">
                 <span class="el-dropdown-link">Iniciar sesión
@@ -104,7 +120,11 @@
     </div>
   </div v-if="$route.path == '/admin'">
 </template>
-<style scoped>
+<style>
+.color-fondo{
+  background: linear-gradient(302deg, #060f2c, #3e3a6b) ! important;
+}
+
 a {
   text-decoration-line: none;
   color: #606266;
@@ -194,7 +214,6 @@ a {
 }
 
 .caja-logo-navigation {
-  background-color: #ff595e;
   height: 100px;
 }
 

@@ -158,7 +158,7 @@
                        <v-divider></v-divider>
                      </v-flex>
                      <v-flex xs12 mt-3>                       
-                        <editor-content class="editor__content" :editor="editor" />
+                        <editor-content class="editor__content fokus" :editor="editor" />
                       </v-flex>
                      <v-flex xs12  mt-4>
                        <v-divider></v-divider>
@@ -330,9 +330,9 @@ export default {
   }
 };
 </script>
-<style>
+<style scoped>
 
-*:focus {
+.fokus:focus {
   outline: none ! important;
   color: transparent ! !important;
   border: 0px;
