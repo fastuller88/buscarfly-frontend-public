@@ -3,9 +3,9 @@
     <div id="dashboard" class="greygit">
       <Menu></Menu>
     </div>
-    <div class="greygit">
+    <div class="data.status == 'initial ? 'greygit' : 'white'">
       <v-layout row wrap align-content-center align-content-space-between justify-center>
-        <v-flex md3 class="white">
+        <v-flex md3 class="white" v-if="data.status!='initial'">
           <v-card flat>
             <v-layout pa-4 row wrap fluid fill-height>
               <v-flex>
@@ -40,22 +40,25 @@
             </v-layout>
           </v-card>
         </v-flex>
-        <v-flex md6 class="text-xs-left panel-tours" px-2>
+        <v-flex md6 v-if="data.status!='initial'" class="text-xs-left panel-tours" px-2>
           <PanelTours></PanelTours>
         </v-flex>
-        <v-flex md3 class="" pr-3 mt-4>
-        <PanelStatistics></PanelStatistics>
+        <v-flex md3 class="" pr-3 mt-4 v-if="data.status!='initial'">
+          <PanelStatistics></PanelStatistics>
 
-<!--           <v-card class="mx-auto card-resultado my-3" max-width="400" flat>
-            <v-card-title>
-              <span class="subheading font-weight-bold">Actividad reciente</span>
-            </v-card-title>
-            <v-card-text>
-            <span class="body-1 font-weight-bold">Ruta creada Cuenaca-Gualaquiza</span><br/>
-            <small class="gris--text">Alguna información extra -</small> <small class="gris--text"> Otra mierda</small>
-            </v-card-text>
-          </v-card> -->
+  <!--           <v-card class="mx-auto card-resultado my-3" max-width="400" flat>
+              <v-card-title>
+                <span class="subheading font-weight-bold">Actividad reciente</span>
+              </v-card-title>
+              <v-card-text>
+              <span class="body-1 font-weight-bold">Ruta creada Cuenaca-Gualaquiza</span><br/>
+              <small class="gris--text">Alguna información extra -</small> <small class="gris--text"> Otra mierda</small>
+              </v-card-text>
+            </v-card> -->
 
+        </v-flex>
+        <v-flex md9 v-else class="text-xs-left" px-2>
+          <PanelSteps></PanelSteps>
         </v-flex>
       </v-layout>
     </div>
@@ -67,6 +70,7 @@ import PanelRoutes from './panelDashboard/PanelRoutes';
 import PanelTimeTables from './panelDashboard/PanelTimeTables';
 import PanelTours from './panelDashboard/PanelTours';
 import PanelStatistics from './panelDashboard/PanelStatistics';
+import PanelSteps from './panelDashboard/PanelSteps';
 import store from '../../store'
 import { APIENDPOINT, URLWEB, HTTP } from '../../app.config';
 import Menu from './MainMenu'
@@ -77,7 +81,8 @@ export default {
     PanelRoutes,
     PanelTimeTables,
     PanelTours,
-    PanelStatistics
+    PanelStatistics,
+    PanelSteps
   },
   data() {
     return {
