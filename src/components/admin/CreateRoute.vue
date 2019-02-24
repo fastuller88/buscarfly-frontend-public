@@ -37,7 +37,7 @@
                       <v-flex xs12 sm12 md6 lg6>
                         <v-card flat class="pa-4 caja-rutas">
                           <v-layout row wrap>
-                            <SortableList :useDragHandle=isEdit lockAxis="y" @input="updateRoutes($event)" v-model="stopsList" class="transparent white--text">
+                            <SortableList v-if="stopsList.length > 0" :useDragHandle=isEdit lockAxis="y" @input="updateRoutes($event)" v-model="stopsList" class="transparent white--text mb-3">
                               <v-layout row wrap v-for="(item, index) in stopsList" align-center>
                                 <v-flex xs10>
                                   <SortableItem :isEdit="isEdit" :index="index" :key="index" :item="item"></SortableItem>
@@ -50,11 +50,9 @@
                             </SortableList>
                             <!--  seccion del buscador -->
                             <v-layout row wrap>
-                              <v-flex xs12>
-                                <section class="stops-list-header transparent">
-                                  <footer>
+                              <v-flex xs12 class="stops-list-header transparent">
                                     <v-layout wrap row>
-                                      <v-flex xs12 mt-2 v-if="!isEdit">
+                                      <v-flex xs12 mt-2 v-if="!isEdit" pb-3>
                                         <v-layout row wrap justify-center justify-space-between>
                                           <v-autocomplete outline return-object @input="handleChangePlace" :items="placesList" item-text="label" v-model="lugarParada" :label="stopsList.length ==0 ? 'Terminal, dirección o ciudad de partida':' Terminal, dirección o ciudad de destino'" hide-details hide-selected prepend-inner-icon="trip_origin" clearable ref="selectplace">
                                             <template slot="no-data">
@@ -97,8 +95,6 @@
 															      	<span class="caption gris--text">Empieza cada búsqueda con la palabra terminal, estación o aeropuerto <code class="primary--text">(Ej. Terminal Cuenca)</code>. En caso que no exista la ubicación, indica la dirección del lugar de partida o llegada <code class="primary--text">(Ej. Avenida España)</code>. Por último, si no encuentras lo buscado, solo escribe la ciudad <code class="primary--text">(Ej. Cuenca)</code>.</span><br/>
 															      </v-flex> -->
                                     </v-layout>
-                                  </footer>
-                                </section>
                               </v-flex>
                             </v-layout>
                           </v-layout>
@@ -459,6 +455,7 @@ export default {
       },
       daysOfWeek: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'],
       iconDays: 'check_box_outline_blank',
+      isTour : false
     }
   },
   filters: {
@@ -486,7 +483,7 @@ export default {
 
   },
   created() {
-
+    this.isTour = this.$route.query.tour == 'true';
     //var geocoder = new google.maps.Geocoder;
     L.mapbox.accessToken = MBOX_ACC_TOKEN;
     this.initialize();
@@ -527,6 +524,15 @@ export default {
     //this.mboxMap.scrollWheelZoom.disable();
   },
   methods: {
+    showInfo(){
+      this.$notify({
+        title: "Exitoso",
+        message: "Ruta guardada!!!",
+        type: "success"
+        // offset: 50,
+        // position: 'top-left'
+      });
+    },    
     afterSave() {
       this.dialog = false;
       if (this.isEdit)
@@ -1322,7 +1328,13 @@ export default {
         }).then((res) => {
           console.log(res);
           if (res.status == 200) {
-            this.dialog = true
+            this.showInfo();
+            if(!this.isTour)
+              this.afterSave();
+            else{
+              this.$router.push(this.COMPANY_DOMAIN+'/dashboard');
+            }
+            // this.dialog = true
           }
         })
         .catch((err) => {
@@ -1371,7 +1383,7 @@ export default {
 .stops-list-header {
   background: #fff;
   /*margin: 30px 0 40px 0;*/
-  position: relative;
+  /*position: relative;*/
   /*box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2), 0 25px 50px 0 rgba(0, 0, 0, 0.1);*/
 }
 

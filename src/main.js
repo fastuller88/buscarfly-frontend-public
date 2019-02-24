@@ -28,6 +28,12 @@ Vue.use(VueI18n)
 
 Vue.use(ElementUI, { locale })
 
+
+import VueTour from 'vue-tour'
+require('vue-tour/dist/vue-tour.css')
+
+Vue.use(VueTour)
+
 const translations = {
   'en': {
     'Horarios de Buses y Busetas': 'Locaso'

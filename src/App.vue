@@ -1,6 +1,6 @@
 <template>
   <v-app class="white">
-    <router-view style="min-height:650px" />
+    <router-view style="min-height:750px" />
     <!-- set progressbar -->
     <vue-progress-bar></vue-progress-bar>
     <app_footer v-if="showFooter()"></app_footer>

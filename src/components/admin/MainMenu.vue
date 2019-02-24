@@ -14,7 +14,7 @@
       <!--       <h1 v-show="horario.logo" class="title gris--text mb-0">{{ horario.cooperativa }}</h1> -->
       <el-dropdown class="ma-0 pa-0">
         <div class="el-dropdown-link">
-          <img v-show="isLogo" height="35px"  :src="logo"  class="avatar-logo"></img>
+          <img id="v-step-0" v-show="isLogo" height="35px"  :src="logo"  class="avatar-logo"></img>
           <v-icon color="white">expand_more</v-icon>
         </div>
         <el-dropdown-menu slot="dropdown" class="my-2">

@@ -393,7 +393,8 @@ export default {
 			searchInput: "",
 			toDelete: "",
 			companyId: null,
-			tour: ""
+			tour: "",
+			isTour: false,
 		};
 	},
 	computed: {
@@ -410,6 +411,15 @@ export default {
 		}
 	},
 	methods: {
+    showInfo(tour){
+      this.$notify({
+        title: "Exitoso",
+        message: "Precios guardados",
+        type: "success"
+        // offset: 50,
+        // position: 'top-left'
+      });
+    },		
 		goto() {
 			this.dialog = false;
 			this.$router.push(this.COMPANY_DOMAIN+`/admin/route/${this.routeSelected._id}/prices`);
@@ -500,7 +510,13 @@ export default {
 				HTTP.post("admin/price/new", data)
 					.then(res => {
 						if (res.status == 200) {
-							this.dialog = true;
+							this.showInfo();
+							if(!this.isTour)
+								this.goto()
+							else
+								this.$router.push(this.COMPANY_DOMAIN+'/dashboard');
+							//this.dialog = true;
+
 						}
 					})
 					.catch(err => {
@@ -677,6 +693,7 @@ export default {
 		}
 	},
 	created() {
+		this.isTour = this.$route.query.tour == 'true';
 		this.route = this.$route.params.route;
 		this.companyId = localStorage.getItem("companyId");
 		this.cargarCompany();

@@ -53,7 +53,7 @@
     </v-layout>
   </div>
 </template>
-<script scoped>
+<script>
 import axios from 'axios';
 import { HTTP } from '../../app.config';
 require('../../../static/css/style.css');
@@ -151,7 +151,7 @@ export default {
     consultarEmail() {
       HTTP.get('user/auth/' + this.registro.email)
         .then(response => {
-          if (response.data.message === "ok")
+          if (response.data.message == "ok")
             this.validacion_email = true;
           else this.validacion_email = false;
         })

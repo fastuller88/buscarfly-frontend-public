@@ -3,10 +3,10 @@
     <div id="dashboard" class="greygit">
       <Menu></Menu>
     </div>
-    <div class="data.status == 'initial ? 'greygit' : 'white'">
+    <div :class="getClass()" v-if="isCompleteLoad">
       <v-layout row wrap align-content-center align-content-space-between justify-center>
         <v-flex md3 class="white" v-if="data.status!='initial'">
-          <v-card flat>
+          <v-card flat class="white">
             <v-layout pa-4 row wrap fluid fill-height>
               <v-flex>
                 <v-flex xs12 mb-3>
@@ -96,9 +96,13 @@ export default {
       urlLogos: "./upload/",
       showUpload: false,
       imageUrl: '',
+      isCompleteLoad: false,
     }
   },
   methods: {
+    getClass(){
+      return this.data.status == "initial" ? "white" : "greygit";   
+    },
     goToSettigns() {
       this.$router.push('/admin/settings/profile')
     },
@@ -115,6 +119,7 @@ export default {
       .then(response => {
         let infoCompany = response.data.company
         this.data = infoCompany;
+        this.isCompleteLoad = true;
         this.$Progress.finish();
       }).catch(e => {
         console.log(e)
@@ -130,6 +135,6 @@ export default {
   position: relative;
 }
 .panel-tours{
-  /*min-height: 700px;*/
+  min-height: 800px;
 }
 </style>

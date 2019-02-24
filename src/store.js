@@ -48,8 +48,10 @@ export default new Vuex.Store({
           commit('authUser', {
             token: res.data.idToken,
             userId: res.data.localId,
-            companyId: res.data.companyId
+            companyId: res.data.companyId,
+            domain: authData.domain
           })
+
 
           const now = new Date()
           const expirationDate = new Date(res.data.expiresIn * 1000)
@@ -59,10 +61,11 @@ export default new Vuex.Store({
           localStorage.setItem('companyId', res.data.companyId)
           localStorage.setItem('logo', res.data.logo)
           localStorage.setItem('userEmail', res.data.userEmail)
-          localStorage.setItem('domain', res.data.domain)
+          localStorage.setItem('domain', authData.domain)
           // dispatch('storeUser', authData)
           //dispatch('setLogoutTimer', res.data.expiresIn)
-          router.replace('/'+res.data.domain+'/admin')
+          console.log("-------["+authData.domain);
+          router.replace('/'+authData.domain+'/dashboard')
         })
         .catch(error => console.log(error))
     },
@@ -87,7 +90,7 @@ export default new Vuex.Store({
               domain: res.data.domain
             })
             dispatch('setLogoutTimer', res.data.expiresIn)
-             router.replace('/'+res.data.domain+'/admin')
+             router.replace('/'+res.data.domain+'/dashboard')
           })
           .catch(error => console.log(error))
         setTimeout(function() { resolve() }, 5000)

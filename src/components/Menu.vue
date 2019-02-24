@@ -120,7 +120,7 @@
     </div>
   </div v-if="$route.path == '/admin'">
 </template>
-<style>
+<style scoped>
 .color-fondo{
   background: linear-gradient(302deg, #060f2c, #3e3a6b) ! important;
 }

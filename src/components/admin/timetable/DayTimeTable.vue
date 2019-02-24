@@ -186,7 +186,7 @@
                     </v-layout>
                   </v-flex>
                 </v-layout>
-                <v-btn fab small @click.native="putNewTour()" color="primary" class="white--text mt-3">
+                <v-btn v-show="!isTour" fab small @click.native="putNewTour()" color="primary" class="white--text mt-3">
                   <v-icon color="white">add</v-icon>
                 </v-btn>
               </v-form>
@@ -335,7 +335,8 @@ export default {
       dialogRepeat: false,
       tourToSave: {},
       dialogTexArea: false,
-      messageReasonChange: ''
+      messageReasonChange: '',
+      isTour: false,
     };
   },
   filters: {},
@@ -428,6 +429,9 @@ export default {
                 if (res.status == 200) {
                   this.updateLoadings(tour, false);
                   this.showInfo(tour);
+                  if(this.$route.query.tour == 'true')
+                    this.$router.push(this.COMPANY_DOMAIN+'/dashboard');
+
                   //this.dialog = true;
                   //this.isSaved = false;
                 }
@@ -468,6 +472,8 @@ export default {
           if (res.status == 200) {
             this.updateLoadings(tour, false);
             this.showInfo(tour);
+            if(this.$route.query.tour == 'true')
+              this.$router.push(this.COMPANY_DOMAIN+'/dashboard');            
           }
         })
         .catch(err => {
@@ -762,6 +768,7 @@ export default {
 
   },
   created() {
+    this.isTour = this.$route.query.tour == 'true';
     this.timeTableId = this.$route.params.id;
     this.date = this.$route.params.date;
     this.companyId = localStorage.getItem("companyId");

@@ -5,7 +5,7 @@
     <v-flex xs12 mt-3 mb-2 px-3>
 
         <span class="headline">Administración</span><br/>
-        <span class="gris--text subheading">Administra fácilmente tu flota de tranporte. <strong>Algúnas secciones se irán habilitando según lo vayas configurando</strong></span><br/>
+        <span class="gris--text subheading">Administra fácilmente tu flota de tranporte</span><br/>
 
     </v-flex>
     <v-flex xs12 mb-3>
@@ -65,7 +65,7 @@
           <v-container fluid grid-list-lg>
             <v-layout wrap>
               <v-flex xs12>
-                  <v-layout row wrap py-1 px-4 class="transparent">
+                  <v-layout row wrap py-2 px-4 class="transparent">
                     <v-flex xs2 text-xs-left>
                       <img src="/static/img/ilustraciones/undraw_Lighthouse_frb8.svg" height="70px" />
                       </v-flex>
@@ -93,7 +93,7 @@
               </v-flex>
               <v-flex xs12>
 
-                  <v-layout row wrap py-1 px-4 class="transparent">
+                  <v-layout row wrap py-2 px-4 class="transparent">
                     <v-flex xs2 text-xs-left>
                       <img src="/static/img/ilustraciones/undraw_map_light_6ttm.svg" height="70px" />
 											</v-flex>
@@ -118,7 +118,7 @@
                 <v-divider></v-divider>
               </v-flex>
               <v-flex xs12>
-                  <v-layout row wrap py-1 px-4>
+                  <v-layout row wrap py-2 px-4>
                     <v-flex xs2 text-xs-left>
                       <img src="/static/img/ilustraciones/undraw_maker_launch_crhe.svg" height="70px" />
 											</v-flex>
@@ -139,7 +139,7 @@
                 <v-divider></v-divider>
               </v-flex>
               <v-flex xs12>
-                  <v-layout row wrap py-1 px-4>
+                  <v-layout row wrap py-2 px-4>
                     <v-flex xs2 text-xs-left>
                       <img src="/static/img/ilustraciones/undraw_wallet_aym55.svg" height="70px" />
 											</v-flex>
@@ -163,7 +163,7 @@
                 <v-divider></v-divider>
               </v-flex>
               <v-flex xs12>
-                  <v-layout row wrap py-1 px-4>
+                  <v-layout row wrap py-2 px-4>
                     <v-flex xs2 text-xs-left>
                       <img src="/static/img/ilustraciones/undraw_schedule_pnbk.svg" height="70px" />
 											</v-flex>
@@ -186,7 +186,7 @@
                 <v-divider></v-divider>
               </v-flex>
               <v-flex xs12>
-                  <v-layout row wrap py-1 px-4>
+                  <v-layout row wrap py-2 px-4>
                     <v-flex xs2 text-xs-left>
                       <img src="/static/img/ilustraciones/undraw_calendar_dutt.svg" height="70px" />
                       </v-flex>
@@ -209,7 +209,7 @@
                 <v-divider></v-divider>
               </v-flex>              
               <v-flex xs12>
-                  <v-layout row wrap py-1 px-4>
+                  <v-layout row wrap py-2 px-4>
                     <v-flex xs2 text-xs-left>
                       <img src="/static/img/ilustraciones/undraw_team_ih79.svg" height="70px" />
 											</v-flex>
@@ -221,7 +221,7 @@
                               Ventanilla<v-icon class="pl-2">add</v-icon>
                             </v-btn>
                             <v-btn class="button-secondary" dark to="admin/routes/new">
-                              AGENCIAS<v-icon class="pl-2">add</v-icon>
+                              Agencias<v-icon class="pl-2">add</v-icon>
                             </v-btn>
                           </v-flex>
                         </v-layout>
@@ -232,7 +232,7 @@
                 <v-divider></v-divider>
               </v-flex>
               <v-flex xs12>
-                  <v-layout row wrap py-1 px-4>
+                  <v-layout row wrap py-2 px-4>
                     <v-flex xs2 text-xs-left>
                       <img src="/static/img/ilustraciones/undraw_printing_invoices_5r4r.svg" height="70px" />
 											</v-flex>

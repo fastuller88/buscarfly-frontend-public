@@ -19,7 +19,7 @@
           <v-flex xs12 mb-3>
             <v-divider></v-divider>
           </v-flex>
-          <v-flex xs6>
+          <v-flex xs12>
 						<v-card flat>
 							<v-flex md12>
 								<places
@@ -42,7 +42,7 @@
 
 						</v-card>
 					</v-flex>
-					<v-flex xs6 v-show="isVisible">
+					<v-flex xs12 md6 v-show="isVisible">
 						<v-form ref="formPlaces" lazy-validation>
 							<v-container grid-list-xs fluid>
 								<v-layout wrap row>
@@ -151,6 +151,7 @@ export default {
 	},
 	data() {
 		return {
+			isTour: false,
 			COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),			
 			placesList:[],
 			alert: false,
@@ -203,6 +204,8 @@ export default {
 		}
 	},
 	created() {
+		this.isTour = this.$route.query.tour == 'true';
+		console.log(this.isTour)
 		L.mapbox.accessToken = MBOX_ACC_TOKEN;
 		if(this.$route.query.place){
     HTTP.get('company/places/' + localStorage.getItem('companyId'))
@@ -282,7 +285,11 @@ export default {
 					})
 						.then(res => {
 							console.log(res);
-							this.dialog = true;
+							//this.dialog = true;
+							if(!this.isTour)
+								this.$router.push(this.COMPANY_DOMAIN+'/admin/places');
+							else
+								this.$router.push(this.COMPANY_DOMAIN+'/dashboard');
 						})
 						.catch(err => {
 							console.log(err);
