@@ -60,7 +60,7 @@
 
 								      >
 													<v-flex xs6 text-xs-center>
-														<span class="title gris--text">Ningún horario para el día de hoy</span>
+														<span class="title gris--text">Ningún recorrido para el día de hoy</span>
 													</v-flex>
 								      </v-layout>
 								    </template>

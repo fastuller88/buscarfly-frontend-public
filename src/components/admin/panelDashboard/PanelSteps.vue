@@ -168,7 +168,7 @@ export default {
       messageTitle: '',
       messages: [{
           value: true,
-          text: '¡Aquí empieza nuestro viaje juntos! 🚀. Empecemos a configurar tu cuenta',
+          text: '¡Aquí empieza nuestro viaje juntos! 🚀 Empecemos a configurar tu cuenta',
           title: 'Registrar cuenta',
           detail: 'Configuración básica de los datos de tu empresa',
           link: '/dashboard/',
@@ -180,7 +180,7 @@ export default {
         },
         {
           value: false,
-          text: 'Aquí empieza nuestro viaje juntos! 🚀. Empecemos a configurar tu cuenta',
+          text: '¡Aquí empieza nuestro viaje juntos! 🚀 Empecemos a configurar tu cuenta',
           title: 'Ingresa tus primeros lugares de una ruta',
           detail: 'Terminales, aeropuertos, estaciones o paradas de subida y bajada de pasajeros',
           link: '/admin/places/new?tour=true',
@@ -381,6 +381,8 @@ export default {
   created() {
     this.getPlaces();
     this.totalSteps = this.messages.length;
+    console.log("toatl steps" + this.totalSteps);
+    console.log("longitud mensajes"+this.messages.length)
     this.isCompleted = false;
     let companyId = localStorage.getItem('companyId');
     HTTP.get('admin/company/' + companyId)

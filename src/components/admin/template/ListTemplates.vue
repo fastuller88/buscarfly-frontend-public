@@ -45,7 +45,7 @@
     <v-dialog v-model="dialog" max-width="500" persistent>
       <v-card>
          <v-card-title class="headline"><v-icon x-large color="info2" class="mr-2">info</v-icon>Aviso</v-card-title>
-        <v-card-text><span>Al eliminar la plantilla <span class="highlighted">{{toDelete.name}}</span>, los horarios que ya hayas generado con esta plantilla no sufriran cambios.</span><br/><br/><span class="body-1">¿Eliminar?</span></v-card-text>
+        <v-card-text><span>Al eliminar la plantilla <span class="highlighted">{{toDelete.name}}</span>, los horarios que ya hayas generado con esta plantilla no sufrirán cambios.</span><br/><br/><span class="body-1">¿Eliminar?</span></v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="btndialog" flat="flat" @click.native="dialog=false">Cancelar</v-btn>

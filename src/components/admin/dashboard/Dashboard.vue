@@ -195,7 +195,7 @@
                           <v-flex xs12 text-xs-left>
                             <span class="title negro--text pl-2 font-weight-medium">Recorridos</span><br />
                             <div class="pl-2">
-                             <span class="gris--text font-weight-thin">Planifición flexible de tus recorridos. Simplemente crea cada recorrido en el momento de su salida real, sin preocuparse por las reglas y los patrones del calendario. Si tus recorridos son recurrentes y siguen un patrón puedes aplicar una plantilla fácilmente</span><br/>
+                             <span class="gris--text font-weight-thin">Planifición flexible de tus recorridos. Simplemente crea cada recorrido en el momento de su salida real, sin preocuparte por las reglas y los patrones del calendario. Si tus recorridos son recurrentes y siguen un patrón puedes aplicar una plantilla fácilmente</span><br/>
                            </div>
                             <v-btn  class="button-secondary"  dark to="admin/timetable/list-timetable">
                               Planificaciones<v-icon class="pl-2">calendar_today</v-icon>
@@ -218,10 +218,10 @@
                           <v-flex xs12 text-xs-left>
                             <span class="title negro--text pl-2 font-weight-medium">Usuarios</span><br />
                             <v-btn  class="button-primary"  dark to="admin/routes/new">
-                              Ventanilla<v-icon class="pl-2">add</v-icon>
+                              Nuevo<v-icon class="pl-2">add</v-icon>
                             </v-btn>
                             <v-btn class="button-secondary" dark to="admin/routes/new">
-                              Agencias<v-icon class="pl-2">add</v-icon>
+                              Mis Usuarios<v-icon class="pl-2">list</v-icon>
                             </v-btn>
                           </v-flex>
                         </v-layout>

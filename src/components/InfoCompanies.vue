@@ -227,7 +227,7 @@ export default {
 };
 
 </script>
-<style>
+<style scoped>
 .start{
 	background-image:url(/static/img/ilustraciones/bg_shape.png);
   width: 100%;

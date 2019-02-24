@@ -78,7 +78,7 @@ export default {
 };
 
 </script>
-<style>
+<style scoped>
 .page {
   background-image: linear-gradient(to top, #e9eeff, #fff);
 }

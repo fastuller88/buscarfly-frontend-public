@@ -149,6 +149,7 @@ router.beforeEach(function(to, from, next) {
     path == "/account/signup" ||
     path == "/about" ||
     path == "/infocom" ||
+    path == "/features" ||
     path == "/companies" ||
     path == "/about-us" ||
     path == "/terms" ||
