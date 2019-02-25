@@ -14,7 +14,7 @@
           <v-flex xs12 my-3>
             <el-progress :show-text="false" :percentage="porcentage" :stroke-width="10" color="primary"></el-progress>
           </v-flex>
-          <v-flex xs12 v-show="totalSteps != messages.length">
+          <v-flex xs12 v-show="countCompleteSteps != messages.length">
             <v-layout v-for="step, idx in messages">
               <v-flex xs12 :class="messages[idx-1] ? messages[idx-1].value ? '' : 'disabled' : ''">
                 <v-checkbox hide-details readonly v-model="step.value" :label="step.title">
@@ -25,13 +25,13 @@
                     </router-link>
                     <v-chip small v-if="step.data.length < step.constraint && step.data.length>0" color="fly" text-color="white">{{step.constraintMssg}}
                     </v-chip>
-                    <!--     
-                    esto es para mostrar los postlink                 
+                    <!--
+                    esto es para mostrar los postlink
                     <v-tooltip bottom max-width="200" color="fly" v-if="step.postLink">
                       <v-icon slot="activator" color="fly">notification_important</v-icon>
                       <span>{{step.postLink}}</span>
                     </v-tooltip> -->
-                    <!-- 
+                    <!--
                     <v-chip small  v-if="step.postLink"
                       color="fly" text-color="white">{{step.postLink}}
                     </v-chip>      -->
@@ -48,11 +48,11 @@
               </v-flex>
             </v-layout>
           </v-flex>
-          <v-flex xs12 mt-1 v-if="totalSteps == messages.length">            
+          <v-flex xs12 mt-1 v-if="countCompleteSteps == messages.length">
             <v-layout row wrap>
 <!--             <v-flex xs12>
               <v-divider></v-divider>
-            </v-flex>   -->       
+            </v-flex>   -->
             <v-flex xs12>
               <span class="title textpres2--text">Mira estos enlances para familiarizarte</span>
             </v-flex>
@@ -60,58 +60,58 @@
                 <router-link :to="COMPANY_DOMAIN+'/admin'" class="link-blue">
                   <span class="subheading">Administración</span>
                 </router-link><v-icon small @click="startTour" color="primary">info</v-icon><br/>
-                 <span class="gris--text font-weight-thin">Aquí encontraras todos los temas que ya hemos revisado, además de otras funcionalidades que te ayudarán en el control total de tu flota de transporte</span>
-              </v-flex>              
+                 <span class="gris--text font-weight-thin">Aquí encontrarás todas las funcionalidades que te ayudarán en el control total de tu flota de transporte</span>
+              </v-flex>
               <v-flex xs12 mt-3>
                 <router-link :to="COMPANY_DOMAIN+'/admin/schedule/search'" class="link-blue">
                   <span class="subheading">Boletría</span>
                 </router-link><br/>
-                <span class="gris--text font-weight-thin">Búsqueda aquí los recorridos creados</span>
-              </v-flex>                 
+                <span class="gris--text font-weight-thin">Busca aquí el recorrido creado que quieras hacer una venta en ventanilla</span>
+              </v-flex>
               <v-flex xs12 mt-3>
                 <router-link :to="COMPANY_DOMAIN+'/admin/tickets'" class="link-blue">
                   <span class="subheading">Consulta de boletos</span>
                 </router-link><br/>
-                <span class="gris--text font-weight-thin">Experimenta las funcionalidades de la cosulta de boletos</span>
+                <span class="gris--text font-weight-thin">Revisa todos los movimientos de los boletos</span>
               </v-flex>
-         
+
               <v-flex xs12 mt-3>
                 <router-link :to="COMPANY_DOMAIN+'/admin/settings/profile'" class="link-blue">
                   <span class="subheading">Configuraciones</span>
                 </router-link><v-icon small @click="startTour" color="primary">info</v-icon><br/>
-                <span class="gris--text font-weight-thin">Completa todos los datos sobre</span>
-              </v-flex> 
-              <v-flex xs12 mt-3>
-                <router-link :to="COMPANY_DOMAIN+'/reservaciones'" class="link-blue">
-                  <span class="subheading">Venta en línea</span>
-                </router-link><br/>
-                <span class="gris--text font-weight-thin">Este página será por la que tus clientes podrá comprar pasajes. No olvides comunicarte con nosotros para activar tu cuenta.</span>
-              </v-flex>       
+                <span class="gris--text font-weight-thin">Configura los datos importantes sobre tu empresa</span>
+              </v-flex>
               <v-flex xs12 mt-3>
                 <router-link to="/docs" class="link-blue">
                   <span class="subheading">Documentación</span>
                 </router-link><br/>
-                <span class="gris--text font-weight-thin">Para conocer a totalidad las funcionales de {{APP_NAME}} hecha un vistazo a nustra documentación</span>
-              </v-flex>               
+                <span class="gris--text font-weight-thin">Para conocer a totalidad las funcionales de {{APP_NAME}} hecha un vistazo a la documentación</span>
+              </v-flex>
+              <v-flex xs12 mt-3>
+                <router-link :to="COMPANY_DOMAIN+'/reservaciones'" class="link-blue">
+                  <span class="subheading">Venta en línea</span>
+                </router-link><br/>
+                <span class="gris--text font-weight-thin">Tu clientes podrán comprar en línea por este página. No olvides comunicarte con nosotros para activar tu cuenta.</span>
+              </v-flex>
               <v-flex xs12 mt-3>
                 <v-divider></v-divider>
-              </v-flex>                         
+              </v-flex>
 <!--               <v-flex xs12 mt-3>
                 <span class="gris--text font-weight-regular">Cuando te sientas listo no olvides cambiar de modo pruebas a modo operacional para iniciar tus operaciones. Desde ese momento solo se mostrarán los recorridos y ventas que realices en modo operacional</span>
-              </v-flex>  -->              
+              </v-flex>  -->
               <v-flex xs12 mt-3>
-                <span class="gris--text font-weight-regular">Para poder vender en línea tendrás que completar los siguientes pasos</span>
+                <span class="gris--text font-weight-regular">Para poder vender en línea tendrás que completar los siguientes pasos:</span>
                 <ul>
                   <!-- <li class="gris--text font-weight-thin">Estar en modo operacional</li> -->
-                  <li class="gris--text font-weight-thin">Activar la visibilidad en el área general de las configuraciones</li>
-                  <li class="gris--text font-weight-thin">Haber registrado una cuenta bancaria</li>
-                  <li class="gris--text font-weight-thin">Tu cuenta debe haber sido validada. Cominícate con nostros y te ayudaramos activando tu cuenta {{APP_NAME}} para que empieces a vender en línea</li>
+                  <li class="gris--text font-weight-thin">Tu cuenta debe haber sido validada. Comunícate con nostros y te ayudaramos activando tu cuenta {{APP_NAME}} y empezarás a vender en línea</li>
+                  <li class="gris--text font-weight-thin">Haber registrado una cuenta bancaria</li>                    
+                  <li class="gris--text font-weight-thin">Activar la visibilidad en el área general de las configuraciones</li>                
                 </ul>
-              </v-flex>  
+              </v-flex>
               <v-flex xs12 sm3 mt-3>
-                <v-btn block @click="cahngeStatusCompany" large class="button-primary white--text text-uppercase">¡entendí todo!</v-btn><br/>
-                
-              </v-flex>                                             
+                <v-btn block @click="cahngeStatusCompany" large class="button-primary white--text text-uppercase">CONTINUAR</v-btn><br/>
+
+              </v-flex>
             </v-layout>
           </v-flex>
         </v-layout>
@@ -149,20 +149,21 @@ export default {
             buttonNext: 'Siguiente',
             buttonStop: 'Cerrar'
           }
-        },      
+        },
       steps: [
           {
             target: '#v-step-0',  // We're using document.querySelector() under the hood
             content: `Administación y configuraciones`
           },
 
-        ],      
+        ],
       data: {},
       tours: '',
       dialog: false,
       searchInput: "",
       tourOriginal: '',
       isCompletedSales: true,
+      countCompleteSteps: 0,
       totalSteps: 8,
       porcentage: 0,
       messageTitle: '',
@@ -212,7 +213,7 @@ export default {
           constraintMssg: '',
           data: {},
           updateTitle: true,
-          disabled: true,          
+          disabled: true,
         },
         {
           value: false,
@@ -225,7 +226,7 @@ export default {
           constraintMssg: '',
           data: {},
           updateTitle: true,
-          disabled: true,          
+          disabled: true,
         },
         // {
         //   value: false,
@@ -240,7 +241,7 @@ export default {
         //   updateTitle: true,
         //   postLink: 'Tu cuenta esta configurado en modo pruebas, los recorridos y ventas que realices no serán tomados en cuenta en la operación real de tu empresa',
         //   disabled: true,
-        // }        
+        // }
       ]
     }
   },
@@ -263,7 +264,7 @@ export default {
             this.$router.go(this.COMPANY_DOMAIN+'/dashboard');
             console.log("terminado tour")
           })
-    },    
+    },
     startTour(){
       this.$tours['myTour'].start();
     },
@@ -271,16 +272,16 @@ export default {
 
     },
     updateVluesSteps() {
-      let countCompleteSteps = 0;
+      this.countCompleteSteps = 0;
       this.messages = _.map(this.messages, messg => {
         // console.log(messg.data)
         messg.value = messg.data.length >= messg.constraint;
         if (messg.value)
-          countCompleteSteps++;
+          this.countCompleteSteps++;
         return messg;
       });
-      // console.log(countCompleteSteps);
-      this.getMessage(countCompleteSteps);
+      // console.log(this.countCompleteSteps);
+      this.getMessage(this.countCompleteSteps);
 
     },
     getMessage(step) {
@@ -292,7 +293,7 @@ export default {
       }else{
         messagesPostFix = this.APP_NAME;
       }
-      
+
       this.messageTitle = this.messages[messidx].text + ' ' + messagesPostFix;
     },
     getPlaces() {
@@ -318,7 +319,7 @@ export default {
           let data = response.data.data;
           let timetables = _.filter(data, timetable=>{
             return timetable.active == true;
-          });     
+          });
           let totalTours = _.reduce(timetables, function(memo, timetable){
             return memo + timetable.total;
           }, 0)
@@ -334,8 +335,8 @@ export default {
         .catch(e => {
           console.log(e);
 
-        });      
-  },    
+        });
+  },
     // getTours() {
     //   let companyId = localStorage.getItem('companyId');
     //   let fechaEnviar = moment().format("DD-MM-YYYY")

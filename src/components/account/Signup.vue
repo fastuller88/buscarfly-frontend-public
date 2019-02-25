@@ -5,7 +5,7 @@
       <v-flex xs12 text-xs-center>
         <v-layout row wrap justify-center align-center>
                <v-flex xs12 text-xs-center >
-                    <span class="display-1 white--text">Únete a Rrutas</span><br />
+                    <span class="display-1 white--text">Únete a {{APP_NAME}}</span><br />
                     <span class="subheading grey--text">Administra tu flota de transporte y vende boletos por internet</span><br />
                 </v-flex>  
         </v-layout>        
@@ -21,10 +21,10 @@
                   <v-text-field label="Nombre de la empresa de transporte" v-model="registro.nombre" :rules="[rules.required, rules.nombre]"></v-text-field>
                 </v-flex>
                 <v-flex xs12>
-                  <v-text-field mask="nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn" label="Dominio de la empresa" prefix="https://rrutas.com/" v-model="registro.domain" :rules="[rules.required, rules.nombre,  rules.domain_unico]"></v-text-field>
+                  <v-text-field mask="nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn" label="Dominio de la empresa" :prefix="getPrefix()" v-model="registro.domain" :rules="[rules.required, rules.nombre,  rules.domain_unico]"></v-text-field>
                 </v-flex>
                 <v-flex xs12>
-                  <v-autocomplete v-model="country" :loading="loading" :rules="[rules.required]" :items="items" item-text="name" no-data-text="" item-value="name" :search-input.sync="search" cache-items label="País" return-object></v-autocomplete>
+                  <v-autocomplete v-model="country" :loading="loading" :rules="[rules.required]" :items="items" item-text="name" no-data-text="Escribe el País" item-value="name" :search-input.sync="search" cache-items placeholder="Escribe el País" label="País" return-object></v-autocomplete>
                 </v-flex>
                 <v-flex xs12>
                   <v-text-field label="Correo electrónico" v-model="registro.email" :rules="[rules.required, rules.email, rules.email_unico]"></v-text-field>
@@ -33,7 +33,9 @@
                   <v-text-field label="Contraseña" v-model="registro.clave" :rules="[rules.required, rules.clave]" :append-icon="e1 ? 'visibility' : 'visibility_off'" hint="Mínimo 8 caracteres" :append-icon-cb="() => (e1 = !e1)" :type="e1 ? 'password' : 'text'"></v-text-field>
                 </v-flex>
                 <v-flex xs12 text-xs-center>
-                  <span class="caption grey--text">Registrándote estás de acuerdo con los <a href="../terms">términos y condiciones</a> y <a href="/terms">políticas de privacidad</a> de Buscarfly</span><br />
+                  <span class="caption grey--text">Registrándote estás de acuerdo con los 
+        <router-link to="/terms">términos y condiciones</router-link>
+                  y  <router-link to="/terms">políticas de privacidad</router-link> de {{APP_NAME}}</span><br />
                 </v-flex>
                 <v-flex xs12>
                   <v-alert outline class="ma-3 text-xs-center" color="error" icon="warning" value="true" v-if="error" transition="scale-transition">
@@ -55,12 +57,13 @@
 </template>
 <script>
 import axios from 'axios';
-import { HTTP } from '../../app.config';
+import { HTTP, APP_NAME } from '../../app.config';
 require('../../../static/css/style.css');
 
 export default {
   data() {
     return {
+      APP_NAME: APP_NAME,
       country: '',
       items: [],
       search: null,
@@ -124,6 +127,10 @@ export default {
     }
   },
   methods: {
+    getPrefix(){
+      let domain = this.APP_NAME.toLowerCase();
+      return "https://"+domain+".com/";
+    },
     submit() {
       if (this.$refs.form.validate()) {
         const formData = {

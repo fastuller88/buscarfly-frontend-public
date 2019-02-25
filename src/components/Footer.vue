@@ -10,7 +10,7 @@
         <v-flex md1></v-flex>
         <v-flex xs12 sm12 md2 mb-5 pr-3>
           <router-link to="/" class="link-blue">
-           <span class="logonegativo ">RRutas</span><br />
+           <span class="logonegativo ">{{APP_NAME}}</span><br />
          </router-link>
            © 2018 <br/>
 
@@ -19,7 +19,7 @@
         <v-flex md2 sm4 pr-3 pb-5>
           <span class="subheading highlighted textpres2--text">Empresa</span>
           <ul class="mt-4">
-              <li><router-link to="/about-us">Nosotros</router-link></li>
+              <li><router-link to="/about-us">Acerca de {{APP_NAME}}</router-link></li>
               <li><router-link to="/terms">Políticas y privacidad</router-link></li>
               <!-- <li><router-link to="/infocom">Empresas Asociadas</router-link></li>    -->
               <!-- <li><a href="/terms">Políticas y privacidad</a></li> -->
@@ -30,14 +30,14 @@
           <span class="subheading highlighted textpres2--text ">Saber más</span>
           <ul class="mt-4">
               <li><router-link to="/features">Características</router-link></li>
-              <li><router-link to="/docs">Documentación</router-link></li>
+              <li><router-link to="/doc">Documentación</router-link></li>
           </ul>
         </v-flex>
 
         <v-flex md2 sm4 pr-3 pb-5>
           <span class="subheading highlighted textpres2--text ">Transportistas</span>
           <ul class="mt-4">
-              <li><router-link to="infocom">Preguntas frecuentes</router-link></li>
+              <li><router-link to="/faq">Preguntas frecuentes</router-link></li>
               <!-- <li><router-link to="/infocom">Preguntas frecuentes</router-link></li>     -->
           </ul>
         </v-flex>
@@ -45,8 +45,8 @@
 
         <v-flex md2 sm4 pr-3 pb-5>
           <span class="subheading highlighted textpres2--text ">Contacto</span>
-          <ul class="mt-4">
-              <li><router-link to="#">service@rrutas.com</router-link></li>
+          <ul class="mt-4 text-lowercase">
+              <li><router-link to="#">service@{{APP_NAME}}.com</router-link></li>
               <li>
                 <facebookIco class="icon"/>
                 <instagramIco class="icon"/>
@@ -113,6 +113,7 @@
 </style>
 
 <script>
+  import {APP_NAME } from "../app.config"
   import facebookIco from 'vue-material-design-icons/facebook-box.vue'
   import instagramIco from 'vue-material-design-icons/instagram.vue'
   import twitterIco from 'vue-material-design-icons/twitter.vue'
@@ -122,6 +123,11 @@
       facebookIco,
       instagramIco,
       twitterIco
+    },
+    data(){
+      return{
+        APP_NAME: APP_NAME
+      }
     }
   }
 </script>

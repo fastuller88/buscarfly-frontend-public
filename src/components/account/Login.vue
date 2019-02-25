@@ -34,7 +34,7 @@
         <v-container class="pb-0 pt-0" style="max-width: 800px;" fluid grid-list-md>
           <v-layout justify-center row wrap ml-3 mr-3>
             <v-flex class="pa-3 text-xs-center" xs12 sm12>
-              ¿Eres nuevo en Buscarfly?
+              ¿Eres nuevo en {{APP_NAME}}?
               <router-link to="/account/signup" active-class="active">
                 <span class="body-2">
                     Crea tu cuenta
@@ -54,7 +54,7 @@
 <script>
 import BuscarflyIcon from "../../../static/img/icons/buscarfly.vue"
 import axios from 'axios';
-import { HTTP } from '../../app.config';
+import { HTTP, APP_NAME } from '../../app.config';
 
 var config = {
   headers: { 'X-My-Custom-Header': 'Header-Value' }
@@ -66,6 +66,7 @@ export default {
   },
   data() {
     return {
+      APP_NAME:APP_NAME,
       isVisibleProgress: false,
       mode: true,
       e1: true,

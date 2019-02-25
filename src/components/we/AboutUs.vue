@@ -19,17 +19,37 @@
       <v-container fill-height>
         <v-layout row wrap justify-center class="container-lg">
           <v-flex xs12 mt-5>
-            <span class="blockquote title-why textpres2--text display-1 mx-0 px-0">Nosotros</span>
+            <span class="blockquote title-why textpres2--text display-1 mx-0 px-0">{{APP_NAME}}</span>
           </v-flex>
           <v-flex xs12 class="text-xs-center ">
-            <img height="250px" src="static/img/ilustraciones/undraw_team_page_pgpr.svg"></img>
+<!--             <img height="250px" src="static/img/ilustraciones/undraw_team_page_pgpr.svg"></img> -->
           </v-flex>
           <v-flex xs12>
             <blockquote class="blockquote  mx-0 px-0 mb-5 textpres3--text ">
-              Somos un grupo de profesionales de Ecuador, para nosotros, viajar es un estilo de vida y un momento obligado para abrir la mente y conocer otras formas de ver la vida. Deseamos que los viajes sean más accesibles por todo el mundo, sin importar donde te encuentres y que lengua hables, para que puedas planificar tu viaje a tus gusto.
+<!--               Somos un grupo de profesionales de Ecuador, para nosotros, viajar es un estilo de vida y un momento obligado para abrir la mente y conocer otras formas de ver la vida. Deseamos que los viajes sean más accesibles por todo el mundo, sin importar donde te encuentres y que lengua hables, para que puedas planificar tu viaje a tus gusto. -->
+{{APP_NAME}} es una plataforma para la administración de flotas de transporte, venta y comercialización en línea de boletos de autobús o tren. Está especialmente desarrollado para las necesidades de las empresas de transporte de pasajeros, tales como largas distancias, autobuses interurbanos, servicios de enlaces con los aeropuertos, operadores ferroviarios privados y vuelos chárter.
+<br/><br/>
+La plataforma está diseñado para que resulte amigable y fácil de usar. Está optimizado para cualquier tipo de dispositvo. 
+<br/><br/>
+{{APP_NAME}} permite la venta de boletos mediante diversos canales de distribución: Los transportistas pueden vender boletos en ventanilla y en línea, pero también por medio de agencias o puntos de de venta sobre una base de pospago. 
             </blockquote>
           </v-flex>
+
           <v-flex xs12>
+            <span class="blockquote title-why textpres2--text display-1 mx-0 px-0">Nosotros</span>
+          </v-flex>
+          <v-flex xs12 class="text-xs-center ">
+             <img height="250px" src="static/img/ilustraciones/undraw_team_page_pgpr.svg">
+          </v-flex>
+          <v-flex xs12>
+            <blockquote class="blockquote  mx-0 px-0 mb-5 textpres3--text ">
+            Somos un grupo de profesionales de Ecuador ubicados en Cuenca. Deseamos que los viajes sean más accesibles por todo el mundo, por eso hemos creado {{APP_NAME}} para apoyar a todas las empresas de transporte en su desarrollo tecnológico.
+            </blockquote>
+          </v-flex>
+
+
+
+<!--           <v-flex xs12>
             <span class="blockquote title-why textpres2--text mx-0 px-0 display-1">Como ha empezado</span>
           </v-flex>
           <v-flex xs12 class="text-xs-center">
@@ -38,9 +58,13 @@
           <v-flex xs12>
             <blockquote class="blockquote mx-0 px-0 mb-5 textpres3--text">
               Volviendo a Ecuador después de unos años de estudio en España, Francia y Reino Unido y de varios viajes por Europa, quisimos planificar un viaje por Sudamérica, empezando por Ecuador para que podamos descubrir algunas de sus maravillas. Pero rápidamente se volvió complicado: no sabíamos como llegar a los lugares y que transporte nos convenía debido a que pocos horarios estaban en internet. Así, hemos empezado a pensar en un sitio web de fácil de uso, para comprar boletos de todos los modos de transportes posibles (bus, busetas, auto compartido, avión, etc). Pero vimos otro problema: varias compañías de autobuses no tienen sistema de reservación; por eso, queremos ofrecerles a las compañías de transporte una plataforma totalmente gratuita donde puedan publicar sus horarios en línea y vender boletos de la forma más sencilla posible. Así nació {{APP_NAME}}.
+
+
             </blockquote>
-          </v-flex>
-          <v-flex xs12>
+          </v-flex> -->
+
+
+<!--           <v-flex xs12>
             <span class="blockquote textpres2--text title-why mx-0 px-0 display-1">Somos únicos</span>
           </v-flex>
           <v-flex xs12 class="text-xs-center">
@@ -50,7 +74,7 @@
             <blockquote class="blockquote mx-0 px-0 mb-5 textpres3--text">
               {{APP_NAME}} es la única plataforma de este ámbito que esté de libre uso para las compañías de transporte y que es totalmente gratuita.
             </blockquote>
-          </v-flex>
+          </v-flex> -->
         </v-layout>
       </v-container>
     </section>

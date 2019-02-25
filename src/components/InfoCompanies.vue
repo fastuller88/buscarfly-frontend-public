@@ -8,7 +8,7 @@
           	<span class="display-2 spa textpres2--text font-weight-bold">Y VENDE BOLETOS POR INTERNET</span><br/>
         </v-flex>
         <v-flex xs12 text-xs-center mt-3>
-		    	<v-btn large round @click="$router.push('/account/signup')"dark style="height:50px; width:300px" class="btn-pri">Únete a {{APP_NAME}}</v-btn> 
+		    	<v-btn large round @click="$router.push('/account/signup')"dark style="height:50px; width:300px" class="btn-pri">Únete a {{APP_NAME}}</v-btn>
         </v-flex>
         <v-flex xs12 text-xs-center mt-5>
         	<v-icon x-large color="textpres3" class="px-3">fas fa-bus</v-icon>
@@ -129,65 +129,65 @@
 	        		<v-layout row wrap full-width justify-center class="pa-4">
        					<v-flex xs12 mt-3>
 	        				<span class="greealg--text">Te mantemos al día</span>
-	        			</v-flex>	 	        			
+	        			</v-flex>
 	        			<v-flex xs12 text-xs-center mt-3>
 	        				<v-icon color="greealg" x-large>fas fa-terminal</v-icon>
 	        			</v-flex>
        					<v-flex xs12 mt-3>
 	        				<span class="title textpres2--text">Actualizaciones</span>
-	        			</v-flex>	 	        			
+	        			</v-flex>
 			          <v-flex xs12 mt-3>
 			            <span class="text-idea textpres3--text">Nosotros realizamos el mantenimiento del servidor y nos encargamos de las actualizaciones de seguridad y del sistema. También recibiras las últimas mejoras automáticamente.</span>
 			          </v-flex>
 	        		</v-layout>
 	        	</v-card>
 
-	        </v-flex>		 
+	        </v-flex>
         	<v-flex xs12 md4 mt-3>
 
 	        	<v-card class="radius" flat height=370 max-width=320>
 	        		<v-layout row wrap full-width justify-center class="pa-4">
        					<v-flex xs12 mt-3>
 	        				<span class="violetalg--text">Pasamos la voz</span>
-	        			</v-flex>	 	        			
+	        			</v-flex>
 	        			<v-flex xs12 text-xs-center mt-3>
 	        				<v-icon color="violetalg" x-large>fas fa-bullhorn</v-icon>
 	        			</v-flex>
        					<v-flex xs12 mt-3>
 	        				<span class="title textpres2--text">Marketing</span>
-	        			</v-flex>	 	        			
+	        			</v-flex>
 			          <v-flex xs12 mt-3>
-			            <span class="text-idea textpres3--text">Te ayudamos a ampliar tu mercado a través de nuestros aliados de marketing y buscadores globales. Ellos podrán acceder a tus recorridos y vender los boletos por tí.</span>
+			            <span class="text-idea textpres3--text">Te ayudamos a ampliar tu mercado a través de nuestros aliados de marketing y buscadores globales. Tu decides si ellos podrán acceder a tus recorridos y vender los boletos por tí.</span>
 			          </v-flex>
 	        		</v-layout>
 	        	</v-card>
 
-	        	
-	        </v-flex>	
+
+	        </v-flex>
         	<v-flex xs12 md4 mt-3>
 	        	<v-card class="radius" flat height=370 max-width=320 >
 	        		<v-layout row wrap full-width justify-center class="pa-4">
        					<v-flex xs12 mt-3>
 	        				<span class="yellowalg--text">Gestionamos los pagos</span>
-	        			</v-flex>	 	        			
+	        			</v-flex>
 	        			<v-flex xs12 text-xs-center mt-3>
 	        				<v-icon color="yellowalg" x-large>fas fa-credit-card</v-icon>
 	        			</v-flex>
        					<v-flex xs12 mt-3>
 	        				<span class="title textpres2--text">Pagos</span>
-	        			</v-flex>	 	        			
+	        			</v-flex>
 			          <v-flex xs12 mt-3>
-			            <span class="text-idea textpres3--text">Transferimos al método de pago que hayas registrado todas las ventas que se hayan realizado en línea.</span>
+			            <span class="text-idea textpres3--text">Transferimos el dinero de todas las ventas en línea a la cuenta bancaria de tue empresa</span>
 			          </v-flex>
 	        		</v-layout>
 	        	</v-card>
-	        </v-flex>		
+	        </v-flex>
 	        <v-flex xs12 text-xs-center mt-5>
-		            <v-btn large @click="$router.push('/features')" round class="button-secondary " large dark style="height:60px; width:300px; text-transform: uppercase !important" color="white">saber más</v-btn>	        	
-	        </v-flex>	        		               
+		            <v-btn large @click="$router.push('/features')" round class="button-secondary " large dark style="height:60px; width:300px; text-transform: uppercase !important" color="white">saber más</v-btn>
+	        </v-flex>
         </v-layout>
       </div>
-    </section>    
+    </section>
     <section class="color-caja-infocom start">
       <v-container class="container-xl mx-auto pa-5">
         <v-layout  row wrap  justify-center align-center justify-space-between >
@@ -233,7 +233,7 @@ export default {
   width: 100%;
   background-size: cover;
   background-repeat: no-repeat;
-  background-position: left top;	
+  background-position: left top;
 }
 
 .options {
@@ -258,7 +258,7 @@ background-image: linear-gradient(to top, #e9eeff, #fff);
 
 .header {
   color: #484848 !important;
-  
+
   background-repeat: no-repeat;
   min-height: 750px;
   background-size: cover;
@@ -348,14 +348,14 @@ a {
     margin-block-end: 0.67em;
     margin-inline-start: 0px;
     margin-inline-end: 0px;
-    font-weight: bold;	
+    font-weight: bold;
 }
 .spa{
 	letter-spacing:-0.04em !important;
 	line-height: 32px !important;
 	font-family:  'Poppins', sans-serif !important;
   letter-spacing: -0.1px !important;
-	
+
 }
 .radius{
 	border-radius: 5px;

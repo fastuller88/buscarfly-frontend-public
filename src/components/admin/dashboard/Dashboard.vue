@@ -5,7 +5,7 @@
     <v-flex xs12 mt-3 mb-2 px-3>
 
         <span class="headline">Administración</span><br/>
-        <span class="gris--text subheading">Administra fácilmente tu flota de tranporte</span><br/>
+        <!-- <span class="gris--text subheading">Administra fácilmente tu flota de tranporte</span><br/> -->
 
     </v-flex>
     <v-flex xs12 mb-3>
@@ -76,7 +76,7 @@
                             <div class="pl-2 ">
                             <span class="gris--text font-weight-thin">Terminales, aeropuertos, estaciones o paradas de subida y bajada de pasajeros</span><br/>
                           </div>
-                          
+
                             <v-btn  class="button-primary"  dark to="admin/places/new">
                               Nuevo<v-icon class="pl-2">add</v-icon>
                             </v-btn>
@@ -120,27 +120,6 @@
               <v-flex xs12>
                   <v-layout row wrap py-2 px-4>
                     <v-flex xs2 text-xs-left>
-                      <img src="/static/img/ilustraciones/undraw_maker_launch_crhe.svg" height="70px" />
-											</v-flex>
-                      <v-flex xs10 text-xs-left class="white--text" pl-5>
-                        <v-layout row wrap>
-                          <v-flex xs12 text-xs-left>
-                            <span class="title negro--text pl-2 font-weight-medium">Unidades de transporte</span><br />
-                            <span class="gris--text pl-2 font-weight-thin">Buses, busetas, aviones o trenes</span><br/>
-                            <v-btn  class="button-secondary"  dark to="admin/units/list-unit">
-                              Mis Unidades<v-icon class="pl-2">list</v-icon>
-                            </v-btn>
-                          </v-flex>
-                        </v-layout>
-                      </v-flex>
-                  </v-layout>
-              </v-flex>
-              <v-flex>
-                <v-divider></v-divider>
-              </v-flex>
-              <v-flex xs12>
-                  <v-layout row wrap py-2 px-4>
-                    <v-flex xs2 text-xs-left>
                       <img src="/static/img/ilustraciones/undraw_wallet_aym55.svg" height="70px" />
 											</v-flex>
                       <v-flex xs10 text-xs-left class="white--text" pl-5>
@@ -153,6 +132,27 @@
                             </v-btn>
                             <v-btn  class="button-secondary"  dark to="admin/price/list-prices">
                               Mis Precios<v-icon class="pl-2">list</v-icon>
+                            </v-btn>
+                          </v-flex>
+                        </v-layout>
+                      </v-flex>
+                  </v-layout>
+              </v-flex>
+              <v-flex>
+                <v-divider></v-divider>
+              </v-flex>
+              <v-flex xs12>
+                  <v-layout row wrap py-2 px-4>
+                    <v-flex xs2 text-xs-left>
+                      <img src="/static/img/ilustraciones/undraw_maker_launch_crhe.svg" height="70px" />
+                      </v-flex>
+                      <v-flex xs10 text-xs-left class="white--text" pl-5>
+                        <v-layout row wrap>
+                          <v-flex xs12 text-xs-left>
+                            <span class="title negro--text pl-2 font-weight-medium">Unidades de transporte</span><br />
+                            <span class="gris--text pl-2 font-weight-thin">Buses, busetas, aviones o trenes</span><br/>
+                            <v-btn  class="button-secondary"  dark to="admin/units/list-unit">
+                              Mis Unidades<v-icon class="pl-2">list</v-icon>
                             </v-btn>
                           </v-flex>
                         </v-layout>
@@ -207,7 +207,7 @@
               </v-flex>
               <v-flex>
                 <v-divider></v-divider>
-              </v-flex>              
+              </v-flex>
               <v-flex xs12>
                   <v-layout row wrap py-2 px-4>
                     <v-flex xs2 text-xs-left>

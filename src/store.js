@@ -62,6 +62,9 @@ export default new Vuex.Store({
           localStorage.setItem('logo', res.data.logo)
           localStorage.setItem('userEmail', res.data.userEmail)
           localStorage.setItem('domain', authData.domain)
+          localStorage.setItem('seleccionado_lugar_desde', "");
+          localStorage.setItem('seleccionado_lugar_hasta', "");
+          
           // dispatch('storeUser', authData)
           //dispatch('setLogoutTimer', res.data.expiresIn)
           console.log("-------["+authData.domain);
@@ -83,6 +86,8 @@ export default new Vuex.Store({
             localStorage.setItem('logo', res.data.logo)
             localStorage.setItem('userEmail', res.data.userEmail)
             localStorage.setItem('domain', res.data.domain)
+            localStorage.setItem('seleccionado_lugar_desde', "");
+            localStorage.setItem('seleccionado_lugar_hasta', "");            
             commit('authUser', {
               token: res.data.idToken,
               userId: res.data.localId,
@@ -131,6 +136,8 @@ export default new Vuex.Store({
       localStorage.removeItem('logo')
       localStorage.removeItem('userEmail')
       localStorage.removeItem('domain')
+      localStorage.removeItem('seleccionado_lugar_desde', "");
+      localStorage.removeItem('seleccionado_lugar_hasta', "");      
       router.replace('/')
     },
     storeUser({ commit, state }, userData) {

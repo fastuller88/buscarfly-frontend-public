@@ -13,9 +13,9 @@
             </v-layout>
           </v-flex>
           <v-flex xs12 text-xs-center mt-3>
-            <v-btn large round @click="$router.push('/account/signup')" dark style="height:50px; width:200px" class="button-secondary">
+<!--             <v-btn large round @click="$router.push('/account/signup')" dark style="height:50px; width:200px" class="button-secondary">
               <v-icon color="textpres3">play_arrow</v-icon><span class="textpres3--text text-uppercase">VER VIDEO</span>
-            </v-btn>
+            </v-btn> -->
             <v-btn large round @click="$router.push('/account/signup')" dark style="height:50px; width:200px" class="btn-pri">Empezar</v-btn>
           </v-flex>
         </v-layout>
@@ -26,6 +26,73 @@
             <v-flex xs12 text-xs-center class="mb-5">
               <p class="title-why textpres2--text text-xs-center">De inicio a fin {{APP_NAME}} te brinda importantes caraterísticas</p><br />
             </v-flex>
+            <!-- INCIO BLOQUE FEATURES -->
+            <v-layout row wrap>
+              <v-flex xs12 md6 my-auto py-4 order-xs4 order-md3>
+                <v-card class="radius transparent" flat>
+                  <v-layout row wrap full-width justify-center class="">
+                    <v-flex xs12 mt-3 text-align-left>
+                      <v-icon color="violetalg">fas fa-bullseye</v-icon>
+                      <span class="ml-2 subheading violetalg--text font-weight-bold"> DIRECTO AL BLANCO</span>
+                      <br />
+                      <br />
+                      <span class=" textpres2--text  headline font-weight-bold">Ventas en línea y ventanilla en un solo lugar</span>
+                    </v-flex>
+                    <v-flex xs12 mt-2>
+                      <span class="text-idea textpres3--text">No necesitas adpataciones especiales para vender también en línea. Con {{APP_NAME}} mantienes la integridad de tus reservas, así que tanto tus clientes en línea como tus vendedores conocerán exactamente  los asientos están disponibles, ocupados o que están siendo observados. </span>
+                    </v-flex>
+                  </v-layout>
+                </v-card>
+              </v-flex>
+              <v-flex xs12 md6 my-auto py-4 order-xs3 order-md4 text-xs-center>
+                <img width="70%" src="static/img/ilustraciones/undraw_target_kriv.svg"></img>
+              </v-flex>
+            </v-layout>
+            <!-- FIN BLOQUE FEATURES -->         
+           <!-- INCIO BLOQUE FEATURES -->
+            <v-layout row wrap>
+              <v-flex xs12 text-xs-center my-auto md6 py-2 order-xs1 order-md1>
+                <img width="45%" src="static/img/ilustraciones/undraw_map_light_6ttm_green.svg"></img>
+              </v-flex>
+              <v-flex xs12 md6 my-auto py-4 order-xs2 order-md2>
+                <v-card class="radius transparent" flat>
+                  <v-layout row wrap full-width justify-center class="">
+                    <v-flex xs12 mt-3>
+                      <v-icon color="greealg">
+                      timeline</v-icon><span class="ml-2 subheading greealg--text font-weight-bold"> TRAMOS</span>
+                      <br />
+                      <br />
+                      <span class=" textpres2--text  headline font-weight-bold">Generación automática de reservas por tramos</span>
+                    </v-flex>
+                    <v-flex xs12 mt-2>
+                      <span class="text-idea textpres3--text">Cuando creas una ruta con varias paradas, la plataforma automáticamente calcula los tiempos de llegada y salida de la combinación entre paradas. {{APP_NAME}} genera reservas independientes para cada tramo manteniendo siempre la integridad de las reservas, <strong> de esta forma evitarás vender boletos en tramos de tu ruta que ya hayan sido reservados.</strong></span>
+                    </v-flex>
+                  </v-layout>
+                </v-card>
+              </v-flex>
+            </v-layout>
+            <v-layout row wrap>
+              <v-flex xs12 md6 my-auto py-4 order-xs4 order-md3>
+                <v-card class="radius transparent" flat>
+                  <v-layout row wrap full-width justify-center class="">
+                    <v-flex xs12 mt-3 text-align-left>
+                      <v-icon color="orangealg">fas fa-bolt</v-icon>
+                      <span class="ml-2 subheading orangealg--text font-weight-bold"> INSTANTÁNEO</span>
+                      <br />
+                      <br />
+                      <span class=" textpres2--text  headline font-weight-bold">Creación de plantillas de rutinas</span>
+                    </v-flex>
+                    <v-flex xs12 mt-2>
+                      <span class="text-idea textpres3--text">Si tus recorridos siguen un patrón establecido, con la creación de plantillas puedes configurar tus recorridos y aplicarlos a los días del calendario de tu planificación. De esta forma es muy rápido y fácil realizar cambios en tu programación.</span>
+                    </v-flex>
+                  </v-layout>
+                </v-card>
+              </v-flex>
+              <v-flex xs12 md6 my-auto py-4 order-xs3 order-md4 text-xs-center>
+                <img width="63%" src="static/img/ilustraciones/undraw_schedule_pnbk_p.svg"></img>
+              </v-flex>
+            </v-layout>
+            <!-- FIN BLOQUE FEATURES -->               
             <!-- INCIO BLOQUE FEATURES -->
             <v-layout row wrap>
               <v-flex xs12 text-xs-center my-auto md6 py-2 order-xs1 order-md1>
@@ -40,7 +107,7 @@
                       </v-icon><span class="ml-2 subheading greealg--text font-weight-bold"> AHORRO</span>
                       <br />
                       <br />
-                      <span class=" textpres2--text  headline font-weight-bold">No gastes tu dinero en soluciones caras</span>
+                      <span class=" textpres2--text  headline font-weight-bold">No gastes dinero en soluciones costosas y complejas</span>
                     </v-flex>
                     <v-flex xs12 mt-2>
                       <span class="text-idea textpres3--text">Todas las caraterísticas de {{APP_NAME}} son totalmente gratis.</span>
@@ -81,13 +148,13 @@
                   <v-layout row wrap full-width justify-center class="">
                     <v-flex xs12 mt-3>
                       <v-icon color="yellowalg">fas fa-rocket</v-icon>
-                      <span class="ml-2 subheading yellowalg--text font-weight-bold"> AJUSTABLE</span>
+                      <span class="ml-2 subheading yellowalg--text font-weight-bold"> VIAJES</span>
                       <br />
                       <br />
                       <span class=" textpres2--text  headline font-weight-bold">Cualquier tipo de transporte de pasajeros</span>
                     </v-flex>
                     <v-flex xs12 mt-2>
-                      <span class="text-idea textpres3--text">No importa si es por tierra, cielo o mar, {{APP_NAME}} se ajusta fácilmente para ayudarte a una correcta administración y venta de boletos.</span>
+                      <span class="text-idea textpres3--text">No importa si es por tierra, cielo o mar, {{APP_NAME}} se ajusta a tu empresa para ayudarte a una correcta administración y venta de boletos.</span>
                     </v-flex>
                   </v-layout>
                 </v-card>
@@ -102,10 +169,10 @@
                         supervised_user_circle</v-icon><span class="ml-2 subheading orangealg--text font-weight-bold"> MULTI USUARIO</span>
                       <br />
                       <br />
-                      <span class=" textpres2--text  headline font-weight-bold">Fácilmente administración de usuarios</span>
+                      <span class=" textpres2--text  headline font-weight-bold">Sencilla administración de usuarios</span>
                     </v-flex>
                     <v-flex xs12 mt-2>
-                      <span class="text-idea textpres3--text">Podrás crear distintos tipos de usuarios dependiendo de la funcionalides que quieres que hagan</span>
+                      <span class="text-idea textpres3--text">Podrás crear distintos tipos de usuarios, por ejemplo: Administradores, vendedores, o agentes de reservas post-pago.</span>
                     </v-flex>
                   </v-layout>
                 </v-card>
@@ -134,7 +201,7 @@
                     <img width="90%" src="static/img/ilustraciones/undraw_app_installation_mbdv.svg"></img>
                   </v-flex>
                   <v-flex xs12 mt-3>
-                    <span class="textpres3--text font-weight-regular subheading">Cero instalaciones. {{APP_NAME}} estará funcionando al instante</span>
+                    <span class="textpres3--text font-weight-regular subheading">Cero instalaciones. Con pocos pasos {{APP_NAME}} estará funcionando al instante.</span>
                   </v-flex>
                 </v-layout>
               </v-card>
@@ -149,7 +216,7 @@
                     <img width="93%" src="static/img/ilustraciones/undraw_server_status_5pbv.svg"></img>
                   </v-flex>
                   <v-flex xs12 mt-3>
-                    <span class="textpres3--text font-weight-regular subheading">Nos encargamos de las seguiridades de los equipos y hacemos el mantenimiento de los servidores</span>
+                    <span class="textpres3--text font-weight-regular subheading">Nos encargamos de las seguiridades de los equipos y hacemos el mantenimiento de los servidores.</span>
                   </v-flex>
                 </v-layout>
               </v-card>
@@ -164,7 +231,7 @@
                     <img width="90%" src="static/img/ilustraciones/undraw_developer_activity_bv83.svg"></img>
                   </v-flex>                  
                   <v-flex xs12 mt-3>
-                    <span class="textpres3--text font-weight-regular subheading">{{APP_NAME}} se encuentra en constante mejore, recibe automáticamente todos los beneficios de las nuevas funcionalidades desarrolladas para facilitar tu trabajo y llegar a más clientes</span>
+                    <span class="textpres3--text font-weight-regular subheading">{{APP_NAME}} se encuentra en constante mejora, recibe automáticamente todos los beneficios de las nuevas funcionalidades desarrolladas para facilitar tu trabajo y llegar a más clientes.</span>
                   </v-flex>
                 </v-layout>
               </v-card>

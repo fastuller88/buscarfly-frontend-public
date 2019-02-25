@@ -5,7 +5,7 @@
     <div class="container-xl mx-auto">
       <v-container grid-list-md>
         <div class="subhead">
-            <router-link to="/admin" class="headline link">
+            <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
               Administración /
             </router-link>            
           <span class="headline">Boletería</span><br />
@@ -20,12 +20,12 @@
                 <v-flex xs12 sm3 md3 lg2>
 <!--                   <el-autocomplete clearable popper-class="my-autocomplete" placeholder="Desde: Ciudad O Lugar" v-model="seleccionado_lugar_desde" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectOrigin" size='large' style="width:100%"></el-autocomplete> -->
 
-              <el-select size='large' filterable  style="width:100%" v-model="seleccionado_lugar_desde" placeholder="Desde: Ciudad O Lugar">
+              <el-select size='large' filterable  style="width:100%"  @change="handleSelectOrigin" v-model="seleccionado_lugar_desde" placeholder="Desde: Ciudad O Lugar">
                 <el-option
                   v-for="item in resultado_lugares"
                   :key="item.value"
                   :label="item.city"
-                  :value="item.value">
+                  :value="item">
                   <span style="float: left">{{ item.city }}</span>
                   <span style="float: right; color: #8492a6; font-size: 13px">{{ item.country }}</span>                  
                 </el-option>
@@ -36,12 +36,12 @@
                 <v-flex xs12 sm3 md3 lg2>
 <!--                   <el-autocomplete clearable v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad O Lugar" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectFinish" style="width:100%"></el-autocomplete>
                  -->
-                <el-select size='large' filterable  style="width:100%" v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad O Lugar">
+                <el-select size='large' filterable  @change="handleSelectFinish" style="width:100%" v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad O Lugar">
                   <el-option
                     v-for="item in resultado_lugares"
                     :key="item.value"
                     :label="item.city"
-                    :value="item.value">
+                    :value="item">
                     <span style="float: left">{{ item.city }}</span>
                     <span style="float: right; color: #8492a6; font-size: 13px">{{ item.country }}</span>                  
                   </el-option>
@@ -245,6 +245,7 @@ export default {
   props: ["lugar_salida", "lugar_llegada"],
   data() {
     return {
+      COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       copiaHoraiosFiltrados: null,
       salidas: [],
       llegadas: [],
@@ -543,6 +544,7 @@ export default {
 
     },
     handleSelectOrigin(item) {
+      console.log(item)
       this.placeOriginSelected = item
     },
     handleSelectFinish(item) {

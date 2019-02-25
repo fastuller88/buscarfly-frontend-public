@@ -11,7 +11,7 @@
 							Mis Rutas /
 						</router-link>
 						<router-link to="#" class="headline highlighted link">
-							{{ data.trayecto }}
+							{{ data.name }}
 						</router-link>
 						<br/>
 						<span v-for="(stop, index) in data.stops">

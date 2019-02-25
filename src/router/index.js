@@ -17,7 +17,7 @@ const routerOptions = [
   		meta: 'public',
 		component: 'Features'
 
-	},	
+	},
 	{
 	  	path: '/about',
 	  	meta: 'public',
@@ -33,6 +33,16 @@ const routerOptions = [
 		meta: 'public',
 		component: 'Companies'
 	},
+	{
+		path: '/doc',
+		meta: 'public',
+		component: 'Docs'
+	},
+	{
+		path: '/faq',
+		meta: 'public',
+		component: 'Faq'
+	},	
 	{
 		path: '/:company/admin/booking/tour/:idTour/track/:idTrack',
 		component: 'admin/booking/Booking'
@@ -151,11 +161,11 @@ const routerOptions = [
 	{
 		path: '/:company/admin/settings/content',
 		component: 'admin/settings/ContentSettings',
-	},	
+	},
 	{
 		path: '/:company/admin/settings/payout',
 		component: 'admin/settings/PayoutSettings',
-	},	
+	},
 	{
 		path: '/timeout',
 		component: 'Timeout'

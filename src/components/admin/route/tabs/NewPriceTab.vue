@@ -18,7 +18,7 @@
  -->
 					</v-layout>
 					<v-flex xs12 text-xs-left>
-						<h1 v-if="!isEdit">Nuevo Modelo de Precios</h1><h1 v-else>Editar Precios</h1>
+						<h1 v-if="!isEdit">Nuevo Modelo de Precios para {{data.name}}</h1><h1 v-else>Editar Precios</h1>
 						<v-chip color="fly" text-color="white">{{ fullName }}</v-chip>
 						<v-tooltip bottom>
 							<v-icon slot="activator" color="green" dark>info</v-icon>

@@ -313,6 +313,19 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+    <v-dialog v-model="dialogAddPrice" max-width="420" persistent>
+      <v-card>
+        <v-card-title class="headline">
+          <v-icon x-large color="verde" class="mr-2">info</v-icon>Su ruta ha sido guardada
+        </v-card-title>
+        <v-card-text>¿Deseas agregar los precios en este momento?</v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="btndialog" flat="flat" @click.native="afterSave()">Lo haré luego</v-btn>
+          <v-btn color="btndialog" flat="flat" @click.native="goToNewPrices()">Agregar precios</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>    
   </div>
 </template>
 <script>
@@ -385,6 +398,7 @@ export default {
       color: ['#00A0B0', '#CC333F', '#EB6841', '#EDC951', '#42C916', '#9FF9F0', '#F77692', '#4AE2BC', '#54FFB4', '#BCE2FF', '#F7B2CE', '#5EED78', '#2EEAE1', '#BA13DB', '#F271DA', '#29AD3D', '#1B79B7', '#F7DC62', '#8437D6', '#22B5A8', '#5698B1', '#FDB8BD', '#FF4D9A', '#D92976', '#22B857', '#151FD2', '#8A50F9', '#E4DB7A', '#3064F7', '#C225A3'],
       backgroundChip: 'citrus',
       journeyNameStr: '',
+      dialogAddPrice:false,
       placeToEdit: {},
       money: {
         decimal: ',',
@@ -455,7 +469,8 @@ export default {
       },
       daysOfWeek: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'],
       iconDays: 'check_box_outline_blank',
-      isTour : false
+      isTour : false,
+      routeSaved: {},
     }
   },
   filters: {
@@ -524,6 +539,10 @@ export default {
     //this.mboxMap.scrollWheelZoom.disable();
   },
   methods: {
+    goToNewPrices(){
+      this.dialogAddPrice = false;
+      this.$router.push(this.COMPANY_DOMAIN+'/admin/route/'+this.routeSaved._id+'/prices/new');
+    },
     showInfo(){
       this.$notify({
         title: "Exitoso",
@@ -537,8 +556,9 @@ export default {
       this.dialog = false;
       if (this.isEdit)
         this.$router.push(this.COMPANY_DOMAIN+'/admin/route/' + this.routeToEdit._id);
-      else
+      else{
         this.$router.push(this.COMPANY_DOMAIN+'/admin/routes/list-routes');
+      }
     },
     closePlace() {
       this.dialogPlaces = false;
@@ -1326,12 +1346,15 @@ export default {
           companyId: store.state.companyId,
           data: newRecord
         }).then((res) => {
-          console.log(res);
+          //console.log(res);
           if (res.status == 200) {
-            this.showInfo();
+            this.routeSaved = res.data.data[0];
+            console.log(this.routeSaved);
             if(!this.isTour)
-              this.afterSave();
+              //this.afterSave();
+              this.dialogAddPrice = true;
             else{
+              this.showInfo();
               this.$router.push(this.COMPANY_DOMAIN+'/dashboard');
             }
             // this.dialog = true
@@ -1364,9 +1387,10 @@ export default {
           companyId: store.state.companyId,
           data: this.routeToEdit
         }).then((res) => {
-          console.log(res);
           if (res.status == 200) {
-            this.dialog = true
+            //this.dialog = true
+            this.showInfo();
+            this.afterSave();
           }
         })
         .catch((err) => {

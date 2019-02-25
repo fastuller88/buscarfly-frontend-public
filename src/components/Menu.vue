@@ -71,8 +71,8 @@
             <v-spacer></v-spacer>
             <v-toolbar-items>
               <v-btn @click="$router.push('/features')" class="textpres--text" flat>Saber más</v-btn>
-              <v-btn @click="$router.push('/doc')" class="textpres--text" flat>Documentación</v-btn>
-              <v-btn @click="$router.push('/account/signup')" class="textpres--text" flat>Registrar</v-btn>
+<!--               <v-btn @click="$router.push('/doc')" class="textpres--text" flat>Documentación</v-btn> -->
+              <v-btn @click="$router.push('/account/signup')" class="textpres--text" flat>CREAR UNA CUENTA</v-btn>
               <v-btn @click="$router.push('/account/login')" class="textpres--text" flat>Iniciar sesión</v-btn>
             </v-toolbar-items>
          </v-toolbar>
