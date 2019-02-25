@@ -128,7 +128,8 @@ Vue.use(Vuetify, {
     textpres3: '#5d6494',
     greealg: '#3ab2bd',
     violetalg: '#ae3e88',
-    yellowalg: '#ec8b63'
+    yellowalg: '#ec8b63',
+    orangealg: '#ed5a6a',
 
   }
 })

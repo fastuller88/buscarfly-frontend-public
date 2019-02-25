@@ -56,19 +56,19 @@
           <v-flex xs12 sm4 md4 lg4 xl4 text-xs-left mt-5 hidden-xs-only>
             <img height="80%" width="80%" src="static/img/ilustraciones/undraw_hello_aeia.svg"></img>
           </v-flex>
-          <v-flex xs12 sm1 md1 mt-5 text-xs-center pa-2 hidden-xs-only>
+          <v-flex xs12 sm1 md1 mt-5 text-xs-center hidden-xs-only>
             <span class="display-4 primary--text font-weight-black">1</span><br /><br />
           </v-flex>
-          <v-flex xs12 sm7 md7 mt-5 pa-2>
+          <v-flex xs12 sm7 md7 mt-5>
             <span class="title-why display-1 textpres2--text hidden-sm-and-up">1. </span>
             <span class="title-why display-1 textpres2--text">Crea una cuenta</span><br /><br />
             <span class="text-why textpres2--text">Crear una cuenta en {{APP_NAME}} es <strong>gratis</strong> y fácil. Registra información básica como tu nombre, el nombre de tu empresa y correo electrónico.<br/><br/>
 		       			</span>
           </v-flex>
-          <v-flex xs12 sm1 mt-5 text-xs-center pa-2 hidden-xs-only>
+          <v-flex xs12 sm1 mt-5 text-xs-center hidden-xs-only>
             <span class="display-4 primary--text font-weight-black">2</span><br /><br />
           </v-flex>
-          <v-flex xs12 sm7 mt-5 pa-2>
+          <v-flex xs12 sm7 mt-5>
             <span class="title-why display-1 textpres2--text hidden-sm-and-up">2. </span>
             <span class="title-why display-1 textpres2--text">Configura tus recorridos</span><br /><br />
             <span class="text-why textpres2--text">Agrega paradas, las conexiones entre ellas y los horarios de servicio. {{APP_NAME}} te ayuda de forma muy flexible a llevar la planificación de tus recorridos.</span>
@@ -79,18 +79,18 @@
           <v-flex xs4 sm4 md4 lg4 xl4text-xs-left mt-5 hidden-xs-only>
             <img height="80%" width="80%" src="static/img/ilustraciones/undraw_credit_card_pay.svg"></img>
           </v-flex>
-          <v-flex xs12 sm1 mt-5 text-xs-center pa-2 hidden-xs-only>
+          <v-flex xs12 sm1 mt-5 text-xs-center hidden-xs-only>
             <span class="display-4 primary--text font-weight-black">3</span><br /><br />
           </v-flex>
-          <v-flex xs12 sm7 mt-5 pa-2>
+          <v-flex xs12 sm7 mt-5>
             <span class="title-why display-1 textpres2--text hidden-sm-and-up">3. </span>
             <span class="title-why display-1 textpres2--text">Empieza a vender por todos lados</span><br /><br />
             <span class="text-why textpres2--text">{{APP_NAME}} de ofrece la posibilidad de vender en <strong>ventanilla</strong> como en <strong>internet</strong>. Tú decides que recorridos deseas vender. Si activas la venta por internet, tus clientes, estén donde estén, podrán realizar la compra y ellos recibirán su boleto por correo electrónico.</span>
           </v-flex>
-          <v-flex xs12 sm1 mt-5 text-xs-center pa-2 hidden-xs-only>
+          <v-flex xs12 sm1 mt-5 text-xs-center hidden-xs-only>
             <span class="display-4 primary--text font-weight-black">4</span><br /><br />
           </v-flex>
-          <v-flex xs12 sm7 mt-5 pa-2>
+          <v-flex xs12 sm7 mt-5>
             <span class="title-why display-1 textpres2--text hidden-sm-and-up">4. </span>
             <span class="title-why display-1 textpres2--text">Recibe el dinero</span><br /><br />
             <span class="text-why textpres2--text">{{APP_NAME}} transferirá el valor de todas la ventas en línea a una cuenta bancaria de tu empresa que hayas registrado.</span>
@@ -124,8 +124,8 @@
 					<v-flex xs12 text-xs-center mb-5>
 						<span class="title-why-h2 display-2 textpres2--text">Nos encargamos de todo</span>
 					</v-flex>
-        	<v-flex xs12 md4 pa-2>
-	        	<v-card class="radius" height=370>
+        	<v-flex xs12 md4 mt-3>
+	        	<v-card class="radius" flat height=370 max-width=320>
 	        		<v-layout row wrap full-width justify-center class="pa-4">
        					<v-flex xs12 mt-3>
 	        				<span class="greealg--text">Te mantemos al día</span>
@@ -143,9 +143,9 @@
 	        	</v-card>
 
 	        </v-flex>		 
-        	<v-flex xs12 md4 pa-2>
+        	<v-flex xs12 md4 mt-3>
 
-	        	<v-card class="radius" height=370>
+	        	<v-card class="radius" flat height=370 max-width=320>
 	        		<v-layout row wrap full-width justify-center class="pa-4">
        					<v-flex xs12 mt-3>
 	        				<span class="violetalg--text">Pasamos la voz</span>
@@ -164,8 +164,8 @@
 
 	        	
 	        </v-flex>	
-        	<v-flex xs12 md4 pa-2>
-	        	<v-card class="radius" height=370>
+        	<v-flex xs12 md4 mt-3>
+	        	<v-card class="radius" flat height=370 max-width=320 >
 	        		<v-layout row wrap full-width justify-center class="pa-4">
        					<v-flex xs12 mt-3>
 	        				<span class="yellowalg--text">Gestionamos los pagos</span>

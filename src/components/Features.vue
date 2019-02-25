@@ -1,136 +1,177 @@
 <template>
-  <div class="page" >
+  <div class="page">
     <app_menu></app_menu>
     <div>
-    <section class="header mb-5">
-      <v-layout row wrap class="space-top-info">
-        <v-flex xs12 justify-center text-xs-center>
-          <v-layout row wrap justify-center>
-            <div style="max-width:850px;">
-              <span class="display-3 spa textpres2--text font-weight-bold text-uppercase">LLEVA UN MEJOR CONTROL DE TU FLOTA DE TRANSPORTE</span><br />
-              <p class="headline spa textpres3--text">Sin importar el tamaño de tu empresa con {{APP_NAME}} tendrás funcionando en pocos minutos un sistema completo de reservas y pagos en línea</p><br />
-            </div>
+      <section class="header mb-5">
+        <v-layout row wrap class="space-top-info">
+          <v-flex xs12 justify-center text-xs-center>
+            <v-layout row wrap justify-center>
+              <div style="max-width:850px;">
+                <span class="display-3 spa textpres2--text font-weight-bold text-uppercase">LLEVA UN MEJOR CONTROL DE TU FLOTA DE TRANSPORTE</span><br />
+                <p class="headline spa textpres3--text">Sin importar el tamaño de tu empresa con {{APP_NAME}} tendrás funcionando en pocos minutos un sistema completo de reservas y pagos en línea</p><br />
+              </div>
+            </v-layout>
+          </v-flex>
+          <v-flex xs12 text-xs-center mt-3>
+            <v-btn large round @click="$router.push('/account/signup')" dark style="height:50px; width:200px" class="button-secondary">
+              <v-icon color="textpres3">play_arrow</v-icon><span class="textpres3--text text-uppercase">VER VIDEO</span>
+            </v-btn>
+            <v-btn large round @click="$router.push('/account/signup')" dark style="height:50px; width:200px" class="btn-pri">Empezar</v-btn>
+          </v-flex>
+        </v-layout>
+      </section>
+      <section class="mt-5">
+        <div class="container-xl mx-auto">
+          <v-layout row wrap justify-center align-center>
+            <v-flex xs12 text-xs-center class="mb-5">
+              <p class="title-why textpres2--text text-xs-center">De inicio a fin {{APP_NAME}} te brinda importantes caraterísticas</p><br />
+            </v-flex>
+            <!-- INCIO BLOQUE FEATURES -->
+            <v-layout row wrap>
+              <v-flex xs12 text-xs-center my-auto md6 py-2 order-xs1 order-md1>
+                <img width="70%" src="static/img/ilustraciones/undraw_sav.svg"></img>
+              </v-flex>
+              <v-flex xs12 md6 my-auto py-4 order-xs2 order-md2>
+                <v-card class="radius transparent" flat>
+                  <v-layout row wrap full-width justify-center class="">
+                    <v-flex xs12 mt-3>
+                      <v-icon color="greealg">
+                        fas fa-coins
+                      </v-icon><span class="ml-2 subheading greealg--text font-weight-bold"> AHORRO</span>
+                      <br />
+                      <br />
+                      <span class=" textpres2--text  headline font-weight-bold">No gastes tu dinero en soluciones caras</span>
+                    </v-flex>
+                    <v-flex xs12 mt-2>
+                      <span class="text-idea textpres3--text">Todas las caraterísticas de {{APP_NAME}} son totalmente gratis.</span>
+                    </v-flex>
+                  </v-layout>
+                </v-card>
+              </v-flex>
+            </v-layout>
+            <v-layout row wrap>
+              <v-flex xs12 md6 my-auto py-4 order-xs4 order-md3>
+                <v-card class="radius transparent" flat>
+                  <v-layout row wrap full-width justify-center class="">
+                    <v-flex xs12 mt-3 text-align-left>
+                      <v-icon color="violetalg">sync</v-icon>
+                      <span class="ml-2 subheading violetalg--text font-weight-bold"> SINCRONIZACION</span>
+                      <br />
+                      <br />
+                      <span class=" textpres2--text  headline font-weight-bold">Reservas en tiempo real</span>
+                    </v-flex>
+                    <v-flex xs12 mt-2>
+                      <span class="text-idea textpres3--text">No importa si tus reservas son en ventanilla o en línea, con {{APP_NAME}} sabrás en cada instante extactamente el estado de las reservas de tus recorridos.</span>
+                    </v-flex>
+                  </v-layout>
+                </v-card>
+              </v-flex>
+              <v-flex xs12 md6 my-auto py-4 order-xs3 order-md4 text-xs-center>
+                <img width="70%" src="static/img/ilustraciones/undraw_book.svg"></img>
+              </v-flex>
+            </v-layout>
+            <!-- FIN BLOQUE FEATURES -->
+            <!-- INCIO BLOQUE FEATURES -->
+            <v-layout row wrap>
+              <v-flex xs12 text-xs-center my-auto md6 py-2 order-xs1 order-md1>
+                <img width="65%" src="static/img/ilustraciones/undraw_Outer_space_drqu.svg"></img>
+              </v-flex>
+              <v-flex xs12 md6 my-auto py-4 order-xs2 order-md2>
+                <v-card class="radius transparent" flat>
+                  <v-layout row wrap full-width justify-center class="">
+                    <v-flex xs12 mt-3>
+                      <v-icon color="yellowalg">fas fa-rocket</v-icon>
+                      <span class="ml-2 subheading yellowalg--text font-weight-bold"> AJUSTABLE</span>
+                      <br />
+                      <br />
+                      <span class=" textpres2--text  headline font-weight-bold">Cualquier tipo de transporte de pasajeros</span>
+                    </v-flex>
+                    <v-flex xs12 mt-2>
+                      <span class="text-idea textpres3--text">No importa si es por tierra, cielo o mar, {{APP_NAME}} se ajusta fácilmente para ayudarte a una correcta administración y venta de boletos.</span>
+                    </v-flex>
+                  </v-layout>
+                </v-card>
+              </v-flex>
+            </v-layout>
+            <v-layout row wrap>
+              <v-flex xs12 md6 my-auto py-4 order-xs4 order-md3>
+                <v-card class="radius transparent" flat>
+                  <v-layout row wrap full-width justify-center class="">
+                    <v-flex xs12 mt-3>
+                      <v-icon color="orangealg">
+                        supervised_user_circle</v-icon><span class="ml-2 subheading orangealg--text font-weight-bold"> MULTI USUARIO</span>
+                      <br />
+                      <br />
+                      <span class=" textpres2--text  headline font-weight-bold">Fácilmente administración de usuarios</span>
+                    </v-flex>
+                    <v-flex xs12 mt-2>
+                      <span class="text-idea textpres3--text">Podrás crear distintos tipos de usuarios dependiendo de la funcionalides que quieres que hagan</span>
+                    </v-flex>
+                  </v-layout>
+                </v-card>
+              </v-flex>
+              <v-flex xs12 md6 my-auto py-4 order-xs3 order-md4 text-xs-center>
+                <img width="60%" src="static/img/ilustraciones/undraw_connecting_teams3_1pgn.svg"></img>
+              </v-flex>
+            </v-layout>
+            <!-- FIN BLOQUE FEATURES -->
           </v-layout>
-        </v-flex>
-        <v-flex xs12 text-xs-center mt-3>
-          <v-btn large round @click="$router.push('/account/signup')" dark style="height:50px; width:200px" class="button-secondary">
-            <v-icon color="textpres3">play_arrow</v-icon><span class="textpres3--text text-uppercase">VER VIDEO</span>
-          </v-btn>
-          <v-btn large round @click="$router.push('/account/signup')" dark style="height:50px; width:200px" class="btn-pri">Empezar</v-btn>
-        </v-flex>
-      </v-layout>
-    </section>
-    <section class="mt-5" >
-      <div class="container-xl mx-auto mt-5">
-        <v-layout row wrap justify-center align-center>
-          <v-flex xs12 text-xs-center class="my-5">
-                <p class="title-why textpres2--text text-xs-center">De inicio a fin {{APP_NAME}} te brinda importantes caraterísticas</p><br />
-          </v-flex>
-        <v-flex xs12 md6 py-3>
-              <v-card class="radius transparent" flat >
-                <v-layout row wrap class="pa-4">
-                  <img height="200px" src="static/img/ilustraciones/undraw_team_page_pgpr.svg"></img>
-                </v-layout>
-              </v-card>
-        </v-flex>
-        <v-flex xs12 md6 px- py-3>
-              <v-card class="radius">
-                <v-layout row wrap full-width justify-center class="pa-4">
-                <v-flex xs12 mt-3>
-                  <span class="textpres2--text title text-weigth-bold">Gratis</span>
-                </v-flex>
+        </div>
+      </section>
+      <section class="options mt-5">
+        <div class="container-xl">
+          <v-layout align-center justify-space-between row wrap fill-height class="pb-5">
+            <v-flex xs12 text-xs-center mb-5>
+              <span class="title-why-h2 display-2 textpres2--text">Olvídate de</span>
+            </v-flex>
+            <v-flex xs12 md4>
+              <v-card class="radius transparent" height=420 max-width=310 flat>
+                <v-layout row wrap full-width justify-center >
                   <v-flex xs12 mt-3>
-                    <span class="text-idea textpres3--text">Todas las caraterísticas de {{APP_NAME}} son gratis.</span>
+                    <span class="title greealg--text">Instalaciones</span>
+                  </v-flex>
+                  <v-flex xs12 md6 my-auto py-4 text-xs-center>
+                    <img width="90%" src="static/img/ilustraciones/undraw_app_installation_mbdv.svg"></img>
+                  </v-flex>
+                  <v-flex xs12 mt-3>
+                    <span class="textpres3--text font-weight-regular subheading">Cero instalaciones. {{APP_NAME}} estará funcionando al instante</span>
                   </v-flex>
                 </v-layout>
               </v-card>
-        </v-flex>
-        <v-flex xs12 md6 px- py-3>
-              <v-card class="radius">
-                <v-layout row wrap full-width justify-center class="pa-4">
-                <v-flex xs12 mt-3>
-                  <span class="textpres2--text title text-weigth-bold">Gratis</span>
-                </v-flex>
+            </v-flex>
+            <v-flex xs12 md4>
+              <v-card class="radius transparent" height=420 max-width=310 flat>
+                <v-layout row wrap full-width justify-center >
                   <v-flex xs12 mt-3>
-                    <span class="text-idea textpres3--text">Agrega fácilmente nuevos puntos de ventas postpago</span>
+                    <span class="title violetalg--text">Mantenimiento</span>
+                  </v-flex>
+                  <v-flex xs12 md6 my-auto py-4 text-xs-center>
+                    <img width="93%" src="static/img/ilustraciones/undraw_server_status_5pbv.svg"></img>
+                  </v-flex>
+                  <v-flex xs12 mt-3>
+                    <span class="textpres3--text font-weight-regular subheading">Nos encargamos de las seguiridades de los equipos y hacemos el mantenimiento de los servidores</span>
                   </v-flex>
                 </v-layout>
               </v-card>
-        </v-flex>
-        <v-flex xs12 md6 px- py-3>
-              <v-card class="radius transparent" flat >
-                <v-layout row wrap class="pa-4">
-                  <img height="200px" src="static/img/ilustraciones/undraw_team_page_pgpr.svg"></img>
+            </v-flex>
+            <v-flex xs12 md4>
+              <v-card class="radius transparent" height=420 max-width=310 flat>
+                <v-layout row wrap full-width justify-center >
+                  <v-flex xs12 mt-3>
+                    <span class="title yellowalg--text">Actualizaciones</span>
+                  </v-flex>
+                  <v-flex xs12 md6 my-auto py-4 text-xs-center>
+                    <img width="90%" src="static/img/ilustraciones/undraw_developer_activity_bv83.svg"></img>
+                  </v-flex>                  
+                  <v-flex xs12 mt-3>
+                    <span class="textpres3--text font-weight-regular subheading">{{APP_NAME}} se encuentra en constante mejore, recibe automáticamente todos los beneficios de las nuevas funcionalidades desarrolladas para facilitar tu trabajo y llegar a más clientes</span>
+                  </v-flex>
                 </v-layout>
               </v-card>
-        </v-flex>        
-        </v-layout>
-      </div>
-    </section>
-    <section class="options mt-5 pa-5">
-      <div class="container-xl">
-        <v-layout align-center justify-space-between row wrap fill-height class="pt-5 pb-5">
-          <v-flex xs12 text-xs-center mb-5>
-            <span class="title-why-h2 textpres2--text">Nos encargamos de todo</span>
-          </v-flex>
-          <v-flex xs12 md4 px- py-3>
-            <v-card class="radius" height=370>
-              <v-layout row wrap full-width justify-center class="pa-4">
-                <v-flex xs12 mt-3>
-                  <span class="greealg--text">Te mantemos al día</span>
-                </v-flex>
-                <v-flex xs12 text-xs-center mt-3>
-                  <v-icon color="greealg" x-large>fas fa-terminal</v-icon>
-                </v-flex>
-                <v-flex xs12 mt-3>
-                  <span class="title textpres2--text">Actualizaciones</span>
-                </v-flex>
-                <v-flex xs12 mt-3>
-                  <span class="text-idea textpres3--text">Nosotros realizamos el mantenimiento del servidor y nos encargamos de las actualizaciones de seguridad y del sistema. También recibiras las últimas mejoras automáticamente.</span>
-                </v-flex>
-              </v-layout>
-            </v-card>
-          </v-flex>
-          <v-flex xs12 md4 px- py-3>
-            <v-card class="radius" height=370>
-              <v-layout row wrap full-width justify-center class="pa-4">
-                <v-flex xs12 mt-3>
-                  <span class="violetalg--text">Pasamos la voz</span>
-                </v-flex>
-                <v-flex xs12 text-xs-center mt-3>
-                  <v-icon color="violetalg" x-large>fas fa-bullhorn</v-icon>
-                </v-flex>
-                <v-flex xs12 mt-3>
-                  <span class="title textpres2--text">Marketing</span>
-                </v-flex>
-                <v-flex xs12 mt-3>
-                  <span class="text-idea textpres3--text">Te ayudamos a ampliar tu mercado a través de nuestros aliados de marketing y buscadores globales. Ellos podrán acceder a tus recorridos y vender los boletos por tí.</span>
-                </v-flex>
-              </v-layout>
-            </v-card>
-          </v-flex>
-          <v-flex xs12 md4 px- py-3>
-            <v-card class="radius" height=370>
-              <v-layout row wrap full-width justify-center class="pa-4">
-                <v-flex xs12 mt-3>
-                  <span class="yellowalg--text">Gestionamos los pagos</span>
-                </v-flex>
-                <v-flex xs12 text-xs-center mt-3>
-                  <v-icon color="yellowalg" x-large>fas fa-credit-card</v-icon>
-                </v-flex>
-                <v-flex xs12 mt-3>
-                  <span class="title textpres2--text">Pagos</span>
-                </v-flex>
-                <v-flex xs12 mt-3>
-                  <span class="text-idea textpres3--text">Transferimos al método de pago que hayas registrado todas las ventas que se hayan realizado en línea.</span>
-                </v-flex>
-              </v-layout>
-            </v-card>
-          </v-flex>
-
-        </v-layout>
-      </div>
-    </section>
+            </v-flex>
+          </v-layout>
+        </div>
+      </section>
     </div>
     <app_footer></app_footer>
   </div>
@@ -156,8 +197,7 @@ export default {
 };
 
 </script>
-<style>
-
+<style scoped>
 .options {
   /*  background-image:url(/static/img/ilustraciones/hero-e8c015ff.svg);*/
   background-repeat: no-repeat;
@@ -213,7 +253,7 @@ export default {
   font-size: 17px;
   line-height: 24px;
   color: #484848;
-  font-weight: 300 !important;
+  font-weight: 500 !important;
   font-family: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif !important;
   text-align: left;
 }
@@ -290,16 +330,20 @@ a {
 }
 
 
-.display-4{
+.display-4 {
   font-size: calc(14px + 4vw) ! important;
 }
-.display-3{
+
+.display-3 {
   font-size: calc(14px + 3vw) ! important;
 }
-.display-2{
+
+.display-2 {
   font-size: calc(14px + 2vw) ! important;
 }
-.display-1{
+
+.display-1 {
   font-size: calc(14px + 1vw) ! important;
 }
+
 </style>
