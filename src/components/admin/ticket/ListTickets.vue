@@ -84,8 +84,8 @@
           <v-flex xs12>
             <v-divider></v-divider>
           </v-flex>
-          <v-flex xs12 v-for="ticket in listTickets">
-              <TicketViewCard :data="ticket"></TicketViewCard>
+          <v-flex xs12 v-for="ticket, index in listTickets">
+              <small class="gris--text">{{index+1}}</small> <TicketViewCard :data="ticket"></TicketViewCard>
           </v-flex>
           <v-flex xs12 pa-2>
             <v-layout
@@ -109,7 +109,21 @@
             </v-layout>
           </v-flex>
 
-
+          <v-flex xs12 pa-2>
+            <v-layout
+              v-if="listTickets.length == 0"
+              my-3
+              justify-center
+              align-center
+              row
+              wrap
+              class="box-no-result"
+            >
+              <v-flex xs6 text-xs-center>
+                <span class="title gris--text">Ningún boleto encontrado para los filtros aplicados</span>
+              </v-flex>
+            </v-layout>
+          </v-flex>
         </v-layout>
       </v-container>
     </div>
@@ -202,9 +216,10 @@ export default {
       }
       HTTP.post('admin/tickets/find', filters)
         .then(response => {
+            this.isCompleted= true;
            let result = response.data;
            this.listTickets = result;
-           //console.log(result);
+           console.log(response);
            if(this.listTracks.length==0){
              _.each(this.listTickets, ticket=>{
               traksNames.push(ticket.track)
@@ -213,7 +228,7 @@ export default {
            }
 
            this.$Progress.finish();
-           this.isCompleted= true;
+           
           //console.log(response)
 
         })

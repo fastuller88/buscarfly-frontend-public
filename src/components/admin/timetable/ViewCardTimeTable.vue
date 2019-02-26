@@ -8,9 +8,10 @@
         mt-1
 			 >
 				<v-flex xs10 mb-1>
-					<router-link  :to="link" class="headline link">
+					<router-link v-if="data.active" :to="link" class="headline link">
 					 {{data.name}}
 					</router-link>
+					<span v-else class="headline">{{data.name}}</span>
 <!--
 
 					<span class="headline negro--text">{{data.name}}</span> -->

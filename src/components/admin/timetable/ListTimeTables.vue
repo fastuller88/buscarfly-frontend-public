@@ -183,7 +183,8 @@ export default {
 			listDataOriginal: [],
 			searchInput: "",
 			toDelete: "",
-			companyId: null
+			companyId: null,
+			activeTab: false,
 		};
 	},
 	computed: {
@@ -193,6 +194,7 @@ export default {
 	},
 	watch: {
 		isCollapse(val){
+			this.activeTab = val;
 			return this.filterTimeTables(val);
 		},
 		searchInput(val) {
@@ -218,24 +220,34 @@ export default {
 			this.isEmpty = this.data.length < 1;
 
 		},
+    showError(){
+      this.$notify({
+        title: "No permitido",
+        message: "No se puede archivar porque tienes recorridos pendientes",
+        type: "error"
+        // offset: 50,
+        // position: 'top-left'
+      });
+    },  		
 		archiveTimeTable(val){
-				console.log(val)
     		this.$Progress.start();
 				let data = {
 					companyId: this.companyId,
 					timetableId: val._id,
-					status: !val.status
+					status: val.active
 				};
 				HTTP.post("admin/timetable/changeStatus", data)
 					.then(res => {
 						if (res.status == 200) {
 							this.cargarData();
+							this.isCompleted = true;
 							this.$Progress.finish();
 						}
 					})
 					.catch(err => {
-						this.isCompleted = false;
+						this.isCompleted = true;
 						console.log(err);
+						this.showError();
 						this.$Progress.fail();
 					});
 
@@ -255,7 +267,7 @@ export default {
 						}
 					})
 					.catch(err => {
-						this.isCompleted = false;
+						this.isCompleted = true;
 						console.log(err);
 						this.$Progress.fail();
 					});
@@ -323,7 +335,8 @@ export default {
 					this.listDataOriginal = this.data;
 					this.isCompleted = true;
 					this.isEmpty = this.data ? false : true;
-					this.filterTimeTables(false);
+					this.filterTimeTables(this.activeTab);
+					//this.filterTimeTables(false);
 					//console.log(this.data)
 					this.$Progress.finish();
 				})

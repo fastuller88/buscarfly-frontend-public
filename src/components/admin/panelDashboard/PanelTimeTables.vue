@@ -33,7 +33,7 @@
 					</v-flex>
 
 					<v-flex xs12 v-for="timetable in data" :key="timetable._id" py-1>
-						<router-link :to="link(timetable._id)" class="link-blue">
+						<router-link :to="link(timetable._id)" class="link-blue" v-if="timetable.active">
 								<span class="body-2">{{timetable.name}}</span>
 						</router-link>
 <!-- 						<ViewCardTimeTable
