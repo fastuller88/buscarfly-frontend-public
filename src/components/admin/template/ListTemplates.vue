@@ -148,6 +148,7 @@
 			this.dialog = true;
 		},
 		confirmDelete() {
+			console.log(this.toDelete)
 			HTTP.post("admin/template/delete", {
 				template: this.toDelete,
 				companyId: this.companyId

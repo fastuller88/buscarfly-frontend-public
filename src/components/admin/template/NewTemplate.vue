@@ -51,13 +51,7 @@
 									<v-flex xs12 mb-3> <v-divider></v-divider> </v-flex>
 									<v-flex xs12 md12 text-xs-left selected="false" mt-1 mb-2>
 										<span class="gris--text"
-											>Agrega todos los horarios que pertenecen a este día en particular.
-											El campo <strong>anticipación</strong>
-											<v-icon small color="primary">timelapse</v-icon> son los minutos
-											con anticipación que se puede comprar boletos por internet en todos los trayectos que lo has permitido.
-											En las horas de alta demanda puedes activar <strong>Ov.</strong> overbooking
-											para vernder más boeltos de los disponibles.</span
-										>
+											>Agrega todos los horarios que pertenecen a este día en particular</span><br/><br/>
 									</v-flex>
 
 									<v-flex xs12 sm12 md2>
@@ -79,13 +73,27 @@
 										>
 									</v-flex>
 									<v-flex xs12 sm12 md2>
-										<span class="highlighted"
-											><v-icon small color="primary">timelapse</v-icon>
-											Anticipación</span
-										>
+                    <v-tooltip bottom max-width="200" color="primaryold">
+                      <span slot="activator" class="highlighted"
+                      ><v-icon small color="primary">timelapse</v-icon>
+                      Anticipación</span>
+                      <span>
+                                    Son los
+                                    minutos con anticipación que se puede comprar boletos por
+                                    internet. En los horarios de alta demanda puedes activar
+                                    overbooking para vernder más boeltos de los
+                                    disponibles.</span>
+                    </v-tooltip>
 									</v-flex>
 									<v-flex xs12 sm12 md1>
-										<span class="highlighted">Ov.</span>
+                    <v-tooltip bottom max-width="200" color="primary">
+                      <span slot="activator" class="highlighted"
+                      >
+                      Ov.</span>
+                      <span>En los horarios de alta demanda puedes activar
+                      overbooking para vernder más boeltos de los
+                      disponibles.</span>
+                    </v-tooltip>
 									</v-flex>
 									<v-flex xs12 sm12 md1> </v-flex>
 									<v-flex xs12 mt-2>
@@ -212,7 +220,7 @@
 											<v-flex xs1>
 												<v-switch
 													v-model="tour.overbooking"
-													color="fly"
+													color="primary"
 													label="Ov."
 													class="ml-2"
 												></v-switch>

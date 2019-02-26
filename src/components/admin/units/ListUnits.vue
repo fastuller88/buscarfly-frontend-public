@@ -116,8 +116,8 @@
               </v-layout>
               <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn color="gris3" @click="props.expanded = !props.expanded">Cancelar</v-btn>
-                <v-btn class="white--text" color="buscar" @click="submitUpdate(props)">Guardar cambios</v-btn>
+                <v-btn color="button-secondary" @click="props.expanded = !props.expanded">Cancelar</v-btn>
+                <v-btn class="white--text  button-completion"  @click="submitUpdate(props)">Guardar cambios</v-btn>
               </v-card-actions>
             </v-form>
             </v-card>

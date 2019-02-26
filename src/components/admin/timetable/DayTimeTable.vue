@@ -160,7 +160,7 @@
                         <v-text-field single-line outline label="Anticipación" mask="###" suffix="min" v-model="tour.lead" :rules="[rules.required]"></v-text-field>
                       </v-flex>
                       <v-flex xs1>
-                        <v-switch v-model="tour.overbooking" color="fly" label="Ov." class="ml-2"></v-switch>
+                        <v-switch v-model="tour.overbooking" color="primary" label="Ov." class="ml-2"></v-switch>
                       </v-flex>
                       <v-flex xs1 mt-2 text-xs-center>
                         <v-btn icon :loading="isProccesing(tour)" class="mx-0" @click="saveOneTour(tour)">

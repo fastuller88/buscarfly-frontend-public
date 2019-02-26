@@ -65,13 +65,17 @@
 							hide-details
 							light
 							dense
-							@change="handleChangeVista"
+						
 							:items="items"
 							item-text="text"
+							item-value="value"
 							return-objet
 							v-model="vistaSelected"
 							single-line
 						></v-select>
+					</v-flex>
+					<v-flex xs12 mt-2>
+						<small class="gris--text">Haz click sobre un día para ver la opciones. Puedes seleccionar un rago de día para aplicar un plantilla (grupo de recorridos) o eliminar los recorridos de estas fechas.<br/>Haz doble click sobre un día para configurar los recorridos de este día.</small>
 					</v-flex>
 					<v-flex xs12 pa-3>
 						<calendar
@@ -107,7 +111,7 @@
 				<v-card-text>
 					<v-layout row wrap justify-center align-center>
 						<v-flex xs12>
-							<span class="body-1 highlighted">Templates disponibles</span>
+							<span class="body-1 highlighted">Plantillas disponibles</span>
 						</v-flex>
 						<v-flex xs12>
 							<v-autocomplete
@@ -118,7 +122,7 @@
 								return-object
 								v-model="template"
 								item-text="name"
-								label="Template ..."
+								label="Plantilla ..."
 								clearable
 								return-object
 							>
@@ -406,7 +410,11 @@ export default {
 	},
 	filters: {},
 	computed: {},
-	watch: {},
+	watch: {
+		vistaSelected: function(val){
+			this.view = val;
+		}
+	},
 	methods: {
 		linkToDay(){
 			console.log(`/admin/timetable/${this.timeTableId}/day/${this.dayClk}`)
@@ -458,8 +466,8 @@ export default {
 				}
 		},
 		handleChangeVista() {
-			//console.log(this.vistaSelected)
-			this.view = this.vistaSelected;
+			//console.log(this.vistaSelected.value)
+			//this.view = this.vistaSelected.value;
 		},
 		handleChange() {},
 		getDate() {

@@ -2,7 +2,12 @@
 	<div id="viewCardTemplate">
 		<v-layout justify-center align-center row wrap mt-1>
 			<v-flex xs11 mb-1>
-				<span class="headline negro--text">{{ data.name }}</span>
+				 <router-link :to="COMPANY_DOMAIN+'/admin/template/new-template?template='+data._id" class="link">
+				<span class="headline">{{ data.name }}</span>
+			</router-link>
+
+
+
 <!-- 				<code class="ml-3">{{
 					data.active == true ? "activo" : "desactivo"
 				}}</code> -->
@@ -105,6 +110,7 @@ export default {
 	props: ["data"],
 	data() {
 		return {
+			COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
 			dialog: false,
 			isVisibleDetalles: false,
 			headersSub: [

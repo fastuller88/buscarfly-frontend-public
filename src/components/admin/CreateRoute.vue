@@ -43,7 +43,8 @@
                                   <SortableItem :isEdit="isEdit" :index="index" :key="index" :item="item"></SortableItem>
                                 </v-flex>
                                 <v-flex xs2 text-xs-right>
-                                  <v-icon class="px-2" @click="handlerEditPlace(item)" small color="grey">edit</v-icon>
+<!--                                   edita los lugares
+                                  <v-icon class="px-2" @click="handlerEditPlace(item)" small color="grey">edit</v-icon> -->
                                   <v-icon @click="removeStop(item)" v-if="!isEdit" small color="grey">close</v-icon>
                                 </v-flex>
                               </v-layout>

@@ -653,11 +653,11 @@ export default {
 
     if (localStorage.getItem('seleccionado_lugar_desde')) {
       let origenValue = this.placeOriginSelected = JSON.parse(localStorage.getItem('seleccionado_lugar_desde'));
-      this.seleccionado_lugar_desde = origenValue.value || ''
+      this.seleccionado_lugar_desde = origenValue.city || ''
     }
     if (localStorage.getItem('seleccionado_lugar_hasta')) {
       let destinoValue = this.placeFinishSelected = JSON.parse(localStorage.getItem('seleccionado_lugar_hasta'));
-      this.seleccionado_lugar_hasta = destinoValue.value || ''
+      this.seleccionado_lugar_hasta = destinoValue.city || ''
     }
 
     //console.log(localStorage.getItem('seleccionado_lugar_hasta'))
