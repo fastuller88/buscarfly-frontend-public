@@ -88,7 +88,7 @@
                         <v-text-field single-line outline label="Hora Salida" type="time" suffix="24h" v-model="tour.departure" :rules="[rules.required]"></v-text-field>
                       </v-flex>
                       <v-flex md2>
-                        <v-autocomplete :disabled="getTicketsBooked(tour) > 0" single-line @input="handleChangeRoute(tour)" outline :rules="[rules.listRequired]" :items="listRoutes" return-object v-model="tour.route" item-text="trayecto" item-value="_id" label="Ruta ...">
+                        <v-autocomplete :disabled="getTicketsBooked(tour) > 0" single-line @input="handleChangeRoute(tour)" outline :rules="[rules.listRequired]" :items="listRoutes" return-object v-model="tour.route" item-text="name" item-value="_id" label="Ruta ...">
                           <template slot="no-data">
                             <v-list-tile>
                               <v-list-tile-title>

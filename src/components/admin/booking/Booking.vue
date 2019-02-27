@@ -264,6 +264,7 @@ export default {
       totalSeats: 0,
       idSummaryTrip: 1,
       totalToPay: 0,
+      globalSession: {},
 
 
 
@@ -290,7 +291,7 @@ export default {
   },
   methods: {
     updateTotalToPay(value){
-      console.log("total a pagar ++++ " + value);
+      //console.log("total a pagar ++++ " + value);
       this.totalToPay = value;
 
     },
@@ -330,8 +331,8 @@ export default {
 
   	},
     isTrackPartOfPath(track, bookingTracks) {
-      console.log(track)
-      console.log(bookingTracks)
+      //console.log(track)
+      //console.log(bookingTracks)
       const trackSplit = track.split(" - ");
       // Para saber si hay dos tramos coincidentes en una reserva, el tramo no esta disponible
       // Recorrer cada elemento del tramo buscado y tramos reservados
@@ -356,7 +357,7 @@ export default {
       return isBooking;
   },
     startRealTime(){
-      console.log("inicio real time")
+      //console.log("inicio real time")
       let idTour = this.$route.params.idTour
 
       socket.on('connect', function() {
@@ -386,25 +387,32 @@ export default {
         }
       });
     },
+    // esta funcion es para recargar el estado actual de los asientos
     reloadSeats(){
+      //alert("dsjdshj")
       this.$Progress.start();
-      const idTour = this.$route.params.idTour;
-      const idTrack = this.$route.params.idTrack;
-      const idUser = localStorage.getItem('userId');
-      HTTP.get(`admin/tour/reload/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}`)
-        .then(response => {
-          this.$Progress.finish();
-          this.asientos = response.data.seats;
-          this.totalSeats = this.horario.unity.seats[0].number - this.asientos.length - this.seatsSelected.length;
-          this.idBusType++;
-        })
-        .catch(e => {
-           this.$Progress.fail();
-          console.log(e);
-        });
+      const idTour = this.globalSession.idTour;
+      const idTrack = this.globalSession.idTrack;
+      const idUser = this.globalSession.idUser;
+      //console.log("----------------------")
+      //console.log(`admin/tour/reload/seats/${idTour}/${idTrack}/${idUser}/${this.globalSession.code}`)
+       //console.log("----------------------")
+      if(idTour){
+        HTTP.get(`admin/tour/reload/seats/${idTour}/${idTrack}/${idUser}/${this.globalSession.code}`)
+          .then(response => {
+            this.$Progress.finish();
+            this.asientos = response.data.seats;
+            this.totalSeats = this.horario.unity.seats[0].number - this.asientos.length - this.seatsSelected.length;
+            this.idBusType++;
+          })
+          .catch(e => {
+             this.$Progress.fail();
+            console.log(e);
+          });
+      }
     },
     sendSeat(seat) {
-        console.log("intentando mandar mensaje");
+        //console.log("intentando mandar mensaje");
         socket.emit('SEND_MESSAGE',seat.seat);
     },
     getUnitys(){
@@ -523,8 +531,8 @@ export default {
     },
     newPassanger(seat){
      let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat.seat.number, valid: false, tipo_identificacion: "", identifiacion: "", tipo_pasajero: "adult", value: 0, id_ticket:seat.seat.id_ticket};
-     console.log("nuevo pasajeros")
-     console.log(seat)
+     //console.log("nuevo pasajeros")
+     //console.log(seat)
      this.pasajeros.push(newPassanger);
     },
     deletePassager(seat){
@@ -533,9 +541,15 @@ export default {
 
     },
     beforeLoadPage(data){
-      socket.emit('SEND_MESSAGE', {});
+      //alert("apaga y vamos")
+      //console.log("--------- destruid tdo ----------------")
+      //console.log(data)
+      //se recupera los aientos, borrando todo lo que no este guardado por este agente
       HTTP.get(`admin/tour/seats/${data.idTour}/${data.idTrack}/${data.idUser}/${data.code}`)
         .then(response => {
+          //luego de que se han borrado los aientos no comprados por este agente se avisa a los otros agentes o usuario
+          //avisar a los otros clientes que he abandonado la página enviando en blaco los datos
+          socket.emit('SEND_MESSAGE', {});
         })
         .catch(e => {
           console.log(e);
@@ -545,7 +559,7 @@ export default {
     siguiente() {
       let firstPassanger = this.pasajeros[0];
       this.pasajeros[0].valid = firstPassanger.nombre != "" && firstPassanger.apellido != "";
-      console.log("primer pasajero" + this.pasajeros[0].valid)
+      //console.log("primer pasajero" + this.pasajeros[0].valid)
       let isValidPajsaros = false;
       var isAllSeats = this.$refs.bus.isValid();
       if (!isAllSeats) {
@@ -592,7 +606,7 @@ export default {
 		      idUser: this.idUser,
 		      code : this.codeView
 		    };
-		    console.log("beferodesroy")
+		    //console.log("beferodestroy")
 		    this.beforeLoadPage(session);
 		    //this.$router.replace("/timeout");
 		    this.dialogTimeout = true;
@@ -604,7 +618,7 @@ export default {
    this.startRealTime();
    this.$Progress.start();
    this.codeView = localStorage.getItem('token');
-   console.log(this.codeView);
+   //console.log(this.codeView);
    this.idTour = this.$route.params.idTour;
    this.idTrack = this.$route.params.idTrack;
    this.idUser = localStorage.getItem('userId');
@@ -620,7 +634,7 @@ export default {
 				this.tramo = response.data.tramo;
         this.horario = response.data.track;
         this.tramoCities = response.data.tramo_cities;
-        console.log(this.horario)
+        //console.log(this.horario)
         //this.prices = response.data.prices;
         this.horario.tourId = idTour;
         if(this.horario.unity){
@@ -650,6 +664,7 @@ export default {
         idUser: idUser,
         code : this.codeView
       };
+      this.globalSession = session;
       document.addEventListener('beforeunload',this.beforeLoadPage(session));
       if(this.$route.query.step==2){
         this.$router.replace("");
@@ -678,7 +693,7 @@ export default {
       idUser: this.idUser,
       code : this.codeView
     };
-    console.log("beferodesroy")
+    //console.log("beferodesroy")
     this.beforeLoadPage(session);
     // borrar asientos reservados no comprados
     //alert(this.codeView);

@@ -143,7 +143,7 @@ router.beforeEach(function(to, from, next) {
   let resolved = router.resolve(path)
   //document.title = to.meta.title(to);
   document.title = path.slice(1, path.length);
-  console.log(resolved)
+  //console.log(resolved)
   let isFree =
   	path == "/account/login" ||
   	path == "/" ||

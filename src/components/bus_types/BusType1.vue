@@ -83,7 +83,7 @@ export default {
       let asientosFormatted = [];
       let totalAsiento = this.listSeats.length;
       let isPar = totalAsiento % 2 == 0
-      console.log("es par +++" + isPar);
+      //console.log("es par +++" + isPar);
       if (!isPar)
         this.listSeats.push({ nombre: "seat" + totalAsiento + 1, isOcupado: true, numero: totalAsiento + 1, horario: "", tramo: "", visible: false, cities:"" });
       this.listSeats.reverse();
@@ -109,7 +109,7 @@ export default {
       return this.countSeatSelected > 0;
     },
     configSeats() {
-      console.log("=+++++++++++++= reconfigurar asientos")
+      //console.log("=+++++++++++++= reconfigurar asientos")
       let numberSeats = [];
       let totalSeats = 0;
       //console.log(this.horario)
@@ -134,7 +134,7 @@ export default {
           this.listSeats[numSeat].isOcupado = true;
           if (this.seats[i].booking_tracks.length > 1) {
             let amountBougth = _.filter(this.seats[i].booking_tracks, bkt => {
-              console.log(this.tramo)
+              //console.log(this.tramo)
               return bkt.is_payment == true;
             });
             if (amountBougth.length > 0)
@@ -149,7 +149,7 @@ export default {
       }
 
       for (var i = 0; i < this.selecteds.length; i++) {
-        console.log(this.selecteds[i].number)
+        //console.log(this.selecteds[i].number)
         var numSeat = this.selecteds[i].number - 1;
         this.listSeats[numSeat].seleccionado = true;
         this.listSeats[numSeat].isOcupado = true;

@@ -127,7 +127,7 @@
 													return-object
 													v-model="tour.route"
 													item-value="_id"
-													item-text="trayecto"
+													item-text="name"
 													label="Ruta ..."
 												>
 													<template slot="no-data">

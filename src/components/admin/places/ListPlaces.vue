@@ -27,6 +27,21 @@
           </v-flex>
           <v-flex xs6>
           	<v-layout row wrap >
+						<v-flex xs12 v-show="placesList.length == 0">
+							<v-layout
+								justify-center
+								align-center
+								row
+								wrap
+								class="box-no-result"
+							>
+								<v-flex xs12 text-xs-center>
+									<span class="title gris--text"
+										>Ningún lugar encontrado</span
+									>
+								</v-flex>
+							</v-layout>
+						</v-flex>
           		<v-flex  xs12 v-for="place in placesList" mb-1>
 	          		<v-card hover  class="pa-3 corner" @click="zoomToPlace(place)">
 	          			<v-layout row wrap>
@@ -74,7 +89,7 @@
           <v-btn color="error" flat="flat" @click.native="confirmDelete">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
-    </v-dialog>		
+    </v-dialog>
 	</div>
 </template>
 
@@ -180,7 +195,7 @@ export default {
 					while (Math.abs(e.lngLat.lng - coordinates[0]) > 180) {
 						coordinates[0] += e.lngLat.lng > coordinates[0] ? 360 : -360;
 					}
-					 
+
 					new L.mapboxs.Popup()
 						.setLngLat(coordinates)
 						.setHTML(description)
@@ -188,7 +203,7 @@ export default {
 				}catch(e){
 					console.log(e)
 				}
-				
+
 			});
 
 			this.loadData();
@@ -245,14 +260,14 @@ export default {
 					console.log(err);
 					 this.$Progress.fail();
 					 this.dialog = false;
-				});			
+				});
 		},
 		zoomToPlace(place){
 			console.log(place.latlng)
 	  	let locationPlace = [L.marker(place.latlng, {opacity: .4})]
 	    let featureGroup = L.featureGroup(locationPlace);
-	    this.mboxMapNewPlace.fitBounds(featureGroup.getBounds().pad(0.5), {animate: true});			
-		},		
+	    this.mboxMapNewPlace.fitBounds(featureGroup.getBounds().pad(0.5), {animate: true});
+		},
 		clearMap(){
 	    this.mboxMapNewPlace.setView(new L.LatLng(0, 0), 1);
 	    this.markers.forEach(this.removeMarker);
@@ -279,7 +294,7 @@ export default {
 		generatePoint(stop){
 			let type = stop.type;
 
-			let icon = type == "Aeropuerto" ? 'airport' : type == 'Terminal Terrestre' ? 'bus' : type == 'Oficina' ? 'place-of-worship' : 'marker'			
+			let icon = type == "Aeropuerto" ? 'airport' : type == 'Terminal Terrestre' ? 'bus' : type == 'Oficina' ? 'place-of-worship' : 'marker'
 
 			let point = {
 				type: "Feature",
@@ -295,8 +310,8 @@ export default {
 					"description": stop.name,
 					html: stop.city,
 				}
-			};		
-			return point;	
+			};
+			return point;
 		},
 
 		updateLocationToMap(points) {

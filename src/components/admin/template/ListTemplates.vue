@@ -39,6 +39,22 @@
 				<v-flex xs12 v-for="template in listData" :key="template.name">
 					<ViewCardTemplate :data="template" @delete="deleteElement($event)" @edit="editElement($event)"></ViewCardTemplate>
 				</v-flex>
+					<v-flex xs12 pa-2 v-show="listData.length == 0">
+						<v-layout
+							my-3
+							justify-center
+							align-center
+							row
+							wrap
+							class="box-no-result"
+						>
+							<v-flex xs6 text-xs-center>
+								<span class="title gris--text"
+									>Ninguna plantilla encontrada</span
+								>
+							</v-flex>
+						</v-layout>
+					</v-flex>				
 			</v-layout>
 		</v-container>
 	</div>

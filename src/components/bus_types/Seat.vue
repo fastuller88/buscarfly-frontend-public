@@ -143,7 +143,7 @@ export default {
   mounted() {
     this.idBooking = this.$route.query.id;
     this.userId = localStorage.getItem('userId');
-    console.log("selecionado seat " + this.data.seleccionado)
+    //console.log("selecionado seat " + this.data.seleccionado)
     if (this.data.seleccionado)
       this.color = this.colorsTransition[1];
   }

@@ -34,7 +34,7 @@ const routerOptions = [
 		component: 'Companies'
 	},
 	{
-		path: '/doc',
+		path: '/docs',
 		meta: 'public',
 		component: 'Docs'
 	},

@@ -40,7 +40,16 @@
 				</v-flex> -->
         <v-slide-y-transition>
           <v-card-text v-show="showDetail">
-            I'm a thing. But, like most politicians, he promised more than he could deliver. You won't have time for sleeping, soldier, not with all the bed making you'll be doing. Then we'll go with that data file! Hey, you add a one and two zeros to that or we walk! You're going to do his laundry? I've got to find a way to escape.
+          	<v-layout row wrap class="mb-5">
+          		<v-flex xs12 mt-2>
+								<span>Recorrido</span>
+          		</v-flex>
+          		<v-flex mt-2 xs12 text-xs-right>
+          			<v-btn class="button-secondary" @click="showDetail=!showDetail">Cancelar</v-btn>
+          			<v-btn class="button-completion">Guardar Cambios</v-btn>
+          		</v-flex>
+          	</v-layout>
+
           </v-card-text>
         </v-slide-y-transition>
 				<v-flex xs12>

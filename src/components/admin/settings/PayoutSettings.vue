@@ -207,7 +207,7 @@ export default {
         .then(response => {
           this.data = response.data.company
           if(this.data.payout)
-            this.payout = this.data.payout[0];
+            this.payout = this.data.payout[0] ? this.data.payout[0] :  this.payout;
           this.$Progress.finish();
         }).catch(e => {
           console.log(e)

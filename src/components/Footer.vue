@@ -30,7 +30,7 @@
           <span class="subheading highlighted textpres2--text ">Saber más</span>
           <ul class="mt-4">
               <li><router-link to="/features">Características</router-link></li>
-              <li><router-link to="/doc">Documentación</router-link></li>
+              <li><router-link to="/docs">Documentación</router-link></li>
           </ul>
         </v-flex>
 

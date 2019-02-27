@@ -77,7 +77,7 @@ export default {
     startConfigStatistics(){
       _.each(this.sales, (sale, index)=>{
         let sum = this.configStatistics(sale.range)
-        console.log(sale.label+'  '+sum)
+        //console.log(sale.label+'  '+sum)
         this.labels.push(sale.label)
         this.values.push(sum)
       });

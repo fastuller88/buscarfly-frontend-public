@@ -14,13 +14,19 @@
               <span class="negro--text subheading highlighted">Boletos</span><span class="ml-1 counter">{{listTickets.length}}</span>
             </div>
           </v-flex>
-
+          <v-flex xs 12 text-xs-right>
+              <v-btn  flat color="gris" small @click="print">Imprimir</v-btn>
+              <v-btn  small flat  color="gris">Exportar</v-btn>
+          </v-flex>
           <v-flex xs12 mb-4>
             <v-divider></v-divider>
           </v-flex>
           <v-flex xs12>
             <v-card flat>
               <v-layout row wrap px-2>
+                <v-flex xs12 v-if="isQueryListaPassangers" mb-5>
+                  <span class="title">LISTA DE PASAJEROS</span>
+                </v-flex>
                 <v-flex xs1><span class="font-weight-medium">Boleto</span></v-flex>
                 <v-flex xs2 text-xs-center><span class="font-weight-medium">Fecha de Reserva</span></v-flex>
                 <v-flex xs1><span class="font-weight-medium">N° Asiento</span></v-flex>
@@ -71,7 +77,7 @@
                     <el-input v-model="passanger" size='small' style="width:100%" clearable></el-input>
                 </v-flex>
                 <v-flex xs2>
-                    <el-input v-model="searchInput" size='small' style="width:100%" clearable></el-input>
+                    <el-input v-model="agent" size='small' style="width:100%" clearable></el-input>
                 </v-flex>
                 <v-flex xs1 text-xs-right>
                   <el-button @click="getData()" style='height:38px, width:100%' type="danger" class='body-2 pa-2'>Buscar</el-button>
@@ -85,7 +91,8 @@
             <v-divider></v-divider>
           </v-flex>
           <v-flex xs12 v-for="ticket, index in listTickets">
-              <small class="gris--text">{{index+1}}</small> <TicketViewCard :data="ticket"></TicketViewCard>
+              <!-- <small class="gris--text">{{index+1}}</small>  -->
+              <TicketViewCard :data="ticket"></TicketViewCard>
           </v-flex>
           <v-flex xs12 pa-2>
             <v-layout
@@ -132,6 +139,7 @@
 </template>
 <script>
 // import ViewCardRoute from './ViewCardRoute'
+import print from 'print-js'
 import moment from 'moment'
 import Menu from '../Menu';
 import TicketViewCard from './TicketViewCard';
@@ -140,6 +148,7 @@ import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config'
 import store from '../../../store'
 require('../../../../static/css/style.css')
 var _ = require('lodash')
+moment.locale("es");
 export default {
   name: 'list-unity-company',
   components: {
@@ -151,6 +160,7 @@ export default {
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       isCompleted: false,
       passanger: '',
+      agent:'',
       trackSeleted:'',
       desde:null,
       hasta:null,
@@ -161,7 +171,8 @@ export default {
       listTickets: '',
       listTicketsOriginal: '',
       listTracks:[],
-      codeTicket:''
+      codeTicket:'',
+      isQueryListaPassangers: false,
 
     }
   },
@@ -182,6 +193,64 @@ export default {
     }
   },
   methods: {
+    makeListPassanger(){
+      let contador = 1;
+      return _.map(this.listTickets, ticket=>{
+        if(ticket.status == 'paid'){
+          return {
+            n:contador++,
+            pasajero: ticket.passanger.name + ' ' + ticket.passanger.last_name,
+            asiento: ticket.passanger.number,
+            tramo: ticket.track,
+            agente: ticket.seller.name
+          }
+        }
+      });
+    },
+    makeListReport(){
+      let contador = 1;
+      return _.map(this.listTickets, ticket=>{
+          return {
+            n:contador++,
+            boleto: ticket.ticket_code,
+            fecha: moment(ticket.date_created).format("DD-MM-YYYY"),
+            pasajero: ticket.passanger.name + ' ' + ticket.passanger.last_name,
+            asiento: ticket.passanger.number,
+            tramo: ticket.track,
+            agente: ticket.seller.name,
+            estado: ticket.status == 'paid' ? 'pagado' : status=='cancelled' ? 'cancelado' : status =='checking' ? 'observado' : 'nosep',
+            transporte:  ticket.unity.number,
+          }
+      });
+    },
+    print(){
+      let datePrint = moment().format("LLLL");
+      let dataToPrint = "";
+      let titleToPrint = "";
+      let title ="";
+      let propertiesToPrint = "";
+      //console.log(this.listTickets[0])
+      if(this.isQueryListaPassangers){
+        dataToPrint = this.makeListPassanger();
+        titleToPrint = "Lista de pasajeros";
+        title = "Transporte: [" + this.listTickets[0].unity.number + "] " + this.listTickets[0].unity.owner;
+        propertiesToPrint = ['n','asiento', 'pasajero', 'tramo', 'agente'];
+      }else{
+        dataToPrint = this.makeListReport();
+        titleToPrint = "Lista de pasajeros";
+        title = "Reporte boletos";
+        propertiesToPrint = ['n','fecha','boleto', 'tramo', 'transporte', 'estado', 'agente',];
+      }
+
+      printJS({
+        printable: dataToPrint,
+        properties: propertiesToPrint,
+        type: 'json',
+        //documentTitle: datePrint,
+        documentTitle: title,
+        header: titleToPrint,
+      })
+    },
     filtrarPassanger(){
       let result = _.filter(this.listTickets,
         function(o) {
@@ -194,6 +263,7 @@ export default {
       //FIXME: la recuperación de tickets tiene que ser arreglada en el back porque no devuelve todos los tickets
       this.isCompleted= false;
       let tourId = this.$route.query.tour ? this.$route.query.tour : '';
+      this.isQueryListaPassangers = tourId != '';
       let traksNames = [];
       this.$Progress.start();
       this.companyId = localStorage.getItem('companyId')
@@ -212,6 +282,7 @@ export default {
         track: this.trackSeleted,
         codeTicket: this.codeTicket,
         passanger: this.passanger,
+        agent: this.agent,
         tour : tourId,
       }
       HTTP.post('admin/tickets/find', filters)
@@ -228,7 +299,7 @@ export default {
            }
 
            this.$Progress.finish();
-           
+
           //console.log(response)
 
         })
