@@ -25,7 +25,7 @@
 					<span>{{getName()}}</span>
 				</v-flex>
 				<v-flex xs2>
-					<span>{{data.agent.name}}</span>
+					<span>{{data.seller.name}}</span>
 				</v-flex>
 				<v-flex xs1>
 	        <v-btn color="transparent" flat small @click="showDetail=!showDetail">
