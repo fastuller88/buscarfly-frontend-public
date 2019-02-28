@@ -7,13 +7,13 @@
           <v-layout row wrap>
             <v-flex xs12>
             <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
-              Administración /
+              Administración ·
             </router-link>
               <router-link :to="COMPANY_DOMAIN+'/admin/timetable/list-timetable'" class="headline link">
-                Mis Planificaciones /
+                Mis Planificaciones ·
               </router-link>
               <router-link :to="COMPANY_DOMAIN+link" class="headline link">
-                {{ data.name }} /
+                {{ data.name }} ·
               </router-link>
               <router-link to="#" class="headline link">
                 {{ day }}

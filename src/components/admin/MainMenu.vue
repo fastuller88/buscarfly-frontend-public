@@ -6,7 +6,7 @@
         <router-link :to="COMPANY_DOMAIN+'/dashboard'" class="link">
           <span class="logo">{{APP_NAME}}</span>
         </router-link>
-         
+
       </v-toolbar-title>
       <v-toolbar-items class="hidden-sm-and-down ma-0 pa-0 text-xs-left">
       </v-toolbar-items>
@@ -29,7 +29,7 @@
             <el-dropdown-item>
               <el-button @click="goToSettigns" type="text">Configuraciones</el-button>
             </el-dropdown-item>
-          </div>          
+          </div>
           <li class="item dropdown-divider"></li>
           <div @click="logout">
             <el-dropdown-item>

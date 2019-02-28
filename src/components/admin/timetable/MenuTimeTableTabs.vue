@@ -5,7 +5,7 @@
 				<v-layout row wrap py-4>
 					<v-flex xs12>
 						<router-link to="/admin/timetable/list-timetable"  class="headline link">
-						Mis Planificaciones /
+						Mis Planificaciones ·
 						</router-link>
 						<router-link to="#"  class="headline link">
 							{{ data.name }}

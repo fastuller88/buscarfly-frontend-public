@@ -11,7 +11,7 @@
 				<v-flex xs12 mb-2>
 					<div>
             <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
-              Administración /
+              Administración ·
             </router-link>  						
 						<span class="headline">Precios</span><br/>
 						<span class="gris--text subheading">Mira todos los precios asignados a una ruta</span><br/>

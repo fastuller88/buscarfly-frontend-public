@@ -7,7 +7,7 @@
           <v-flex xs12 mb-3>
             <div class="subhead">
             <router-link :to="'/'+COMPANY_DOMAIN+'/admin'" class="headline link">
-              Administración /
+              Administración ·
             </router-link>                
               <span class="headline">Vehículos</span><br />
               <span class="gris--text subheading">Listado de vehículos de tu empresa</span><br />

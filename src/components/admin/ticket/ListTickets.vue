@@ -4,23 +4,28 @@
     <div class="container-xxl">
       <v-container grid-list-md>
         <v-layout row wrap justify-center align-center>
-          <v-flex xs12 mb-1>
-            <div class="subhead">
-            <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
-              Administración /
-            </router-link>
-              <span class="headline">Boletos</span><br />
-              <span class="gris--text subheading">Listado boletos</span><br />
-              <span class="negro--text subheading highlighted">Boletos</span><span class="ml-1 counter">{{listTickets.length}}</span>
-            </div>
-          </v-flex>
-          <v-flex xs 12 text-xs-right>
-              <v-btn  flat color="gris" small @click="print">Imprimir</v-btn>
-              <v-btn  small flat  color="gris">Exportar</v-btn>
-          </v-flex>
+           <v-layout row wrap>
+              <v-flex mb-1>
+                <div class="subhead">
+                <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
+                  Administración ·
+                </router-link>
+                  <span class="headline">Boletos</span><br />
+                  <span class="gris--text subheading">Listado boletos</span><br />
+                  <span class="negro--text subheading highlighted">Boletos</span><span class="ml-1 counter">{{listTickets.length}}</span>
+                </div>
+              </v-flex>
+              <v-spacer></v-spacer>
+              <v-flex text-xs-right>
+                <v-layout class="justify-end align-end fill-height">
+                  <v-btn  flat color="gris" small @click="print">Imprimir</v-btn>
+                  <v-btn  small flat  color="gris">Exportar</v-btn>
+                </v-layout>
+              </v-flex>
+            </v-layout>            
           <v-flex xs12 mb-4>
             <v-divider></v-divider>
-          </v-flex>
+          </v-flex>          
           <v-flex xs12>
             <v-card flat>
               <v-layout row wrap px-2>

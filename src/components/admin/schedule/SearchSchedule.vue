@@ -6,7 +6,7 @@
       <v-container grid-list-md>
         <div class="subhead">
             <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
-              Administración /
+              Administración ·
             </router-link>            
           <span class="headline">Boletería</span><br />
           <!-- <span class="gris--text subheading">Rellena los campos, busca, selecciona y vende fácilmente</span><br/> -->

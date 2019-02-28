@@ -28,7 +28,7 @@
 					<span>{{data.seller.name}}</span>
 				</v-flex>
 				<v-flex xs1>
-	        <v-btn color="transparent" flat small @click="showDetail=!showDetail">
+	        <v-btn color="transparent" flat small @click="gotoEdit">
 	          <v-icon small class="px-2" color="gris2">edit</v-icon><span class="gris2--text caption">editar</span>
 	        </v-btn>
 				</v-flex>
@@ -54,7 +54,7 @@
         </v-slide-y-transition>
 				<v-flex xs12>
 					<v-divider></v-divider>
-				</v-flex>        
+				</v-flex>
 			</v-layout>
 		</v-card>
 	</div>
@@ -65,10 +65,15 @@
 		props: ['data'],
 		data () {
 			return {
+				COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
 				showDetail: false,
 			}
 		},
 		methods: {
+			gotoEdit(){
+				console.log(this.data)
+				this.$router.push(this.COMPANY_DOMAIN+`/admin/tour/${this.data.id_tour}/ticket/${this.data.id_ticket}/edit`);
+			},
 			getType(){
 				let result = ''
 				if(this.data.passanger){

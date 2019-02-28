@@ -7,7 +7,7 @@
           <v-flex xs12 mb-3>
             <div class="subhead">
             <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
-              Administración /
+              Administración ·
             </router-link>
               <span class="headline">Lugares</span><br />
               <span class="gris--text subheading">Listado de lugares agregados</span><br />

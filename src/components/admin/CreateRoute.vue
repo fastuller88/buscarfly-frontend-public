@@ -11,7 +11,7 @@
           <v-flex xs12 mb-3 v-if="!isEdit" mt-4>
             <div class="subhead">
             <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
-              Administración /
+              Administración ·
             </router-link>                
               <span class="headline" v-if="!isEdit">Crear nueva ruta</span>
               <br />

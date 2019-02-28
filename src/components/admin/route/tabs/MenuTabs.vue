@@ -5,10 +5,10 @@
 				<v-layout row wrap pt-4>
 					<v-flex xs12>
 						<router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
-							Administración /
+							Administración ·
 						</router-link>						
 						<router-link :to="COMPANY_DOMAIN+'/admin/routes/list-routes'" class="headline link">
-							Mis Rutas /
+							Mis Rutas ·
 						</router-link>
 						<router-link to="#" class="headline highlighted link">
 							{{ data.name }}

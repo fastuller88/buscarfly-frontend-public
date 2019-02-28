@@ -7,10 +7,10 @@
 					<v-flex xs12 mb-2>
 						<div>
             <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
-              Administración /
+              Administración ·
             </router-link>  
             <router-link :to="COMPANY_DOMAIN+'/admin/template/list-templates'" class="headline link">
-              Plantillas de un día /
+              Plantillas de un día ·
             </router-link>              							
 							<span v-if="!isEdit" class="headline">Nueva plantilla</span>
 							<span v-else class="headline">Editar plantilla de un día</span>

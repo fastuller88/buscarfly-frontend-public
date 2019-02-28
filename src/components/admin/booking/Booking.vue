@@ -112,14 +112,14 @@
                               <v-flex xs12 sm8 md8 lg8 xl8>
                                 <v-layout row wrap>
                                   <v-flex xs12 sm12 md12 lg6 mt-2 v-for="pasajero, index in pasajeros" class="mb-2">
-                                    <v-icon small color="fly">person</v-icon>
+                                    <v-icon small color="secondary">person</v-icon>
                                     <span class="body-1">Pasajero {{ index + 1 }}</span><br />
                                     <span style="margin-left:20px" class="body-2"
 																		>{{ pasajero.nombre }}
 																		{{ pasajero.apellido }}</span>
                                   </v-flex>
                                   <v-flex xs12 mt-2 class="mb-1">
-                                    <v-icon small color="fly">email</v-icon>
+                                    <v-icon small color="secondary">email</v-icon>
                                     <span class="body-1"
 																		>Sus boletos serán enviados a:</span><br />
                                     <span
@@ -133,7 +133,7 @@
                                 <span class="body-1">Asientos seleccionados</span>
                                 <div class="mt-2">
                                   <div v-for="pasajero in pasajeros" class="mb-1">
-                                    <v-icon color="fly">event_seat</v-icon>
+                                    <v-icon color="secondary">event_seat</v-icon>
                                     <span class="body-2"> asiento {{ pasajero.seat }}</span>
                                   </div>
                                 </div>

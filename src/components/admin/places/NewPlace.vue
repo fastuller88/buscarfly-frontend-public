@@ -7,10 +7,10 @@
           <v-flex xs12>
             <div class="subhead">
             <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
-              Administración /
+              Administración ·
             </router-link>
             <router-link :to="COMPANY_DOMAIN+'/admin/places'" class="headline link">
-              Lugares /
+              Lugares ·
             </router-link>
               <span class="headline">Nuevo Lugar</span><br />
 <!--               <span class="gris--text subheading">Listado de vehículos de tu empresa</span><br /> -->

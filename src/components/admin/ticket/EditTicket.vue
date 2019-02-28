@@ -1,0 +1,330 @@
+<template>
+  <div id="listUnityCompany">
+    <Menu class="mb-4"></Menu>
+    <div class="container-xxl">
+      <v-container grid-list-md>
+        <v-layout row wrap justify-center align-center>
+           <v-layout row wrap>
+              <v-flex mb-1>
+                <div class="subhead">
+                <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
+                  Administración ·
+                </router-link>
+                <router-link :to="COMPANY_DOMAIN+'/admin/tickets'" class="headline link">
+                  Boletos ·
+                </router-link>
+                  <span class="headline">Editar Boleto</span><br />
+                </div>
+              </v-flex>
+              <v-spacer></v-spacer>
+              <v-flex text-xs-right>
+                <v-layout class="justify-end align-end fill-height">
+                  <v-btn  flat color="gris" small>Imprimir boleto</v-btn>
+                </v-layout>
+              </v-flex>
+            </v-layout>
+          <v-flex xs12 mb-4>
+            <v-divider></v-divider>
+          </v-flex>
+          <v-flex xs12 text-xs-left>
+            <v-layout row wrap justify-ceter align-left>
+              <v-flex xs12 md7>
+                <v-layout row wrap>
+                  <v-flex xs12 mb-2>
+                     <span class="body-2"><v-icon small color="git">timeline</v-icon> Datos del viaje </span>
+                    <v-divider></v-divider>
+                  </v-flex>
+                  <v-flex xs12 md3>
+                    <span class="body-1 gris--tex">Ticket</span><br/>
+                      <el-input disabled class="text-uppercase"  v-model="ticket.ticket_code"></el-input>
+                  </v-flex>
+                  <v-flex xs12 md3>
+                    <span class="body-1 gris--text">Fecha</span><br/>
+                      <el-input disabled class="text-uppercase"  v-model="ticket.shortdate"></el-input>
+                  </v-flex>
+                  <v-flex xs12 md3>
+                    <span class="body-1 gris--text">Hora</span><br/>
+                      <el-input disabled class="text-uppercase"  v-model="ticket.departure"></el-input>
+                  </v-flex>
+                  <v-flex xs12 md3>
+                    <span class="body-1 gris--text">Trayecto</span><br/>
+                      <el-input  disabled v-model="ticket.track"></el-input>
+                  </v-flex>
+                  <v-flex xs12 md3>
+                    <span class="body-1 gris--text">Asiento</span><br/>
+                      <el-input  disabled v-model="ticket.passanger.number"></el-input>
+                  </v-flex>
+                  <v-flex xs12 md3>
+                    <span class="body-1 gris--text">N° Unidad</span><br/>
+                      <el-input single-line  disabled v-model="ticket.unity.number"></el-input>
+                  </v-flex>
+                  <v-flex xs12 md6>
+                    <span class="body-1 gris--text">Propietario</span><br/>
+                      <el-input  disabled v-model="ticket.unity.owner"></el-input>
+                  </v-flex>
+                  <v-flex xs12 md3>
+                    <span class="body-1 gris--text">Valor</span><br/>
+                      <el-input  disabled v-model="ticket.passanger.value"></el-input>
+                  </v-flex>
+                  <v-flex xs12 v-if="isCancelTicket">
+                    <v-layout wrap row>
+                      <v-flex xs12 mt-2>
+                        <span class="font-weight-thin">¿Monto a favor del cliente? La diferencia del monto es para este recorrido.</span>
+                      </v-flex>
+                      <v-flex>
+                        <span class="body-1 gris--text">Monto a favor del cliente</span><br/>
+                        <el-form :model="dataCancel" :rules="rulesCancel" ref="ruleCancelForm">
+                          <el-form-item  label-width="0" prop="valueForClient">
+                            <el-input v-model="dataCancel.valueForClient"></el-input>
+                          </el-form-item>
+                         </el-form>
+                      </v-flex>
+                    </v-layout>
+
+                  </v-flex>
+                  <v-flex text-xs-right xs12>
+                    <v-btn  v-if="isCancelTicket"class="button-secondary" @click="isCancelTicket = !isCancelTicket">Cerrar</v-btn>
+                    <v-btn v-if="!isCancelTicket" class="button-secondary" @click="isCancelTicket = !isCancelTicket">Cancelar pasaje</v-btn>
+                    <v-btn v-else class="button-destruction" @click="cancelTicket">Cancelar pasaje</v-btn>
+                     <v-btn v-if="!isCancelTicket" class="button-warning">Mover a otro recorrido</v-btn>
+                  </v-flex>
+                  <v-flex xs12 mb-2>
+                     <span class="body-1 gris--text"><v-icon small color="git">person</v-icon> Pasajero </span>
+                    <v-divider></v-divider>
+                  </v-flex>
+                  <el-form :model="ticket" :rules="rules" ref="ruleForm" label-width="120px">
+                    <v-layout row wrap>
+                  <v-flex xs12 md6>
+                    <span class="body-1 gris--text">Nombre</span><br/>
+                    <el-form-item  label-width="0" prop="passanger.name">
+                      <el-input  v-model="ticket.passanger.name"></el-input>
+                    </el-form-item>
+                  </v-flex>
+                  <v-flex xs12 md6>
+                    <span class="body-1 gris--text">Apellido</span><br/>
+                    <el-form-item  label-width="0" prop="passanger.last_name">
+                      <el-input  v-model="ticket.passanger.last_name"></el-input>
+                    </el-form-item>
+                  </v-flex>
+                  <v-flex xs12 md6>
+                    <span class="body-1 gris--text">Tipo identificación</span><br/>
+                    <el-form-item label-width="0" prop="passanger.identity_type" >
+                      <el-select v-model="ticket.passanger.identity_type" style="width:100%;">
+                        <el-option v-for="item in options"  :label="item.label" :value="item.value">
+                        </el-option>
+                      </el-select>
+                    </el-form-item>
+                  </v-flex>
+                  <v-flex xs12 md6>
+                    <span class="body-1 gris--text">Número identificación</span><br/>
+                    <el-form-item label-width="0" prop="passanger.identity_number">
+                      <el-input v-model="ticket.passanger.identity_number" clearable>
+                      </el-input>
+                    </el-form-item>
+                  </v-flex>
+                  <v-flex xs12 md6>
+                    <span class="body-1 gris--text">Email</span><br/>
+                    <el-form-item  label-width="0" prop="passanger.email">
+                      <el-input  v-model="ticket.passanger.email"></el-input>
+                    </el-form-item>
+                  </v-flex>
+                  <v-flex xs12 md6>
+                    <span class="body-1 gris--text">Tipo pasajero</span><br/>
+                    <el-form-item label-width="0" prop="passanger.type_passanger">
+                      <el-select disabled v-model="ticket.passanger.type_passanger" placeholder="" style="width:100%; margin-top:2px">
+                        <el-option v-for="item in types_passenger"  :label="item.label" :value="item.value">
+                        </el-option>
+                      </el-select>
+                    </el-form-item>
+                  </v-flex>
+                  <v-flex text-xs-right>
+                    <v-btn class="button-completion">Actualizar datos pasajero</v-btn>
+                  </v-flex>
+                </v-layout>
+   </el-form>
+                </v-layout>
+
+            </v-flex>
+            </v-layout>
+          </v-flex>
+
+          <v-flex xs12 pa-2>
+            <v-layout
+              v-if="!isCompleted"
+              my-3
+              justify-center
+              align-center
+              row
+              wrap
+              class="box-no-result"
+            >
+              <v-flex xs12 text-xs-center>
+                <v-progress-circular
+                  indeterminate
+                  color="gris"
+                ></v-progress-circular>
+                <v-flex xs12 text-xs-center mt-1>
+                  <span class="gris--text">Cargando datos...</span>
+                </v-flex>
+              </v-flex>
+            </v-layout>
+          </v-flex>
+        </v-layout>
+      </v-container>
+    </div>
+
+  </div>
+</template>
+<script>
+// import ViewCardRoute from './ViewCardRoute'
+import print from 'print-js'
+import moment from 'moment'
+import Menu from '../Menu';
+import TicketViewCard from './TicketViewCard';
+import axios from 'axios';
+import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config'
+import store from '../../../store'
+require('../../../../static/css/style.css')
+var _ = require('lodash')
+moment.locale("es");
+export default {
+  name: 'list-unity-company',
+  components: {
+    Menu,
+    TicketViewCard
+  },
+  data() {
+    return {
+      COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
+      isCompleted: true,
+      isCancelTicket: false,
+      idTour:'',
+      idTicket:'',
+      dataCancel:{
+        valueForClient: '',
+      },
+      ticket: {
+        ticket_code: '',
+        passanger:{
+          name: '',
+          last_name: '',
+          email: '',
+          identity_type:'',
+          identity_number: ''
+        },
+        track:'',
+        unity:{
+          number:'',
+          owner:''
+        },
+        departure:'',
+        shortdate:'',
+      },
+      rulesCancel: {
+          valueForClient: [{ required: true, message: 'Requerido' }]
+      },
+      rules: {
+        passanger:{
+          name: [{ required: true, message: 'Requerido' }],
+          last_name: [{ required: true, message: 'Requerido' }],
+          email: [{ type: "email", message: 'Correo inválido' }],
+        }
+      },
+      options: [{
+        value: 'CI',
+        label: 'CI'
+      }, {
+        value: 'Pasaporte',
+        label: 'Pasaporte'
+      }, {
+        value: 'Otros',
+        label: 'Otros'
+      }],
+      types_passenger: [{
+        value: 'adult',
+        label: 'Adulto'
+      }, {
+        value: 'child',
+        label: 'Niño'
+      }, {
+        value: 'senior',
+        label: 'Tercera edad'
+      },{
+        value: 'special',
+        label: 'Discapacitado'
+      }],
+
+
+
+    }
+  },
+  filters: {
+
+  },
+  computed: {
+
+  },
+  watch: {
+
+  },
+  methods: {
+    cancelTicket(){
+      this.$Progress.start();
+      let data = {
+        idTour: this.idTour,
+        idTicket: this.idTicket,
+        number: this.ticket.passanger.number,
+      }
+      HTTP.post('admin/tickets/cancel', data)
+        .then(response => {
+          let result = response.data;
+          console.log(result)
+          this.$Progress.finish();
+          //console.log(response)
+
+        })
+        .catch(e => {
+          console.log(e)
+           this.$Progress.fail();
+        })      
+    },
+    getData() {
+      this.$Progress.start();
+      this.isCompleted= false;
+      let data = {
+          idTour: this.idTour,
+          idTicket: this.idTicket
+      }
+      HTTP.post('admin/tickets/getTicket', data)
+        .then(response => {
+          this.isCompleted= true;
+          let result = response.data;
+          this.ticket = result.data[0];
+          console.log(this.ticket)
+          this.$Progress.finish();
+
+          //console.log(response)
+
+        })
+        .catch(e => {
+          console.log(e)
+           this.$Progress.fail();
+            this.isCompleted= true;
+        })
+
+    }
+  },
+  created() {
+    this.idTicket = this.$route.params.idTicket;
+    this.idTour = this.$route.params.idTour;
+    console.log(this.idTour)
+    this.getData();
+
+  },
+  mouted() {
+
+  }
+};
+</script>
+<style>
+</style>

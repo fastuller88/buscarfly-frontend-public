@@ -42,7 +42,7 @@ const routerOptions = [
 		path: '/faq',
 		meta: 'public',
 		component: 'Faq'
-	},	
+	},
 	{
 		path: '/:company/admin/booking/tour/:idTour/track/:idTrack',
 		component: 'admin/booking/Booking'
@@ -149,6 +149,10 @@ const routerOptions = [
 	{
 		path: '/:company/admin/tickets',
 		component: 'admin/ticket/ListTickets',
+	},
+	{
+		path: '/:company/admin/tour/:idTour/ticket/:idTicket/edit',
+		component: 'admin/ticket/EditTicket',
 	},
 	{
 		path: '/:company/admin/settings/profile',
