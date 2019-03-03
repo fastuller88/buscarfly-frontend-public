@@ -157,13 +157,12 @@
 					</v-layout>
 				</v-card-text>
 				<v-card-actions>
-					<v-btn color="btndialog" flat="flat" @click.native="cancelCreateSchedule"
+					<v-btn class="button-secondary" @click.native="cancelCreateSchedule"
 						>Cancelar</v-btn
 					>
 					<v-spacer></v-spacer>
 					<v-btn
-						color="btndialog"
-						flat="flat"
+						class="button-destruction"
 						@click.native="
 							dialogDelete = true;
 							dialog = false;
@@ -172,8 +171,7 @@
 						>Eliminar</v-btn
 					>
 					<v-btn
-						color="buscar"
-						flat="flat"
+						class="button-completion"
 						@click.native="acceptCreateSchedule"
 						:disabled="template == null"
 						>Aplicar Template</v-btn>

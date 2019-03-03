@@ -134,7 +134,7 @@ export default {
       _.each(tour.seats, seat=>{
         total = _.reduce(seat.booking_tracks, function(memo, bkt){
           if (bkt.name == tour.tramo_extendido){
-            let payment = _.filter(bkt.payments, payment=>{ return payment.status == 'successful' && payment.channel == channel});
+            let payment = _.filter(bkt.payments, payment=>{ return (payment.status == 'successful' || payment.status == 'changed') && payment.channel == channel});
             payment = payment[0]
             if(payment){
               let sum = parseFloat(memo) + parseFloat(payment.total);

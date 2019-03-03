@@ -35,7 +35,7 @@
                     <v-divider></v-divider>
                   </v-flex>
                   <v-flex xs12 md3>
-                    <span class="body-1 gris--tex">Ticket</span><br/>
+                    <span class="body-1 gris--text">Boleto</span><br/>
                       <el-input disabled class="text-uppercase"  v-model="ticket.ticket_code"></el-input>
                   </v-flex>
                   <v-flex xs12 md3>
@@ -69,10 +69,10 @@
                   <v-flex xs12 v-if="isCancelTicket">
                     <v-layout wrap row>
                       <v-flex xs12 mt-2>
-                        <span class="font-weight-thin">¿Monto a favor del cliente? La diferencia del monto es para este recorrido.</span>
+                        <span class="font-weight-thin">¿Monto a favor del pasajero? La diferencia del monto es para este recorrido.</span>
                       </v-flex>
                       <v-flex>
-                        <span class="body-1 gris--text">Monto a favor del cliente</span><br/>
+                        <span class="body-1 gris--text">Monto a favor del pasajero</span><br/>
                         <el-form :model="dataCancel" :rules="rulesCancel" ref="ruleCancelForm">
                           <el-form-item  label-width="0" prop="valueForClient">
                             <el-input v-model="dataCancel.valueForClient"></el-input>
@@ -84,11 +84,11 @@
                   </v-flex>
                   <v-flex text-xs-right xs12>
                     <v-btn  v-if="isCancelTicket"class="button-secondary" @click="isCancelTicket = !isCancelTicket">Cerrar</v-btn>
-                    <v-btn v-if="!isCancelTicket" class="button-secondary" @click="isCancelTicket = !isCancelTicket">Cancelar pasaje</v-btn>
+                    <v-btn v-if="!isCancelTicket" class="button-destruction" @click="isCancelTicket = !isCancelTicket">Cancelar pasaje</v-btn>
                     <v-btn v-else class="button-destruction" @click="cancelTicket">Cancelar pasaje</v-btn>
-                     <v-btn v-if="!isCancelTicket" class="button-warning">Mover a otro recorrido</v-btn>
+                     <!-- <v-btn v-if="!isCancelTicket" class="button-warning">Mover a otro recorrido</v-btn> -->
                   </v-flex>
-                  <v-flex xs12 mb-2>
+                  <v-flex xs12 mb-2 mt-3>
                      <span class="body-1 gris--text"><v-icon small color="git">person</v-icon> Pasajero </span>
                     <v-divider></v-divider>
                   </v-flex>
@@ -268,12 +268,22 @@ export default {
 
   },
   methods: {
+    showInfo(){
+      this.$notify({
+        title: "Exitoso",
+        message: "Boleto cancelado",
+        type: "success"
+        // offset: 50,
+        // position: 'top-left'
+      });
+    },    
     cancelTicket(){
       this.$Progress.start();
       let data = {
         idTour: this.idTour,
         idTicket: this.idTicket,
         number: this.ticket.passanger.number,
+        value: this.ticket.passanger.value - this.dataCancel.valueForClient
       }
       HTTP.post('admin/tickets/cancel', data)
         .then(response => {
@@ -326,5 +336,5 @@ export default {
   }
 };
 </script>
-<style>
+<style scoped>
 </style>

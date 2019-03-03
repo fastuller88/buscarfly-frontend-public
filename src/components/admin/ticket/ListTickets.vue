@@ -223,7 +223,7 @@ export default {
             asiento: ticket.passanger.number,
             tramo: ticket.track,
             agente: ticket.seller.name,
-            estado: ticket.status == 'paid' ? 'pagado' : status=='cancelled' ? 'cancelado' : status =='checking' ? 'observado' : 'nosep',
+            estado: ticket.status == 'paid' ? 'pagado' : ticket.status=='cancelled' ? 'cancelado' : ticket.status =='checking' ? 'observado' : 'nosep',
             transporte:  ticket.unity.number,
           }
       });

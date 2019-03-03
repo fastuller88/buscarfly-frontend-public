@@ -4,7 +4,7 @@
 			<v-layout row wrap px-2>
 				<v-flex xs1>
 					<el-button  type="text">
-						<span class="blue--text font-weight-thin text-uppercase" >{{data.status == 'paid' ? data.ticket_code : ''}}</span>
+						<span class="blue--text font-weight-thin text-uppercase" >{{data.ticket_code}}</span>
 					</el-button>
 				</v-flex>
 				<v-flex xs2 text-xs-center>
@@ -28,7 +28,7 @@
 					<span>{{data.seller.name}}</span>
 				</v-flex>
 				<v-flex xs1>
-	        <v-btn color="transparent" flat small @click="gotoEdit">
+	        <v-btn :disabled="data.status=='cancelled'" color="transparent" flat small @click="gotoEdit">
 	          <v-icon small class="px-2" color="gris2">edit</v-icon><span class="gris2--text caption">editar</span>
 	        </v-btn>
 				</v-flex>
@@ -92,11 +92,11 @@
 				return this.data.passanger ? (this.data.passanger.name + ' ' + this.data.passanger.last_name) : '';
 			},
 			getColorStatus(status){
-				let color = status == 'paid' ? 'green' : status=='red' ? 'cancelado' : status =='blue' ? 'observado' : 'gris';
+				let color = status == 'paid' ? 'green' : status=='cancelled' ? 'red' : status =='ckecking' ? 'blue' : 'gris';
 				return color+'--text';
 			},
 			getStatus(status){
-				return status == 'paid' ? 'pagado' : status=='cancelled' ? 'cancelado' : status =='checking' ? 'observado' : 'nosep';
+				return status == 'paid' ? 'pagado' : status=='cancelled' ? 'cancelado' : status =='checking' ? 'observado' : 'sin estado';
 			},
       convertDate(date){
       	return moment().format("DD-MM-YYYY");
