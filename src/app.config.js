@@ -36,6 +36,9 @@ export const HTTP = axios.create({
 	baseURL: APIENDPOINT
 })
 
+//esto se pone en el create de cada componente
+//axios.defaults.headers.common['Authorization'] = "Bearer " +localStorage.getItem('token');
+
 export const MBOX_ACC_TOKEN = 'EXAMPLE_MAPBOX_TOKEN_NOT_VALID'
 
 export const PLACES_ALGOLIA_TOKEN = 'EXAMPLE_GEOCODING_KEY_NOT_VALID'

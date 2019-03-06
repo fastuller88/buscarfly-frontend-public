@@ -174,16 +174,16 @@
 						class="button-completion"
 						@click.native="acceptCreateSchedule"
 						:disabled="template == null"
-						>Aplicar Template</v-btn>
+						>Aplicar Plantilla</v-btn>
 					<v-btn
 						:disabled="template !== null"
 						v-if="justOneDay"
-						color="buscar"
+						class="button-completion"
 						flat="flat"
 						@click.native="linkToDay">
               <v-tooltip bottom max-width="200" color="primaryold">
                 <span slot="activator" class="highlighted"
-                >Ir</span>
+                >Planificar</span>
                 <span>Configurar este día. También puedes hacer doble click sobre el día en calendario.</span>
 							</v-tooltip>
 

@@ -19,7 +19,14 @@
 					<small class="gris--text">Hora: {{data.departure}}</small>
 				</v-flex>
 				<v-flex xs1>
-					<span :class="getColorStatus(data.status)">{{getStatus(data.status)}}</span>
+					<v-layout wrap row>
+						<v-flex xs12 text-xs-center>
+							<span class="subheading green--text">$ {{data.passanger.value}}</span>
+						</v-flex>
+						<v-flex x12 text-xs-center>
+							<span :class="getColorStatus(data.status)">{{getStatus(data.status)}}</span>
+						</v-flex>
+						</v-layout>
 				</v-flex>
 				<v-flex xs2>
 					<span>{{getName()}}</span>
@@ -28,7 +35,8 @@
 					<span>{{data.seller.name}}</span>
 				</v-flex>
 				<v-flex xs1>
-	        <v-btn :disabled="data.status=='cancelled'" color="transparent" flat small @click="gotoEdit">
+					 <!-- :disabled="data.status=='cancelled'" -->
+	        <v-btn color="transparent" flat small @click="gotoEdit">
 	          <v-icon small class="px-2" color="gris2">edit</v-icon><span class="gris2--text caption">editar</span>
 	        </v-btn>
 				</v-flex>

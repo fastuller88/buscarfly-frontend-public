@@ -99,7 +99,7 @@ export default {
 			this.dialog = true;
 		},
 		confirmDelete() {
-			HTTP.post("routes/delete", {
+			this.$http.post("routes/delete", {
 				trayecto: this.toDelete.id,
 				companyId: this.companyId
 			})
@@ -115,7 +115,7 @@ export default {
 		},
 		cargarCompany() {
 			this.$Progress.start();
-			HTTP.get(`company/find/${this.companyId}`)
+			this.$http.get(`company/find/${this.companyId}`)
 				.then(response => {
 					let company = response.data;
 					//console.log(company);

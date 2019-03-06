@@ -73,7 +73,7 @@
                       </v-flex>
                       <v-flex>
                         <span class="body-1 gris--text">Monto a favor del pasajero</span><br/>
-                        <el-form :model="dataCancel" :rules="rulesCancel" ref="ruleCancelForm">
+                        <el-form :model="dataCancel" :rules="rulesCancel" ref="cancelForm">
                           <el-form-item  label-width="0" prop="valueForClient">
                             <el-input v-model="dataCancel.valueForClient"></el-input>
                           </el-form-item>
@@ -83,7 +83,7 @@
 
                   </v-flex>
                   <v-flex text-xs-right xs12>
-                    <v-btn  v-if="isCancelTicket"class="button-secondary" @click="isCancelTicket = !isCancelTicket">Cerrar</v-btn>
+                    <v-btn  v-if="isCancelTicket"class="button-secondary" @click="closeCancel">Cerrar</v-btn>
                     <v-btn v-if="!isCancelTicket" class="button-destruction" @click="isCancelTicket = !isCancelTicket">Cancelar pasaje</v-btn>
                     <v-btn v-else class="button-destruction" @click="cancelTicket">Cancelar pasaje</v-btn>
                      <!-- <v-btn v-if="!isCancelTicket" class="button-warning">Mover a otro recorrido</v-btn> -->
@@ -194,6 +194,16 @@ export default {
     TicketViewCard
   },
   data() {
+    var valdateDevolution = (rule, value, callback) => {
+      if (value === '') {
+        callback(new Error('Requerido'));
+      } else {
+        if(parseFloat(value) > (this.ticket.passanger.value) || parseFloat(value) < 0)
+          callback(new Error('Monto mayor al permitido'))
+        else
+          callback();
+      }
+    };
     return {
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       isCompleted: true,
@@ -221,7 +231,10 @@ export default {
         shortdate:'',
       },
       rulesCancel: {
-          valueForClient: [{ required: true, message: 'Requerido' }]
+          valueForClient: [
+            // { required: true, message: 'Requerido' },
+            { validator: valdateDevolution}
+          ]
       },
       rules: {
         passanger:{
@@ -268,6 +281,10 @@ export default {
 
   },
   methods: {
+    closeCancel(){
+      this.$refs["cancelForm"].resetFields();
+      this.isCancelTicket = !this.isCancelTicket;
+    },
     showInfo(){
       this.$notify({
         title: "Exitoso",
@@ -276,27 +293,37 @@ export default {
         // offset: 50,
         // position: 'top-left'
       });
-    },    
+    },
     cancelTicket(){
-      this.$Progress.start();
-      let data = {
-        idTour: this.idTour,
-        idTicket: this.idTicket,
-        number: this.ticket.passanger.number,
-        value: this.ticket.passanger.value - this.dataCancel.valueForClient
-      }
-      HTTP.post('admin/tickets/cancel', data)
-        .then(response => {
-          let result = response.data;
-          console.log(result)
-          this.$Progress.finish();
-          //console.log(response)
 
-        })
-        .catch(e => {
-          console.log(e)
-           this.$Progress.fail();
-        })      
+      this.$refs["cancelForm"].validate((valid) => {
+          if (valid) {
+            this.$Progress.start();
+            let data = {
+              idTour: this.idTour,
+              idTicket: this.idTicket,
+              number: this.ticket.passanger.number,
+              value: this.ticket.passanger.value - this.dataCancel.valueForClient
+            }
+            HTTP.post('admin/tickets/cancel', data)
+              .then(response => {
+                let result = response.data;
+                console.log(result)
+                this.showInfo();
+                this.$Progress.finish();
+                this.$router.replace(this.COMPANY_DOMAIN+"/admin/tickets");
+                //console.log(response)
+
+              })
+              .catch(e => {
+                console.log(e)
+                 this.$Progress.fail();
+            })
+          }
+          else{
+            return false;
+          }
+      })
     },
     getData() {
       this.$Progress.start();

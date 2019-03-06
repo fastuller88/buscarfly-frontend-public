@@ -1,6 +1,6 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
-import globalAxios from 'axios'
+import axios from 'axios'
 import router from './router'
 import { HTTP } from './app.config'
 
@@ -64,7 +64,9 @@ export default new Vuex.Store({
           localStorage.setItem('domain', authData.domain)
           localStorage.setItem('seleccionado_lugar_desde', "");
           localStorage.setItem('seleccionado_lugar_hasta', "");
-          
+
+          Vue.prototype.$http.defaults.headers.common['Authorization'] = "Bearer " + res.data.idToken;
+
           // dispatch('storeUser', authData)
           //dispatch('setLogoutTimer', res.data.expiresIn)
           console.log("-------["+authData.domain);
@@ -87,7 +89,8 @@ export default new Vuex.Store({
             localStorage.setItem('userEmail', res.data.userEmail)
             localStorage.setItem('domain', res.data.domain)
             localStorage.setItem('seleccionado_lugar_desde', "");
-            localStorage.setItem('seleccionado_lugar_hasta', "");            
+            localStorage.setItem('seleccionado_lugar_hasta', "");
+            Vue.prototype.$http.defaults.headers.common['Authorization'] = "Bearer " + res.data.idToken;
             commit('authUser', {
               token: res.data.idToken,
               userId: res.data.localId,
@@ -137,7 +140,8 @@ export default new Vuex.Store({
       localStorage.removeItem('userEmail')
       localStorage.removeItem('domain')
       localStorage.removeItem('seleccionado_lugar_desde', "");
-      localStorage.removeItem('seleccionado_lugar_hasta', "");      
+      localStorage.removeItem('seleccionado_lugar_hasta', "");
+      delete Vue.prototype.$http.defaults.headers.common['Authorization']
       router.replace('/')
     },
     storeUser({ commit, state }, userData) {

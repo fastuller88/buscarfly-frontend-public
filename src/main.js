@@ -34,6 +34,15 @@ require('vue-tour/dist/vue-tour.css')
 
 Vue.use(VueTour)
 
+import { APIENDPOINT } from "./app.config";
+import  axios  from  'axios'
+axios.create({
+  baseURL: APIENDPOINT
+})
+Vue.prototype.$http  =  axios;
+Vue.prototype.$http.defaults.baseURL = APIENDPOINT;
+
+
 const translations = {
   'en': {
     'Horarios de Buses y Busetas': 'Locaso'

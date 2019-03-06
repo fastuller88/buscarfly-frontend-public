@@ -13,19 +13,20 @@
                   <span class="headline">Boletos</span><br />
                   <span class="gris--text subheading">Listado boletos</span><br />
                   <span class="negro--text subheading highlighted">Boletos</span><span class="ml-1 counter">{{listTickets.length}}</span>
+                  <span class="ml-5 negro--text subheading highlighted">Monto total</span><span class="ml-2 subheading highlighted green--text">$ {{getTotal()}}</span>
                 </div>
               </v-flex>
               <v-spacer></v-spacer>
               <v-flex text-xs-right>
                 <v-layout class="justify-end align-end fill-height">
                   <v-btn  flat color="gris" small @click="print">Imprimir</v-btn>
-                  <v-btn  small flat  color="gris">Exportar</v-btn>
+<!--                   <v-btn  small flat  color="gris">Exportar</v-btn> -->
                 </v-layout>
               </v-flex>
-            </v-layout>            
+            </v-layout>
           <v-flex xs12 mb-4>
             <v-divider></v-divider>
-          </v-flex>          
+          </v-flex>
           <v-flex xs12>
             <v-card flat>
               <v-layout row wrap px-2>
@@ -198,12 +199,16 @@ export default {
     }
   },
   methods: {
+    getTotal(){
+      return _.reduce(this.listTickets, function(memo, ticket){
+        return memo + parseFloat(ticket.passanger.value);
+      }, 0.00);
+    },
     makeListPassanger(){
       let contador = 1;
-      return _.map(this.listTickets, ticket=>{
+      let result = _.map(this.listTickets, ticket=>{
         if(ticket.status == 'paid'){
           return {
-            n:contador++,
             pasajero: ticket.passanger.name + ' ' + ticket.passanger.last_name,
             asiento: ticket.passanger.number,
             tramo: ticket.track,
@@ -211,6 +216,15 @@ export default {
           }
         }
       });
+      result = _.filter(result, ticket=>{
+        return ticket ? true : false;
+      })
+
+      result = _.sortBy(result, 'asiento');
+      return _.map(result, ticket=>{
+        ticket.n = contador++;
+        return ticket;
+      })
     },
     makeListReport(){
       let contador = 1;
@@ -237,6 +251,7 @@ export default {
       //console.log(this.listTickets[0])
       if(this.isQueryListaPassangers){
         dataToPrint = this.makeListPassanger();
+        console.log(dataToPrint)
         titleToPrint = "Lista de pasajeros";
         title = "Transporte: [" + this.listTickets[0].unity.number + "] " + this.listTickets[0].unity.owner;
         propertiesToPrint = ['n','asiento', 'pasajero', 'tramo', 'agente'];
@@ -328,5 +343,5 @@ export default {
   }
 };
 </script>
-<style>
+<style scoped>
 </style>
