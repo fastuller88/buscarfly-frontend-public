@@ -415,6 +415,7 @@ export default {
 					.catch(err => {
 						console.log(err);
 						this.$Progress.error();
+						this.$store.dispatch('emitError', err);
 					});
 			}
 		},
@@ -446,6 +447,7 @@ export default {
 					.catch(err => {
 						console.log(err);
 						this.$Progress.fail();
+						this.$store.dispatch('emitError', err);
 					});
 			}
 		},		

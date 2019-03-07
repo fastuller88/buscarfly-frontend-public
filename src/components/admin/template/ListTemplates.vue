@@ -178,6 +178,7 @@
 				.catch(err => {
 					console.log(err);
 					this.$Progress.fail();
+					this.$store.dispatch('emitError', err);
 				});
 		},
 	 		cancel(){
@@ -226,6 +227,7 @@
     			})
     			.catch((err) => {
     				console.log(err);
+    				this.$store.dispatch('emitError', err);
     			});
 	 		},
 	 		newUnity(){

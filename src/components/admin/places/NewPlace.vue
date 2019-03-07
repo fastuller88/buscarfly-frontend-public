@@ -293,6 +293,9 @@ export default {
 						})
 						.catch(err => {
 							console.log(err);
+              this.$store.dispatch('emitError', err);
+
+
 						});
 				} else {
 					this.place._id = this.data._id;
@@ -306,6 +309,7 @@ export default {
 						})
 						.catch(err => {
 							console.log(err);
+              this.$store.dispatch('emitError', err);
 						});
 				}
 			}else{

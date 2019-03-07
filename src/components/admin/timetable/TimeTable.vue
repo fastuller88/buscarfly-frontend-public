@@ -457,6 +457,7 @@ export default {
 						this.isCompleted = false;
 						console.log(err);
 						this.$Progress.fail();
+						this.$store.dispatch('emitError', err);
 					});
 				} else{
 					this.isCompleted = false;
@@ -624,6 +625,7 @@ export default {
 				.catch(err => {
 					console.log(err);
 					this.isCompleted = false;
+					this.$store.dispatch('emitError', err);
 				});
 		},
 		cargarTemplates() {

@@ -246,7 +246,9 @@ export default {
               this.enabledDomain = true;
               this.showInfo("Cambios realizados");
               this.isUpdateCompany = false
-            })
+            }).catch(e=>{
+              this.$store.dispatch('emitError', e);
+            });
         }
       });
     },
@@ -260,7 +262,9 @@ export default {
       HTTP.post('admin/company', data)
         .then(response => {
           this.showInfo("Has cambiado la visibilidad de tu empresa");
-        })
+        }).catch(e=>{
+          this.$store.dispatch('emitError', e);
+        });
     },
     updateLogoCompany() {
       let data = { id: this.companyId, data: { logo: this.nameFile } }

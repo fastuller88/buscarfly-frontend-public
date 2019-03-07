@@ -302,7 +302,9 @@ export default {
             .then(response => {
               console.log(response)
               this.showInfo("Cambios realizados");
-            })
+            }).catch(e=>{
+              this.$store.dispatch('emitError', e);
+            });
     },
     loadData() {
       this.$Progress.start();

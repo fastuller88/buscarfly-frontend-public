@@ -521,6 +521,7 @@ export default {
 					})
 					.catch(err => {
 						console.log(err);
+						this.$store.dispatch('emitError', err);
 					});
 				//console.log(this.routeSelected);
 			}
@@ -552,6 +553,7 @@ export default {
 					.catch(err => {
 						console.log(err);
 						this.$Progress.finish();
+						this.$store.dispatch('emitError', err);
 					});
 
 			}
@@ -663,6 +665,7 @@ export default {
 				})
 				.catch(err => {
 					console.log(err);
+					this.$store.dispatch('emitError', err);
 				});
 		},
     loadEdit(idPrice){

@@ -1363,6 +1363,7 @@ export default {
         })
         .catch((err) => {
           console.log(err);
+          this.$store.dispatch('emitError', err);
         });
     },
     saveEditRecord() {
@@ -1396,6 +1397,7 @@ export default {
         })
         .catch((err) => {
           console.log(err);
+          this.$store.dispatch('emitError', err);
         });
 
 

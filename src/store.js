@@ -78,7 +78,7 @@ export default new Vuex.Store({
       return new Promise((resolve, reject) => {
         HTTP.get('user/auth/' + authData.email + '/' + authData.password)
           .then(res => {
-            console.log(res)
+            //console.log(res)
             const now = new Date()
             const expirationDate = new Date(res.data.expiresIn * 1000)
             localStorage.setItem('token', res.data.idToken)
@@ -104,6 +104,10 @@ export default new Vuex.Store({
         setTimeout(function() { resolve() }, 5000)
       })
     },
+    emitError({ commit, dispatch }, error) {
+        if(error.response.status == 401)
+            alert("Acción no permitida para este usuario");
+    },
     tryAutoLogin({ commit }) {
       const token = localStorage.getItem('token')
       if (!token) {
@@ -114,19 +118,65 @@ export default new Vuex.Store({
       if (now >= expirationDate) {
         return
       }
+
       const userId = localStorage.getItem('userId')
       const companyId = localStorage.getItem('companyId')
       const logo = localStorage.getItem('logo')
       const userEmail = localStorage.getItem('userEmail')
       const domain = localStorage.getItem('domain');
-      commit('authUser', {
-        token: token,
-        userId: userId,
-        companyId: companyId,
-        logo: logo,
-        userEmail: userEmail,
-        domain: domain
+      Vue.prototype.$http.defaults.headers.common['Authorization'] = "Bearer " + token;
+
+    //console.log("+++++++++++++++--------******* " + token)
+   HTTP.get('user/token/'+token)
+      .then(response => {
+        let res = response.data.data;
+        //console.log(res)
+        if(res){
+            localStorage.setItem('token', res.idToken)
+            localStorage.setItem('userId', res.localId)
+            localStorage.setItem('expirationDate', expirationDate)
+            localStorage.setItem('companyId', res.companyId)
+            localStorage.setItem('logo', res.logo)
+            localStorage.setItem('userEmail', res.userEmail)
+            localStorage.setItem('domain', res.domain)
+          commit('authUser', {
+            token: res.idToken,
+            userId: res.localId,
+            companyId: res.companyId,
+            domain: res.domain
+          })
+        }else{
+          commit('clearAuthData')
+          localStorage.removeItem('expirationDate')
+          localStorage.removeItem('token')
+          localStorage.removeItem('userId')
+          localStorage.removeItem('companyId')
+          localStorage.removeItem('logo')
+          localStorage.removeItem('userEmail')
+          localStorage.removeItem('domain')
+          localStorage.removeItem('seleccionado_lugar_desde', "");
+          localStorage.removeItem('seleccionado_lugar_hasta', "");
+          delete Vue.prototype.$http.defaults.headers.common['Authorization']
+          router.replace('/account/login')          
+        }
       })
+      .catch(e => {
+        console.log(e.message)
+        commit('clearAuthData')
+        localStorage.removeItem('expirationDate')
+        localStorage.removeItem('token')
+        localStorage.removeItem('userId')
+        localStorage.removeItem('companyId')
+        localStorage.removeItem('logo')
+        localStorage.removeItem('userEmail')
+        localStorage.removeItem('domain')
+        localStorage.removeItem('seleccionado_lugar_desde', "");
+        localStorage.removeItem('seleccionado_lugar_hasta', "");
+        delete Vue.prototype.$http.defaults.headers.common['Authorization']
+        router.replace('/account/login')
+
+      })
+
       // router.replace('/admin')
     },
     logout({ commit }) {
@@ -142,7 +192,7 @@ export default new Vuex.Store({
       localStorage.removeItem('seleccionado_lugar_desde', "");
       localStorage.removeItem('seleccionado_lugar_hasta', "");
       delete Vue.prototype.$http.defaults.headers.common['Authorization']
-      router.replace('/')
+      router.replace('/account/login')
     },
     storeUser({ commit, state }, userData) {
       if (!state.idToken) {

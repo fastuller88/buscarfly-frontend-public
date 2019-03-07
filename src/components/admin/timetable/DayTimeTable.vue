@@ -626,6 +626,7 @@ export default {
             })
             .catch(err => {
               console.log(err);
+              this.$store.dispatch('emitError', err);
             });
         }else{
           this.deleteTour(tour);
@@ -670,6 +671,7 @@ export default {
           .catch(err => {
             console.log(err);
             this.isSaved = false;
+            this.$store.dispatch('emitError', err);
           });
       }
     },

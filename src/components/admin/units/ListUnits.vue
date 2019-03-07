@@ -280,7 +280,7 @@ export default {
           transports: this.form
         }
         this.isVisbleNew = false
-        HTTP.post('admin/transport/new', data).then((res) => {
+        this.$http.post('admin/transport/new', data).then((res) => {
             if (res.status == 200) {
               this.isVisbleNew = false
               this.resetValues()
@@ -289,6 +289,7 @@ export default {
           })
           .catch((err) => {
             console.log(err)
+            this.$store.dispatch('emitError', err);
           })
       }
     },
@@ -301,7 +302,7 @@ export default {
           transports: this.formUpdate
         }
         //this.isVisbleNew = false
-        HTTP.post('admin/transport/update', data).then((res) => {
+        this.$http.post('admin/transport/update', data).then((res) => {
             if (res.status == 200) {
               //this.isVisbleNew = false
               //this.resetValues()
@@ -311,6 +312,7 @@ export default {
           })
           .catch((err) => {
             console.log(err)
+            this.$store.dispatch('emitError', err);
           })
       }
     },
@@ -333,7 +335,7 @@ export default {
       this.dialog = true
     },
     confirmDelete() {
-      HTTP.post('admin/transport/delete', {
+      this.$http.post('admin/transport/delete', {
           transport: this.toDelete,
           companyId: this.companyId
         }).then((res) => {
@@ -348,7 +350,7 @@ export default {
     },
     cargarCompany() {
       this.$Progress.start();
-      HTTP.get(`company/find/${this.companyId}`)
+      this.$http.get(`company/find/${this.companyId}`)
         .then(response => {
           let company = response.data
           //console.log(company)

@@ -168,7 +168,8 @@ router.beforeEach(function(to, from, next) {
     path == "/account/reset" ||
     path == "*" ||
     resolved.route.name == '404';
-  if (localStorage.getItem('userId') || isFree) {
+  if (localStorage.getItem('token') || isFree) {
+    store.dispatch('tryAutoLogin');
     window.scrollTo(0, 0)
     next()
   } else {
