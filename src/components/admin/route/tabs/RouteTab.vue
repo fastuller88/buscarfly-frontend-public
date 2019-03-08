@@ -11,7 +11,7 @@
           <span class="mr-3 highlighted gris--text">{{data.tracks.lengthh === 1 ? 'Trayecto' : 'Trayecto'}}</span>
         </v-flex>
         <v-spacer></v-spacer>
-        <v-btn :to="COMPANY_DOMAIN+'/admin/routes/new?route=' + data._id" class="button-primary justify-end" color="primaryold white--text" small>Editar ruta</v-btn>
+        <v-btn v-if="$can('update', 'routes')"  :to="COMPANY_DOMAIN+'/admin/routes/new?route=' + data._id" class="button-primary justify-end" color="primaryold white--text" small>Editar ruta</v-btn>
       </v-layout>
       <v-flex xs12 mt-3>
         <v-card flat class="card-resultado px-5">
@@ -100,6 +100,7 @@ export default {
           console.log(e)
           this.$Progress.fail();
           //this.$router.replace("/")
+          this.$store.dispatch('emitError', e);
           this.$router.replace("/admin/route/NotFound/404");
         })
     }

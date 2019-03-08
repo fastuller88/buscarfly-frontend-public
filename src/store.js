@@ -12,7 +12,8 @@ export default new Vuex.Store({
     userId: null,
     companyId: null,
     user: null,
-    domain: null
+    domain: null,
+    role: null,
   },
   mutations: {
     authUser(state, userData) {
@@ -20,7 +21,8 @@ export default new Vuex.Store({
       state.userId = userData.userId
       state.companyId = userData.companyId
       state.logo = userData.logo,
-      state.domain  = userData.domain
+      state.domain  = userData.domain,
+      state.role = userData.role
     },
     storeUser(state, user) {
       state.user = user
@@ -32,6 +34,7 @@ export default new Vuex.Store({
       state.logo = null
       state.userEmail = null
       state.domain = null
+      state.role = null
     }
   },
   actions: {
@@ -49,13 +52,15 @@ export default new Vuex.Store({
             token: res.data.idToken,
             userId: res.data.localId,
             companyId: res.data.companyId,
-            domain: authData.domain
+            domain: authData.domain,
+            role: res.data.role
           })
 
 
           const now = new Date()
           const expirationDate = new Date(res.data.expiresIn * 1000)
           localStorage.setItem('token', res.data.idToken)
+          localStorage.setItem('role', res.data.role)
           localStorage.setItem('userId', res.data.localId)
           localStorage.setItem('expirationDate', expirationDate)
           localStorage.setItem('companyId', res.data.companyId)
@@ -83,6 +88,7 @@ export default new Vuex.Store({
             const expirationDate = new Date(res.data.expiresIn * 1000)
             localStorage.setItem('token', res.data.idToken)
             localStorage.setItem('userId', res.data.localId)
+            localStorage.setItem('role', res.data.role)
             localStorage.setItem('expirationDate', expirationDate)
             localStorage.setItem('companyId', res.data.companyId)
             localStorage.setItem('logo', res.data.logo)
@@ -120,6 +126,7 @@ export default new Vuex.Store({
       }
 
       const userId = localStorage.getItem('userId')
+      const role =  localStorage.getItem('role')
       const companyId = localStorage.getItem('companyId')
       const logo = localStorage.getItem('logo')
       const userEmail = localStorage.getItem('userEmail')
@@ -133,6 +140,7 @@ export default new Vuex.Store({
         //console.log(res)
         if(res){
             localStorage.setItem('token', res.idToken)
+            localStorage.setItem('role', res.role)
             localStorage.setItem('userId', res.localId)
             localStorage.setItem('expirationDate', expirationDate)
             localStorage.setItem('companyId', res.companyId)
@@ -143,12 +151,14 @@ export default new Vuex.Store({
             token: res.idToken,
             userId: res.localId,
             companyId: res.companyId,
-            domain: res.domain
+            domain: res.domain,
+            role: res.role
           })
         }else{
           commit('clearAuthData')
           localStorage.removeItem('expirationDate')
           localStorage.removeItem('token')
+          localStorage.removeItem('role')
           localStorage.removeItem('userId')
           localStorage.removeItem('companyId')
           localStorage.removeItem('logo')
@@ -165,6 +175,7 @@ export default new Vuex.Store({
         commit('clearAuthData')
         localStorage.removeItem('expirationDate')
         localStorage.removeItem('token')
+        localStorage.removeItem('role')
         localStorage.removeItem('userId')
         localStorage.removeItem('companyId')
         localStorage.removeItem('logo')
@@ -184,6 +195,7 @@ export default new Vuex.Store({
       commit('clearAuthData')
       localStorage.removeItem('expirationDate')
       localStorage.removeItem('token')
+      localStorage.removeItem('role')
       localStorage.removeItem('userId')
       localStorage.removeItem('companyId')
       localStorage.removeItem('logo')

@@ -33,7 +33,7 @@
                 <v-flex xs12 my-1>
                   <v-divider></v-divider>
                 </v-flex>
-                <v-flex xs12 my-1>
+                <v-flex xs12 my-1  v-if="$can('read', 'routes')">
                   <PanelRoutes></PanelRoutes>
                 </v-flex>
               </v-flex>

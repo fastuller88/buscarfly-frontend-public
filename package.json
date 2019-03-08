@@ -11,6 +11,8 @@
     "build": "node build/build.js"
   },
   "dependencies": {
+    "@casl/ability": "^3.0.1",
+    "@casl/vue": "^0.5.1",
     "@toast-ui/vue-calendar": "^1.0.3",
     "ajv": "^6.9.2",
     "axios": "^0.17.1",

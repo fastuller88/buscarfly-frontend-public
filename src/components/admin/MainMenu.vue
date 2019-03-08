@@ -25,7 +25,7 @@
               <el-button @click="$router.push(COMPANY_DOMAIN+'/admin')" type="text">Administración</el-button>
             </el-dropdown-item>
           </div>
-          <div @click="goToSettigns">
+          <div @click="goToSettigns" v-if="$can('read', 'settings')">
             <el-dropdown-item>
               <el-button @click="goToSettigns" type="text">Configuraciones</el-button>
             </el-dropdown-item>

@@ -32,6 +32,7 @@
 					</v-flex>
 					<v-flex xs2 ma-0 pa-0 text-xs-right>
 						<v-btn
+							v-if="$can('create', 'timetables')"
 							medium
 							@click.native="isVisbleNew = !isVisbleNew"
 							class="button-primary"

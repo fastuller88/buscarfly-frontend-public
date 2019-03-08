@@ -85,10 +85,10 @@
                   <v-flex xs12 mt-2>
                     <v-layout row wrap v-for="(tour, index) in listTours" :key="tour._id">
                       <v-flex xs12 sm12 md2>
-                        <v-text-field single-line outline label="Hora Salida" type="time" suffix="24h" v-model="tour.departure" :rules="[rules.required]"></v-text-field>
+                        <v-text-field :disabled="!$can('update', 'timetables')" single-line outline label="Hora Salida" type="time" suffix="24h" v-model="tour.departure" :rules="[rules.required]"></v-text-field>
                       </v-flex>
                       <v-flex md2>
-                        <v-autocomplete :disabled="getTicketsBooked(tour) > 0" single-line @input="handleChangeRoute(tour)" outline :rules="[rules.listRequired]" :items="listRoutes" return-object v-model="tour.route" item-text="name" item-value="_id" label="Ruta ...">
+                        <v-autocomplete :disabled="getTicketsBooked(tour) > 0 || !$can('update', 'timetables')" single-line @input="handleChangeRoute(tour)" outline :rules="[rules.listRequired]" :items="listRoutes" return-object v-model="tour.route" item-text="name" item-value="_id" label="Ruta ...">
                           <template slot="no-data">
                             <v-list-tile>
                               <v-list-tile-title>
@@ -111,7 +111,7 @@
                         </v-autocomplete>
                       </v-flex>
                       <v-flex md2>
-                        <v-autocomplete single-line outline return-object :rules="[rules.listRequired]" :items="getPrices(tour)" v-model="tour.prices" :disabled="tour.name == '' || getTicketsBooked(tour) > 0" item-text="name" label="Precio ...">
+                        <v-autocomplete single-line outline return-object :rules="[rules.listRequired]" :items="getPrices(tour)" v-model="tour.prices" :disabled="(tour.name == '' || getTicketsBooked(tour) > 0) || !$can('update', 'timetables')" item-text="name" label="Precio ...">
                           <template slot="no-data">
                             <v-list-tile>
                               <v-list-tile-title>
@@ -157,16 +157,16 @@
                         </v-autocomplete>
                       </v-flex>
                       <v-flex xs12 md2>
-                        <v-text-field single-line outline label="Anticipación" mask="###" suffix="min" v-model="tour.lead" :rules="[rules.required]"></v-text-field>
+                        <v-text-field single-line :disabled="!$can('update', 'timetables')" outline label="Anticipación" mask="###" suffix="min" v-model="tour.lead" :rules="[rules.required]"></v-text-field>
                       </v-flex>
                       <v-flex xs1>
-                        <v-switch v-model="tour.overbooking" color="primary" label="Ov." class="ml-2"></v-switch>
+                        <v-switch :disabled="!$can('update', 'timetables')" v-model="tour.overbooking" color="primary" label="Ov." class="ml-2"></v-switch>
                       </v-flex>
                       <v-flex xs1 mt-2 text-xs-center>
                         <v-btn icon :loading="isProccesing(tour)" class="mx-0" @click="saveOneTour(tour)">
                           <v-icon color="green">save</v-icon>
                         </v-btn>
-                        <v-btn icon  v-if="getTicketsBooked(tour) == 0" :disabled="getTicketsBooked(tour) > 0" class="mx-0" @click="goDelete(tour)">
+                        <v-btn icon  v-if="getTicketsBooked(tour) == 0" :disabled="getTicketsBooked(tour) > 0 || !$can('update', 'timetables')" class="mx-0" @click="goDelete(tour)">
                           <v-icon color="pink">delete</v-icon>
                         </v-btn>
                         <v-btn icon v-else class="mx-0">
@@ -439,6 +439,7 @@ export default {
               .catch(err => {
                 console.log(err);
                 this.updateLoadings(tour, false);
+                this.$store.dispatch('emitError', err);
                 //this.isSaved = false;
               });
           } else this.updateLoadings(tour, false);
@@ -479,6 +480,7 @@ export default {
         .catch(err => {
           console.log(err);
           this.updateLoadings(tour, false);
+          this.$store.dispatch('emitError', err);
         });
 
       this.dialogTexArea = false;
@@ -714,6 +716,7 @@ export default {
         })
         .catch(e => {
           console.log(e);
+          this.$store.dispatch('emitError', e);
         });
     },
     cargarTemplates() {
@@ -729,6 +732,7 @@ export default {
         })
         .catch(e => {
           console.log(e);
+          this.$store.dispatch('emitError', e);
         });
     },
     cargarCompany() {

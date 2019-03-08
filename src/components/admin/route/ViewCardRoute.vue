@@ -28,11 +28,11 @@
 				<!-- 	       	<v-btn class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
 	         		<v-icon color="negro">{{ isVisibleDetalles ?  'keyboard_arrow_up' : 'keyboard_arrow_down'  }}</v-icon>
 	       	</v-btn> -->
-				<v-btn small flat @click.native="editar">
+				<v-btn v-if="$can('edit', 'routes')"  small flat @click.native="editar">
 					<v-icon class="px-2" small color="gris2">edit</v-icon
 					><span class="gris2--text caption">Editar</span>
 				</v-btn>
-				<v-btn small flat @click.native="eliminar">
+				<v-btn v-if="$can('delete', 'routes')"  small flat @click.native="eliminar">
 					<v-icon class="px-2" small color="gris2">clear</v-icon
 					><span class="gris2--text caption">ELiminar</span>
 				</v-btn>
@@ -134,7 +134,9 @@ export default {
 	},
 	computed: {
 		link: function() {
-			return this.COMPANY_DOMAIN+"/admin/route/" + this.trayecto[0]._id;
+			let l =  this.COMPANY_DOMAIN+"/admin/route/" + this.trayecto[0]._id;
+			console.log(l)
+			return l;
 		}
 	},
 	methods: {

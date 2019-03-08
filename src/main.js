@@ -20,6 +20,15 @@ import 'vuetify/dist/vuetify.min.css' // Ensure you are using css-loader
 import '../static/theme-primary/index.css'
 import 'vue-material-design-icons/styles.css'
 
+// -----------CASL-----------------------
+import ability from './security/ability'
+import { abilitiesPlugin } from '@casl/vue'
+Vue.use(abilitiesPlugin, ability)
+// TODO: the next line is added for debugging purposes and should be removed for production build
+window.ability = ability
+//----------------------------------------
+
+
 //graficos estadísticos
 import 'chartist/dist/chartist.min.css'
 Vue.use(require('vue-chartist'))

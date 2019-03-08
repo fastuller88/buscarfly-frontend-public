@@ -16,7 +16,7 @@
 						<span v-if="data.tracks[0].prices"  class="mr-3 highlighted gris--text">{{data.tracks[0].length === 1 ? 'Modelos de precios' : 'Modelo de precios'}}</span>
 				</v-flex>
 				<v-spacer></v-spacer>
-				<v-btn :to="COMPANY_DOMAIN+'/admin/route/'+data._id+'/prices/new'"  class="button-primary justify-end" color="primaryold white--text" small>Nuevo modelo de precios</v-btn>
+				<v-btn v-if="$can('create', 'prices')"  :to="COMPANY_DOMAIN+'/admin/route/'+data._id+'/prices/new'"  class="button-primary justify-end" color="primaryold white--text" small>Nuevo modelo de precios</v-btn>
 
 			</v-layout>
 				<v-flex xs12 mt-3>
@@ -36,11 +36,11 @@
 											<!-- 	       	<v-btn class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
 								         		<v-icon color="negro">{{ isVisibleDetalles ?  'keyboard_arrow_up' : 'keyboard_arrow_down'  }}</v-icon>
 								       	</v-btn> -->
-											<v-btn small flat :to="COMPANY_DOMAIN+'/admin/route/'+data._id+'/prices/new?price='+price._id">
+											<v-btn v-if="$can('update', 'routes')"  small flat :to="COMPANY_DOMAIN+'/admin/route/'+data._id+'/prices/new?price='+price._id">
 												<v-icon class="px-2" small color="gris2">edit</v-icon
 												><span class="gris2--text caption">Editar</span>
 											</v-btn>
-											<v-btn small flat @click.native="beforeDelete(price)">
+											<v-btn v-if="$can('delete', 'routes')"  small flat @click.native="beforeDelete(price)">
 												<v-icon class="px-2" small color="gris2">clear</v-icon
 												><span class="gris2--text caption">ELiminar</span>
 											</v-btn>
@@ -135,7 +135,9 @@
 					})
 					.catch(err => {
 						console.log(err);
+						this.dialog = false;
 						this.$Progress.fail();
+						this.$store.dispatch('emitError', err);
 					});
 	 		},
 			calculateTrayectos(index){

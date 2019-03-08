@@ -20,7 +20,7 @@
             <span class="negro--text subheading highlighted">Vehículos</span><span class="ml-1 counter">{{listUnitys.length}}</span>
           </v-flex>
           <v-flex xs3 ma-0 pa-0 text-xs-right>
-            <v-btn medium @click="newUnity"  class="button-primary justify-end" dark>Nuevo vehículo</v-btn>
+            <v-btn v-if="$can('create', 'trasnports')" medium @click="newUnity"  class="button-primary justify-end" dark>Nuevo vehículo</v-btn>
           </v-flex>
           <v-flex xs12 mb-3>
             <v-divider></v-divider>
@@ -79,10 +79,10 @@
                     <span v-for="(seat, index) in props.item.seats">[ {{seat.number}} ] </span>
                   </td>
                   <td class="text-xs-right">
-                    <v-btn color="transparent" flat small @click="props.expanded = !props.expanded; editSelected(props.item)">
+                    <v-btn v-if="$can('update', 'prices')" color="transparent" flat small @click="props.expanded = !props.expanded; editSelected(props.item)">
                       <v-icon small class="px-2" color="gris2">edit</v-icon><span class="gris2--text caption">editar</span>
                     </v-btn>
-                    <v-btn color="transparent" flat small @click="deleteUnity(props.item)">
+                    <v-btn v-if="$can('delete', 'prices')" color="transparent" flat small @click="deleteUnity(props.item)">
                       <v-icon small class="px-2" color="gris2">clear</v-icon><span class="gris2--text caption">eliminar</span>
                     </v-btn>
                   </td>
@@ -346,6 +346,7 @@ export default {
         })
         .catch((err) => {
           console.log(err)
+          this.$store.dispatch('emitError', err);
         })
     },
     cargarCompany() {

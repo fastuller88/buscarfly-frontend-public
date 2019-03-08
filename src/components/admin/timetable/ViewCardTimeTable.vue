@@ -18,12 +18,12 @@
 					<!-- <code class="ml-3">{{data.active == true ? 'activo' : 'desactivo'}}</code><br/> -->
 				</v-flex>
 				<v-flex text-xs-right v-if="data.active">
-	       	<v-btn class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
+	       	<v-btn  class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
 	         		<v-icon color="negro">{{ isVisibleDetalles ?  'keyboard_arrow_up' : 'keyboard_arrow_down'  }}</v-icon>
 	       	</v-btn>
 				</v-flex>
 				<v-flex text-xs-right  v-else>
-		       	<v-btn class="button-secondary" @click.native="archive">
+		       	<v-btn v-if="$can('update', 'timetables')" class="button-secondary" @click.native="archive">
 		         		<v-icon small color="negro" class="mr-1">unarchive</v-icon><span class="negro--text">Desarchivar</span>
 		       	</v-btn>				
 				</v-flex>				
@@ -82,13 +82,13 @@
 
 				</v-flex>
 			<v-flex xs12 text-xs-right  v-if="data.active">
-	       	<v-btn class="button-secondary"  @click.native="edit(link)">
+	       	<v-btn v-if="$can('update', 'timetables')" class="button-secondary"  @click.native="edit(link)">
 	         		<v-icon small color="negro" class="mr-1">edit</v-icon ><span class="negro--text">Editar</span>
 	       	</v-btn>
-	       	<v-btn class="button-secondary" v-if="data.total>0"  @click.native="archive">
+	       	<v-btn v-if="$can('update', 'timetables') && data.total>0" class="button-secondary"@click.native="archive">
 	         		<v-icon small color="negro" class="mr-1">archive</v-icon><span class="negro--text">Archivar</span>
 	       	</v-btn>
-	       	<v-btn class="button-destruction" v-if="data.total==0"  @click.native="eliminar">
+	       	<v-btn v-if="$can('delete', 'timetables') && data.total==0" class="button-destruction"  @click.native="eliminar">
 	         		<v-icon small class="mr-1">delete</v-icon><span>ELiminar</span>
 	       	</v-btn>
 			</v-flex>

@@ -45,15 +45,15 @@
                 <v-card color="white" elevation="0">
                   <v-layout row wrap pa-2>
                     <v-flex xs6>
-                      <router-link :to="link(tour)" class="link">
-                        <span class="font-weight-thin">Locales</span>
+                      <router-link to="#" class="link">
+                        <span class="font-weight-thin">Ventanilla</span>
                       </router-link>
                     </v-flex>
                     <v-flex xs6 text-xs-right>
                       <span class="subheading font-weight-thin">$ {{getSales(tour, 'ventanilla')}}</span>
                     </v-flex>
                     <v-flex xs6 v-show="tour.sales.internet > 0">
-                      <router-link :to="link(tour)" class="link">
+                      <router-link to="#" class="link">
                         <span class="font-weight-thin">Internet</span>
                       </router-link>
                     </v-flex>
@@ -64,7 +64,7 @@
                       <v-divider></v-divider>
                     </v-flex>
                     <v-flex xs6>
-                      <router-link :to="link(tour)" class="link">
+                      <router-link to="#" class="link">
                         <span class="font-weight-thin">Total</span>
                       </router-link>
                     </v-flex>

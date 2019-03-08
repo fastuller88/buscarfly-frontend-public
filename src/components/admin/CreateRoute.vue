@@ -547,7 +547,7 @@ export default {
     showInfo(){
       this.$notify({
         title: "Exitoso",
-        message: "Ruta guardada!!!",
+        message: "Ruta guardada",
         type: "success"
         // offset: 50,
         // position: 'top-left'

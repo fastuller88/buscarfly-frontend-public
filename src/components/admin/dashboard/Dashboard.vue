@@ -8,7 +8,7 @@
         <!-- <span class="gris--text subheading">Administra fácilmente tu flota de tranporte</span><br/> -->
 
     </v-flex>
-    <v-flex xs12 mb-3>
+    <v-flex xs12 mb-3 >
       <v-divider></v-divider>
     </v-flex>
   <!--     <v-flex xs12 sm12 md5 lg4 mt-3 hidden-xs-only>
@@ -64,7 +64,7 @@
         <v-card flat color="">
           <v-container fluid grid-list-lg>
             <v-layout wrap>
-              <v-flex xs12>
+              <v-flex xs12 v-if="$can('read', 'places')">
                   <v-layout row wrap py-2 px-4 class="transparent">
                     <v-flex xs2 text-xs-left>
                       <img src="/static/img/ilustraciones/undraw_Lighthouse_frb8.svg" height="70px" />
@@ -77,10 +77,10 @@
                             <span class="gris--text font-weight-thin">Terminales, aeropuertos, estaciones o paradas de subida y bajada de pasajeros</span><br/>
                           </div>
 
-                            <v-btn  class="button-primary"  dark to="admin/places/new">
+                            <v-btn v-if="$can('create', 'places')"  class="button-primary"  dark to="admin/places/new">
                               Nuevo<v-icon class="pl-2">add</v-icon>
                             </v-btn>
-                            <v-btn class="button-secondary"  dark to="admin/places">
+                            <v-btn v-if="$can('read', 'places')" class="button-secondary"  dark to="admin/places">
                               Mis Lugares<v-icon class="pl-2">list</v-icon>
                             </v-btn>
                           </v-flex>
@@ -88,11 +88,10 @@
                       </v-flex>
                   </v-layout>
               </v-flex>
-              <v-flex>
+              <v-flex v-if="$can('read', 'places')">
                 <v-divider></v-divider>
               </v-flex>
-              <v-flex xs12>
-
+              <v-flex xs12 v-if="$can('read', 'routes')">
                   <v-layout row wrap py-2 px-4 class="transparent">
                     <v-flex xs2 text-xs-left>
                       <img src="/static/img/ilustraciones/undraw_map_light_6ttm.svg" height="70px" />
@@ -102,10 +101,10 @@
                           <v-flex xs12 text-xs-left>
                             <span class="title negro--text pl-2 font-weight-medium">Rutas</span><br/>
                             <span class="gris--text pl-2 font-weight-thin">Conexión entre lugares</span><br/>
-                            <v-btn  class="button-primary"  dark to="admin/routes/new">
+                            <v-btn v-if="$can('create', 'routes')"  class="button-primary"  dark to="admin/routes/new">
                               Nueva<v-icon class="pl-2">add</v-icon>
                             </v-btn>
-                            <v-btn class="button-secondary"  dark to="admin/routes/list-routes">
+                            <v-btn v-if="$can('read', 'routes')" class="button-secondary"  dark to="admin/routes/list-routes">
                               Mis Rutas<v-icon class="pl-2">list</v-icon>
                             </v-btn>
                           </v-flex>
@@ -114,10 +113,10 @@
                   </v-layout>
 
               </v-flex>
-              <v-flex>
+              <v-flex  v-if="$can('read', 'routes')">
                 <v-divider></v-divider>
               </v-flex>
-              <v-flex xs12>
+              <v-flex xs12 v-if="$can('read', 'prices')">
                   <v-layout row wrap py-2 px-4>
                     <v-flex xs2 text-xs-left>
                       <img src="/static/img/ilustraciones/undraw_wallet_aym55.svg" height="70px" />
@@ -127,10 +126,10 @@
                           <v-flex xs12 text-xs-left>
                             <span class="title negro--text pl-2 font-weight-medium">Precios</span><br />
                             <span class="gris--text pl-2 font-weight-thin">Precios diferenciales por tramos de la ruta</span><br/>
-                            <v-btn class="button-primary" dark to="admin/price/new-price">
+                            <v-btn v-if="$can('create', 'prices')" class="button-primary" dark to="admin/price/new-price">
                               Nuevo<v-icon class="pl-2">add</v-icon>
                             </v-btn>
-                            <v-btn  class="button-secondary"  dark to="admin/price/list-prices">
+                            <v-btn v-if="$can('read', 'prices')"  class="button-secondary"  dark to="admin/price/list-prices">
                               Mis Precios<v-icon class="pl-2">list</v-icon>
                             </v-btn>
                           </v-flex>
@@ -138,7 +137,7 @@
                       </v-flex>
                   </v-layout>
               </v-flex>
-              <v-flex>
+              <v-flex v-if="$can('read', 'prices')">
                 <v-divider></v-divider>
               </v-flex>
               <v-flex xs12>
@@ -151,7 +150,7 @@
                           <v-flex xs12 text-xs-left>
                             <span class="title negro--text pl-2 font-weight-medium">Unidades de transporte</span><br />
                             <span class="gris--text pl-2 font-weight-thin">Buses, busetas, aviones o trenes</span><br/>
-                            <v-btn  class="button-secondary"  dark to="admin/units/list-unit">
+                            <v-btn v-if="$can('read', 'transports')"  class="button-secondary"  dark to="admin/units/list-unit">
                               Mis Unidades<v-icon class="pl-2">list</v-icon>
                             </v-btn>
                           </v-flex>
@@ -159,10 +158,10 @@
                       </v-flex>
                   </v-layout>
               </v-flex>
-              <v-flex>
+              <v-flex v-if="$can('read', 'transports')">
                 <v-divider></v-divider>
               </v-flex>
-              <v-flex xs12>
+              <v-flex xs12 v-if="$can('read', 'templates')" >
                   <v-layout row wrap py-2 px-4>
                     <v-flex xs2 text-xs-left>
                       <img src="/static/img/ilustraciones/undraw_schedule_pnbk.svg" height="70px" />
@@ -174,7 +173,7 @@
                               <div class="pl-2">
                              <span class="gris--text font-weight-thin">Una plantilla es un conjunto de "prototipos" de recorrido que representan un día típico. Se pueden aplicar a un número mayor de días en el calendario de planificación de recorridos</span><br/>
                               </div>
-                            <v-btn  class="button-secondary"  dark to="admin/template/list-templates">
+                            <v-btn v-if="$can('read', 'templates')"  class="button-secondary"  dark to="admin/template/list-templates">
                               Plantillas<v-icon class="pl-2">calendar_view_day</v-icon>
                             </v-btn>
                           </v-flex>
@@ -182,10 +181,10 @@
                       </v-flex>
                   </v-layout>
               </v-flex>
-              <v-flex>
+              <v-flex  v-if="$can('read', 'templates')">
                 <v-divider></v-divider>
               </v-flex>
-              <v-flex xs12>
+              <v-flex xs12 v-if="$can('read', 'timetables')">
                   <v-layout row wrap py-2 px-4>
                     <v-flex xs2 text-xs-left>
                       <img src="/static/img/ilustraciones/undraw_calendar_dutt.svg" height="70px" />
@@ -197,7 +196,7 @@
                             <div class="pl-2">
                              <span class="gris--text font-weight-thin">Planifición flexible de tus recorridos. Simplemente crea cada recorrido en el momento de su salida real, sin preocuparte por las reglas y los patrones del calendario. Si tus recorridos son recurrentes y siguen un patrón puedes aplicar una plantilla fácilmente</span><br/>
                            </div>
-                            <v-btn  class="button-secondary"  dark to="admin/timetable/list-timetable">
+                            <v-btn v-if="$can('read', 'timetables')"  class="button-secondary"  dark to="admin/timetable/list-timetable">
                               Planificaciones<v-icon class="pl-2">calendar_today</v-icon>
                             </v-btn>
                           </v-flex>
@@ -205,7 +204,7 @@
                       </v-flex>
                   </v-layout>
               </v-flex>
-              <v-flex>
+              <v-flex v-if="$can('read', 'timetables')">
                 <v-divider></v-divider>
               </v-flex>
               <v-flex xs12>

@@ -30,6 +30,7 @@
 					</v-flex>
 					<v-flex xs3 ma-0 pa-0 text-xs-right>
 						<v-btn
+							v-if="$can('create', 'routes')" 
 							dark
 							medium
 							@click.native="$router.push('/'+COMPANY_DOMAIN+'/admin/routes/new')"

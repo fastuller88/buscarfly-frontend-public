@@ -46,7 +46,7 @@
 							:items="data.tours"
 							hide-actions
 							class="card-resultado"
-							item-key="name"
+						
 						>
 							<template slot="no-data">
 								<v-layout
@@ -82,11 +82,11 @@
 				</v-flex>
 
 				<v-flex xs12 text-xs-right>
-					<v-btn class="button-secondary" @click.native="editar" >
+					<v-btn v-if="$can('update', 'templates')"  class="button-secondary" @click.native="editar" >
 						<v-icon small  color="negro" class="mr-1">edit</v-icon
 						><span class="negro--text">Editar</span>
 					</v-btn>
-					<v-btn  @click.native="eliminar" class="button-destruction" dark>
+					<v-btn v-if="$can('delete', 'templates')"   @click.native="eliminar" class="button-destruction" dark>
 						<v-icon small class="mr-1">delete</v-icon
 						><span>Eliminar</span>
 					</v-btn>

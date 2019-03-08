@@ -120,7 +120,7 @@
         <v-card-title class="headline">
           <v-icon x-large color="verde" class="mr-2">info</v-icon>Aviso
         </v-card-title>
-        <v-card-text>Su lugar ha sido creado</v-card-text>
+        <v-card-text>Registrado correctamente</v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="btndialog" flat="flat" @click.native="$router.push(COMPANY_DOMAIN+'/admin/places')">Aceptar</v-btn>
@@ -232,9 +232,18 @@ export default {
      }
 	},
 	methods: {
+    showInfo(){
+      this.$notify({
+        title: "Exitoso",
+        message: "Lugar guardado",
+        type: "success"
+        // offset: 50,
+        // position: 'top-left'
+      });
+    },    		
 		beforeUpdate() {
 			if (this.$refs.formPlaces.validate()) {
-				this.dialog = !this.dialog;
+				this.submit(false);
 			}
 		},
 		changeMarker(e) {
@@ -286,6 +295,7 @@ export default {
 						.then(res => {
 							console.log(res);
 							//this.dialog = true;
+							this.showInfo();
 							if(!this.isTour)
 								this.$router.push(this.COMPANY_DOMAIN+'/admin/places');
 							else
@@ -304,7 +314,9 @@ export default {
 						place: this.place
 					})
 						.then(res => {
-							console.log(res.data.data);
+							this.showInfo();
+							this.$router.push(this.COMPANY_DOMAIN+'/admin/places');
+							//console.log(res.data.data);
 
 						})
 						.catch(err => {

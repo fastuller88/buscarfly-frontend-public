@@ -69,7 +69,7 @@
                   <v-flex xs12 v-if="isCancelTicket">
                     <v-layout wrap row>
                       <v-flex xs12 mt-2>
-                        <span class="font-weight-thin">¿Monto a favor del pasajero? La diferencia del monto es para este recorrido.</span>
+                        <span class="font-weight-thin">¿Monto a favor del pasajero? La diferencia del monto es para el transporte <strong>{{ticket.unity.number}}</strong></span>
                       </v-flex>
                       <v-flex>
                         <span class="body-1 gris--text">Monto a favor del pasajero</span><br/>
@@ -138,7 +138,7 @@
                     </el-form-item>
                   </v-flex>
                   <v-flex text-xs-right>
-                    <v-btn class="button-completion">Actualizar datos pasajero</v-btn>
+                   <!--  <v-btn class="button-completion">Actualizar datos pasajero</v-btn> -->
                   </v-flex>
                 </v-layout>
    </el-form>
@@ -318,6 +318,7 @@ export default {
               .catch(e => {
                 console.log(e)
                  this.$Progress.fail();
+                 this.showInfoDelete(tour);
             })
           }
           else{

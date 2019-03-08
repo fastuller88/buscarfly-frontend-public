@@ -414,7 +414,7 @@ export default {
 					})
 					.catch(err => {
 						console.log(err);
-						this.$Progress.error();
+						this.$Progress.fail();
 						this.$store.dispatch('emitError', err);
 					});
 			}

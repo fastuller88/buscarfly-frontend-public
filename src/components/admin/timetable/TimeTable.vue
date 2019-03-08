@@ -106,14 +106,14 @@
 		<v-dialog v-model="dialog" max-width="700" persistent>
 			<v-card>
 				<v-card-title class="headline"
-					>Actualizar día(s) seleccionados</v-card-title
+					>Configurar días seleccionados</v-card-title
 				>
 				<v-card-text>
 					<v-layout row wrap justify-center align-center>
-						<v-flex xs12>
+						<v-flex xs12 v-if="$can('update', 'timetables')">
 							<span class="body-1 highlighted">Plantillas disponibles</span>
 						</v-flex>
-						<v-flex xs12>
+						<v-flex xs12 v-if="$can('update', 'timetables')">
 							<v-autocomplete
 								single-line
 								@input="handleChange"
@@ -162,6 +162,7 @@
 					>
 					<v-spacer></v-spacer>
 					<v-btn
+						v-if="$can('delete', 'timetables')"
 						class="button-destruction"
 						@click.native="
 							dialogDelete = true;
@@ -171,6 +172,7 @@
 						>Eliminar</v-btn
 					>
 					<v-btn
+						v-if="$can('update', 'timetables')"
 						class="button-completion"
 						@click.native="acceptCreateSchedule"
 						:disabled="template == null"

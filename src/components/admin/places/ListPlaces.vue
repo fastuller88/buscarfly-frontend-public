@@ -20,7 +20,7 @@
             <span class="negro--text subheading highlighted">Lugares</span><span class="ml-1 counter">{{placesList.length}}</span>
           </v-flex>
           <v-flex xs3 ma-0 pa-0 text-xs-right>
-            <v-btn medium @click="goto"  class="button-primary justify-end" dark>Nuevo lugar</v-btn>
+            <v-btn v-if="$can('create', 'places')" medium @click="goto"  class="button-primary justify-end" dark>Nuevo lugar</v-btn>
           </v-flex>
           <v-flex xs12 mb-3>
             <v-divider></v-divider>
@@ -62,9 +62,9 @@
 		          			</v-flex>
 		          			</v-layout>
 	          			</v-flex>
-	          			<v-flex xs3  text-xs-right>
-		          				<v-btn block @click="$router.push(COMPANY_DOMAIN+'/admin/places/new?place='+place._id)" class="button-secondary">Editar</v-btn>
-		          				<v-btn block outline class="text-capitalize" color="error"  @click="askDelete(place)">Eliminar</v-btn>
+	          			<v-flex xs3  text-xs-right >
+		          				<v-btn v-if="$can('edit', 'places')" block @click="$router.push(COMPANY_DOMAIN+'/admin/places/new?place='+place._id)" class="button-secondary">Editar</v-btn>
+		          				<v-btn v-if="$can('delete', 'places')" block outline class="text-capitalize" color="error"  @click="askDelete(place)">Eliminar</v-btn>
 	          			</v-flex>
 	          		</v-layout>
 	          		</v-card>
@@ -260,6 +260,7 @@ export default {
 					console.log(err);
 					 this.$Progress.fail();
 					 this.dialog = false;
+					 this.$store.dispatch('emitError', err);
 				});
 		},
 		zoomToPlace(place){

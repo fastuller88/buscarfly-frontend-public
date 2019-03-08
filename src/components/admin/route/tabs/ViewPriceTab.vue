@@ -13,7 +13,7 @@
 					<h1>{{data.tracks[0].prices[idPrice].name}}</h1>
 				</v-flex>
 				<v-spacer></v-spacer>
-				<v-btn :to="COMPANY_DOMAIN+'/admin/route/'+route+'/prices/new?price='+idPriceRecivided" class="justify-end" color="primaryold white--text" small>Editar</v-btn>
+				<v-btn v-if="$can('update', 'prices')"  :to="COMPANY_DOMAIN+'/admin/route/'+route+'/prices/new?price='+idPriceRecivided" class="justify-end" color="primaryold white--text" small>Editar</v-btn>
 				<v-flex xs12 mt-0 v-if="data.tracks">
 						<span v-if="data.tracks[0].prices"  class="counter-horarios">{{cantidadTrayectos}}</span>
 						<span v-if="data.tracks[0].prices"  class="mr-3 highlighted gris--text">{{cantidadTrayectos === 1 ? 'Trayecto reservable' : 'Trayectos reservables'}}</span>
