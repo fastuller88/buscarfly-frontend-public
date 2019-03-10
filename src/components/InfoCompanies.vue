@@ -16,6 +16,8 @@
         	<v-icon x-large color="textpres3" class="px-3">fas fa-train</v-icon>
         	<v-icon x-large color="textpres3" class="px-3">fas fa-ship</v-icon>
         </v-flex>
+<iframe width="300" height="154" src="https://w2.countingdownto.com/2404323" frameborder="0"></iframe>
+<p><a href="https://countingdownto.com/es" target="_blank">countingdownto.com</a></p>        
 <!--         <v-flex xs12 sm12 md5 lg6 xl6 mt-5 order-xs1 order-md2 hidden-sm-and-down>
           <img height="100%" width="100%" src="static/img/ilustraciones/undraw_agreement_aajr.svg"></img>
         </v-flex>
@@ -24,7 +26,7 @@
         </v-flex> -->
       </v-layout>
     </section>
-
+    
     <section class="mt-3">
       <div class="container-xl mx-auto">
         <v-layout row wrap full-width justify-center class="text-xs-left pt-5 ">
@@ -36,7 +38,7 @@
           <v-flex xs12 sm12 md4 lg4 xl4 pr-5 mb-5>
             <span class="title-why display-1 textpres2--text">Es flexible</span>
             <br /><br />
-            <span class="text-why textpres2--text font-weight-thin">{{APP_NAME}} se ajusta a tu negocio ofreciéndote un sistema muy fácil de usar para la administración de tu flota de transporte y ventas</span>
+            <span class="text-why textpres2--text font-weight-thin">{{APP_NAME}} se ajusta a tu negocio ofreciéndote un sistema muy fácil de usar para la administración de tu flota de transporte y ventas.</span>
           </v-flex>
           <v-flex xs12 sm12 md4 lg4 xl4 mb-5>
             <span class="title-why display-1 textpres2--text">Cuenta con nosotros</span>
@@ -177,7 +179,7 @@
 	        				<span class="title textpres2--text">Pagos</span>
 	        			</v-flex>
 			          <v-flex xs12 mt-3>
-			            <span class="text-idea textpres3--text">Transferimos el dinero de todas las ventas en línea a la cuenta bancaria de tue empresa</span>
+			            <span class="text-idea textpres3--text">Transferimos el dinero de todas las ventas en línea a la cuenta bancaria de tu empresa.</span>
 			          </v-flex>
 	        		</v-layout>
 	        	</v-card>

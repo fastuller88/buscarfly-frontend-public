@@ -4,26 +4,26 @@
     <div class="container-xxl">
       <v-container grid-list-md>
         <v-layout row wrap justify-center align-center>
-           <v-layout row wrap>
-              <v-flex mb-1>
-                <div class="subhead">
+          <v-layout row wrap>
+            <v-flex mb-1>
+              <div class="subhead">
                 <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
                   Administración ·
                 </router-link>
-                  <span class="headline">Boletos</span><br />
-                  <span class="gris--text subheading">Listado boletos</span><br />
-                  <span class="negro--text subheading highlighted">Boletos</span><span class="ml-1 counter">{{listTickets.length}}</span>
-                  <span class="ml-5 negro--text subheading highlighted">Monto total</span><span class="ml-2 subheading highlighted green--text">$ {{getTotal()}}</span>
-                </div>
-              </v-flex>
-              <v-spacer></v-spacer>
-              <v-flex text-xs-right>
-                <v-layout class="justify-end align-end fill-height">
-                  <v-btn  flat color="gris" small @click="print">Imprimir</v-btn>
-<!--                   <v-btn  small flat  color="gris">Exportar</v-btn> -->
-                </v-layout>
-              </v-flex>
-            </v-layout>
+                <span class="headline">Boletos</span><br />
+                <span class="gris--text subheading">Listado boletos</span><br />
+                <span class="negro--text subheading highlighted">Boletos</span><span class="ml-1 counter">{{listTickets.length}}</span>
+                <span class="ml-5 negro--text subheading highlighted">Monto total</span><span class="ml-2 subheading highlighted green--text">$ {{getTotal()}}</span>
+              </div>
+            </v-flex>
+            <v-spacer></v-spacer>
+            <v-flex text-xs-right>
+              <v-layout class="justify-end align-end fill-height">
+                <v-btn flat color="gris" small @click="print">Imprimir</v-btn>
+                <!--                   <v-btn  small flat  color="gris">Exportar</v-btn> -->
+              </v-layout>
+            </v-flex>
+          </v-layout>
           <v-flex xs12 mb-4>
             <v-divider></v-divider>
           </v-flex>
@@ -36,11 +36,11 @@
                 <v-flex xs1><span class="font-weight-medium">Boleto</span></v-flex>
                 <v-flex xs2 text-xs-center><span class="font-weight-medium">Fecha de Reserva</span></v-flex>
                 <v-flex xs1><span class="font-weight-medium">N° Asiento</span></v-flex>
-                <v-flex xs2><span class="font-weight-medium">Trayecto</span></v-flex>
+                <v-flex xs2><span class="font-weight-medium">Recorrido</span></v-flex>
                 <v-flex xs1><span class="font-weight-medium">Estado</span></v-flex>
                 <v-flex xs2><span class="font-weight-medium">Pasajero</span></v-flex>
                 <v-flex xs2><span class="font-weight-medium">Agente</span></v-flex>
-<!--                 <v-flex xs1><span class="font-weight-medium">Tipo</span></v-flex> -->
+                <!--                 <v-flex xs1><span class="font-weight-medium">Tipo</span></v-flex> -->
                 <v-flex xs12>
                   <v-divider></v-divider>
                 </v-flex>
@@ -56,7 +56,7 @@
                 <v-flex xs2>
                   <v-layout row wrap>
                     <v-flex xs12>
-                      <el-date-picker style="width:100%" size='small' v-model="desde" type="date" placeholder="Desde" format="dd-MM-yyyy"  value-format="dd-MM-yyyy">
+                      <el-date-picker style="width:100%" size='small' v-model="desde" type="date" placeholder="Desde" format="dd-MM-yyyy" value-format="dd-MM-yyyy">
                       </el-date-picker>
                     </v-flex>
                     <v-flex xs12>
@@ -67,29 +67,24 @@
                 </v-flex>
                 <v-flex xs1></v-flex>
                 <v-flex xs2>
-                  <el-select clearable v-model="trackSeleted" filterable size='small' placeholder="Trayecto"  style="width:100%">
-                    <el-option
-                      v-for="item, index in listTracks"
-                      :key="index"
-                      :label="item"
-                      :value="item">
+                  <el-select clearable v-model="trackSeleted" filterable size='small' placeholder="Trayecto" style="width:100%">
+                    <el-option v-for="item, index in listTracks" :key="index" :label="item" :value="item">
                     </el-option>
                   </el-select>
                 </v-flex>
                 <v-flex xs1>
-
                 </v-flex>
                 <v-flex xs2>
-                    <el-input v-model="passanger" size='small' style="width:100%" clearable></el-input>
+                  <el-input v-model="passanger" size='small' style="width:100%" clearable></el-input>
                 </v-flex>
                 <v-flex xs2>
-                    <el-input v-model="agent" size='small' style="width:100%" clearable></el-input>
+                  <el-input v-model="agent" size='small' style="width:100%" clearable></el-input>
                 </v-flex>
                 <v-flex xs1 text-xs-right>
                   <el-button @click="getData()" style='height:38px, width:100%' type="danger" class='body-2 pa-2'>Buscar</el-button>
                 </v-flex>
-<!--                 <v-flex xs1></v-flex> -->
-<!--                 <v-flex xs1></v-flex> -->
+                <!--                 <v-flex xs1></v-flex> -->
+                <!--                 <v-flex xs1></v-flex> -->
               </v-layout>
             </v-card>
           </v-flex>
@@ -97,41 +92,21 @@
             <v-divider></v-divider>
           </v-flex>
           <v-flex xs12 v-for="ticket, index in listTickets">
-              <!-- <small class="gris--text">{{index+1}}</small>  -->
-              <TicketViewCard :data="ticket"></TicketViewCard>
+            <!-- <small class="gris--text">{{index+1}}</small>  -->
+            <TicketViewCard :data="ticket"></TicketViewCard>
           </v-flex>
           <v-flex xs12 pa-2>
-            <v-layout
-              v-if="!isCompleted"
-              my-3
-              justify-center
-              align-center
-              row
-              wrap
-              class="box-no-result"
-            >
+            <v-layout v-if="!isCompleted" my-3 justify-center align-center row wrap class="box-no-result">
               <v-flex xs12 text-xs-center>
-                <v-progress-circular
-                  indeterminate
-                  color="gris"
-                ></v-progress-circular>
+                <v-progress-circular indeterminate color="gris"></v-progress-circular>
                 <v-flex xs12 text-xs-center mt-1>
                   <span class="gris--text">Cargando datos...</span>
                 </v-flex>
               </v-flex>
             </v-layout>
           </v-flex>
-
           <v-flex xs12 pa-2>
-            <v-layout
-              v-if="listTickets.length == 0"
-              my-3
-              justify-center
-              align-center
-              row
-              wrap
-              class="box-no-result"
-            >
+            <v-layout v-if="listTickets.length == 0" my-3 justify-center align-center row wrap class="box-no-result">
               <v-flex xs6 text-xs-center>
                 <span class="title gris--text">Ningún boleto encontrado para los filtros aplicados</span>
               </v-flex>
@@ -140,7 +115,6 @@
         </v-layout>
       </v-container>
     </div>
-
   </div>
 </template>
 <script>
@@ -166,18 +140,18 @@ export default {
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       isCompleted: false,
       passanger: '',
-      agent:'',
-      trackSeleted:'',
-      desde:null,
-      hasta:null,
+      agent: '',
+      trackSeleted: '',
+      desde: null,
+      hasta: null,
       dialog: false,
       searchInput: '',
       isCompleted: true,
-      companyId:'',
+      companyId: '',
       listTickets: '',
       listTicketsOriginal: '',
-      listTracks:[],
-      codeTicket:'',
+      listTracks: [],
+      codeTicket: '',
       isQueryListaPassangers: false,
 
     }
@@ -199,15 +173,15 @@ export default {
     }
   },
   methods: {
-    getTotal(){
-      return _.reduce(this.listTickets, function(memo, ticket){
+    getTotal() {
+      return _.reduce(this.listTickets, function(memo, ticket) {
         return memo + parseFloat(ticket.passanger.value);
       }, 0.00);
     },
-    makeListPassanger(){
+    makeListPassanger() {
       let contador = 1;
-      let result = _.map(this.listTickets, ticket=>{
-        if(ticket.status == 'paid'){
+      let result = _.map(this.listTickets, ticket => {
+        if (ticket.status == 'paid') {
           return {
             pasajero: ticket.passanger.name + ' ' + ticket.passanger.last_name,
             asiento: ticket.passanger.number,
@@ -216,50 +190,50 @@ export default {
           }
         }
       });
-      result = _.filter(result, ticket=>{
+      result = _.filter(result, ticket => {
         return ticket ? true : false;
       })
 
       result = _.sortBy(result, 'asiento');
-      return _.map(result, ticket=>{
+      return _.map(result, ticket => {
         ticket.n = contador++;
         return ticket;
       })
     },
-    makeListReport(){
+    makeListReport() {
       let contador = 1;
-      return _.map(this.listTickets, ticket=>{
-          return {
-            n:contador++,
-            boleto: ticket.ticket_code,
-            fecha: moment(ticket.date_created).format("DD-MM-YYYY"),
-            pasajero: ticket.passanger.name + ' ' + ticket.passanger.last_name,
-            asiento: ticket.passanger.number,
-            tramo: ticket.track,
-            agente: ticket.seller.name,
-            estado: ticket.status == 'paid' ? 'pagado' : ticket.status=='cancelled' ? 'cancelado' : ticket.status =='checking' ? 'observado' : 'nosep',
-            transporte:  ticket.unity.number,
-          }
+      return _.map(this.listTickets, ticket => {
+        return {
+          n: contador++,
+          boleto: ticket.ticket_code,
+          fecha: moment(ticket.date_created).format("DD-MM-YYYY"),
+          pasajero: ticket.passanger.name + ' ' + ticket.passanger.last_name,
+          asiento: ticket.passanger.number,
+          tramo: ticket.track,
+          agente: ticket.seller.name,
+          estado: ticket.status == 'paid' ? 'pagado' : ticket.status == 'cancelled' ? 'cancelado' : ticket.status == 'checking' ? 'observado' : 'nosep',
+          transporte: ticket.unity.number,
+        }
       });
     },
-    print(){
+    print() {
       let datePrint = moment().format("LLLL");
       let dataToPrint = "";
       let titleToPrint = "";
-      let title ="";
+      let title = "";
       let propertiesToPrint = "";
       //console.log(this.listTickets[0])
-      if(this.isQueryListaPassangers){
+      if (this.isQueryListaPassangers) {
         dataToPrint = this.makeListPassanger();
         console.log(dataToPrint)
         titleToPrint = "Lista de pasajeros";
         title = "Transporte: [" + this.listTickets[0].unity.number + "] " + this.listTickets[0].unity.owner;
-        propertiesToPrint = ['n','asiento', 'pasajero', 'tramo', 'agente'];
-      }else{
+        propertiesToPrint = ['n', 'asiento', 'pasajero', 'tramo', 'agente'];
+      } else {
         dataToPrint = this.makeListReport();
         titleToPrint = "Lista de pasajeros";
         title = "Reporte boletos";
-        propertiesToPrint = ['n','fecha','boleto', 'tramo', 'transporte', 'estado', 'agente',];
+        propertiesToPrint = ['n', 'fecha', 'boleto', 'tramo', 'transporte', 'estado', 'agente', ];
       }
 
       printJS({
@@ -271,7 +245,7 @@ export default {
         header: titleToPrint,
       })
     },
-    filtrarPassanger(){
+    filtrarPassanger() {
       let result = _.filter(this.listTickets,
         function(o) {
           return o.owner.toLowerCase().indexOf(val.toLowerCase()) > -1 || String(o.number).indexOf(String(val)) > -1
@@ -280,53 +254,54 @@ export default {
       this.listTickets = result
     },
     getData() {
-      //FIXME: la recuperación de tickets tiene que ser arreglada en el back porque no devuelve todos los tickets
-      this.isCompleted= false;
+      this.isCompleted = false;
       let tourId = this.$route.query.tour ? this.$route.query.tour : '';
       this.isQueryListaPassangers = tourId != '';
       let traksNames = [];
       this.$Progress.start();
       this.companyId = localStorage.getItem('companyId')
       console.log(this.desde)
-      if(!this.desde){
+      if (!this.desde) {
         this.desde = new Date();
       }
-      if(!this.hasta){
+      if (!this.hasta) {
         this.hasta = new Date();
       }
 
       let filters = {
-        companyId : this.companyId,
+        companyId: this.companyId,
         since: moment(this.desde, "DD-MM-YYYY").format("DD-MM-YYYY"),
         until: moment(this.hasta, "DD-MM-YYYY").format("DD-MM-YYYY"),
         track: this.trackSeleted,
         codeTicket: this.codeTicket,
         passanger: this.passanger,
         agent: this.agent,
-        tour : tourId,
+        tour: tourId,
       }
+      
       HTTP.post('admin/tickets/find', filters)
         .then(response => {
-            this.isCompleted= true;
-           let result = response.data;
-           this.listTickets = result;
-           console.log(response);
-           if(this.listTracks.length==0){
-             _.each(this.listTickets, ticket=>{
+
+          this.isCompleted = true;
+          let result = response.data;
+          this.listTickets = result;
+          console.log(response);
+          if (this.listTracks.length == 0) {
+            _.each(this.listTickets, ticket => {
               traksNames.push(ticket.track)
-             });
-             this.listTracks = _.uniq(traksNames);
-           }
+            });
+            this.listTracks = _.uniq(traksNames);
+          }
 
-           this.$Progress.finish();
+          this.$Progress.finish();
 
-          //console.log(response)
+          console.log(response)
 
         })
         .catch(e => {
           console.log(e)
-           this.$Progress.fail();
-            this.isCompleted= true;
+          this.$Progress.fail();
+          this.isCompleted = true;
         })
 
     }
@@ -342,6 +317,7 @@ export default {
 
   }
 };
+
 </script>
 <style scoped>
 </style>

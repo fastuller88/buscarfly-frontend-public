@@ -16,7 +16,11 @@
 				<v-flex xs2>
 					<span>{{data.track}}</span><br/>
 					<small class="gris--text">{{data.name}}</small><br/>
-					<small class="gris--text">Hora: {{data.departure}}</small>
+					<small class="gris--text">Partida: {{convertFormatDate(data.shortdate)}}</small><br/>
+					<small class="gris--text">Hora: {{data.departure}}</small><br/>
+					<v-icon size=11 :color="data.unity ? data.unity.color : ''">fas fa-rocket</v-icon>
+					<small class="gris--text">{{data.unity.number}}</small><br/>
+
 				</v-flex>
 				<v-flex xs1>
 					<v-layout wrap row>
@@ -78,6 +82,9 @@
 			}
 		},
 		methods: {
+			convertFormatDate(date){
+				return moment(date, "YYYY-MM-DD").format("DD-MM-YYYY");
+			},
 			gotoEdit(){
 				console.log(this.data)
 				this.$router.push(this.COMPANY_DOMAIN+`/admin/tour/${this.data.id_tour}/ticket/${this.data.id_ticket}/edit`);

@@ -75,7 +75,7 @@
 						></v-select>
 					</v-flex>
 					<v-flex xs12 mt-2>
-						<small class="gris--text">Haz click sobre un día para ver la opciones. Puedes seleccionar un rago de día para aplicar un plantilla (grupo de recorridos) o eliminar los recorridos de estas fechas.<br/>Haz doble click sobre un día para configurar los recorridos de este día.</small>
+						<small class="gris--text">Haz click sobre un día para ver las opciones. Puedes seleccionar un rango de día para aplicar un plantilla (grupo de recorridos) o eliminar los recorridos de estas fechas.<br/>Haz doble click sobre un día para configurar los recorridos de este día.</small>
 					</v-flex>
 					<v-flex xs12 pa-3>
 						<calendar

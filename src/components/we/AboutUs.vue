@@ -29,9 +29,9 @@
 <!--               Somos un grupo de profesionales de Ecuador, para nosotros, viajar es un estilo de vida y un momento obligado para abrir la mente y conocer otras formas de ver la vida. Deseamos que los viajes sean más accesibles por todo el mundo, sin importar donde te encuentres y que lengua hables, para que puedas planificar tu viaje a tus gusto. -->
 {{APP_NAME}} es una plataforma para la administración de flotas de transporte, venta y comercialización en línea de boletos de autobús o tren. Está especialmente desarrollado para las necesidades de las empresas de transporte de pasajeros, tales como largas distancias, autobuses interurbanos, servicios de enlaces con los aeropuertos, operadores ferroviarios privados y vuelos chárter.
 <br/><br/>
-La plataforma está diseñado para que resulte amigable y fácil de usar. Está optimizado para cualquier tipo de dispositvo. 
+La plataforma está diseñado para que resulte amigable y fácil de usar. Está optimizado para cualquier tipo de dispositivo. 
 <br/><br/>
-{{APP_NAME}} permite la venta de boletos mediante diversos canales de distribución: Los transportistas pueden vender boletos en ventanilla y en línea, pero también por medio de agencias o puntos de de venta sobre una base de pospago. 
+{{APP_NAME}} permite la venta de boletos mediante diversos canales de distribución: los transportistas pueden vender boletos en ventanilla y en línea, pero también por medio de agencias o puntos de de venta sobre una base de pospago. 
             </blockquote>
           </v-flex>
 

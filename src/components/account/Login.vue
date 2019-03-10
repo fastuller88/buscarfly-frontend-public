@@ -92,6 +92,9 @@ export default {
           //console.log(this.$store.getters.isAuthenticated);
           this.error = !this.$store.getters.isAuthenticated;
           this.isVisibleProgress = false;
+        }).catch(err=>{
+          this.error = !this.$store.getters.isAuthenticated;
+          this.isVisibleProgress = false;
         })
         //this.error = !this.$store.getters.isAuthenticated;
       }

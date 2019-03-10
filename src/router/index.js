@@ -171,6 +171,11 @@ const routerOptions = [
 		component: 'admin/settings/PayoutSettings',
 	},
 	{
+		path: '/:company/admin/users',
+		component: 'admin/users/ListUsers',
+	},	
+
+	{
 		path: '/timeout',
 		component: 'Timeout'
 	},

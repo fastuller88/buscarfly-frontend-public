@@ -1,7 +1,7 @@
 <template>
 	<div id="newPlace">
     <Menu class="mb-4"></Menu>
-    <div class="container-lg">
+    <div class="container-xl">
       <v-container grid-list-md>
         <v-layout row wrap justify-left align-center>
           <v-flex xs12>

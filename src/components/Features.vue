@@ -172,7 +172,7 @@
                       <span class=" textpres2--text  headline font-weight-bold">Sencilla administración de usuarios</span>
                     </v-flex>
                     <v-flex xs12 mt-2>
-                      <span class="text-idea textpres3--text">Podrás crear distintos tipos de usuarios, por ejemplo: Administradores, vendedores, o agentes de reservas post-pago.</span>
+                      <span class="text-idea textpres3--text">Podrás crear distintos tipos de usuarios, por ejemplo: administradores, vendedores, o agentes de reservas post-pago.</span>
                     </v-flex>
                   </v-layout>
                 </v-card>
@@ -231,7 +231,7 @@
                     <img width="90%" src="static/img/ilustraciones/undraw_developer_activity_bv83.svg"></img>
                   </v-flex>                  
                   <v-flex xs12 mt-3>
-                    <span class="textpres3--text font-weight-regular subheading">{{APP_NAME}} se encuentra en constante mejora, recibe automáticamente todos los beneficios de las nuevas funcionalidades desarrolladas para facilitar tu trabajo y llegar a más clientes.</span>
+                    <span class="textpres3--text font-weight-regular subheading">{{APP_NAME}} se encuentra en constante mejora. Recibe automáticamente todos los beneficios de las nuevas funcionalidades desarrolladas para facilitar tu trabajo y llegar a más clientes.</span>
                   </v-flex>
                 </v-layout>
               </v-card>

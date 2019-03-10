@@ -2,7 +2,7 @@
   <div id="dashboardAdmin" class="">
     <Menu></Menu>
     <v-layout row wrap class="container-lg" align-content-center align-content-space-between justify-center>
-    <v-flex xs12 mt-3 mb-2 px-3>
+    <v-flex xs12 mt-5 mb-2 px-3>
 
         <span class="headline">Administración</span><br/>
         <!-- <span class="gris--text subheading">Administra fácilmente tu flota de tranporte</span><br/> -->
@@ -207,7 +207,7 @@
               <v-flex v-if="$can('read', 'timetables')">
                 <v-divider></v-divider>
               </v-flex>
-              <v-flex xs12>
+              <v-flex xs12 v-if="$can('read', 'users')">
                   <v-layout row wrap py-2 px-4>
                     <v-flex xs2 text-xs-left>
                       <img src="/static/img/ilustraciones/undraw_team_ih79.svg" height="70px" />
@@ -216,10 +216,10 @@
                         <v-layout row wrap>
                           <v-flex xs12 text-xs-left>
                             <span class="title negro--text pl-2 font-weight-medium">Usuarios</span><br />
-                            <v-btn  class="button-primary"  dark to="admin/routes/new">
+<!--                             <v-btn v-if="$can('create', 'users')"  class="button-primary"  dark to="admin/users/new">
                               Nuevo<v-icon class="pl-2">add</v-icon>
-                            </v-btn>
-                            <v-btn class="button-secondary" dark to="admin/routes/new">
+                            </v-btn> -->
+                            <v-btn v-if="$can('read', 'users')" class="button-secondary" dark to="admin/users">
                               Mis Usuarios<v-icon class="pl-2">list</v-icon>
                             </v-btn>
                           </v-flex>

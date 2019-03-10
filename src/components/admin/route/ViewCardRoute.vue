@@ -28,7 +28,7 @@
 				<!-- 	       	<v-btn class='pa-0 ma-0' small icon @click.native="isVisibleDetalles = !isVisibleDetalles">
 	         		<v-icon color="negro">{{ isVisibleDetalles ?  'keyboard_arrow_up' : 'keyboard_arrow_down'  }}</v-icon>
 	       	</v-btn> -->
-				<v-btn v-if="$can('edit', 'routes')"  small flat @click.native="editar">
+				<v-btn v-if="$can('update', 'routes')"  small flat @click.native="editar">
 					<v-icon class="px-2" small color="gris2">edit</v-icon
 					><span class="gris2--text caption">Editar</span>
 				</v-btn>

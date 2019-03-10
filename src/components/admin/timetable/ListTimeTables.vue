@@ -13,7 +13,7 @@
 							<span class="gris--text subheading"
 								>Listado de recorridos planificados registrados</span
 							><br />
-							<small class="gris--text">Las planifcaciones ayudan a organizar tus recorridos. Dependiendo de la cantidad recorridos diarios te puede convenir hacerlo semanal, mensual, trimestral, etc., o puedes organizarte por ruta  </small>
+							<small class="gris--text">Las planifcaciones ayudan a organizar tus recorridos. Dependiendo de la cantidad recorridos diarios te puede convenir hacerlo semanal, mensual, trimestral, etc., o puedes organizarte por ruta.</small>
 						</div>
 					</v-flex>
 					<v-flex xs7>

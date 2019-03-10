@@ -20,7 +20,7 @@
             <span class="negro--text subheading highlighted">Vehículos</span><span class="ml-1 counter">{{listUnitys.length}}</span>
           </v-flex>
           <v-flex xs3 ma-0 pa-0 text-xs-right>
-            <v-btn v-if="$can('create', 'trasnports')" medium @click="newUnity"  class="button-primary justify-end" dark>Nuevo vehículo</v-btn>
+            <v-btn v-if="$can('create', 'transports')" medium @click="newUnity"  class="button-primary justify-end" dark>Nuevo vehículo</v-btn>
           </v-flex>
           <v-flex xs12 mb-3>
             <v-divider></v-divider>
@@ -99,7 +99,7 @@
                   <v-chip :color="formUpdate.color" text-color="white">{{formUpdate.number}}</v-chip>
                 </v-flex>
                 <v-flex xs2>
-                  <v-text-field label="N° Unidad" v-model="formUpdate.number" :rules="[rules.required, rules.numero_unico,  rules.max5]" outline></v-text-field>
+                  <v-text-field readonly label="N° Unidad" v-model="formUpdate.number" :rules="[rules.required, rules.numero_unico,  rules.max5]" outline></v-text-field>
                 </v-flex>
                 <v-flex xs5>
                   <v-text-field label="Nombre propietario"  counter="40" v-model="formUpdate.owner" :rules="[rules.required, rules.max]" outline></v-text-field>

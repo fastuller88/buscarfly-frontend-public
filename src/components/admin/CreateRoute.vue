@@ -12,7 +12,10 @@
             <div class="subhead">
             <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
               Administración ·
-            </router-link>                
+            </router-link>         
+            <router-link :to="COMPANY_DOMAIN+'/admin/routes/list-routes'" class="headline link">
+              Rutas ·
+            </router-link>                     
               <span class="headline" v-if="!isEdit">Crear nueva ruta</span>
               <br />
               <span  v-if="isEdit"  class="subheading negrita">Código de la ruta</span>

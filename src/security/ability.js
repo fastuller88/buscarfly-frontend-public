@@ -23,7 +23,8 @@ export default AbilityBuilder.define({ subjectName }, can => {
   	can(['read', 'create', 'delete', 'update'], 'transports')
   	can(['read', 'create', 'delete', 'update'], 'templates')
   	can(['read', 'create', 'delete', 'update'], 'timetables')
-  	can(['read', 'create', 'delete', 'update'], 'settings')
+    can(['read', 'create', 'delete', 'update'], 'settings')
+  	can(['read', 'create', 'delete', 'update'], 'users')
   	can(['read', 'create', 'delete', 'update', 'cancel'], 'tickets')
   }else if(role == 'agent'){
   	//can(['read'], 'places')

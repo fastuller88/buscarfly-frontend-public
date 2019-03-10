@@ -63,7 +63,7 @@
 		          			</v-layout>
 	          			</v-flex>
 	          			<v-flex xs3  text-xs-right >
-		          				<v-btn v-if="$can('edit', 'places')" block @click="$router.push(COMPANY_DOMAIN+'/admin/places/new?place='+place._id)" class="button-secondary">Editar</v-btn>
+		          				<v-btn v-if="$can('update', 'places')" block @click="$router.push(COMPANY_DOMAIN+'/admin/places/new?place='+place._id)" class="button-secondary">Editar</v-btn>
 		          				<v-btn v-if="$can('delete', 'places')" block outline class="text-capitalize" color="error"  @click="askDelete(place)">Eliminar</v-btn>
 	          			</v-flex>
 	          		</v-layout>
