@@ -7,7 +7,7 @@
         <div class="subhead">
             <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
               Administración ·
-            </router-link>            
+            </router-link>
           <span class="headline">Boletería</span><br />
           <!-- <span class="gris--text subheading">Rellena los campos, busca, selecciona y vende fácilmente</span><br/> -->
         </div><br />
@@ -27,7 +27,7 @@
                   :label="item.city"
                   :value="item">
                   <span style="float: left">{{ item.city }}</span>
-                  <span style="float: right; color: #8492a6; font-size: 13px">{{ item.country }}</span>                  
+                  <span style="float: right; color: #8492a6; font-size: 13px">{{ item.country }}</span>
                 </el-option>
               </el-select>
                 </v-flex>
@@ -43,10 +43,10 @@
                     :label="item.city"
                     :value="item">
                     <span style="float: left">{{ item.city }}</span>
-                    <span style="float: right; color: #8492a6; font-size: 13px">{{ item.country }}</span>                  
+                    <span style="float: right; color: #8492a6; font-size: 13px">{{ item.country }}</span>
                   </el-option>
-                </el-select>        
-              </v-flex>        
+                </el-select>
+              </v-flex>
                 <v-flex xs12 sm2 md2 lg2>
                   <el-date-picker v-model="dateSalida" type="date" style='width:100%' placeholder="Ida" format="dddd dd MMM" value-format="dd-MM-yyyy" :picker-options="pickerOptionsSalida">
                   </el-date-picker>

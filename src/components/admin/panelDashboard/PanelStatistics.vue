@@ -9,7 +9,7 @@
     </v-flex>
     <v-divider></v-divider>    
     <v-card-actions class="justify-center">
-        <v-btn small block flat>Ver reporte</v-btn>
+        <v-btn small block to="admin/tickets" flat>Ver reporte</v-btn>
       </v-card-actions>
   </v-card>
     <v-container>

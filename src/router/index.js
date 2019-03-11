@@ -201,6 +201,11 @@ const routerOptions = [
 		component: 'account/ConfirmReset',
 	},
 	{
+		path: '/account/invite',
+		meta: 'public',
+		component: 'account/ChangePasswordGuest',
+	},	
+	{
   	path: '*',
   	name:'404',
   	component: 'NotFound'

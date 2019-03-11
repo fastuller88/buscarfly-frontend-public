@@ -41,7 +41,7 @@
       <v-dialog persistent v-model="dialog" max-width="290">
         <v-card>
           <v-card-title class="headline">Contraseña restablecida con éxito</v-card-title>
-          <v-card-text>Estimado usuario ingrese a Buscarfly con su nueva contraseña</v-card-text>
+          <v-card-text>Estimado usuario ingrese a {{APP_NAME}} con su nueva contraseña</v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
             <v-btn color="green darken-1" flat="flat" @click.native="$router.replace('/account/login')">Aceptar</v-btn>
@@ -54,7 +54,7 @@
 </template>
 <script>
 import axios from 'axios';
-import { HTTP } from '../../app.config';
+import { HTTP, APP_NAME } from '../../app.config';
 import BuscarflyIcon from "../../../static/img/icons/buscarfly.vue"
 
 export default {
@@ -63,6 +63,7 @@ export default {
   },  
   data() {
     return {
+      APP_NAME: APP_NAME,
       dialog: false,
       e1: true,
       e2: true,
@@ -99,7 +100,8 @@ export default {
       if (this.$refs.form.validate()) {
         const formData = {
           password: this.registro.clave_repetir,
-          token: this.token
+          token: this.token,
+          isNew: false,
         }
         HTTP.post('/user/auth/reset', formData)
           .then(response => {

@@ -666,6 +666,7 @@ export default {
       };
       this.globalSession = session;
       document.addEventListener('beforeunload',this.beforeLoadPage(session));
+      //document.addEventListener('onbeforeunload',this.beforeLoadPage(session));
       if(this.$route.query.step==2){
         this.$router.replace("");
         this.paso=1;

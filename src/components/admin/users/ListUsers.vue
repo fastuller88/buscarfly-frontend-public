@@ -1,7 +1,7 @@
 <template>
   <div id="listUsersCompany">
     <Menu class="mb-4"></Menu>
-    <div class="container-lg">
+    <div class="container-xxl">
       <v-container grid-list-md>
         <v-layout row wrap justify-center align-center>
           <v-flex xs12 mb-3>
@@ -44,10 +44,10 @@
                     <v-text-field outline label="Correo electrónico" v-model="form.email" :rules="[rules.required, rules.email, rules.email_unico]"></v-text-field>
                   </v-flex>
                   <v-flex md4>
-                    <v-text-field label="Teléfono" v-model="form.phone" :rules="[rules.required, rules.nombre]" outline></v-text-field>
+                    <v-text-field label="Teléfono" v-model="form.phone"  outline></v-text-field>
                   </v-flex>
                   <v-flex md4 v-if="form.role == 'agent'">
-                    <v-select :items="items" item-value="value" item-text="name" @change="handleChangeRole(form.role)" v-model="form.role" :rules="[rules.required]" label="Oficina" outline></v-select>
+                        <v-select :items="listPlaces" item-text="name" return-object  v-model="form.place" :rules="[rules.required]" label="Oficina" outline></v-select>
                   </v-flex>
                   <v-flex xs12 v-if="form.role == 'foreign'">
                     <v-text-field label="Observaciones" placeholder="Esrcibe algunos detalles (dirección, contacto, etc) sobre este usuario post-pago" v-model="form.observations" outline></v-text-field>
@@ -84,14 +84,14 @@
                   <td>{{props.item.name }}</td>
                   <td class="text-xs-left">{{ props.item.email}}</td>
                   <!-- <td class="text-xs-left">{{ props.item.phone}}</td> -->
-                  <td class="text-xs-left">{{ props.item.place}}</td>
+                  <td class="text-xs-left">{{ props.item.place ? props.item.place.name : ''}}</td>
                   <td class="text-xs-right">
                     <v-btn v-if="$can('update', 'users')" color="transparent" flat small @click="props.expanded = !props.expanded; editSelected(props.item)">
                       <v-icon small class="px-2" color="gris2">edit</v-icon><span class="gris2--text caption">editar</span>
                     </v-btn>
-<!--                     <v-btn v-if="$can('delete', 'users')" color="transparent" flat small @click="deleteUnity(props.item)">
+                    <v-btn v-if="$can('update', 'users')" color="transparent" flat small @click="deleteUser(props.item)">
                       <v-icon small class="px-2" color="gris2">clear</v-icon><span class="gris2--text caption">eliminar</span>
-                    </v-btn> -->
+                    </v-btn>
                   </td>
                 </tr>
               </template>
@@ -101,6 +101,9 @@
                     <v-layout row wrap>
                       <v-flex xs12 mb-3>
                         <span class="title">Editar usuario</span>
+                      </v-flex>
+                      <v-flex xs12 v-if="form.status == 'enable' || form.status == 'disabled'">
+                        <v-switch @change="handlerChangeStatus(formUpdate.status); props.expanded = !props.expanded" color="greengit" v-model="status" :label="formUpdate.status == 'enable' ? 'activo' : 'desactivo'"></v-switch>
                       </v-flex>
                       <v-flex xs12 md4>
                         <v-select :items="items" item-value="value" item-text="name" v-model="formUpdate.role" :rules="[rules.required]" label="Tipo" outline></v-select>
@@ -114,10 +117,10 @@
                         <v-text-field outline label="Correo electrónico" v-model="formUpdate.email" :rules="[rules.required, rules.email, rules.email_unico]"></v-text-field>
                       </v-flex>
                       <v-flex md4>
-                        <v-text-field label="Teléfono" v-model="formUpdate.phone" :rules="[rules.required, rules.nombre]" outline></v-text-field>
+                        <v-text-field label="Teléfono" v-model="formUpdate.phone"  outline></v-text-field>
                       </v-flex>
                       <v-flex md4 v-if="formUpdate.role == 'agent'">
-                        <v-select :items="items" item-value="value" item-text="name" @change="handleChangeRole(formUpdate.role)" v-model="formUpdate.role" :rules="[rules.required]" label="Oficina" outline></v-select>
+                        <v-select :items="listPlaces" item-text="name" return-object  v-model="formUpdate.place" :rules="[rules.required]" label="Oficina" outline></v-select>
                       </v-flex>
                       <v-flex xs12 v-if="formUpdate.role == 'foreign'">
                         <v-text-field label="Observaciones" placeholder="Esrcibe algunos detalles (dirección, contacto, etc) sobre este usuario post-pago" v-model="formUpdate.observations" outline></v-text-field>
@@ -129,7 +132,7 @@
                     <v-card-actions>
                       <v-spacer></v-spacer>
                       <v-btn color="button-secondary" @click="props.expanded = !props.expanded">Cancelar</v-btn>
-                      <v-btn class="white--text  button-completion" @click="submitUpdate(props)">Guardar cambios</v-btn>
+                      <v-btn class="white--text  button-completion" @click="submitUpdate(props);">Guardar cambios</v-btn>
                     </v-card-actions>
                   </v-form>
                 </v-card>
@@ -144,13 +147,23 @@
         <v-card-title class="headline">
           <v-icon x-large color="info2" class="mr-2">info</v-icon>Aviso
         </v-card-title>
-        <v-card-text><span>¿Esta seguro de elimnar la unidad de trasporte </span><span class="highlighted">{{toDelete.number}}</span><span class="body-1">? Si ya se han asignado horarios a esta unidad de transporte estos permacerán igual.</span></v-card-text>
+        <v-card-text><span>¿Esta seguro de elimnar el usuario</span><span class="highlighted"> {{toDelete.name}}?</span></v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="btndialog" flat="flat" @click.native="dialog=false">Cancelar</v-btn>
           <v-btn color="btndialog" flat="flat" @click.native="confirmDelete">Aceptar</v-btn>
         </v-card-actions>
       </v-card>
+    </v-dialog>
+    <v-dialog v-model="isCompleted" max-width="500" persistent>
+      <v-layout justify-center align-center row wrap class="box-no-result">
+        <v-flex xs12 text-xs-center>
+          <v-progress-circular indeterminate color="gris"></v-progress-circular>
+          <v-flex xs12 text-xs-center mt-1>
+            <span class="gris--text">Actualizando datos...</span>
+          </v-flex>
+        </v-flex>
+      </v-layout>
     </v-dialog>
   </div>
 </template>
@@ -172,9 +185,11 @@ export default {
     return {
       APP_NAME: APP_NAME,
       COMPANY_DOMAIN: localStorage.getItem('domain'),
+      isCompleted: false,
       validacion_email: false,
       isVisbleNew: false,
       info: '',
+      status: false,
       form: {
         name: '',
         email: '',
@@ -183,6 +198,7 @@ export default {
         phone: '',
         status: 'enable',
         observations: '',
+        place: '',
       },
       items: [
         { name: 'Adminstrador', value: 'administrator' },
@@ -191,6 +207,7 @@ export default {
       ],
 
       formUpdate: {},
+      originalEmail:'',
       company: '',
       data: [],
       headers: [
@@ -224,6 +241,7 @@ export default {
       dataOriginal: [],
       searchInput: '',
       toDelete: '',
+      toUpdate: '',
       companyId: null
     }
   },
@@ -234,6 +252,14 @@ export default {
 
   },
   watch: {
+    "formUpdate.status"(val){
+      console.log(val)
+      this.status = val == "enable" ? true : false;
+    },
+    "formUpdate.role"(val){
+      if (val == 'administrator')
+        this.formUpdate.place = "";
+    },
     "form.role"(val) {
       if (val == 'administrator')
         this.info = `Los usuarios <strong>Administradores</strong> tienen total acceso a todos los módulos de ${this.APP_NAME}. Estos pueden cambiar incluso las configuraciones de tu empresa. <strong>Se recomienda discreción</strong> con la creación este tipo de usuarios. <br/>  <br/> Los Administradores son los únicos que puden ingresar la planificación de los recorridos. Por lo tanto estos usuarios deberán preparar los recorridos para que los agentes o vendores externos puedan hacer su trabajo`
@@ -252,6 +278,33 @@ export default {
     }
   },
   methods: {
+    handlerChangeStatus(val){
+      let status = this.status ? "enable" : "disabled";
+      let data =  {
+          companyId: this.companyId,
+          userId: this.formUpdate._id,
+          data: {
+            status: status,
+          }
+        };
+      this.updateUser(data);
+    },
+    showInfo(){
+      this.$notify({
+        title: "Exitoso",
+        message: "Usuario guardado",
+        type: "success"
+        // offset: 50,
+        // position: 'top-left'
+      });
+    },
+    loadPlaces(){
+      HTTP.get('company/places/' + localStorage.getItem('companyId'))
+        .then(response => {
+          console.log(response);
+          this.listPlaces = response.data;
+        });
+    },
     getColorStatus(status){
       return status == 'enable' ? 'greengit--text' : status == 'pending' ? 'gris--text' : 'pink--text'
     },
@@ -259,20 +312,30 @@ export default {
       return role == 'administrator' ? 'primary' : role == 'agent' ? 'greengit' : 'fly'
     },
     consultarEmail(email) {
-      HTTP.get('user/auth/' + email)
-        .then(response => {
-          if (response.data.message == "ok")
-            this.validacion_email = true;
-          else this.validacion_email = false;
-        })
-        .catch(e => {
-          console.log(this.errors)
-          this.validacion_email = false;
-        })
+      let mailIsSameUser = this.originalEmail == email;
+      console.log("Correo del mismo usuario " + mailIsSameUser +" "+this.originalEmail + " " + email) ;
+      if(!mailIsSameUser){
+        HTTP.get('user/auth/' + email)
+          .then(response => {
+
+            if (response.data.message == "ok"){
+              this.validacion_email = true
+            }
+            else{ this.validacion_email = false}
+          })
+          .catch(e => {
+            console.log(this.errors)
+            this.validacion_email = false;
+          })
+      }
+      else{
+        this.validacion_email = true;
+      }
 
     },
     editSelected(item) {
-      this.formUpdate = item;
+      this.formUpdate = _.clone(item);
+      this.originalEmail = this.formUpdate.email;
       //console.log(this.formUpdate);
     },
     cancel() {
@@ -301,78 +364,97 @@ export default {
         phone: '',
         status: 'enable',
         observations: '',
+        place: ''
       }
       this.formUpdate = null;
     },
     submit() {
       if (this.$refs.formUser.validate()) {
+        this.isCompleted = true;
         this.isVisbleNew = false
         this.form.company = this.companyId;
+
+        console.log(this.form)
+
         this.$http.post('user/new', this.form).then((res) => {
             if (res.status == 200) {
               this.isVisbleNew = false
               this.resetValues()
               this.cargarCompany()
+              this.isCompleted = false;
+              this.showInfo();
             }
           })
           .catch((err) => {
             console.log(err)
+            this.isCompleted = false;
             this.$store.dispatch('emitError', err);
           })
       }
     },
     submitUpdate(props) {
-      if (this.$refs.formUserUpdate.validate()) {
-        this.formUpdate.owner = this.formUpdate.owner.toUpperCase();
-        this.formUpdate.number = this.formUpdate.number.toUpperCase();
-        let data = {
+      let data =  {
           companyId: this.companyId,
-          transports: this.formUpdate
-        }
-        //this.isVisbleNew = false
-        this.$http.post('admin/transport/update', data).then((res) => {
-            if (res.status == 200) {
-              //this.isVisbleNew = false
-              //this.resetValues()
-              props.expanded = !props.expanded
-              this.cargarCompany()
-            }
-          })
-          .catch((err) => {
-            console.log(err)
-            this.$store.dispatch('emitError', err);
-          })
+          userId: this.formUpdate._id,
+          data: {
+              name: this.formUpdate.name,
+              role: this.formUpdate.role,
+              email: this.formUpdate.email,
+              phone: this.formUpdate.phone,
+              place: this.formUpdate.place,
+              observations: this.formUpdate.observations
+          }
+        };
+        console.log(data)
+      this.updateUser(data);
+      if (this.$refs.formUserUpdate.validate()) {
+          props.expanded = !props.expanded
       }
     },
     newUser() {
       this.isVisbleNew = true;
     },
-    deleteUnity(unity) {
-      console.log(unity)
-      this.toDelete = unity
+    deleteUser(user) {
+      console.log(user)
+      this.toDelete = user
       this.dialog = true
     },
+    updateUser(data){
+      if (this.$refs.formUserUpdate.validate()) {
+        this.isCompleted = true;
+        this.$http.post('user/update',data).then((res) => {
+            if (res.status == 200) {
+              this.dialog = false
+              this.cargarCompany()
+              this.isCompleted = false;
+              this.showInfo();
+            }
+          })
+          .catch((err) => {
+            console.log(err)
+            this.isCompleted = false;
+            this.$store.dispatch('emitError', err);
+          })
+      }
+    },
     confirmDelete() {
-      this.$http.post('admin/transport/delete', {
-          transport: this.toDelete,
-          companyId: this.companyId
-        }).then((res) => {
-          if (res.status == 200) {
-            this.dialog = false
-            this.cargarCompany()
+      let data =  {
+          companyId: this.companyId,
+          userId: this.toDelete._id,
+          data: {
+            status: "deleted",
+            reset_password_token: '',
+            token: ''
           }
-        })
-        .catch((err) => {
-          console.log(err)
-          this.$store.dispatch('emitError', err);
-        })
+        };
+      this.updateUser(data);
     },
     cargarCompany() {
       this.$Progress.start();
       this.$http.get(`users/${this.companyId}`)
         .then(response => {
           this.data = response.data
-          console.log(this.data)
+          //console.log(this.data)
           this.dataOriginal = this.data;
           this.$Progress.finish();
         })
@@ -386,8 +468,8 @@ export default {
     this.companyId = localStorage.getItem('companyId')
     this.cargarCompany()
   },
-  mouted() {
-
+  mounted() {
+    this.loadPlaces();
   }
 };
 

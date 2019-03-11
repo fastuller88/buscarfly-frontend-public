@@ -54,9 +54,9 @@
                   <el-input v-model="codeTicket" size='small' style="width:100%" clearable></el-input>
                 </v-flex>
                 <v-flex xs2>
-                  <v-layout row wrap>
+                  <v-layout row wrap  v-if="!isQueryListaPassangers">
                     <v-flex xs12>
-                      <el-date-picker style="width:100%" size='small' v-model="desde" type="date" placeholder="Desde" format="dd-MM-yyyy" value-format="dd-MM-yyyy">
+                      <el-date-picker  style="width:100%" size='small' v-model="desde" type="date" placeholder="Desde" format="dd-MM-yyyy" value-format="dd-MM-yyyy">
                       </el-date-picker>
                     </v-flex>
                     <v-flex xs12>
@@ -67,10 +67,21 @@
                 </v-flex>
                 <v-flex xs1></v-flex>
                 <v-flex xs2>
+                  <v-layout row wrap>
+                    <v-flex xs12>
                   <el-select clearable v-model="trackSeleted" filterable size='small' placeholder="Trayecto" style="width:100%">
                     <el-option v-for="item, index in listTracks" :key="index" :label="item" :value="item">
                     </el-option>
                   </el-select>
+                </v-flex>
+                    <v-flex xs12  v-if="!isQueryListaPassangers">
+                      <el-date-picker style="width:100%" size='small' @change="handlerChangeDeparture" v-model="dateDeparture" type="date" placeholder="Partida" format="dd-MM-yyyy" value-format="dd-MM-yyyy">
+                      </el-date-picker>
+                    </v-flex>
+                 <v-flex xs12  v-if="!isQueryListaPassangers">
+                  <el-input v-model="numTransport"  placeholder="N° Transporte"  size='small'  clearable></el-input>
+                </v-flex>
+                </v-layout>
                 </v-flex>
                 <v-flex xs1>
                 </v-flex>
@@ -139,6 +150,8 @@ export default {
     return {
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       isCompleted: false,
+      numTransport: '',
+      dateDeparture: null,
       passanger: '',
       agent: '',
       trackSeleted: '',
@@ -173,6 +186,10 @@ export default {
     }
   },
   methods: {
+    handlerChangeDeparture(){
+      this.desde = "";
+      this.hasta = "";
+    },
     getTotal() {
       return _.reduce(this.listTickets, function(memo, ticket) {
         return memo + parseFloat(ticket.passanger.value);
@@ -206,7 +223,8 @@ export default {
         return {
           n: contador++,
           boleto: ticket.ticket_code,
-          fecha: moment(ticket.date_created).format("DD-MM-YYYY"),
+          fecha_venta: moment(ticket.date_created).format("DD-MM-YYYY"),
+          fecha_salida:  moment(ticket.shortdate).format("DD-MM-YYYY"),
           pasajero: ticket.passanger.name + ' ' + ticket.passanger.last_name,
           asiento: ticket.passanger.number,
           tramo: ticket.track,
@@ -226,14 +244,14 @@ export default {
       if (this.isQueryListaPassangers) {
         dataToPrint = this.makeListPassanger();
         console.log(dataToPrint)
-        titleToPrint = "Lista de pasajeros";
-        title = "Transporte: [" + this.listTickets[0].unity.number + "] " + this.listTickets[0].unity.owner;
+        titleToPrint = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY");
+        title = "Transporte: [" + this.listTickets[0].unity.number + "] " + this.listTickets[0].unity.owner + " ** Ruta: " + this.listTickets[0].route.name ;
         propertiesToPrint = ['n', 'asiento', 'pasajero', 'tramo', 'agente'];
       } else {
         dataToPrint = this.makeListReport();
-        titleToPrint = "Lista de pasajeros";
+        titleToPrint = "Reporte boletos";
         title = "Reporte boletos";
-        propertiesToPrint = ['n', 'fecha', 'boleto', 'tramo', 'transporte', 'estado', 'agente', ];
+        propertiesToPrint = ['n', 'fecha_venta', 'fecha_salida', 'boleto', 'tramo', 'transporte', 'estado', 'agente', ];
       }
 
       printJS({
@@ -255,30 +273,41 @@ export default {
     },
     getData() {
       this.isCompleted = false;
+      //console.log(moment(this.dateDeparture).isValid())
+      let shortdate =  moment(this.dateDeparture).isValid() ? moment(this.dateDeparture, "DD-MM-YYYY").format("DD-MM-YYYY") : '';
       let tourId = this.$route.query.tour ? this.$route.query.tour : '';
       this.isQueryListaPassangers = tourId != '';
       let traksNames = [];
       this.$Progress.start();
       this.companyId = localStorage.getItem('companyId')
       console.log(this.desde)
-      if (!this.desde) {
-        this.desde = new Date();
-      }
-      if (!this.hasta) {
-        this.hasta = new Date();
+      if(!shortdate){
+        if (!this.desde) {
+          this.desde = new Date();
+        }
+        if (!this.hasta) {
+          this.hasta = new Date();
+        }
+      }else{
+        this.desde = "";
+        this.hasta = "";
       }
 
       let filters = {
         companyId: this.companyId,
-        since: moment(this.desde, "DD-MM-YYYY").format("DD-MM-YYYY"),
-        until: moment(this.hasta, "DD-MM-YYYY").format("DD-MM-YYYY"),
+        since: moment(this.desde).isValid() ? moment(this.desde, "DD-MM-YYYY").format("DD-MM-YYYY") : '',
+        until: moment(this.hasta).isValid() ? moment(this.hasta, "DD-MM-YYYY").format("DD-MM-YYYY") : '',
         track: this.trackSeleted,
         codeTicket: this.codeTicket,
         passanger: this.passanger,
         agent: this.agent,
+        shortdate:shortdate,
+        unity: this.numTransport,
         tour: tourId,
       }
-      
+
+      console.log(filters)
+
       HTTP.post('admin/tickets/find', filters)
         .then(response => {
 
@@ -309,6 +338,7 @@ export default {
   created() {
     this.desde = new Date();
     this.hasta = new Date();
+    this.dateDeparture = null;
     this.getData()
 
 

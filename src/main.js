@@ -175,6 +175,7 @@ router.beforeEach(function(to, from, next) {
     path == "/timeout" ||
     path == "/account/reset-password" ||
     path == "/account/reset" ||
+    path == "/account/invite" ||
     path == "*" ||
     resolved.route.name == '404';
   if (localStorage.getItem('token') || isFree) {
