@@ -27,15 +27,11 @@ export default AbilityBuilder.define({ subjectName }, can => {
   	can(['read', 'create', 'delete', 'update'], 'users')
   	can(['read', 'create', 'delete', 'update', 'cancel'], 'tickets')
   }else if(role == 'agent'){
-  	//can(['read'], 'places')
-  	//can(['read'], 'routes')
-  	// can(['read'], 'prices')
   	can(['read'], 'transports')
-  	//can(['read'], 'temaplate')
   	can(['read'], 'timetables')
   	can(['read','cancel'], 'tickets')
   }else{
-
+    console.log("No hay rol");
   }
   //can(['update', 'delete'], 'Todo', { assignee: 'me' })
 })

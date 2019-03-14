@@ -13,7 +13,7 @@
                 <span class="headline">Boletos</span><br />
                 <span class="gris--text subheading">Listado boletos</span><br />
                 <span class="negro--text subheading highlighted">Boletos</span><span class="ml-1 counter">{{listTickets.length}}</span>
-                <span class="ml-5 negro--text subheading highlighted">Monto total</span><span class="ml-2 subheading highlighted green--text">$ {{getTotal()}}</span>
+                <span class="ml-5 negro--text subheading highlighted">Monto total</span><span class="ml-2 subheading highlighted green--text">$ {{listTickets.length > 0 ? getTotal() : '0.00'}}</span>
               </div>
             </v-flex>
             <v-spacer></v-spacer>
@@ -192,7 +192,7 @@ export default {
     },
     getTotal() {
       return _.reduce(this.listTickets, function(memo, ticket) {
-        return memo + parseFloat(ticket.passanger.value);
+        return memo + parseFloat(ticket.passanger ? ticket.passanger.value :0.00);
       }, 0.00);
     },
     makeListPassanger() {
@@ -280,7 +280,7 @@ export default {
       let traksNames = [];
       this.$Progress.start();
       this.companyId = localStorage.getItem('companyId')
-      console.log(this.desde)
+      console.log((this.hasta));
       if(!shortdate){
         if (!this.desde) {
           this.desde = new Date();
@@ -293,10 +293,12 @@ export default {
         this.hasta = "";
       }
 
+      //alert( moment(this.hasta, "DD-MM-YYYY").format("DD-MM-YYYY"));
+
       let filters = {
         companyId: this.companyId,
-        since: moment(this.desde).isValid() ? moment(this.desde, "DD-MM-YYYY").format("DD-MM-YYYY") : '',
-        until: moment(this.hasta).isValid() ? moment(this.hasta, "DD-MM-YYYY").format("DD-MM-YYYY") : '',
+        since: moment(this.desde, "DD-MM-YYYY").isValid() ? moment(this.desde, "DD-MM-YYYY").format("DD-MM-YYYY") : '',
+        until: moment(this.hasta, "DD-MM-YYYY").isValid() ? moment(this.hasta, "DD-MM-YYYY").format("DD-MM-YYYY") : '',
         track: this.trackSeleted,
         codeTicket: this.codeTicket,
         passanger: this.passanger,

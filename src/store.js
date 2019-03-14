@@ -74,8 +74,8 @@ export default new Vuex.Store({
 
           // dispatch('storeUser', authData)
           //dispatch('setLogoutTimer', res.data.expiresIn)
-          console.log("-------[" + authData.domain);
-          router.replace('/' + authData.domain + '/dashboard')
+          //console.log("-------[" + authData.domain);
+          router.go('/' + authData.domain + '/dashboard')
         })
         .catch(error => console.log(error))
     },
@@ -83,8 +83,8 @@ export default new Vuex.Store({
       return new Promise((resolve, reject) => {
         HTTP.get('user/auth/' + authData.email + '/' + authData.password)
           .then(res => {
-            console.log("si encuentra al usuario")
-            console.log(res)
+            //console.log("si encuentra al usuario")
+            //console.log(res)
             const now = new Date()
             const expirationDate = new Date(res.data.expiresIn * 1000)
             localStorage.setItem('token', res.data.idToken)
@@ -105,8 +105,8 @@ export default new Vuex.Store({
               domain: res.data.domain
             })
             dispatch('setLogoutTimer', res.data.expiresIn)
+            router.go('/' + res.data.domain + '/dashboard')
             resolve();
-            router.replace('/' + res.data.domain + '/dashboard')
           }).catch(error =>{
             console.log(error)
             reject();
@@ -135,8 +135,7 @@ export default new Vuex.Store({
       const userEmail = localStorage.getItem('userEmail')
       const domain = localStorage.getItem('domain');
       Vue.prototype.$http.defaults.headers.common['Authorization'] = "Bearer " + token;
-
-      // console.log(router.path)
+      //console.log(router.history.current)
       HTTP.get('user/token/' + token)
         .then(response => {
           let res = response.data.data;
@@ -158,7 +157,83 @@ export default new Vuex.Store({
               role: res.role,
               logo: res.logo
             })
-            //router.replace('/' + res.domain + '/dashboard')
+            //alert( router.history.current)
+            //console.log("es publico" + router.history.current.name+ " " + router.history.current.meta == 'public')
+            if(router.history.current.meta == 'public')
+              router.replace('/' + res.domain + '/dashboard')
+          } else {
+            commit('clearAuthData')
+            localStorage.removeItem('expirationDate')
+            localStorage.removeItem('token')
+            localStorage.removeItem('role')
+            localStorage.removeItem('userId')
+            localStorage.removeItem('companyId')
+            localStorage.removeItem('logo')
+            localStorage.removeItem('userEmail')
+            localStorage.removeItem('domain')
+            localStorage.removeItem('seleccionado_lugar_desde', "");
+            localStorage.removeItem('seleccionado_lugar_hasta', "");
+            delete Vue.prototype.$http.defaults.headers.common['Authorization']
+          }
+        })
+        .catch(e => {
+          console.log(e.message)
+          commit('clearAuthData')
+          localStorage.removeItem('expirationDate')
+          localStorage.removeItem('token')
+          localStorage.removeItem('role')
+          localStorage.removeItem('userId')
+          localStorage.removeItem('companyId')
+          localStorage.removeItem('logo')
+          localStorage.removeItem('userEmail')
+          localStorage.removeItem('domain')
+          localStorage.removeItem('seleccionado_lugar_desde', "");
+          localStorage.removeItem('seleccionado_lugar_hasta', "");
+          delete Vue.prototype.$http.defaults.headers.common['Authorization']
+
+        })
+    },
+   fillData({ commit }) {
+      const token = localStorage.getItem('token')
+      if (!token) {
+        return
+      }
+      const expirationDate = localStorage.getItem('expirationDate')
+      const now = new Date()
+      if (now >= expirationDate) {
+        return
+      }
+
+      const userId = localStorage.getItem('userId')
+      const role = localStorage.getItem('role')
+      const companyId = localStorage.getItem('companyId')
+      const logo = localStorage.getItem('logo')
+      const userEmail = localStorage.getItem('userEmail')
+      const domain = localStorage.getItem('domain');
+      Vue.prototype.$http.defaults.headers.common['Authorization'] = "Bearer " + token;
+      //alert("stop")
+      //console.log(router.history.current)
+      HTTP.get('user/token/' + token)
+        .then(response => {
+          let res = response.data.data;
+          // console.log(res)
+          if (res) {
+            localStorage.setItem('token', res.idToken)
+            localStorage.setItem('role', res.role)
+            localStorage.setItem('userId', res.localId)
+            localStorage.setItem('expirationDate', expirationDate)
+            localStorage.setItem('companyId', res.companyId)
+            localStorage.setItem('logo', res.logo)
+            localStorage.setItem('userEmail', res.userEmail)
+            localStorage.setItem('domain', res.domain)
+            commit('authUser', {
+              token: res.idToken,
+              userId: res.localId,
+              companyId: res.companyId,
+              domain: res.domain,
+              role: res.role,
+              logo: res.logo
+            })
           } else {
             commit('clearAuthData')
             localStorage.removeItem('expirationDate')
@@ -193,7 +268,7 @@ export default new Vuex.Store({
         })
 
       // router.replace('/admin')
-    },
+    },    
     logout({ commit }) {
       //console.log('Vamos a salir')
       commit('clearAuthData')

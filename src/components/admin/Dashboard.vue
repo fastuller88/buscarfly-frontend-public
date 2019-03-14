@@ -112,8 +112,9 @@ export default {
     }
   },
   mounted() {
+    //console.log(this.$ability)
     this.logo = URLWEB + "/upload/" + localStorage.getItem('logo');
-    this.$Progress.start();
+    //this.$Progress.start();
     this.companyId = localStorage.getItem('companyId')
     HTTP.get('admin/company/' + this.companyId)
       .then(response => {

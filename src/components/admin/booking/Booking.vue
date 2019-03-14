@@ -55,7 +55,7 @@
                         </v-autocomplete>
                       </v-flex>
                       <v-flex xs12>
-                        <v-btn  color="buscar" dark  @click.native="putUnityInTour">ASIGNAR TRANSPORTE</v-btn>
+                        <v-btn  class="button-completion" dark  @click.native="putUnityInTour">ASIGNAR TRANSPORTE</v-btn>
                       </v-flex>
                         <v-flex xs12 mt-3>
                           <span class="gris--text">Si aún no has decidido que unidad de transporte es la que se asignará a este viaje, es buena idea seleccionar <router-link :to="COMPANY_DOMAIN+'/admin/units/list-unit'">(o crear si aún no lo has hecho)</router-link> un transporte temporal con un número de asientos discreto para evitar la sobre venta.</span>

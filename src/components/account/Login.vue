@@ -92,6 +92,7 @@ export default {
           //console.log(this.$store.getters.isAuthenticated);
           this.error = !this.$store.getters.isAuthenticated;
           this.isVisibleProgress = false;
+           //this.$router.go('/' + localStorage.getItem("domain") + '/dashboard')
         }).catch(err=>{
           this.error = !this.$store.getters.isAuthenticated;
           this.isVisibleProgress = false;

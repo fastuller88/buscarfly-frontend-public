@@ -35,12 +35,12 @@ const routerOptions = [
 	},
 	{
 		path: '/docs',
-		meta: 'public',
+		meta: 'both',
 		component: 'Docs'
 	},
 	{
 		path: '/faq',
-		meta: 'public',
+		meta: 'both',
 		component: 'Faq'
 	},
 	{
@@ -49,12 +49,12 @@ const routerOptions = [
 	},
 	{
 		path: '/about-us',
-		meta: 'public',
+		meta: 'both',
 		component: 'we/AboutUs'
 	},
 	{
 		path: '/terms',
-		meta: 'public',
+		meta: 'both',
 		component: 'we/Terms'
 	},
 	{
@@ -207,6 +207,7 @@ const routerOptions = [
 	},	
 	{
   	path: '*',
+  	meta: 'both',
   	name:'404',
   	component: 'NotFound'
 	}

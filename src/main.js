@@ -25,7 +25,7 @@ import ability from './security/ability'
 import { abilitiesPlugin } from '@casl/vue'
 Vue.use(abilitiesPlugin, ability)
 // TODO: the next line is added for debugging purposes and should be removed for production build
-window.ability = ability
+//window.ability = ability
 //----------------------------------------
 
 
@@ -161,7 +161,7 @@ router.beforeEach(function(to, from, next) {
   let resolved = router.resolve(path)
   //document.title = to.meta.title(to);
   document.title = path.slice(1, path.length);
-  //console.log(resolved)
+  window.scrollTo(0, 0)
   let isFree =
   	path == "/account/login" ||
   	path == "/" ||
@@ -178,13 +178,29 @@ router.beforeEach(function(to, from, next) {
     path == "/account/invite" ||
     path == "*" ||
     resolved.route.name == '404';
-  if (localStorage.getItem('token') || isFree) {
-    store.dispatch('tryAutoLogin');
-    window.scrollTo(0, 0)
-    next()
-  } else {
-    next('/account/login')
-  }
+
+    if(isFree){
+      if(localStorage.getItem('token')){
+        if(to.meta == "both"){
+          next()
+        }else{
+           store.dispatch('tryAutoLogin');
+           if(path="/"){
+            next('/' + localStorage.getItem('domain') + '/dashboard');
+           }
+        }
+      }
+      next()
+    }
+    else{
+      if (localStorage.getItem('token')){
+        store.dispatch('fillData');
+        next();        
+      }else{
+         next('/account/login')
+      }
+
+    }
 })
 
 

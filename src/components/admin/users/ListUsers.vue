@@ -89,7 +89,7 @@
                     <v-btn v-if="$can('update', 'users')" color="transparent" flat small @click="props.expanded = !props.expanded; editSelected(props.item)">
                       <v-icon small class="px-2" color="gris2">edit</v-icon><span class="gris2--text caption">editar</span>
                     </v-btn>
-                    <v-btn v-if="$can('update', 'users')" color="transparent" flat small @click="deleteUser(props.item)">
+                    <v-btn v-if="$can('update', 'users')" :disabled="disabled(props)" color="transparent" flat small @click="deleteUser(props.item)">
                       <v-icon small class="px-2" color="gris2">clear</v-icon><span class="gris2--text caption">eliminar</span>
                     </v-btn>
                   </td>
@@ -102,8 +102,8 @@
                       <v-flex xs12 mb-3>
                         <span class="title">Editar usuario</span>
                       </v-flex>
-                      <v-flex xs12 v-if="form.status == 'enable' || form.status == 'disabled'">
-                        <v-switch @change="handlerChangeStatus(formUpdate.status); props.expanded = !props.expanded" color="greengit" v-model="status" :label="formUpdate.status == 'enable' ? 'activo' : 'desactivo'"></v-switch>
+                      <v-flex xs12 v-if="formUpdate.status != 'pending'">
+                        <v-switch :disabled="disabled(props)"  @change="handlerChangeStatus(formUpdate.status); props.expanded = !props.expanded" color="greengit" v-model="status" :label="formUpdate.status == 'enable' ? 'activo' : 'desactivo'"></v-switch>
                       </v-flex>
                       <v-flex xs12 md4>
                         <v-select :items="items" item-value="value" item-text="name" v-model="formUpdate.role" :rules="[rules.required]" label="Tipo" outline></v-select>
@@ -271,13 +271,22 @@ export default {
     searchInput(val) {
       let result = _.filter(this.dataOriginal,
         function(o) {
-          return o.owner.toLowerCase().indexOf(val.toLowerCase()) > -1 || String(o.number).indexOf(String(val)) > -1
+          console.log(o)
+          let isPlace = o.place ?  o.place.name.toLowerCase().indexOf(val.toLowerCase()) > -1  : false;
+          return o.name.toLowerCase().indexOf(val.toLowerCase()) > -1 ||
+            o.email.toLowerCase().indexOf(val.toLowerCase()) > -1 || isPlace
         }
       )
       this.data = result
     }
   },
   methods: {
+    disabled(prop){
+      console.log(user)
+      let user = prop.item;
+      let isSameUser = user._id == localStorage.getItem("userId");
+      return isSameUser
+    },
     handlerChangeStatus(val){
       let status = this.status ? "enable" : "disabled";
       let data =  {
