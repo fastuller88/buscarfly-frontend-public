@@ -323,7 +323,7 @@ export default {
   },
   mounted() {
     //const companyId = store.state.companyId
-    this.$Progress.start();
+    //this.$Progress.start();
     this.companyId = localStorage.getItem('companyId')
     HTTP.get('admin/company/' + this.companyId)
       .then(response => {

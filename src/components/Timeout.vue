@@ -18,7 +18,7 @@
                 ><br /><br />
                 <v-btn
                   large
-                  @click="$router.replace('/admin/schedule/search')"
+                  @click="$router.replace(COMPANY_DOMAIN+'/admin/schedule/search')"
                   block
                   color="buscar white--text mt-3"
                   >Volver a buscar</v-btn
@@ -31,6 +31,15 @@
     </v-container>
   </v-content>
 </template>
+<script>
+export default {
+  data() {
+    return {
+      COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
+    }
+  }
+}
+</script>
 
 <style scoped>
 .title-why-h2 {

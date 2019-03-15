@@ -175,6 +175,7 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+
     <v-dialog v-model="dialogTimeout" max-width="380" persistent>
           <v-card flat class="pa-4">
             <v-layout row wrap align-center justify-center>
@@ -193,7 +194,33 @@
                 	mt-2
                   large
                   flat
-                  @click="$router.go(-1)"
+                  @click="$router.replace('/')"
+                  block
+                  color="buscar white--text mt-3"
+                  >Regresar</v-btn>
+              </v-flex>
+            </v-layout>
+          </v-card>
+    </v-dialog>
+    <v-dialog v-model="dialogError" max-width="380" persistent>
+          <v-card flat class="pa-4">
+            <v-layout row wrap align-center justify-center>
+              <v-flex xs12 text-xs-center mb-4>
+                <v-icon color="gray" size="130px">access_time</v-icon>
+              </v-flex>
+              <v-flex xs12 ml-2 class="text-xs-center px-5">
+                <span class="title grey--tex">Tiempo de espera terminado. Es posible que los asientos ya no estén disponibles</span>
+                <v-btn
+                  large
+                  @click="afterPayment"
+                  block
+                  color="buscar white--text mt-3"
+                  >Refrescar</v-btn>
+                <v-btn
+                  mt-2
+                  large
+                  flat
+                  @click="$router.replace('/')"
                   block
                   color="buscar white--text mt-3"
                   >Regresar</v-btn>
@@ -235,6 +262,7 @@ export default {
     return {
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
     	prices:{},
+      dialogError: false,
     	dialogTimeout: false,
       idBusType:1,
       listUnitys: [],
@@ -290,6 +318,15 @@ export default {
     }
   },
   methods: {
+    showError(){
+      this.$notify({
+        title: "Error",
+        message: "Ya no se pueden reservar estos asientos",
+        type: "error"
+        // offset: 50,
+        // position: 'top-left'
+      });
+    },
     updateTotalToPay(value){
       //console.log("total a pagar ++++ " + value);
       this.totalToPay = value;
@@ -358,6 +395,7 @@ export default {
   },
     startRealTime(){
       //console.log("inicio real time")
+      this.totalSeats = 0;
       let idTour = this.$route.params.idTour
 
       socket.on('connect', function() {
@@ -377,8 +415,7 @@ export default {
           //if(data.booking_tracks[0].code!=this.codeView && isTrackPartOfPath){
           if(isTrackPartOfPath){
             this.asientos.push(data);
-
-            this.totalSeats = this.horario.unity.seats[0].number - this.asientos.length - this.seatsSelected.length;
+            this.totalSeats = this.horario.unity.seats[0].number - this.asientos.length;
             this.idBusType++;
           }
         }else{
@@ -389,6 +426,7 @@ export default {
     },
     // esta funcion es para recargar el estado actual de los asientos
     reloadSeats(){
+      this.totalSeats = 0;
       //alert("dsjdshj")
       this.$Progress.start();
       const idTour = this.globalSession.idTour;
@@ -402,7 +440,7 @@ export default {
           .then(response => {
             this.$Progress.finish();
             this.asientos = response.data.seats;
-            this.totalSeats = this.horario.unity.seats[0].number - this.asientos.length - this.seatsSelected.length;
+            this.totalSeats = this.horario.unity.seats[0].number - this.asientos.length;
             this.idBusType++;
           })
           .catch(e => {
@@ -486,6 +524,7 @@ export default {
       const formData = {
         tourId: this.idTour,
         track: this.tramo,
+        code: this.codeView,
         companyId: localStorage.getItem('companyId'),
         trackCities: this.tramoCities,
         passangers: passangers,
@@ -504,7 +543,8 @@ export default {
         .catch(e => {
           console.log(e)
            this.$Progress.fail();
-            this.isCompleted= false;
+           this.isCompleted= false;
+           this.dialogError = true;
         })
 
 
@@ -594,7 +634,7 @@ export default {
     },
     log() {
       //console.log(this.contadorMin);
-      let minutosEspera = 30;
+      let minutosEspera = 15;
       this.contadorMin += 1;
       if (this.contadorMin == minutosEspera){
 		    const idTour = this.$route.params.idTour;
@@ -614,6 +654,7 @@ export default {
     },
   },
   mounted() {
+    this.totalSeats = 0;
    //window.addEventListener('unload', this.beforeLoadPage());
    this.startRealTime();
    this.$Progress.start();
@@ -640,7 +681,8 @@ export default {
         if(this.horario.unity){
           this.transporteAsigado = true;
           this.totalSeats = this.horario.unity.seats[0].number;
-          this.totalSeats-=this.asientos.length
+          this.totalSeats= this.totalSeats - this.asientos.length;
+          console.log("dddd" + this.totalSeats, this.horario.unity.seats[0].number, this.asientos.length)
         }else{
           this.getUnitys();
           this.transporteAsigado = false;
