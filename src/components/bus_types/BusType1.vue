@@ -1,11 +1,14 @@
 <template>
+  <div id="bustype1">
+  <div v-cloak>
   <v-container grid-list-lg style="max-width:300px">
     <v-layout row wrap :class="classBus" pa-3>
       <!-- <v-progress-linear color="primaryold" v-if="loading" :indeterminate="true"></v-progress-linear> -->
       <v-flex xs12 v-for="fila in numeroFilas">
         <v-layout row wrap>
           <v-flex xs2 text-xs-center ma-0 pa-0 v-for="seat, index in takeGroupSeats(fila, 'left')">
-            <Seat key="seat.number" @loading="updateViewTransport($event)" :data="seat" :isCompleto="isCompleto" @updateCounterSeat="sumarSeat($event)"></Seat>
+             <!-- @loading="updateViewTransport($event)" -->
+            <Seat key="seat.number"  @loading="updateViewTransport($event)" :data="seat" :isCompleto="isCompleto" @updateCounterSeat="sumarSeat($event)"></Seat>
           </v-flex>
           <v-flex xs4></v-flex>
           <v-flex xs2 text-xs-center ma-0 pa-0 v-for="seat, index in takeGroupSeats(fila, 'rigth')">
@@ -18,6 +21,8 @@
       <v-icon large class="mr-3">perm_identity</v-icon>
     </v-layout>
   </v-container>
+  </div>
+</div>
 </template>
 <script>
 import Seat from './Seat'
@@ -177,6 +182,7 @@ export default {
 
 </script>
 <style scoped>
+[v-cloak] { display: none; }
 .asiento {
   background-color: blue;
 

@@ -1,9 +1,11 @@
 <template>
   <v-app class="white">
-    <router-view style="min-height:750px" />
-    <!-- set progressbar -->
-    <vue-progress-bar></vue-progress-bar>
-    <app_footer v-if="showFooter()"></app_footer>
+    <div v-cloak>
+      <router-view style="min-height:750px" />
+      <!-- set progressbar -->
+      <vue-progress-bar></vue-progress-bar>
+      <app_footer v-if="showFooter()"></app_footer>
+   </div>
   </v-app>
 
 </template>
@@ -31,6 +33,7 @@ export default {
 };
 </script>
 <style>
+[v-cloak] { display: none; }
 /*@import url("https://fonts.googleapis.com/css?family=Questrial");
 @import url("https://fonts.googleapis.com/css?family=Hind|Poppins:400,500,600,700,800,900");
 @import url("https://fonts.googleapis.com/css?family=Rubik:400,400i,500,500i,700,700i,900,900i");*/

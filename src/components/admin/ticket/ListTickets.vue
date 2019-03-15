@@ -117,7 +117,7 @@
             </v-layout>
           </v-flex>
           <v-flex xs12 pa-2>
-            <v-layout v-if="listTickets.length == 0" my-3 justify-center align-center row wrap class="box-no-result">
+            <v-layout v-if="listTickets.length == 0 && isCompleted" my-3 justify-center align-center row wrap class="box-no-result">
               <v-flex xs6 text-xs-center>
                 <span class="title gris--text">Ningún boleto encontrado para los filtros aplicados</span>
               </v-flex>
@@ -200,7 +200,7 @@ export default {
       let result = _.map(this.listTickets, ticket => {
         if (ticket.status == 'paid') {
           return {
-            pasajero: ticket.passanger.name + ' ' + ticket.passanger.last_name,
+            pasajero: ticket.passanger ? ticket.passanger.name + ' ' + ticket.passanger.last_name : '',
             asiento: ticket.passanger.number,
             tramo: ticket.track,
             agente: ticket.seller.name
@@ -225,8 +225,8 @@ export default {
           boleto: ticket.ticket_code,
           fecha_venta: moment(ticket.date_created).format("DD-MM-YYYY"),
           fecha_salida:  moment(ticket.shortdate).format("DD-MM-YYYY"),
-          pasajero: ticket.passanger.name + ' ' + ticket.passanger.last_name,
-          asiento: ticket.passanger.number,
+          pasajero: ticket.passanger ? ticket.passanger.name + ' ' + ticket.passanger.last_name : '',
+          asiento: ticket.passanger ? ticket.passanger.number : '',
           tramo: ticket.track,
           agente: ticket.seller.name,
           estado: ticket.status == 'paid' ? 'pagado' : ticket.status == 'cancelled' ? 'cancelado' : ticket.status == 'checking' ? 'observado' : 'nosep',

@@ -79,8 +79,10 @@
             </v-flex>
             <v-flex xs12 md5 text-xs-center v-show="paso == 1 && transporteAsigado"  >
               <v-slide-y-transition>
+                 <div v-cloak>
                 <BusType1 :key="idBusType" :selecteds="seatsSelected"  @addOrRemoveSeat="updatePassangers($event)"  :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="100" :tramo="tramo"  :fechaSalida="horario.fecha_salida" :cities="tramoCities">
                 </BusType1>
+                 </div>
               </v-slide-y-transition>
             </v-flex>
             <v-flex xs12 mt-3 pb-5 hidden-md-and-up>
@@ -758,6 +760,7 @@ export default {
 
 </script>
 <style scoped>
+
 .stepper__content {
   border-left: none !important;
 }
