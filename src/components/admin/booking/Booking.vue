@@ -160,7 +160,7 @@
     </v-container>
     <v-dialog full-width v-model="dialog" max-width="360" persistent @keydown.esc="afterPayment" @keydown.enter="print">
       <v-card class="pa-3">
-        <PassBoard v-if="dialog" ref="passboard" :horario="horario" :passangers="pasajeros"></PassBoard>
+        <PassBoard v-if="dialog" ref="passboard" :horario="horario" :passangers="passangersAfterPaid" @updateNumberPassBoard="updateNumberPassBoard($event)"></PassBoard>
         <v-card-actions class="pt-3">
           <v-layout row wrap>
             <v-flex xs12 mt-1>
@@ -170,7 +170,7 @@
             <v-flex xs12 class="text-align-right" mt-3>
               <v-btn  color="button-secondary" @click.native="afterPayment">Cerrar</v-btn>
               <v-btn  class="button-completion" @click.native="print">
-                <v-icon class="mr-1">print</v-icon>Imprimir Boleto
+                <v-icon class="mr-1">print</v-icon>Imprimir Boleto {{numberPassBoard}}/{{passangersAfterPaid.length}}
               </v-btn>
             </v-flex>
           </v-layout>
@@ -270,10 +270,9 @@ export default {
       idSummaryTrip: 1,
       totalToPay: 0,
       globalSession: {},
-      dataTicket: {}
-
-
-
+      dataTicket: {},
+      passangersAfterPaid:[],
+      numberPassBoard: 1,
     };
   },
   watch: {
@@ -296,11 +295,10 @@ export default {
     }
   },
   methods: {
-    makeTicket() {
-      this.dataTicket = {
-        company: "Este es el nombre de la empresa"
-      }
-
+    updateNumberPassBoard(val){
+      this.numberPassBoard++;
+      if(this.numberPassBoard > this.passangersAfterPaid.length)
+        this.afterPayment();
     },
     print() {
       this.$refs.passboard.print();
@@ -541,10 +539,11 @@ export default {
 
       HTTP.post('admin/seat/booking/pay', formData)
         .then(response => {
-          this.dialog = true;
           this.$Progress.finish();
           this.isCompleted = false;
-          //console.log(response)
+          this.passangersAfterPaid = response.data.data;
+          this.dialog = true;
+          console.log(this.passangersAfterPaid)
 
         })
         .catch(e => {
@@ -681,7 +680,7 @@ export default {
         this.tramo = response.data.tramo;
         this.horario = response.data.track;
         this.tramoCities = response.data.tramo_cities;
-        //console.log(this.horario)
+        console.log(response)
         //this.prices = response.data.prices;
         this.horario.tourId = idTour;
         if (this.horario.unity) {
@@ -724,7 +723,6 @@ export default {
     // It looks OK for the first look
     // But imagine that you have more than one timer
     this.$options.interval = setInterval(this.log, 60000);
-    this.makeTicket();
     // Ok? What about check if timer works?
     // And it's not reactive so you should create data option
     //console.log(this.$options.interval !== null);

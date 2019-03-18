@@ -3,7 +3,7 @@
 		<v-card flat class="font-weight-thin">
 			<v-layout row wrap px-2>
 				<v-flex xs1>
-					<el-button  type="text">
+					<el-button  type="text" @click="$emit('hanlderTicketSelected', data)">
 						<span class="blue--text font-weight-thin text-uppercase" >{{data.ticket_code}}</span>
 					</el-button>
 				</v-flex>

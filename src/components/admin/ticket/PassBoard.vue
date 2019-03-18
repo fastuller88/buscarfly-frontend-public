@@ -1,16 +1,17 @@
 <template>
-  <v-card class="elevation-0 card-resumen printing">
-    <v-card-title primary-title>
-      <div class="card-resumen-inside">
+  <v-card class="elevation-0 card-resumen printing text-xs-center mx-auto">
+    <v-layout row wrap justy-center align-center class="pa-3">
+      <v-flex xs12>
+      <div class="card-resumen-inside text-xs-center">
         <table>
           <thead>
             <tr>
               <th>
-                <img height="55px" :src="horario.company ? url+horario.company.logo : ''"></img>
+                <img height="55px" :src="horario.company ? url+getLogo() : ''"></img>
               </th>
-              <th>
+              <th class="pa-2">
                 <!-- <span class="subheading">{{horario.company.name}}</span> -->
-                <span class="subheading ma-3">Transportes unidos 16 de agosto</span>
+                <span class="subheading">{{horario.company.name}}</span>
               </th>
             </tr>
             <tr>
@@ -41,16 +42,15 @@
                 <span>Pasajero:</span>
               </th>
               <th>
-                <span class="subheading">{{passangers[0].nombre}} {{passangers[0].apellido}}</span><br />
+                <span>{{passanger.name}} {{passanger.last_name}}</span><br />
               </th>
             </tr>
             <tr>
               <th>
-                <span>Asientos:</span>
+                <span>Asiento N°:</span>
               </th>
               <th>
-                <span v-for="passanger, index in passangers" class="departure">{{passanger.seat}}<span v-if="index != passangers.length - 1">, </span>
-                </span><br />
+                <span class="departure">{{passanger.number}}</span>
               </th>
             </tr>
             <tr>
@@ -58,7 +58,7 @@
                 <span>Boletos:</span>
               </th>
               <th>
-                {{textTypesPassanger}}
+               {{passanger.type_passanger}}
               </th>
             </tr>
             <tr>
@@ -66,25 +66,37 @@
                 <span>Valor:</span>
               </th>
               <th>
-                <span class="subheading">{{$n (valorTotal, 'currency') }}</span>
+                <span>{{$n (passanger.value, 'currency') }}</span>
               </th>
             </tr>
+            <tr>
+              <th>
+                <span>Detalles:</span>
+              </th>
+              <th>
+                {{horario.lugar_origen.description}}
+              </th>
+            </tr>            
             <tr>
               <th colspan="2">
-                <div class="center" v-html="createQrCode('dasd7asdasjnda')"></div>
+                <div class="center" v-html="createQrCode(passanger.ticket_code)"></div>
               </th>
             </tr>
-            <tr>
+<!--             <tr>
               <th colspan="2" class="center">
                 <span class="gris--text app center">www.{{APP_NAME}}.com</span>
               </th>
-            </tr>
+            </tr> -->
+
           </thead>
         </table>
         <v-layout row wrap>
         </v-layout>
       </div>
-    </v-card-title>
+
+      </v-flex>
+
+      </v-layout>
   </v-card>
 </template>
 <script>
@@ -100,12 +112,14 @@ export default {
   props: ['horario', 'passangers'],
   data() {
     return {
+      passanger:{},
       APP_NAME: APP_NAME,
       lenguaje: 'es',
       url: URLWEB + 'upload/',
       valorTotal: 0,
       listPrices: [],
       textTypesPassanger: '',
+      position:0,
       typesPassenger: [{
         value: 'adult',
         label: 'Adulto',
@@ -149,10 +163,10 @@ export default {
         }
         .center{
           text-align: center;
-        }     
+        }
         .departure{
           font-size: 1em;
-        }  
+        }
         .box-important{
           color: #ffffff !important;
           background-color: #000000 !important;
@@ -160,41 +174,38 @@ export default {
         .app{
           text-transform: lowercase;
           text-align: center;
-        } 
+        }
         .departure-track{
           font-size: 0.6em ! important;
-        }         
-@media print {
-body {-webkit-print-color-adjust: exact;}
-}                 
+        }
+        @media print {
+        body {-webkit-print-color-adjust: exact;}
+        }
       `
     }
   },
   watch: {
-    passangers: function() {
-      this.reviewPrices();
-    }
+
   },
   computed: {
     arrivalTime() {
       return this.horario.arrival_time.substring(0, 5);
-    },
-    valorPagar: function() {
-      // `this` points to the vm instance
-      let valor = this.valorTotal + this.horario.valor_servicio;
-      return valor;
     },
     fechaSalidaConvert: function() {
       //console.log("fecha  "+this.horario.fecha_salida)
       // const fecha = moment(this.horario.fecha_salida).format('DD-MM-YYYY');
       //
       //console.log("fecha  "+this.horario.fecha_salida)
-
       return moment(this.horario.shortdate, 'YYYY-MM-DD').format('ddd D MMM');
     }
   },
   methods: {
+    getLogo(){
+      return this.horario.company.logo ?  this.horario.company.logo : 'company_default.svg';
+    },
     createQrCode(codigo) {
+      //console.log("ticket_code" + codigo)
+      codigo = codigo ? codigo : 'error'
       var qr = require('qr-image');
       var qr_svg = qr.image(codigo, { type: 'svg' });
       var svg_string = qr.imageSync(codigo, { type: 'svg', size: 3 });
@@ -203,8 +214,10 @@ body {-webkit-print-color-adjust: exact;}
     print() {
       const printCallback = ({ launchPrint }) => {
         launchPrint()
-        console.log("cargado")
-        this.$router.push("/")
+        this.position++; 
+        this.$emit("updateNumberPassBoard", this.position);
+        if(this.position <= this.passangers.length)
+          this.passanger = this.passangers[this.position]
       }
       // text or urls is supported
       const scripts = [`
@@ -215,65 +228,14 @@ body {-webkit-print-color-adjust: exact;}
       const { contentWindow } = this.d.getIFrame()
       this.d.print(this.$el, [this.cssText], scripts, printCallback)
     },
-    reviewPrices() {
-      this.textTypesPassanger = '',
-        this.listPrices = [];
-      console.log("calculando")
-      //console.log(this.passangers)
-      let typesPrices = this.horario.prices.types[0].types;
-      let types = Object.keys(typesPrices);
-      let typesValuePrices = Object.keys(typesPrices).map(i => typesPrices[i]);
 
-
-      _.each(types, (type, index) => {
-        let passangerType = _.filter(this.passangers, passanger => {
-          return passanger.tipo_pasajero == types[index];
-        });
-        let numberPassangerType = passangerType.length
-        let valuePrice = typesValuePrices[index];
-        if (numberPassangerType > 0)
-          this.listPrices.push({ "type": types[index], amount: numberPassangerType, price: valuePrice })
-      })
-
-      this.valorTotal = _.reduce(this.listPrices, (memo, item, idx) => {
-        return memo + (item.price * item.amount)
-      }, 0);
-
-      this.$emit("updateTotalToPay", this.valorTotal);
-
-      this.textTypesPassanger = _.reduce(this.listPrices, (memo, item, idx) => {
-
-        let typo = _.find(this.typesPassenger, types => { return types.value == item.type });
-
-        console.log(typo)
-
-
-        return memo + (item.amount + ' ' + (item.amount == 1 ? typo.label : typo.labelp) + (this.listPrices.length - 1 > idx ? ', ' : ''));
-      }, '');
-
-      console.log(this.textTypesPassanger)
-
-    },
   },
   mounted: function() {
     moment.locale(this.lenguaje);
-    console.log(this.horario)
-    this.reviewPrices()
+    //console.log("imrpirmir pasajeros")
+    //console.log(this.passangers)
+    this.passanger = this.passangers[0];
 
-    // console.log('when component is mounted!')
-
-    // const { Printd } = window.printd
-
-    // this.d = new Printd()
-
-    // const { contentWindow } = this.d.getIFrame()
-
-    // contentWindow.addEventListener(
-    //   'beforeprint', () => console.log('before print event!')
-    // )
-    // contentWindow.addEventListener(
-    //   'afterprint', () => console.log('after print event!')
-    // )
   }
 };
 
@@ -301,7 +263,7 @@ body {-webkit-print-color-adjust: exact;}
 }
 
 .printing {
-  max-width: 600px;
+/*  max-width: 600px;*/
   /*border: solid 1px #ccc;*/
   /*  text-align: center;*/
   /*  padding: 1em;
@@ -325,7 +287,7 @@ th {
   font-size: 1.8em;
 }
 .departure-track{
-
+  font-size: 0.8em ! important;
 }
 
 .box-important {

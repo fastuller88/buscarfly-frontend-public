@@ -104,7 +104,7 @@
           </v-flex>
           <v-flex xs12 v-for="ticket, index in listTickets">
             <!-- <small class="gris--text">{{index+1}}</small>  -->
-            <TicketViewCard :data="ticket"></TicketViewCard>
+            <TicketViewCard :data="ticket" @hanlderTicketSelected="hanlderTicketSelected($event)"></TicketViewCard>
           </v-flex>
           <v-flex xs12 pa-2>
             <v-layout v-if="!isCompleted" my-3 justify-center align-center row wrap class="box-no-result">
@@ -126,6 +126,21 @@
         </v-layout>
       </v-container>
     </div>
+    <v-dialog full-width v-model="dialog" max-width="360" persistent @keydown.esc="dialog=!dialog" @keydown.enter="$refs.passboard.print()">
+      <v-card class="pa-3">
+        <PassBoard v-if="dialog" ref="passboard" :horario="tour" :passangers="passangerPassBoard" @updateNumberPassBoard="updateNumberPassBoard($event)"></PassBoard>
+        <v-card-actions class="pt-3">
+          <v-layout row wrap>
+            <v-flex xs12 text-xs-center mt-3>
+              <v-btn  color="button-secondary" @click.native="dialog=!dialog">Cerrar</v-btn>
+              <v-btn  class="button-completion" @click.native="$refs.passboard.print()">
+                <v-icon class="mr-1">print</v-icon>Reimprimir
+              </v-btn>
+            </v-flex>
+          </v-layout>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>    
   </div>
 </template>
 <script>
@@ -133,6 +148,7 @@
 import print from 'print-js'
 import moment from 'moment'
 import Menu from '../Menu';
+import PassBoard from "../ticket/PassBoard";
 import TicketViewCard from './TicketViewCard';
 import axios from 'axios';
 import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config'
@@ -144,7 +160,8 @@ export default {
   name: 'list-unity-company',
   components: {
     Menu,
-    TicketViewCard
+    TicketViewCard,
+    PassBoard
   },
   data() {
     return {
@@ -166,6 +183,8 @@ export default {
       listTracks: [],
       codeTicket: '',
       isQueryListaPassangers: false,
+      tour: {},
+      passangerPassBoard: [],
 
     }
   },
@@ -186,6 +205,25 @@ export default {
     }
   },
   methods: {
+    hanlderTicketSelected(val){
+        //console.log(val);
+        this.tour = {
+          company: val.company,
+          unity: val.unity,
+          departure: val.departure,
+          shortdate: val.shortdate,
+          lugar_origen: val.route.tracks[0].lugar_origen,
+          lugar_destino: val.route.tracks[0].lugar_destino,
+          tramo_corto: val.route.trayecto_corto,
+        }
+        val.passanger.ticket_code = val.ticket_code;
+        this.passangerPassBoard = [val.passanger];
+        //console.log(val)
+        this.dialog = true;
+    },
+    updateNumberPassBoard(val){
+        this.dialog = false;
+    },    
     handlerChangeDeparture(){
       this.desde = "";
       this.hasta = "";

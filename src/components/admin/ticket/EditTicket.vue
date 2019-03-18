@@ -19,7 +19,7 @@
               <v-spacer></v-spacer>
               <v-flex text-xs-right>
                 <v-layout class="justify-end align-end fill-height">
-                  <v-btn  flat color="gris" small>Imprimir boleto</v-btn>
+                 <!--  <v-btn  flat color="gris" small>Imprimir boleto</v-btn> -->
                 </v-layout>
               </v-flex>
             </v-layout>
