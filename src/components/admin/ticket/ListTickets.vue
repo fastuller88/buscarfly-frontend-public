@@ -1,5 +1,5 @@
 <template>
-  <div id="listUnityCompany">
+  <div id="listUnityCompany" class="printing">
     <Menu class="mb-4"></Menu>
     <div class="container-xxl">
       <v-container grid-list-md>
@@ -278,13 +278,21 @@ export default {
       let titleToPrint = "";
       let title = "";
       let propertiesToPrint = "";
+      let styleToPrint = `
+          font-family: 'VT323', monospace ! important;
+          font-size: 6px;
+          color: #000;  
+          border: 0px solid #3971A5;
+          text-align: left;
+      `;
       //console.log(this.listTickets[0])
       if (this.isQueryListaPassangers) {
         dataToPrint = this.makeListPassanger();
         console.log(dataToPrint)
-        titleToPrint = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY");
-        title = "Transporte: [" + this.listTickets[0].unity.number + "] " + this.listTickets[0].unity.owner + " ** Ruta: " + this.listTickets[0].route.name ;
-        propertiesToPrint = ['n', 'asiento', 'pasajero', 'tramo', 'agente'];
+        // titleToPrint = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY");
+        title = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY") +" ** Transporte: [" + this.listTickets[0].unity.number + "] " + this.listTickets[0].unity.owner + " ** Ruta: " + this.listTickets[0].route.name ;
+        titleToPrint = title;
+        propertiesToPrint = ['asiento', 'pasajero', 'tramo', 'agente'];
       } else {
         dataToPrint = this.makeListReport();
         titleToPrint = "Reporte boletos";
@@ -296,6 +304,10 @@ export default {
         printable: dataToPrint,
         properties: propertiesToPrint,
         type: 'json',
+        maxWidth: 272,
+        gridHeaderStyle: styleToPrint,
+        gridStyle: styleToPrint,
+        headerStyle: styleToPrint,
         //documentTitle: datePrint,
         documentTitle: title,
         header: titleToPrint,
@@ -390,4 +402,7 @@ export default {
 
 </script>
 <style scoped>
+.printing{
+  
+}
 </style>

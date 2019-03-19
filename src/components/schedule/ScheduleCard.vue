@@ -42,7 +42,7 @@
                     <span class="title caja-nombres-ciudad">{{ horario.hora_salida }}</span>
                   </v-flex>
                   <v-flex xs2 text-xs-left>
-                    <v-icon small color="grey">directions_bus</v-icon>
+                    <v-icon small color="grey">trending_flat</v-icon>
                   </v-flex>
                   <v-flex xs3 text-xs-left>
                     <span class="title">{{ horario.hora_llegada }}</span>
@@ -103,7 +103,7 @@
               <v-layout justify-center align-center row>
                 <v-flex xs12 class="grey lighten-3 text-xs-center mr-1">
                   <span class="caption">{{ horario.hora_salida }}</span>
-                  <v-icon class="ml-3 mr-3" size="15px" color="primary">directions_bus</v-icon>
+                  <v-icon class="ml-3 mr-3" size="15px" color="primary">trending_flat</v-icon>
                   <span class="caption">{{ horario.hora_llegada }}</span>
                 </v-flex>
               </v-layout>

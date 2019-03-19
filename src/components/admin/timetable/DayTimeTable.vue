@@ -186,7 +186,7 @@
                     </v-layout>
                   </v-flex>
                 </v-layout>
-                <v-btn v-show="!isTour" fab small @click.native="putNewTour()" color="primary" class="white--text mt-3">
+                <v-btn v-show="!isTour && $can('update', 'timetables')" fab small @click.native="putNewTour()" color="primary" class="white--text mt-3">
                   <v-icon color="white">add</v-icon>
                 </v-btn>
               </v-form>

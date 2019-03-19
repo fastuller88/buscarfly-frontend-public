@@ -1,11 +1,11 @@
 <template>
-  <v-card class="elevation-0 card-resumen printing text-xs-center mx-auto">
+  <v-card class="elevation-0 card-resumen text-xs-center mx-auto">
     <v-layout row wrap justy-center align-center class="pa-3">
       <v-flex xs12>
       <div class="card-resumen-inside text-xs-center">
-        <table>
+        <table class="printing">
           <thead>
-            <tr>
+            <tr v-if="getLogo()!='company_default.svg'">
               <th>
                 <img height="55px" :src="horario.company ? url+getLogo() : ''"></img>
               </th>
@@ -14,6 +14,12 @@
                 <span class="subheading">{{horario.company.name}}</span>
               </th>
             </tr>
+            <tr v-else>
+              <th colspan="2">
+                <!-- <span class="subheading">{{horario.company.name}}</span> -->
+                <span class="departure gris--text">{{horario.company.name}}</span>
+              </th>
+            </tr>            
             <tr>
               <th colspan="2">
                 <span class="title font-weight-thin">Unidad N°{{horario.unity.number}}</span>
@@ -55,10 +61,10 @@
             </tr>
             <tr>
               <th>
-                <span>Boletos:</span>
+                <span>Tipo:</span>
               </th>
               <th>
-               {{passanger.type_passanger}}
+               {{getTypePassanger(passanger.type_passanger)}}
               </th>
             </tr>
             <tr>
@@ -140,23 +146,15 @@ export default {
       cssText: `
 
         @import url("https://fonts.googleapis.com/css?family=VT323");
-
-        .card-resumen {
-          background-color: #fff;
-          border-radius: 6px;
-        }
-
-        .card-resumen-inside {
-          background-color: #fff;
-          border-radius: 6px;
-        }
         .negrita {
           font-weight: bold;
         }
         .printing {
           font-family: 'VT323', monospace ! important;
-          max-width: 300px;
+          max-width: 272px ! important;
           text-align: center;
+          padding: 1em;
+          margin: 2em auto;
         }
         th{
           text-align: left;
@@ -200,6 +198,12 @@ export default {
     }
   },
   methods: {
+    getTypePassanger(type){
+      let t = _.filter(this.typesPassenger, types=>{
+        return types.value == type
+      })
+      return t && t.length > 0 ? t[0].label : '';
+    },
     getLogo(){
       return this.horario.company.logo ?  this.horario.company.logo : 'company_default.svg';
     },
