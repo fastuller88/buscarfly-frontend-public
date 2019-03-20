@@ -2,7 +2,10 @@
   <div class="header2">
   <div id="reset" class="my-5 pb-2" style="max-width: 400px; margin: auto;">
     <div class="text-xs-center mb-4 mt-5">
-      <BuscarflyIcon size="120px" fillColor="#fff"></BuscarflyIcon><br />
+
+      <div class="mt-5 pt-2 mb-4">
+       <Logo size="72px" fillColor="#fff" ></Logo><br />
+      </div>
       <span class="headline white--text font-weight-bold">Restablecer contraseña</span>
     </div>
     <v-card class="mt-3 ma-2">
@@ -55,11 +58,11 @@
 <script>
 import axios from 'axios';
 import { HTTP, APP_NAME } from '../../app.config';
-import BuscarflyIcon from "../../../static/img/icons/buscarfly.vue"
+import Logo from "../../../static/img/icons/tururuta.vue"
 
 export default {
   components: {
-    BuscarflyIcon,
+    Logo,
   },  
   data() {
     return {

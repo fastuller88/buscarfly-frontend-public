@@ -27,7 +27,9 @@
           </router-link>
         </v-flex>
         <v-flex xs12 md2 py-2 text-xs-center order-md3 order-xs2>
-           <span class="logonegativo">{{APP_NAME}}</span><br/>
+<!--            <span class="logonegativo">{{APP_NAME}}</span><br/> -->
+           <Logo size="32px" fillColor="#c6cbd1" ></Logo>
+
            <!-- <div class="color-texto">Hecho con <v-icon color='buscar'>favorite</v-icon> en Cuenca</div> -->
         </v-flex>
         <v-flex xs12 md2 py-2  text-xs-center order-sm4 order-xs5>
@@ -54,6 +56,7 @@
   import facebookIco from 'vue-material-design-icons/facebook-box.vue'
   import instagramIco from 'vue-material-design-icons/instagram.vue'
   import twitterIco from 'vue-material-design-icons/twitter.vue'
+  import Logo from "../../../static/img/icons/tururuta.vue"
   require('../../../static/css/style.css')
   import {APP_NAME } from "../../app.config"  
   export default {
@@ -61,7 +64,8 @@
        APP_NAME: APP_NAME,
       facebookIco,
       instagramIco,
-      twitterIco
+      twitterIco,
+      Logo
     },
     data() {
       return {

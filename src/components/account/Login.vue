@@ -2,7 +2,9 @@
   <div class="header2">
   <div id="login" class="mt-3" style="max-width: 400px; margin: auto; mb-5">
     <div class="text-xs-center mb-2 mt-5">
-      <BuscarflyIcon size="120px" fillColor="#fff"></BuscarflyIcon><br />
+      <div class="mt-5 pt-2 mb-4">
+      <Logo size="72px" fillColor="#fff" ></Logo><br />
+    </div>
       <span class="headline white--text font-weight-bold">Inicia sesión</span><br/>
       <span class="subheading grey--text">Bienvenido de vuelta</span><br />
     </div>
@@ -52,7 +54,7 @@
 </div>
 </template>
 <script>
-import BuscarflyIcon from "../../../static/img/icons/buscarfly.vue"
+import Logo from "../../../static/img/icons/tururuta.vue"
 import axios from 'axios';
 import { HTTP, APP_NAME } from '../../app.config';
 
@@ -62,7 +64,7 @@ var config = {
 
 export default {
   components: {
-    BuscarflyIcon,
+    Logo,
   },
   data() {
     return {

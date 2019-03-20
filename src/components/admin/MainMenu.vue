@@ -3,14 +3,21 @@
     <!--       <v-toolbar  flat class="negro container-lg" dark>     -->
     <v-toolbar flat color="negro" dark>
       <v-toolbar-title class="ma-0 pa-0">
+
         <router-link :to="COMPANY_DOMAIN+'/dashboard'" class="link">
-          <span class="logo">{{APP_NAME}}</span>
+
+          <span class="logo">{{APP_NAME}}</span><!-- <Logo size="32px" fillColor="#fff" ></Logo> -->
         </router-link>
 
       </v-toolbar-title>
       <v-toolbar-items class="hidden-sm-and-down ma-0 pa-0 text-xs-left">
       </v-toolbar-items>
       <v-spacer></v-spacer>
+                    <v-tooltip bottom max-width="200" color="primary">
+                      <v-icon @click="gotoPublicPage()" slot="activator" class="px-3" :color="getColor()">{{getIcon()}}</v-icon>
+                      <span v-if="getIcon()=='visibility'">Tus recorridos son visibles al público</span>
+                      <span v-else>Tus recorridos NO son visibles al público</span>
+                    </v-tooltip>
       <!--       <h1 v-show="horario.logo" class="title gris--text mb-0">{{ horario.cooperativa }}</h1> -->
       <el-dropdown class="ma-0 pa-0">
         <div class="el-dropdown-link">
@@ -97,9 +104,10 @@ import { URLWEB, APP_NAME } from "../../app.config"
 require('../../../static/css/style.css')
 
 import BuscarflyIcon from "../../../static/img/icons/buscarfly.vue"
+import Logo from "../../../static/img/icons/tururuta.vue"
 export default {
   components: {
-    BuscarflyIcon,
+    Logo,
   },
   data: () => ({
     APP_NAME: APP_NAME,
@@ -109,6 +117,23 @@ export default {
     userEmail: localStorage.getItem('userEmail')
   }),
   methods: {
+    gotoPublicPage(){
+      let priv = localStorage.getItem('private');
+      //window.location.href = "https:/buscarfly.com/"+this.getDomain();
+      this.$router.push(this.COMPANY_DOMAIN+'/admin/settings/profile');
+
+    },
+    getDomain(){
+      return localStorage.getItem('domain');
+    },
+    getIcon(){
+      let priv = localStorage.getItem('private');
+      return priv != 'true' ? 'visibility' : 'visibility_off';
+    },
+    getColor(){
+      let priv = localStorage.getItem('private');
+      return priv != 'true' ? 'greengit' : 'gris3';
+    },
     goToSettigns() {
       this.$router.push(this.COMPANY_DOMAIN+'/admin/settings/profile')
     },

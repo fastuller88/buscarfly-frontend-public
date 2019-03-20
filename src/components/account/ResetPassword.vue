@@ -2,7 +2,10 @@
   <div class="header2">
   <div id="reset_password" class="mt-4" style="max-width: 400px; margin: auto;">
     <div class="text-xs-center mb-4 mt-5">
-      <BuscarflyIcon size="120px" fillColor="#fff"></BuscarflyIcon><br />
+
+      <div class="mt-5 pt-2 mb-4">
+       <Logo size="72px" fillColor="#fff" ></Logo><br />
+      </div>
       <span class="headline white--text font-weight-bold">Restablecer tu contraseña</span>
     </div>
     <v-form v-model="valid" ref="form" lazy-validation>
@@ -49,13 +52,13 @@
   </div>
 </template>
 <script>
-import BuscarflyIcon from "../../../static/img/icons/buscarfly.vue"
+import Logo from "../../../static/img/icons/tururuta.vue"
 import axios from 'axios';
 import { HTTP } from '../../app.config';
 
 export default {
   components: {
-    BuscarflyIcon,
+    Logo,
   },
   data() {
     return {

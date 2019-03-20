@@ -21,8 +21,9 @@ export default new Vuex.Store({
       state.userId = userData.userId
       state.companyId = userData.companyId
       state.logo = userData.logo,
-        state.domain = userData.domain,
-        state.role = userData.role
+      state.domain = userData.domain,
+      state.role = userData.role,
+      state.private = userData.private
     },
     storeUser(state, user) {
       state.user = user
@@ -35,6 +36,7 @@ export default new Vuex.Store({
       state.userEmail = null
       state.domain = null
       state.role = null
+      state.private = null
     }
   },
   actions: {
@@ -53,7 +55,8 @@ export default new Vuex.Store({
             userId: res.data.localId,
             companyId: res.data.companyId,
             domain: authData.domain,
-            role: res.data.role
+            role: res.data.role,
+            private: res.data.private
           })
 
 
@@ -67,6 +70,7 @@ export default new Vuex.Store({
           localStorage.setItem('logo', res.data.logo)
           localStorage.setItem('userEmail', res.data.userEmail)
           localStorage.setItem('domain', authData.domain)
+          localStorage.setItem('private', authData.private)
           localStorage.setItem('seleccionado_lugar_desde', "");
           localStorage.setItem('seleccionado_lugar_hasta', "");
 
@@ -95,6 +99,7 @@ export default new Vuex.Store({
             localStorage.setItem('logo', res.data.logo)
             localStorage.setItem('userEmail', res.data.userEmail)
             localStorage.setItem('domain', res.data.domain)
+            localStorage.setItem('private', authData.private)
             localStorage.setItem('seleccionado_lugar_desde', "");
             localStorage.setItem('seleccionado_lugar_hasta', "");
             Vue.prototype.$http.defaults.headers.common['Authorization'] = "Bearer " + res.data.idToken;
@@ -102,7 +107,8 @@ export default new Vuex.Store({
               token: res.data.idToken,
               userId: res.data.localId,
               companyId: res.data.companyId,
-              domain: res.data.domain
+              domain: res.data.domain,
+              private: res.data.private,
             })
             dispatch('setLogoutTimer', res.data.expiresIn)
             router.go('/' + res.data.domain + '/dashboard')
@@ -149,13 +155,15 @@ export default new Vuex.Store({
             localStorage.setItem('logo', res.logo)
             localStorage.setItem('userEmail', res.userEmail)
             localStorage.setItem('domain', res.domain)
+            localStorage.setItem('private', res.private)
             commit('authUser', {
               token: res.idToken,
               userId: res.localId,
               companyId: res.companyId,
               domain: res.domain,
               role: res.role,
-              logo: res.logo
+              logo: res.logo,
+              private: res.private
             })
             //alert( router.history.current)
             //console.log("es publico" + router.history.current.name+ " " + router.history.current.meta == 'public')
@@ -171,6 +179,7 @@ export default new Vuex.Store({
             localStorage.removeItem('logo')
             localStorage.removeItem('userEmail')
             localStorage.removeItem('domain')
+            localStorage.removeItem('private')
             localStorage.removeItem('seleccionado_lugar_desde', "");
             localStorage.removeItem('seleccionado_lugar_hasta', "");
             delete Vue.prototype.$http.defaults.headers.common['Authorization']
@@ -187,6 +196,7 @@ export default new Vuex.Store({
           localStorage.removeItem('logo')
           localStorage.removeItem('userEmail')
           localStorage.removeItem('domain')
+          localStorage.removeItem('private')
           localStorage.removeItem('seleccionado_lugar_desde', "");
           localStorage.removeItem('seleccionado_lugar_hasta', "");
           delete Vue.prototype.$http.defaults.headers.common['Authorization']
@@ -216,7 +226,7 @@ export default new Vuex.Store({
       HTTP.get('user/token/' + token)
         .then(response => {
           let res = response.data.data;
-          // console.log(res)
+          console.log(res)
           if (res) {
             localStorage.setItem('token', res.idToken)
             localStorage.setItem('role', res.role)
@@ -226,11 +236,13 @@ export default new Vuex.Store({
             localStorage.setItem('logo', res.logo)
             localStorage.setItem('userEmail', res.userEmail)
             localStorage.setItem('domain', res.domain)
+            localStorage.setItem('private', res.private)
             commit('authUser', {
               token: res.idToken,
               userId: res.localId,
               companyId: res.companyId,
               domain: res.domain,
+              private: res.private,
               role: res.role,
               logo: res.logo
             })
@@ -244,6 +256,7 @@ export default new Vuex.Store({
             localStorage.removeItem('logo')
             localStorage.removeItem('userEmail')
             localStorage.removeItem('domain')
+             localStorage.removeItem('private')
             localStorage.removeItem('seleccionado_lugar_desde', "");
             localStorage.removeItem('seleccionado_lugar_hasta', "");
             delete Vue.prototype.$http.defaults.headers.common['Authorization']
@@ -260,6 +273,7 @@ export default new Vuex.Store({
           localStorage.removeItem('logo')
           localStorage.removeItem('userEmail')
           localStorage.removeItem('domain')
+           localStorage.removeItem('private')
           localStorage.removeItem('seleccionado_lugar_desde', "");
           localStorage.removeItem('seleccionado_lugar_hasta', "");
           delete Vue.prototype.$http.defaults.headers.common['Authorization']
@@ -280,6 +294,7 @@ export default new Vuex.Store({
       localStorage.removeItem('logo')
       localStorage.removeItem('userEmail')
       localStorage.removeItem('domain')
+      localStorage.removeItem('private')
       localStorage.removeItem('seleccionado_lugar_desde', "");
       localStorage.removeItem('seleccionado_lugar_hasta', "");
       delete Vue.prototype.$http.defaults.headers.common['Authorization']

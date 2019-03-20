@@ -83,10 +83,11 @@
                       </v-flex>
                       <v-flex xs12>
                         <v-switch
+                          color="greengit"
                           v-model="data.private"
                           hide-details
                         ></v-switch>
-                         <br/><small class="gris--text">Si su tienda estará o no disponible para los clientes. Útil para hacer su tienda "privada" hasta que todo esté configurado.</small>
+                         <br/><small class="gris--text">Si su tienda estará o no disponible para los clientes. Útil para hacer su tienda "privada" hasta que todo esté configurado.<br/>Cuando está visible tus clientes pueden revisar tus recorridos en <a :href="'https://www.buscarfly.com'+COMPANY_DOMAIN">{{'www.buscarfly.com'+COMPANY_DOMAIN}}</a> y comprar boletos si en tus precios has activado la venta por internet</small>
                       </v-flex>
                       <v-flex xs12 mt-3>
                         <v-btn  @click="updatePrivacyCompany" class="button-secondary">Actualizar visibilidad</v-btn>
@@ -175,6 +176,7 @@ export default {
       data: null,
       nameFile:'',
       originalDomain:'',
+      COMPANY_DOMAIN: '/'+localStorage.getItem('domain'),
       imageUrl: '',
       logoDefault: "company_default.svg",
       logo: 'company_default.svg',
@@ -256,12 +258,14 @@ export default {
       let data = {
         id: this.data._id,
         data: {
-          private: this.data.private,
+          private: !this.data.private,
         }
       }
       HTTP.post('admin/company', data)
         .then(response => {
           this.showInfo("Has cambiado la visibilidad de tu empresa");
+          localStorage.setItem('private', !this.data.private)
+          this.keyMenu = this.keyMenu + 1;
         }).catch(e=>{
           this.$store.dispatch('emitError', e);
         });
@@ -295,6 +299,7 @@ export default {
           this.originalDomain =  this.data.domain;
           if (this.data.logo == "") {
             this.data.logo = this.logoDefault
+            this.data.private = !this.data.private;
             this.logo = this.logoDefault;
             localStorage.setItem('logo', this.logoDefault)
           }else{

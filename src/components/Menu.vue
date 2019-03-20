@@ -220,10 +220,14 @@ a {
 </style>
 <script>
 require('../../static/css/style.css')
+import Logo from "../../static/img/icons/tururuta.vue"
 import { URLWEB, APP_NAME } from '../app.config';
 import store from '../store'
 
 export default {
+  components: {
+    Logo,
+  },
   data() {
     return {
       url: URLWEB,
