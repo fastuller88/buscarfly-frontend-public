@@ -8,9 +8,9 @@ let server
 
 if (process.env.NODE_ENV === 'production') {
 	// endpoint = 'http://167.99.14.82:3000/lomodeboa/';
-	endpoint = 'https://buscarfly.com/api/'
-	url = 'https://buscarfly.com/'
-	server = 'https://buscarfly.com/api/'
+	endpoint = 'https://tururuta.com/api/'
+	url = 'https://tururuta.com/'
+	server = 'https://tururuta.com/api/'
 } else {
 	// endpoint = 'http://localhost:3000/lomodeboa/';
 	endpoint = 'http://localhost:3000/lomodeboa/'
