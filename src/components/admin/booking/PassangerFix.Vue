@@ -55,7 +55,7 @@
       </v-flex>
     </v-layout>
   </el-form>
-  <el-form :model="data" ref="ruleForm" v-else>
+  <el-form :model="data" ref="ruleForm2" v-else>
     <v-layout row wrap>
       <v-flex xs12 mb-3>
         <v-icon color="greengit">event_seat</v-icon><span class="title"> {{data.seat}}</span>
