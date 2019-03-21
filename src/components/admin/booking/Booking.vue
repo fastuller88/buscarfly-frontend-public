@@ -211,11 +211,11 @@
 require('../../../../static/css/style.css');
 import io from 'socket.io-client';
 import { URLWEB, HTTP, SERVER } from "../../../app.config";
+import Passanger from "../../passanger/Passanger";
 import PassBoard from "../ticket/PassBoard";
 import axios from "axios";
 import LoadingCard from "../../cards/Loading";
 import BusType1 from "../../bus_types/BusType1";
-import Passanger from "../../passanger/Passanger";
 import Payment from "../payment/Payment";
 import SummaryTrip from "./SummaryTrip";
 import VueTimers from "vue-timers/mixin";

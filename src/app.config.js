@@ -7,15 +7,13 @@ let url
 let server
 
 if (process.env.NODE_ENV === 'production') {
-	// endpoint = 'http://167.99.14.82:3000/lomodeboa/';
 	endpoint = 'https://tururuta.com/api/'
 	url = 'https://tururuta.com/'
 	server = 'https://tururuta.com/api/'
 } else {
-	// endpoint = 'http://localhost:3000/lomodeboa/';
 	endpoint = 'http://localhost:3000/lomodeboa/'
 	url = 'http://localhost:8080/'
-	server = "http://localhost:3000"
+	server = 'http://localhost:3000'
 }
 
 export const URLWEB = url
@@ -24,11 +22,9 @@ export const SERVER = server
 
 export const APIENDPOINT = endpoint
 
-
-
 export const VALOR_SERVICIO = 1.20
 
-export const APP_NAME = "Tururuta"
+export const APP_NAME = 'Tururuta'
 
 export const TIEMPO_CADUCA = 60
 
@@ -36,8 +32,8 @@ export const HTTP = axios.create({
 	baseURL: APIENDPOINT
 })
 
-//esto se pone en el create de cada componente
-//axios.defaults.headers.common['Authorization'] = "Bearer " +localStorage.getItem('token');
+// esto se pone en el create de cada componente
+// axios.defaults.headers.common['Authorization'] = "Bearer " +localStorage.getItem('token');
 
 export const MBOX_ACC_TOKEN = 'EXAMPLE_MAPBOX_TOKEN_NOT_VALID'
 
