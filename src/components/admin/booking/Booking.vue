@@ -66,7 +66,7 @@
                         <!--  <LoadingCard> </LoadingCard> -->
                       </v-flex>
                       <v-flex xs12 v-if="pasajeros.length > 0" v-for="passanger, index in pasajeros">
-                        <Passanger :ref="'p'+index" :isMain="index == 0" :data="passanger" @updatePassanger="updateTypePassaanger($event)"></Passanger>
+<!--                         <Passanger :ref="'p'+index" :isMain="index == 0" :data="passanger" @updatePassanger="updateTypePassaanger($event)"></Passanger> -->
                       </v-flex>
                       <v-flex xs6 mt-3 pb-5 hidden-sm-and-down>
                         <!-- <v-btn large block color="fly white--text" @click.native="siguiente">Continuar</v-btn> -->
