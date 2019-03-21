@@ -160,7 +160,7 @@
     </v-container>
     <v-dialog full-width v-model="dialog" max-width="360" persistent @keydown.esc="afterPayment" @keydown.enter="print">
       <v-card class="pa-3">
-        <PassBoard v-if="dialog" ref="passboard" :horario="horario" :passangers="passangersAfterPaid" @updateNumberPassBoard="updateNumberPassBoard($event)"></PassBoard>
+        <PassangerFix v-if="dialog" ref="passboard" :horario="horario" :passangers="passangersAfterPaid" @updateNumberPassBoard="updateNumberPassBoard($event)"></PassangerFix>
         <v-card-actions class="pt-3">
           <v-layout row wrap>
             <v-flex xs12 mt-1>
@@ -211,7 +211,7 @@
 require('../../../../static/css/style.css');
 import io from 'socket.io-client';
 import { URLWEB, HTTP, SERVER } from "../../../app.config";
-//import Passanger from "./Passanger";
+import PassangerFix from "./PassangerFix";
 import PassBoard from "../ticket/PassBoard";
 import axios from "axios";
 import LoadingCard from "../../cards/Loading";
@@ -229,7 +229,7 @@ var socket = io(SERVER,{
 export default {
   components: {
     BusType1,
-    //Passanger,
+    PassangerFix,
     Payment,
     SummaryTrip,
     mixins: [VueTimers],
