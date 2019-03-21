@@ -222,7 +222,7 @@ import VueTimers from "vue-timers/mixin";
 import Menu from '../Menu'
 const uuidv4 = require('uuid/v4');
 import { _ } from 'underscore';
-var socket = io(SERVER).connect();
+var socket = io(SERVER, { transport : ['websocket'] }).connect();
 
 export default {
   components: {
