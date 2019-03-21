@@ -211,13 +211,13 @@
 require('../../../../static/css/style.css');
 import io from 'socket.io-client';
 import { URLWEB, HTTP, SERVER } from "../../../app.config";
-import Passanger from "./Passanger";
 import PassBoard from "../ticket/PassBoard";
 import axios from "axios";
 import LoadingCard from "../../cards/Loading";
 import BusType1 from "../../bus_types/BusType1";
 import Payment from "../payment/Payment";
 import SummaryTrip from "./SummaryTrip";
+import Passanger from "./Passanger";
 import VueTimers from "vue-timers/mixin";
 import Menu from '../Menu'
 const uuidv4 = require('uuid/v4');
@@ -227,9 +227,9 @@ var socket = io(SERVER).connect();
 export default {
   components: {
     BusType1,
-    Passanger,
     Payment,
     SummaryTrip,
+    Passanger,    
     mixins: [VueTimers],
     Menu,
     LoadingCard,
