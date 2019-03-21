@@ -66,7 +66,7 @@
                         <!--  <LoadingCard> </LoadingCard> -->
                       </v-flex>
                       <v-flex xs12 v-if="pasajeros.length > 0" v-for="passanger, index in pasajeros">
-<!--                         <Passanger :ref="'p'+index" :isMain="index == 0" :data="passanger" @updatePassanger="updateTypePassaanger($event)"></Passanger> -->
+<!--                         <Passang :ref="'p'+index" :isMain="index == 0" :data="passanger" @updatePassanger="updateTypePassaanger($event)"></Passang> -->
                       </v-flex>
                       <v-flex xs6 mt-3 pb-5 hidden-sm-and-down>
                         <!-- <v-btn large block color="fly white--text" @click.native="siguiente">Continuar</v-btn> -->
@@ -217,7 +217,7 @@ import LoadingCard from "../../cards/Loading";
 import BusType1 from "../../bus_types/BusType1";
 import Payment from "../payment/Payment";
 import SummaryTrip from "./SummaryTrip";
-import Passanger from "./Passanger";
+import Passang from "./Passang";
 import VueTimers from "vue-timers/mixin";
 import Menu from '../Menu'
 const uuidv4 = require('uuid/v4');
@@ -229,7 +229,7 @@ export default {
     BusType1,
     Payment,
     SummaryTrip,
-    Passanger,    
+    Passang,    
     mixins: [VueTimers],
     Menu,
     LoadingCard,
