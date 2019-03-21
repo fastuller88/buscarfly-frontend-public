@@ -66,11 +66,7 @@
                         <!--  <LoadingCard> </LoadingCard> -->
                       </v-flex>
                       <v-flex xs12 v-if="pasajeros.length > 0" v-for="passanger, index in pasajeros">
-<!--                         <Passanger :ref="'p'+index" :isMain="index == 0" :data="passanger" @updatePassanger="updateTypePassaanger($event)"></Passanger> -->
-                      </v-flex>
-                      <v-flex xs6 mt-3 pb-5 hidden-sm-and-down>
-                        <!-- <v-btn large block color="fly white--text" @click.native="siguiente">Continuar</v-btn> -->
-                      </v-flex>
+
                     </v-layout>
                   </v-form>
                 </v-card>
@@ -160,7 +156,7 @@
     </v-container>
     <v-dialog full-width v-model="dialog" max-width="360" persistent @keydown.esc="afterPayment" @keydown.enter="print">
       <v-card class="pa-3">
-        <PassangerFix v-if="dialog" ref="passboard" :horario="horario" :passangers="passangersAfterPaid" @updateNumberPassBoard="updateNumberPassBoard($event)"></PassangerFix>
+        <PassBoard v-if="dialog" ref="passboard" :horario="horario" :passangers="passangersAfterPaid" @updateNumberPassBoard="updateNumberPassBoard($event)"></PassBoard>
         <v-card-actions class="pt-3">
           <v-layout row wrap>
             <v-flex xs12 mt-1>
