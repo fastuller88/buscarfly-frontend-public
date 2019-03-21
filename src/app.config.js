@@ -7,7 +7,7 @@ let url
 let server
 
 if (process.env.NODE_ENV === 'production') {
-	endpoint = 'https://tururuta.com/api/'
+	endpoint = 'https://tururuta.com/api/lomodeboa'
 	url = 'https://tururuta.com/'
 	server = 'https://tururuta.com/api'
 } else {
