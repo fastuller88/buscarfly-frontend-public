@@ -211,7 +211,7 @@
 require('../../../../static/css/style.css');
 import io from 'socket.io-client';
 import { URLWEB, HTTP, SERVER } from "../../../app.config";
-import Passanger from "../../passanger/Passanger";
+import Passanger from "./Passanger";
 import PassBoard from "../ticket/PassBoard";
 import axios from "axios";
 import LoadingCard from "../../cards/Loading";
