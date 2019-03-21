@@ -90,7 +90,7 @@
   </el-form>
 </template>
 <script>
-import axios from 'axios';
+//import axios from 'axios';
 
 export default {
   props: {
@@ -190,15 +190,15 @@ export default {
       if (query !== '') {
         this.loading = true;
 
-        axios.get('https://restcountries.eu/rest/v2/name/' + query)
-          .then(function(response) {
-            vm.loading = false;
-            vm.countries = response.data
-            console.log(response);
-          })
-          .catch(function(error) {
-            console.log(error);
-          });
+        // axios.get('https://restcountries.eu/rest/v2/name/' + query)
+        //   .then(function(response) {
+        //     vm.loading = false;
+        //     vm.countries = response.data
+        //     console.log(response);
+        //   })
+        //   .catch(function(error) {
+        //     console.log(error);
+        //   });
 
       } else {
         this.options4 = [];

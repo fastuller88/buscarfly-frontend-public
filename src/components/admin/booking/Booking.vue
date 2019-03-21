@@ -66,7 +66,7 @@
                         <!--  <LoadingCard> </LoadingCard> -->
                       </v-flex>
                       <v-flex xs12 v-if="pasajeros.length > 0" v-for="passanger, index in pasajeros">
-<!--                         <Passanger :ref="'p'+index" :isMain="index == 0" :data="passanger" @updatePassanger="updateTypePassaanger($event)"></Passanger> -->
+                        <Passanger :isMain="index == 0" :data="passanger" @updatePassanger="updateTypePassaanger($event)"></Passanger>
                       </v-flex>
                       <v-flex xs6 mt-3 pb-5 hidden-sm-and-down>
                         <!-- <v-btn large block color="fly white--text" @click.native="siguiente">Continuar</v-btn> -->
@@ -211,7 +211,7 @@
 require('../../../../static/css/style.css');
 import io from 'socket.io-client';
 import { URLWEB, HTTP, SERVER } from "../../../app.config";
-//import Passanger from "./Passanger";
+import Passanger from "./Passanger";
 import PassBoard from "../ticket/PassBoard";
 import axios from "axios";
 import LoadingCard from "../../cards/Loading";
@@ -222,12 +222,13 @@ import VueTimers from "vue-timers/mixin";
 import Menu from '../Menu'
 const uuidv4 = require('uuid/v4');
 import { _ } from 'underscore';
-var socket = io(SERVER, { transport : ['websocket'] }).connect();
+//var socket = io(SERVER, { transport : ['polling'] }).connect();
+var socket = io(SERVER).connect();
 
 export default {
   components: {
     BusType1,
-    //Passanger,
+    Passanger,
     Payment,
     SummaryTrip,
     mixins: [VueTimers],
