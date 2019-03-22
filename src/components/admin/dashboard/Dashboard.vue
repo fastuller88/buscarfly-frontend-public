@@ -62,7 +62,7 @@
       </v-flex> -->
       <v-flex xs12 sm12 md12 lg12>
         <v-card flat color="">
-          <v-container fluid grid-list-lg>
+          <v-container fluid grid-list-sm>
             <v-layout wrap>
               <v-flex xs12 v-if="$can('read', 'places')">
                   <v-layout row wrap py-2 px-4 class="transparent">

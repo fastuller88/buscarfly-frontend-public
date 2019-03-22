@@ -1,5 +1,5 @@
 <template>
-  <v-card class="elevation-0 card-resumen">
+  <v-card class="elevation-0 card-resumen-summary">
     <v-card-title primary-title>
       <div>
         <div class="subheading">Detalles del Viaje</div>
@@ -10,7 +10,7 @@
         <v-icon color="secondary">person</v-icon>
       </div>
     </v-card-title>
-    <div class="card-resumen-inside">
+    <div class="card-resumen-summary-inside">
       <v-layout row wrap>
         <v-flex d-felx xs6 text-xs-left>
           <img v-show="horario.company.logo" height="35px" :src="url+horario.company.logo"></img><br />
@@ -164,23 +164,23 @@ export default {
 
 </script>
 <style scoped>
-.card-resumen {
-  background-color: #f2f2f2;
-  border-radius: 6px;
-  padding-bottom: 10px
+.card-resumen-summary {
+  background-color: #f2f2f2 ! important;
+  border-radius: 6px ! important;
+  padding-bottom: 10px ! important;
 }
 
-.card-resumen-inside {
-  background-color: #fff;
-  border-radius: 6px;
-  margin-left: 20px;
-  margin-right: 20px;
-  padding: 10px;
-  margin-bottom: 20px
+.card-resumen-summary-inside {
+  background-color: #fff ! important;
+  border-radius: 6px ! important;
+  margin-left: 20px ! important;
+  margin-right: 20px ! important;
+  padding: 10px ! important;
+  margin-bottom: 20px ! important;
 }
 
 .negrita {
-  font-weight: bold;
+  font-weight: bold  ! important;;
 }
 
 

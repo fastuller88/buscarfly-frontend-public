@@ -6,7 +6,6 @@
         <v-layout row wrap justify-center align-center>
            <v-layout row wrap>
               <v-flex mb-1>
-                <div class="subhead">
                 <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
                   Administración ·
                 </router-link>
@@ -14,7 +13,6 @@
                   Boletos ·
                 </router-link>
                   <span class="headline">Editar Boleto</span><br />
-                </div>
               </v-flex>
               <v-spacer></v-spacer>
               <v-flex text-xs-right>

@@ -10,9 +10,7 @@
           <v-flex md9>
             <v-layout row wrap ml-3>
             <v-flex xs12>
-              <div class="subhead">
                 <span class="headline">Empresa</span>
-              </div>
             </v-flex>
             <v-flex xs12 mb-4>
               <v-divider></v-divider>

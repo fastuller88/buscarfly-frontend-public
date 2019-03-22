@@ -665,7 +665,7 @@ export default {
 };
 
 </script>
-<style>
+<style scoped>
 .section-gray-dark {
   background-color: #f8f8f8;
   background-image: linear-gradient(#fff, #f7f7f7);

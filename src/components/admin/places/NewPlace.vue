@@ -5,7 +5,6 @@
       <v-container grid-list-md>
         <v-layout row wrap justify-left align-center>
           <v-flex xs12>
-            <div class="subhead">
             <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
               Administración ·
             </router-link>
@@ -14,7 +13,6 @@
             </router-link>
               <span class="headline">Nuevo Lugar</span><br />
 <!--               <span class="gris--text subheading">Listado de vehículos de tu empresa</span><br /> -->
-            </div>
           </v-flex>
           <v-flex xs12 mb-3>
             <v-divider></v-divider>
@@ -24,6 +22,7 @@
 							<v-flex md12>
 								<places
 									ref="lugares"
+									id="lugares"
 									v-model="form.label"
 									placeholder="¿Dónde está tu estación, terminal o parada?"
 									@change="handleChangePlace"
@@ -444,7 +443,7 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
 #mapNewPlace {
 	width: 100% !important;
 	/*height: 100vh;*/

@@ -55,8 +55,6 @@
     }
   };
 </script>
-<style>
-.v-toolbar__content{
-  padding: 0 18px !important;
-}
+<style scoped>
+
 </style>

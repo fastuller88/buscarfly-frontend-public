@@ -6,7 +6,7 @@
         <v-layout row wrap justify-center align-center>
           <v-layout row wrap>
             <v-flex mb-1>
-              <div class="subhead">
+              <div>
                 <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
                   Administración ·
                 </router-link>

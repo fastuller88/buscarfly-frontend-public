@@ -992,7 +992,7 @@ export default {
 
 </script>
 
-<style>
+<style scoped>
 	.stops-list-header {
 		background: #fff;
 		/*margin: 30px 0 40px 0;*/
