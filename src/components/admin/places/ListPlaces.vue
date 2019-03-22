@@ -16,16 +16,16 @@
           <v-flex xs7>
             <el-input placeholder="Buscar unidad..." v-model="searchInput" size='medium' style="width:100%" clearable>ƒ</el-input>
           </v-flex>
-          <v-flex xs2 text-xs-left pl-5>
+          <v-flex xs2 text-xs-left pl-5 hidden-overflow>
             <span class="negro--text subheading highlighted">Lugares</span><span class="ml-1 counter">{{placesList.length}}</span>
           </v-flex>
-          <v-flex xs3 ma-0 pa-0 text-xs-right>
+          <v-flex xs12 sm3 ma-0 pa-0 text-xs-right>
             <v-btn v-if="$can('create', 'places')" medium @click="goto"  class="button-primary justify-end" dark>Nuevo lugar</v-btn>
           </v-flex>
           <v-flex xs12 mb-3>
             <v-divider></v-divider>
           </v-flex>
-          <v-flex xs6>
+          <v-flex xs12 md6>
           	<v-layout row wrap >
 						<v-flex xs12 v-show="placesList.length == 0">
 							<v-layout
@@ -71,7 +71,7 @@
           	</v-flex>
           	</v-layout>
           </v-flex>
-          <v-flex xs6 class="align-top">
+          <v-flex xs6 class="align-top" hidden-sm-and-down>
 							<v-card>
 								<div id="mapNewPlace"></div>
 							</v-card>

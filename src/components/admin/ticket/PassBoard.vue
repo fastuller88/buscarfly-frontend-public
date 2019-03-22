@@ -1,9 +1,9 @@
 <template>
-  <v-card class="elevation-0 card-resumen text-xs-center mx-auto">
+  <v-card class="elevation-0 card-resumen text-xs-center mx-auto printing">
     <v-layout row wrap justy-center align-center class="pa-3">
       <v-flex xs12>
       <div class="card-resumen-inside text-xs-center">
-        <table class="printing">
+        <table>
           <thead>
             <tr v-if="getLogo()!='company_default.svg'">
               <th>
@@ -151,10 +151,10 @@ export default {
         }
         .printing {
           font-family: 'VT323', monospace ! important;
-          max-width: 272px ! important;
+          max-width: 280px ! important;
           text-align: center;
-          padding: 1em;
-          margin: 2em auto;
+          padding: 0.1em;
+          margin: 0.1em auto;
         }
         th{
           text-align: left;
@@ -174,7 +174,8 @@ export default {
           text-align: center;
         }
         .departure-track{
-          font-size: 0.6em ! important;
+          font-size: 0.7em ! important;
+          font-weight: 200;
         }
         @media print {
         body {-webkit-print-color-adjust: exact;}

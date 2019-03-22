@@ -1,17 +1,14 @@
 <template>
   <v-app class="white">
 <!--     <div v-cloak> -->
-
-      <router-view style="min-height:750px" />
+      <router-view style="min-height:750px"/>
       <!-- set progressbar -->
       <vue-progress-bar></vue-progress-bar>
-
-      <app_footer v-if="showFooter()"></app_footer>
+      <app_footer v-if="token"></app_footer>
 <!--    </div> -->
   </v-app>
 
 </template>
-requiere('materialize-css')
 <script>
 import app_footer from './components/admin/Footer';
 export default {
@@ -19,17 +16,25 @@ export default {
   name: 'app',
   data() {
     return {
+      token: localStorage.getItem("token") ? true : false,
+      stopWait: false,
+    }
+  },
+  watch: {
+    stopWait: function(val){
+      console.log(val);
+
     }
   },
   methods: {
-      showFooter(){
-        let isPublic = this.$route.meta == 'public' ? true : false;
-        return !isPublic;
 
-      }
   },
   created() {
       this.$store.dispatch('tryAutoLogin')
+    
+  },
+  mounted(){
+    //setTimeout(function(){this.stopWait = true }, 500);
   }
 };
 </script>
@@ -46,4 +51,6 @@ export default {
   /*font-family: 'Hind', sans-serif;*/
   /*font-family: 'Rubik', sans-serif; esta chevere para la parte informativa*/
 }
+
+
 </style>

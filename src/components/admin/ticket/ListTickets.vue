@@ -27,7 +27,7 @@
           <v-flex xs12 mb-4>
             <v-divider></v-divider>
           </v-flex>
-          <v-flex xs12>
+          <v-flex xs12 hidden-xs-only>
             <v-card flat>
               <v-layout row wrap px-2>
                 <v-flex xs12 v-if="isQueryListaPassangers" mb-5>
@@ -50,10 +50,10 @@
           <v-flex xs12>
             <v-card flat color="gris3" class="card-resultado">
               <v-layout row wrap pa-2>
-                <v-flex xs1>
+                <v-flex xs12 md1>
                   <el-input v-model="codeTicket" size='small' style="width:100%" clearable></el-input>
                 </v-flex>
-                <v-flex xs2>
+                <v-flex xs12 md2>
                   <v-layout row wrap  v-if="!isQueryListaPassangers">
                     <v-flex xs12>
                       <el-date-picker  style="width:100%" size='small' v-model="desde" type="date" placeholder="Desde" format="dd-MM-yyyy" value-format="dd-MM-yyyy">
@@ -65,8 +65,8 @@
                     </v-flex>
                   </v-layout>
                 </v-flex>
-                <v-flex xs1></v-flex>
-                <v-flex xs2>
+                <v-flex xs12 md1></v-flex>
+                <v-flex xs12 md2>
                   <v-layout row wrap>
                     <v-flex xs12>
                   <el-select clearable v-model="trackSeleted" filterable size='small' placeholder="Trayecto" style="width:100%">
@@ -83,15 +83,15 @@
                 </v-flex>
                 </v-layout>
                 </v-flex>
-                <v-flex xs1>
+                <v-flex xs12 md1>
                 </v-flex>
-                <v-flex xs2>
+                <v-flex xs12 md2>
                   <el-input v-model="passanger" size='small' style="width:100%" clearable></el-input>
                 </v-flex>
-                <v-flex xs2>
+                <v-flex xs12 md2>
                   <el-input v-model="agent" size='small' style="width:100%" clearable></el-input>
                 </v-flex>
-                <v-flex xs1 text-xs-right>
+                <v-flex xs12 md1 text-xs-right>
                   <el-button @click="getData()" style='height:38px, width:100%' type="danger" class='body-2 pa-2'>Buscar</el-button>
                 </v-flex>
                 <!--                 <v-flex xs1></v-flex> -->
@@ -280,11 +280,24 @@ export default {
       let propertiesToPrint = "";
       let styleToPrint = `
           font-family: 'VT323', monospace ! important;
-          font-size: 6px;
+          font-size: 12px;
+          font-weight: 100 ! important;
+          color: #000;  
+          border: 0px solid #3971A5;
+          text-align: left;
+          white-space: nowrap;
+          width: 1px;
+      `;
+
+      let styleToPrinTitle = `
+          font-family: 'VT323', monospace ! important;
+          font-size: 12px;
+          font-weight: 100 ! important;
           color: #000;  
           border: 0px solid #3971A5;
           text-align: left;
       `;
+      //co      
       //console.log(this.listTickets[0])
       if (this.isQueryListaPassangers) {
         dataToPrint = this.makeListPassanger();
@@ -292,7 +305,8 @@ export default {
         // titleToPrint = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY");
         title = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY") +" ** Transporte: [" + this.listTickets[0].unity.number + "] " + this.listTickets[0].unity.owner + " ** Ruta: " + this.listTickets[0].route.name ;
         titleToPrint = title;
-        propertiesToPrint = ['asiento', 'pasajero', 'tramo', 'agente'];
+       // propertiesToPrint = ['asiento', 'pasajero', 'tramo', 'agente'];
+        propertiesToPrint = ['asiento', 'pasajero', 'tramo'];
       } else {
         dataToPrint = this.makeListReport();
         titleToPrint = "Reporte boletos";
@@ -307,7 +321,7 @@ export default {
         maxWidth: 272,
         gridHeaderStyle: styleToPrint,
         gridStyle: styleToPrint,
-        headerStyle: styleToPrint,
+        headerStyle: styleToPrinTitle,
         //documentTitle: datePrint,
         documentTitle: title,
         header: titleToPrint,

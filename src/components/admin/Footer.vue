@@ -1,5 +1,5 @@
 <template>
-  <div id="footer" class="transparent">
+  <div :key="footer" id="footer" class="transparent" v-if="show">
       <v-layout
         row
         wrap
@@ -70,8 +70,15 @@
     data() {
       return {
         APP_NAME: APP_NAME,
+        show: false,
+        footer: 1,
       }
     },    
+    mounted(){
+     setTimeout(() => {
+              this.show = true;
+          }, 1000);
+    }
   }
 </script>
 

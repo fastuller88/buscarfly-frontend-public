@@ -23,7 +23,7 @@
 		<div class="container-lg">
 			<v-container grid-list-md>
 				<v-layout row wrap justify-center align-center>
-					<v-flex text-xs-left xs1>
+					<v-flex text-xs-left xs2 sm1>
 						<v-btn
 							round
 							outline
@@ -33,7 +33,7 @@
 							>Hoy</v-btn
 						>
 					</v-flex>
-					<v-flex ml-4 xs2>
+					<v-flex ml-4 xs4 sm2>
 						<v-btn
 							fab
 							outline
@@ -55,10 +55,10 @@
 							<v-icon dark>chevron_right</v-icon>
 						</v-btn>
 					</v-flex>
-					<v-flex xs6>
+					<v-flex xs12 sm6>
 						<span class="headline">{{ date }}</span>
 					</v-flex>
-					<v-flex text-xs-right xs2>
+					<v-flex text-xs-right xs12 sm2>
 						<v-select
 							outline
 							color="primaryold"
@@ -157,6 +157,7 @@
 					</v-layout>
 				</v-card-text>
 				<v-card-actions>
+					<v-layout row wrap>
 					<v-btn class="button-secondary" @click.native="cancelCreateSchedule"
 						>Cancelar</v-btn
 					>
@@ -191,7 +192,7 @@
 
 
 						</v-btn>
-
+				</v-layout>
            </v-card-actions>
 
 				</v-card-actions>

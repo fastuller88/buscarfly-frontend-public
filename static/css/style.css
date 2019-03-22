@@ -1,6 +1,8 @@
   /*max-width: 1012px;
     lg max-width: 1136px;
 */
+[v-cloak] { display:none; }
+
   .container-lg{
     max-width: 1012px;
     margin-right: auto;

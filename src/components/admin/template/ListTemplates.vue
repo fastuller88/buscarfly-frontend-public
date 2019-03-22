@@ -4,8 +4,6 @@
 		<div class="container-lg">
 		<v-container grid-list-md>
 			<v-layout row wrap
-        justify-center
-        align-center
 			>
 				<v-flex xs12 mb-3>
 					<div class="subhead">
@@ -29,7 +27,7 @@
 				<v-flex xs2 text-xs-left pl-5>
 					<span class="negro--text subheading highlighted">Plantillas</span><span class="ml-1 counter">{{listData.length}}</span>
 				</v-flex>
-				<v-flex xs3 ma-0 pa-0 text-xs-right>
+				<v-flex xs12 sm3 ma-0 pa-0 text-xs-right>
 	       	 <v-btn  v-if="$can('create', 'templates')" medium to="new-template"  class="button-primary" dark >Nueva Plantilla</v-btn>
 				</v-flex>
 				<v-flex xs12 mb-3>

@@ -468,7 +468,7 @@ export default {
         })
     },
     afterPayment() {
-      this.$router.go("/")
+      this.$router.push("/")
     },
     submit() {
       this.isCompleted = true;

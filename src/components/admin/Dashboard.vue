@@ -40,10 +40,10 @@
             </v-layout>
           </v-card>
         </v-flex>
-        <v-flex md6 v-if="data.status!='initial'" class="text-xs-left panel-tours" px-2>
+        <v-flex md6 v-if="data.status!='initial'" class="text-xs-left panel-tours" px-2 order-xs2 order-md1>
           <PanelTours></PanelTours>
         </v-flex>
-        <v-flex md3 class="" pr-3 mt-4 v-if="data.status!='initial'">
+        <v-flex md3 class="" pr-3 mt-4 v-if="data.status!='initial'" order-xs1 order-md2>
           <PanelStatistics></PanelStatistics>
 
   <!--           <v-card class="mx-auto card-resultado my-3" max-width="400" flat>

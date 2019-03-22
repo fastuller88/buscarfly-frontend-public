@@ -3,7 +3,7 @@
     <Menu class="mb-4"></Menu>
     <div class="container-lg">
       <v-container grid-list-md>
-        <v-layout row wrap justify-center align-center>
+        <v-layout row wrap>
           <v-flex xs12 mb-3>
             <div class="subhead">
             <router-link :to="'/'+COMPANY_DOMAIN+'/admin'" class="headline link">
@@ -19,7 +19,7 @@
           <v-flex xs2 text-xs-left pl-5>
             <span class="negro--text subheading highlighted">Vehículos</span><span class="ml-1 counter">{{listUnitys.length}}</span>
           </v-flex>
-          <v-flex xs3 ma-0 pa-0 text-xs-right>
+          <v-flex xs12 sm3 ma-0 pa-0 text-xs-right>
             <v-btn v-if="$can('create', 'transports')" medium @click="newUnity"  class="button-primary justify-end" dark>Nuevo vehículo</v-btn>
           </v-flex>
           <v-flex xs12 mb-3>

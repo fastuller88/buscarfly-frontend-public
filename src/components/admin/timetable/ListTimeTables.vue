@@ -3,7 +3,7 @@
 		<Menu class="mb-4"></Menu>
 		<div class="container-lg">
 			<v-container grid-list-md>
-				<v-layout row wrap justify-center align-center>
+				<v-layout row wrap>
 					<v-flex xs12 mb-3>
 						<div class="subhead">
 	            <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
@@ -30,7 +30,7 @@
 							>Planificaciones</span
 						><span class="ml-1 counter">{{ data.length }}</span>
 					</v-flex>
-					<v-flex xs2 ma-0 pa-0 text-xs-right>
+					<v-flex xs12 sm2 ma-0 pa-0 text-xs-right>
 						<v-btn
 							v-if="$can('create', 'timetables')"
 							medium

@@ -30,7 +30,7 @@
         </v-flex>
       </v-layout>
     </div>
-    <div class="card-resumen-inside">
+    <div class="card-resumen-summary-inside">
       <v-layout row wrap>
 <!--         <v-flex xs9 class="caja-valores">
           <span class="caption">Pasajes ({{passangers.length}})</span><br /><br />
