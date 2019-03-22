@@ -229,7 +229,7 @@ export default {
     BusType1,
     Payment,
     SummaryTrip,
-    Passang,    
+    Passang,
     mixins: [VueTimers],
     Menu,
     LoadingCard,

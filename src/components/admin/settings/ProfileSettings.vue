@@ -105,7 +105,7 @@
                         <el-button type="text" @click="showUpload=true; nameFile=''; imageUrl=''">Cambiar imagen</el-button>
                       </v-flex>
                       <v-flex xs12 text-xs-center layout align-center justify-center  v-if="showUpload">
-                        <el-upload class="avatar-uploader" name="foo" :action="urlEndPoint" :show-file-list="false" accept="image/*" :on-success="handleAvatarSuccess">
+                        <el-upload :headers='uploadHeader' class="avatar-uploader" name="foo" :action="urlEndPoint" :show-file-list="false" accept="image/*" :on-success="handleAvatarSuccess">
                           <img v-if="imageUrl" :src="imageUrl" class="avatar">
                           <i v-else class="el-icon-plus avatar-uploader-icon"></i>
                         </el-upload>
@@ -182,6 +182,9 @@ export default {
       logo: 'company_default.svg',
       showUpload: false,
       urlEndPoint: APIENDPOINT + 'upload',
+      uploadHeader:  {
+       'Authorization': 'Bearer ' + localStorage.getItem('token'),
+      },
       urlLogos: "/upload/",
       dialog: false,
       companyId: null,
