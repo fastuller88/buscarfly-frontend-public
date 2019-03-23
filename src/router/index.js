@@ -32,11 +32,12 @@ const routerOptions = [
 		meta: 'public',
 		component: 'Companies'
 	},
-	{
-		path: '/docs',
-		meta: 'both',
-		component: 'Docs'
-	},
+	// {
+	// 	path: '/docs',
+	// 	meta: 'both',
+	// 	component: 'Docs'
+	// }
+
 	{
 		path: '/faq',
 		meta: 'both',
@@ -209,7 +210,34 @@ const routerOptions = [
   	meta: 'both',
   	name: '404',
   	component: 'NotFound'
-	}
+	},
+//////////////////////DOCS/////////////////////
+	{
+		path: '/doc',
+		meta: 'both',
+		component: 'doc/PlaceDoc'
+	},	
+	{
+		path: '/doc/places',
+		meta: 'both',
+		component: 'doc/PlaceDoc'
+	},	
+	{
+		path: '/doc/routes',
+		meta: 'both',
+		component: 'doc/RoutesDoc'
+	},		
+	{
+		path: '/doc/prices',
+		meta: 'both',
+		component: 'doc/PriceDoc'
+	},		
+//////////////////////////////////////////////
+
+
+
+
+
 ]
 
 const routes = routerOptions.map(route => {

@@ -155,7 +155,22 @@ router.beforeEach(function (to, from, next) {
 	document.title = path.slice(1, path.length)
 	window.scrollTo(0, 0)
 	let isFree =
-  	path == '/account/login' ||
+  	path == '/account/login'
+///////////////////////////docs////////////////////////
+		|| path == '/doc'
+		|| path == '/doc/places'
+		|| path == '/doc/routes'
+		|| path == '/doc/prices'
+		|| path == '/doc/teamplates'
+		|| path == '/doc/timetables'
+		|| path == '/doc/unitys'
+		|| path == '/doc/users'
+		|| path == '/doc/tickets'
+		|| path == '/doc/profile'
+		|| path == '/doc/company'
+		|| path == '/doc/payout'
+		|| path == '/doc/terms'
+//////////////////////////////////////////////////////  	
   	path == '/' ||
     path == '/account/signup' ||
     path == '/about' ||
