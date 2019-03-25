@@ -222,7 +222,7 @@ import VueTimers from "vue-timers/mixin";
 import Menu from '../Menu'
 const uuidv4 = require('uuid/v4');
 import { _ } from 'underscore';
-var socket = io(SERVER, {transports: [ 'websocket' ] }).connect();
+var socket = io(SERVER, {transports: [ 'polling' ] }).connect();
 
 export default {
   components: {
@@ -405,7 +405,7 @@ export default {
 
       //socket.on('connect', function() {
         // Connected, let's sign-up for to receive messages for this room
-        socket.emit('room', idTour);
+      socket.emit('room', idTour);
       //});
       //configuro para escuchar MESSAGE
       socket.on('MESSAGE', (data) => {
