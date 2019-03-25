@@ -359,7 +359,7 @@ export default {
 					return (
 						'<span class="tui-full-calendar-weekday-grid-more-schedules"> ver ' +
 						hiddenSchedules +
-						" mas</span>"
+						" más</span>"
 					);
 				}
 

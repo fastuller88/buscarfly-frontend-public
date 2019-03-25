@@ -157,13 +157,13 @@ router.beforeEach(function (to, from, next) {
 	let isFree =
   	path == '/account/login'
 ///////////////////////////docs////////////////////////
-		|| path == '/doc'
+		|| path == '/doc/'
 		|| path == '/doc/places'
 		|| path == '/doc/routes'
 		|| path == '/doc/prices'
 		|| path == '/doc/teamplates'
 		|| path == '/doc/timetables'
-		|| path == '/doc/unitys'
+		|| path == '/doc/transport'
 		|| path == '/doc/users'
 		|| path == '/doc/tickets'
 		|| path == '/doc/profile'
@@ -171,7 +171,7 @@ router.beforeEach(function (to, from, next) {
 		|| path == '/doc/payout'
 		|| path == '/doc/terms'
 //////////////////////////////////////////////////////  	
-  	path == '/' ||
+  	|| path == '/' ||
     path == '/account/signup' ||
     path == '/about' ||
     path == '/infocom' ||

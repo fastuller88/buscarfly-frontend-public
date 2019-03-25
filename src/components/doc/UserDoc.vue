@@ -1,0 +1,132 @@
+<template>
+  <div>
+    <!-- <app_menu></app_menu> -->
+    <div class="container-xxl">
+      <v-container grid-list-md>
+        <v-layout row wrap>
+          <v-flex md3>
+            <MenuVertical active="6"></MenuVertical>
+          </v-flex>
+          <v-flex md9>
+            <v-layout row wrap ml-5 class="text-cosmos-black leading-normal">
+              <!-- ---------------- AQUI EMPIEZA EL CONTENIDO ----------------------------- -->
+              <section class="w-full">
+                <v-layout row wrap class="doc-style content">
+                  <v-flex xs12 d->
+                    <span class="display-1 font-weight-black">Usuarios</span>
+                  </v-flex>
+                  <v-flex xs12 text-xs-left>
+                   <p>
+                      Existen diferentes tipos de usuarios:
+                   </p>
+                   <p></p>
+                   <ul>
+                      <li><strong>Administrador</strong>: los administradores tienen permitido de realizar cualquier tarea, incluzo cambiar la cuenta bancaria. Asigna este rol a alguien en quien confias.</li>
+                      <li><strong>Agente</strong>: asigna est rol a un agente de oficina. Puede vender, cancelar un boleto y dar un vale; también puede asignar y cambiar un bus.</li>
+                      <li><strong>Externo</strong>: practica ventas de post-pago, puede vender y cancelar boletos. </li>
+                    </ul>
+                    <figure class="screenshot">
+                      <v-img :src="url+'static/img/doc/usuarios/tururuta_usuario1.png'" max-height="450" contain></v-img>
+                      <figcaption>Lista de planificaciones</figcaption>
+                      <span id="bubbleUser1" class="ind" style="top:80%; left:68%;">1</span>
+                      <span id="bubbleUser2" class="ind" style="top:80%; left:75%;">2</span>
+                      <span id="bubbleUser3" class="ind" style="top:80%; left:80%;">3</span>
+                      <span id="bubbleUser4" class="ind" style="top:20%; left:25%;">4</span>
+                      <span id="bubbleUser5" class="ind" style="top:10%; left:75%;">5</span>
+                      <span id="bubbleUser6" class="ind" style="top:10%; left:25%;">6</span>
+                      <span id="bubbleUser7" class="ind" style="top:10%; left:62%;">7</span>
+                      <span id="bubbleUser8" class="ind" style="top:10%; left:62%;">8</span>                      
+                    </figure>
+                  </v-flex>
+                  <v-flex xs12 text-xs-left>
+                    <span class="headline font-weight-bold">Crear nuevo usuario</span>
+                  </v-flex>
+                  <v-flex xs12 mt-3>
+                    <ListBubbles title="En esta pantalla" :list="bubblesUser"></ListBubbles>
+                  </v-flex>
+                  <v-flex xs12>
+                    <figure class="screenshot">
+                      <v-img :src="url+'static/img/doc/usuarios/tururuta_usuario.png'" max-height="450" contain></v-img>
+                      <figcaption>Lista de planificaciones</figcaption>
+                      <span id="bubbleUsernew1" class="ind" style="top:80%; left:68%;">1</span>
+                      <span id="bubbleUsernew2" class="ind" style="top:80%; left:75%;">2</span>
+                      <span id="bubbleUsernew3" class="ind" style="top:80%; left:80%;">3</span>
+                      <span id="bubbleUsernew4" class="ind" style="top:20%; left:25%;">4</span>
+                    </figure>
+                  </v-flex>
+                  <v-flex xs12 mt-3>
+                    <ListBubbles title="En esta pantalla" :list="bubblesUserNew"></ListBubbles>
+                  </v-flex>
+                </v-layout>
+              </section>
+              <!-- /-------------------- AQUI TERMINA EL CONTENIDO ------------------------- -->
+            </v-layout>
+            <app_footer></app_footer>
+          </v-flex>
+        </v-layout>
+      </v-container>
+    </div>
+  </div>
+</template>
+<script>
+import app_menu from '../Menu'
+import app_footer from './Footer'
+import MenuVertical from './Menu'
+import List from './List'
+import ListBubbles from './ListBubbles'
+import { APP_NAME, URLWEB } from '../../app.config'
+require('../../../static/css/style_doc.css')
+export default {
+  name: 'list-place-doc',
+  components: {
+    app_menu,
+    app_footer,
+    MenuVertical,
+    List,
+    ListBubbles
+  },
+  data() {
+    return {
+      keyMenu: '1',
+      url: URLWEB,
+      bubblesUser: [
+        { text: '<strong>Nuevo usuario</strong>', idBubble: 'bubbleUser1' },
+        { text: '<strong>Eliminar usuario</strong>', idBubble: 'bubbleUser2' },
+        { text: '<strong>Editar usuario</strong>', idBubble: 'bubbleUser3' },
+        { text: '<strong>Tipo de usuario</strong>: administrador, agente, exterior.', idBubble: 'bubbleUser4' },
+        { text: '<strong>Nombre del agente</strong>', idBubble: 'bubbleUser5' },
+        { text: '<strong>Correo electrónico</strong>', idBubble: 'bubbleUser6' },
+        { text: '<strong>Estado</strong>: activo si el usuario ya activo su cuenta, o pendiente si todavía no lo hizo', idBubble: 'bubbleUser7' },
+        { text: '<strong>Buscar un usuario</strong>', idBubble: 'bubbleUser8' }
+      ],
+      bubblesUserNew: [
+        { text: '<strong>Tipo de usuario</strong>: administrador, agente, exterior.', idBubble: 'bubbleUsernew1' },
+        { text: '<strong>Nombre del agente</strong>', idBubble: 'bubbleUsernew2' },
+        { text: '<strong>Correo electrónico</strong>: un mensaje de confirmación será mandado asu agente para que configuera su cuenta ', idBubble: 'bubbleUsernew3' },
+        { text: '<strong>Teléfono</strong>: para poder llamar a tus agentes', idBubble: 'bubbleUsernew4' }
+      ]
+    }
+  },
+  filters: {
+
+  },
+  computed: {
+
+  },
+  watch: {},
+  methods: {
+
+  },
+  created() {
+
+  },
+  mouted() {
+
+  }
+};
+
+</script>
+<style>
+.doc-style: {}
+
+</style>

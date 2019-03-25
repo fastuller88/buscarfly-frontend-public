@@ -66,7 +66,7 @@
                 <router-link :to="COMPANY_DOMAIN+'/admin/schedule/search'" class="link-blue">
                   <span class="subheading">Boletría</span>
                 </router-link><br/>
-                <span class="gris--text font-weight-thin">Busca aquí el recorrido creado que quieras hacer una venta en ventanilla</span>
+                <span class="gris--text font-weight-thin">Busca aquí el recorrido creado para hacer una venta.</span>
               </v-flex>
               <v-flex xs12 mt-3>
                 <router-link :to="COMPANY_DOMAIN+'/admin/tickets'" class="link-blue">
@@ -85,13 +85,13 @@
                 <router-link to="/docs" class="link-blue">
                   <span class="subheading">Documentación</span>
                 </router-link><br/>
-                <span class="gris--text font-weight-thin">Para conocer a totalidad las funcionales de {{APP_NAME}} hecha un vistazo a la documentación</span>
+                <span class="gris--text font-weight-thin">Para conocer la totalidad de las funcionalidades de {{APP_NAME}} hecha un vistazo a la documentación</span>
               </v-flex>
               <v-flex xs12 mt-3>
                 <router-link :to="COMPANY_DOMAIN+'/reservaciones'" class="link-blue">
                   <span class="subheading">Venta en línea</span>
                 </router-link><br/>
-                <span class="gris--text font-weight-thin">Tu clientes podrán comprar en línea por este página. No olvides comunicarte con nosotros para activar tu cuenta.</span>
+                <span class="gris--text font-weight-thin">Tus clientes podrán comprar en línea por esta página. No olvides comunicarte con nosotros para activar tu cuenta.</span>
               </v-flex>
               <v-flex xs12 mt-3>
                 <v-divider></v-divider>
@@ -103,7 +103,7 @@
                 <span class="gris--text font-weight-regular">Para poder vender en línea tendrás que completar los siguientes pasos:</span>
                 <ul>
                   <!-- <li class="gris--text font-weight-thin">Estar en modo operacional</li> -->
-                  <li class="gris--text font-weight-thin">Tu cuenta debe haber sido validada. Comunícate con nostros y te ayudaramos activando tu cuenta {{APP_NAME}} y empezarás a vender en línea</li>
+                  <li class="gris--text font-weight-thin">Tu cuenta debe haber sido validada. Comunícate con nosotros y te ayudarémos activando tu cuenta {{APP_NAME}} y empezarás a vender en línea</li>
                   <li class="gris--text font-weight-thin">Haber registrado una cuenta bancaria</li>                    
                   <li class="gris--text font-weight-thin">Activar la visibilidad en el área general de las configuraciones</li>                
                 </ul>

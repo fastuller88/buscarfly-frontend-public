@@ -213,10 +213,11 @@ const routerOptions = [
 	},
 //////////////////////DOCS/////////////////////
 	{
-		path: '/doc',
+		path: '/doc/',
 		meta: 'both',
-		component: 'doc/PlaceDoc'
+		component: 'doc/MainDoc'
 	},	
+
 	{
 		path: '/doc/places',
 		meta: 'both',
@@ -225,13 +226,33 @@ const routerOptions = [
 	{
 		path: '/doc/routes',
 		meta: 'both',
-		component: 'doc/RoutesDoc'
+		component: 'doc/RouteDoc'
 	},		
 	{
 		path: '/doc/prices',
 		meta: 'both',
 		component: 'doc/PriceDoc'
 	},		
+	{
+		path: '/doc/transport',
+		meta: 'both',
+		component: 'doc/TransportDoc'
+	},		
+	{
+		path: '/doc/templates',
+		meta: 'both',
+		component: 'doc/TemplateDoc'
+	},		
+	{
+		path: '/doc/timetables',
+		meta: 'both',
+		component: 'doc/TimeTableDoc'
+	},	
+	{
+		path: '/doc/users',
+		meta: 'both',
+		component: 'doc/UserDoc'
+	},										
 //////////////////////////////////////////////
 
 

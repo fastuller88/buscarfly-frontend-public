@@ -136,54 +136,6 @@ a {
   font-size: 100;
 }
 
-.logo {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 34px;
-  letter-spacing: -.07em;
-  font-weight: bold;
-  font-style: italic;
-  color: #5468FF;
-}
-
-.logo-small {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 30px;
-  letter-spacing: -.07em;
-  font-weight: bold;
-  font-style: italic;
-  color: #5468FF;
-}
-
-.logonegativo {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 34px;
-  letter-spacing: -.07em;
-  font-weight: bold;
-  font-style: italic;
-  color: #431195
-}
-
-.caja-logo {
-  background: #431195;
-  padding: 7px;
-  margin-right: 1px;
-  border-radius: 4px;
-  color: #fff;
-}
-
-.caja-logo2 {
-  background: transparent;
-  padding: 7px;
-  margin-right: 1px;
-  border-radius: 4px;
-  color: #303641;
-  margin: auto;
-}
-
-.caja-logo-pequeno {
-  background: transparent;
-  padding-right: 10px
-}
 
 .menu {
   border-radius: 4px 4px 4px 4px ! important;

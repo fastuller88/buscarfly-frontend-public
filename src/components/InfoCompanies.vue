@@ -15,9 +15,7 @@
         	<v-icon x-large color="textpres3" class="px-3">fas fa-plane</v-icon>
         	<v-icon x-large color="textpres3" class="px-3">fas fa-train</v-icon>
         	<v-icon x-large color="textpres3" class="px-3">fas fa-ship</v-icon>
-        </v-flex>
-<iframe width="300" height="154" src="https://w2.countingdownto.com/2404323" frameborder="0"></iframe>
-<p><a href="https://countingdownto.com/es" target="_blank">countingdownto.com</a></p>        
+        </v-flex>    
 <!--         <v-flex xs12 sm12 md5 lg6 xl6 mt-5 order-xs1 order-md2 hidden-sm-and-down>
           <img height="100%" width="100%" src="static/img/ilustraciones/undraw_agreement_aajr.svg"></img>
         </v-flex>

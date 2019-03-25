@@ -2,74 +2,130 @@
   <div>
     <!-- <app_menu></app_menu> -->
     <div class="container-xxl">
-      <v-container grid-list-md>
+      <v-container grid-list-md >
         <v-layout row wrap>
-          <v-flex md2>
+          <v-flex md3>
             <MenuVertical active="0"></MenuVertical>
           </v-flex>
-          <v-flex md10>
+          <v-flex md9>
             <v-layout row wrap ml-5 class="text-cosmos-black leading-normal">
               <!-- ---------------- AQUI EMPIEZA EL CONTENIDO ----------------------------- -->
-              <section>
+              <section class="w-full">
                 <v-layout row wrap class="doc-style content">
-                  <v-flex xs12>
+                  <v-flex xs12 d->
                     <span class="display-1 font-weight-black">Lugares</span>
                   </v-flex>
-                  <v-flex xs12 mb-4>
-                    <v-divider></v-divider>
+                  <v-flex xs12 mt-3>
+                    <List title="En esta página" :list="list"></List>
                   </v-flex>
+                </v-layout>
+              </section>
+              <section id="newPlace">
+                <v-layout row wrap class="doc-style content">
                   <v-flex xs12 text-xs-left>
                     <span class="headline font-weight-bold">Nuevo lugar</span>
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <p class="font-pha">
-                      Añadir nuevos <strong>lugares</strong> es importante para que tus rutas sean bien completas. Se recomienda crear todos los lugares donde suben y bajan pasajeros, paradas fijas en terminales o en la calle, y lugares de importancia turística; por ejemplo, si tu ruta es Cuenca-Guayaquil pasando por el parque Nacional Cajas sería interesante que pongas una parada ahí.
+                      Añadir nuevos lugares es importante para que tus rutas sean bien completas. Se recomienda crear todos los lugares donde suben y bajan pasajeros, paradas fijas en terminales o en la calle, y lugares de importancia turística; por ejemplo, si tu ruta es Cuenca-Guayaquil pasando por el parque Nacional Cajas sería interesante que pongas una parada ahí.
                     </p>
                     <figure>
-                      <v-img :src="url+'static/img/doc/tururuta_ingreso_lugar.jpg'" max-height="350" contain></v-img>
-                      <figcaption>Pantalla ingreoso de lugare</figcaption>
+                      <v-img :src="url+'static/img/doc/lugar/tururuta_pantallaprincadmin.png'" max-height="350" contain></v-img>
+                      <figcaption>Pantalla principal de la administración</figcaption>
                     </figure>
                     <p>
-                      Se tiene que pinchar <strong>Nuevo</strong> en el cuadro <strong>Lugares</strong>.
+                      Se tiene que pinchar Nuevo en el cuadro Lugares.
+                    </p>
+                    <figure>
+                      <v-img :src="url+'static/img/doc/lugar/tururuta_lugar_nuevo1.png'" max-height="350" contain></v-img>
+                      <figcaption>Primer paso de creación de lugar</figcaption>
+                    </figure>
+                    <p class="font-pha">
+                      Tienes que escribir el lugar que quieres añadir. Si es un terminal terrestre o un aeropuerto,empezar la busqueda con estos terminos; si no se encuentra, buscar solamente la ciudad donde se encuentra la parada. Una vez el mapa ubicado en el lugar correcto (si no es el caso, deslizar el mapa hasta el lugar deseado), pinchar sobre el mapa el lugar exacto donde sale la unidad.
+                    </p>
+                    <figure>
+                      <v-img :src="url+'static/img/doc/lugar/tururuta_lugar_nuevo2.png'" max-height="350" contain></v-img>
+                      <figcaption>Segundo paso de creación de lugar</figcaption>
+                    </figure>
+                    <p class="font-pha">
+                      Una vez que pinchaste el mapa, aparece este icono naranja. Se puede pinchar en otro lado si no está en el lugar correcto. Luego tienes que llenar la información de la dirección. Primero elegir el tipo de lugar, es decir si es un terminal terrestre, aeropuerto, parada u oficina. Segundo nombrar el lugar que se añadió. Y finalmente poner una descripción corta del lugar de tu salida, como poner la calle, o el piso y el andén o rango de andenes.
                     </p>
                   </v-flex>
                 </v-layout>
               </section>
-
-
-
-              <section>
+              <section id="myPlaces">
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 text-xs-left>
-                    <span class="headline font-weight-bold">Editar lugar</span>
+                    <span class="headline font-weight-bold">Mis lugares</span>
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <p class="font-pha">
-                      Añadir nuevos <strong>lugares</strong> es importante para que tus rutas sean bien completas. Se recomienda crear todos los lugares donde suben y bajan pasajeros, paradas fijas en terminales o en la calle, y lugares de importancia turística; por ejemplo, si tu ruta es Cuenca-Guayaquil pasando por el parque Nacional Cajas sería interesante que pongas una parada ahí.
+                      Para acceder a la pantalla siguiente tienes que pinchar Mis Lugares en el cuadro Lugares.
                     </p>
                     <figure>
-                      <v-img :src="url+'static/img/doc/tururuta_ingreso_lugar.jpg'" max-height="350" contain></v-img>
-                      <figcaption>Pantalla ingreoso de lugare</figcaption>
+                      <v-img :src="url+'static/img/doc/lugar/tururuta_lugar_mislugares.png'" max-height="350" contain></v-img>
+                      <figcaption>Pantalla principal de Mis Lugares</figcaption>
                     </figure>
                     <p>
-                      Se tiene que pinchar <strong>Nuevo</strong> en el cuadro <strong>Lugares</strong>.
+                      En est página se puede hacer:
+                    </p>
+                    <ul>
+                      <li>Editar un lugar</li>
+                      <li>Eliminar un lugar</li>
+                      <li>Buscar un lugar en la lista</li>
+                      <li>Crear un nuevo lugar</li>
+                      <li>Ver la cantidad de lugares que se tiene registrado</li>
+                    </ul>
+                    <p>
+                      En el mapa se enseña todos los lugares ya añadidos. Si quiere volver a la pantalla de administración se tiene que pinchar Administración.
+                    </p>
+                    <p>
+                      <span class="headline font-weight-bold">Editar o eliminar lugares</span>
+                    </p>
+                    <p id="editPlace">
+                      <h3>Editar</h3>
+                    </p>
+                    <p class="font-pha">
+                      Editar un lugar es necesario cuando tus paradas se mueven o cuando cambias de luagr tu oficina, o cuando simplemente te equivocaste de lugar la primera vez. Cuando el lugar que quieres modificar ya está ingresado en rutas que utilizas, la dirección del lugar se modificará automaticamente en tus rutas.
+                    </p>
+                    <p>
+                      En la pantalla de Mis lugares pinchar <strong>Editar</strong>.
+                    </p>
+                    <figure>
+                      <v-img :src="url+'static/img/doc/lugar/tururuta_lugar_editar.png'" max-height="350" contain></v-img>
+                      <figcaption>Pantalla de edición de lugares</figcaption>
+                    </figure>
+                    <p>
+                      En esta pantalla puedes cambiar la dirección pinchando en el mapa, cambiar el tipo de lugar, el nombre o la descripción. Una vez que terminaste tienes que pinchar el botón Actualizar.
+                    </p>
+                    <p></p>
+                    <p id="deletePlace">
+                      <h3>Eliminar</h3>
+                    </p>
+                    <p>
+                      En Mis Lugares pinchar <strong>Eliminar</strong>. Te aparecerá un mensaje de aviso para preguntar si de verdad quieres eliminar tu lugar, tendrás que pinchar el botón Aceptar.
+                    </p>
+                    <p class="font-pha">
+                      No se recomienda eliminar un lugar que se utiliza todavía porque provocará varios problemas a la hora de la reservación de boletos. Primero tendrías que editar las rutas que contienen el lugar que quieres eliminar y cambiar la planificación de recorridos.
                     </p>
                   </v-flex>
                 </v-layout>
-              </section>              
+              </section>
               <!-- /-------------------- AQUI TERMINA EL CONTENIDO ------------------------- -->
             </v-layout>
+             <app_footer></app_footer>
           </v-flex>
         </v-layout>
       </v-container>
     </div>
-    <app_footer></app_footer>
+   
   </div>
 </template>
 <script>
 import app_menu from '../Menu'
-import app_footer from '../Footer'
+import app_footer from './Footer'
 import MenuVertical from './Menu'
+import List from './List'
 import { APP_NAME, URLWEB } from '../../app.config'
 require('../../../static/css/style_doc.css')
 export default {
@@ -77,12 +133,20 @@ export default {
   components: {
     app_menu,
     app_footer,
-    MenuVertical
+    MenuVertical,
+    List
   },
   data() {
     return {
       keyMenu: '1',
-      url: URLWEB
+      url: URLWEB,
+      list:[
+        {name: 'Nuevo lugar', href:'newPlace'},
+        {name: 'Mis lugares', href:'myPlaces'},
+        {name: 'Editar', href:'editPlace'},
+        {name: 'Eliminar', href:'deletePlace'},
+
+      ]
     }
   },
   filters: {

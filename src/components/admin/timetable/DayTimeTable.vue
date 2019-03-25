@@ -77,7 +77,7 @@
                       >
                       Ov.</span>
                       <span>En los horarios de alta demanda puedes activar
-                      overbooking para vernder más boeltos de los
+                      overbooking para vender más boletos de los
                       disponibles.</span>
                     </v-tooltip>
                   </v-flex>

@@ -82,7 +82,7 @@
     <v-dialog v-model="dialog" max-width="300" persistent>
       <v-card>
         <v-card-title class="headline"><v-icon x-large color="error" class="mr-2">info</v-icon>Aviso</v-card-title>
-        <v-card-text><span>¿Estas seguro de elimnar este lugar?</span></v-card-text>
+        <v-card-text><span>¿Estas seguro de eliminar este lugar?</span></v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="btndialog" flat="flat" @click.native="dialog=false">Cancelar</v-btn>
