@@ -403,10 +403,10 @@ export default {
       this.totalSeats = 0;
       let idTour = this.$route.params.idTour
 
-      socket.on('connect', function() {
+      //socket.on('connect', function() {
         // Connected, let's sign-up for to receive messages for this room
         socket.emit('room', idTour);
-      });
+      //});
       //configuro para escuchar MESSAGE
       socket.on('MESSAGE', (data) => {
         // esto es para actualizar la
