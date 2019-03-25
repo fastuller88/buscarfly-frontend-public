@@ -222,7 +222,7 @@ import VueTimers from "vue-timers/mixin";
 import Menu from '../Menu'
 const uuidv4 = require('uuid/v4');
 import { _ } from 'underscore';
-var socket = io(SERVER, {transports: [ 'polling' ] }).connect();
+const socket = io(SERVER);
 
 export default {
   components: {
@@ -403,14 +403,36 @@ export default {
       this.totalSeats = 0;
       let idTour = this.$route.params.idTour
 
-      //socket.on('connect', function() {
+
+      // on reconnection, reset the transports option, as the Websocket
+      // connection may have failed (caused by proxy, firewall, browser, ...)
+      // socket.on('reconnect_attempt', () => {
+      //   console.log("reconectado")
+      //   socket.io.opts.transports = ['polling', 'websocket'];
+      // });
+
+      socket.on('disconnect', () => {
+            console.log("conectado a desconetado " + socket.disconnected);
+            socket.close();
+      });
+
+      socket.on('connect', ()=>{
+        console.log("conectado a socket " + socket.connected);
+        socket.emit('ROOM', idTour);
         // Connected, let's sign-up for to receive messages for this room
-      socket.emit('room', idTour);
-      //});
+        
+      });
+
+      socket.on('USER_JOINED', (data) => {
+        console.log("Se ha unido al room " + data.room)
+      });
+
+
       //configuro para escuchar MESSAGE
       socket.on('MESSAGE', (data) => {
         // esto es para actualizar la
         // vista de los otros usuarios sin perder sus propios selecionados
+        console.log("valor recibido" + data.number)
         if (data.number) {
           let isTrackPartOfPath = this.isTrackPartOfPath(this.tramo, data.booking_tracks);
 
@@ -456,7 +478,7 @@ export default {
     },
     sendSeat(seat) {
       //console.log("intentando mandar mensaje");
-      socket.emit('SEND_MESSAGE', seat.seat);
+      socket.emit('SEND_MESSAGE', {room: this.$route.params.idTour , seat:seat});
     },
     getUnitys() {
       let companyId = localStorage.getItem("companyId");
@@ -570,7 +592,7 @@ export default {
         this.deletePassager(seat.seat.number);
         this.seatsSelected = _.filter(this.seatsSelected, seat => { return seat.number != seatRecived.seat.number });
         this.totalSeats++
-        socket.emit('SEND_MESSAGE', {});
+        socket.emit('SEND_MESSAGE', {room: this.$route.params.idTour});
       }
       //console.log("----"+this.totalPasajeros)
 
@@ -595,7 +617,7 @@ export default {
         .then(response => {
           //luego de que se han borrado los aientos no comprados por este agente se avisa a los otros agentes o usuario
           //avisar a los otros clientes que he abandonado la página enviando en blaco los datos
-          socket.emit('SEND_MESSAGE', {});
+          socket.emit('SEND_MESSAGE', {room: this.$route.params.idTour});
         })
         .catch(e => {
           console.log(e);

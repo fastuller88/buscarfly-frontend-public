@@ -9,11 +9,14 @@ let server
 if (process.env.NODE_ENV === 'production') {
 	endpoint = 'https://tururuta.com/api/'
 	url = 'https://tururuta.com/'
-	server = 'https://tururuta.com/api/'
+	server = 'https://tururuta.com/'
 } else {
 	endpoint = 'http://localhost:3000/lomodeboa/'
 	url = 'http://localhost:8080/'
 	server = 'http://localhost:3000'
+	// endpoint = 'https://tururuta.com/api/'
+	// url = 'https://tururuta.com/'
+	// server = 'https://tururuta.com/'
 }
 
 export const URLWEB = url
