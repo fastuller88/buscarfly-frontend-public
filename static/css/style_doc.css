@@ -55,19 +55,19 @@ figure figcaption {
   text-decoration: none;
 }
 
-img {
+/*img {
   max-width: 100%;
   height: auto;
 }
-
-p {
+*/
+/*p {
   display: block;
   margin-block-start: 1em;
   margin-block-end: 1em;
   margin-inline-start: 0px;
   margin-inline-end: 0px;
 }
-
+*/
 .content strong {
   font-weight: 600;
 }

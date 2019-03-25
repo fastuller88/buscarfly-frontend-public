@@ -20,7 +20,7 @@
                     </v-tooltip>
       <!--       <h1 v-show="horario.logo" class="title gris--text mb-0">{{ horario.cooperativa }}</h1> -->
       <el-dropdown class="ma-0 pa-0">
-        <div class="el-dropdown-link">
+        <div>
           <img id="v-step-0" v-show="isLogo" height="35px"  :src="logo"  class="avatar-logo"></img>
           <v-icon color="white">expand_more</v-icon>
         </div>
@@ -48,7 +48,7 @@
     </v-toolbar>
   </div>
 </template>
-<style>
+<style scoped>
 /*  @import '../../../static/css/style.css'*/
 
 .el-dropdown-link {
@@ -71,6 +71,7 @@
   display: inline-block;
   overflow: hidden;
   line-height: 1;
+  max-height: 35 ! important;
 }
 
 .item {
