@@ -188,7 +188,7 @@
         </v-layout>
       </div>
     </section>
-    <section class="color-caja-infocom start">
+    <section class="color-caja-infocom-public start">
       <v-container class="container-xl mx-auto pa-5">
         <v-layout  row wrap  justify-center align-center justify-space-between >
           <v-flex xs12 sm6 md6 text-xs-center order-xs2>
@@ -323,7 +323,7 @@ a {
   text-decoration-line: none;
 }
 
-.color-caja-infocom {
+.color-caja-infocom-public {
   background-color: #5151c9 !important;
 }
 

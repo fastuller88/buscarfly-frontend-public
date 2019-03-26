@@ -6,7 +6,7 @@
 
         <router-link :to="COMPANY_DOMAIN+'/dashboard'" class="link">
 
-          <span class="logo">{{APP_NAME}}</span><!-- <Logo size="32px" fillColor="#fff" ></Logo> -->
+          <span class="logo-app">{{APP_NAME}}</span><!-- <Logo size="32px" fillColor="#fff" ></Logo> -->
         </router-link>
 
       </v-toolbar-title>

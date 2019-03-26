@@ -5,10 +5,10 @@
       <v-container grid-list-md >
         <v-layout row wrap>
           <v-flex md3>
-            <MenuVertical active="0"></MenuVertical>
+            <MenuVertical active="1"></MenuVertical>
           </v-flex>
-          <v-flex md9>
-            <v-layout row wrap ml-5 class="text-cosmos-black leading-normal">
+          <v-flex md9 xs12>
+            <v-layout row wrap mx-4 class="text-cosmos-black leading-normal">
               <!-- ---------------- AQUI EMPIEZA EL CONTENIDO ----------------------------- -->
               <section class="w-full">
                 <v-layout row wrap class="doc-style content">

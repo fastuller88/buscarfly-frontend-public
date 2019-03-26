@@ -1,52 +1,82 @@
 <template>
-  <div class="fixed menu">
-    <v-layout row wrap align-center>
-      <v-flex xs12 text-xs-left my-auto>
-        <router-link to="/" class="caja-logo2">
-          <Logo size="32px" fillColor="#5468FF"></Logo> <span class="logo">{{APP_NAME}}</span>
-        </router-link>
-       
-      </v-flex>
-    </v-layout>
-    <div class="card-busqueda">
-      <v-toolbar flat color="greygit gris--text " height=44 class="pl-0">
-        <v-toolbar-title class="pl-0 ml-0">
-          <span class="body-1 font-weight-bold">
-            Administración
-          </span>
-        </v-toolbar-title>
-      </v-toolbar>
-      <v-divider></v-divider>
-      <v-list dense>
-        <template v-for="(item, index) in items">
-          <v-list-tile ripple @click="toggle(index)">
-            <v-list-tile-content>
-              <v-list-tile-title :class="index == active ?  classActive : classList">
-                <!-- <v-icon class="mr-2">{{item.icon}}</v-icon> -->{{ item.title }}</v-list-tile-title>
+  <div>
+    <v-flex hidden-md-and-up class="text-xs-right">
+      <v-toolbar-side-icon color="white" @click.stop="drawer = !drawer"></v-toolbar-side-icon>
+    </v-flex>
+    <v-navigation-drawer fixed v-model="drawer" app disable-resize-watcher class="color-fondo">
+      <v-layout wrap justify-space-between align-center pa-3>
+        <v-flex xs12 text-xs-center my-3>
+          <span class="title text-telluric-blue text-xs-center font-weight-black">ADMINISTRACION</span>
+        </v-flex>        
+        <v-flex xs12  text-xs-center v-for="(item, index) in items">
+          <v-list-tile @click="toggle(index)">
+            <v-list-tile-content class="text-xs-center">
+              <v-list-tile-title class="title white--text text-xs-center">{{ item.title }}</v-list-tile-title>
             </v-list-tile-content>
           </v-list-tile>
-          <v-divider v-if="index + 1 < items.length" :key="index"></v-divider>
-        </template>
-      </v-list>
-      <v-toolbar flat color="greygit gris--text " height=44 class="pl-0">
-        <v-toolbar-title class="pl-0 ml-0">
-          <span class="body-1 font-weight-bold">
-            Configuración
-          </span>
-        </v-toolbar-title>
-      </v-toolbar>
-      <v-divider></v-divider>
-      <v-list dense>
-        <template v-for="(item, index) in items_settings">
-          <v-list-tile ripple @click="toggle(index)">
-            <v-list-tile-content>
-              <v-list-tile-title :class="index == active ?  classActive : classList">{{ item.title }}</v-list-tile-title>
+        </v-flex>
+        <v-flex xs12 text-xs-center my-3>
+          <span class="title text-telluric-blue text-xs-center font-weight-black">CONFIGURACION</span>
+        </v-flex>
+        <v-flex xs12  text-xs-center v-for="(item, index) in items_settings">
+          <v-list-tile @click="toggle(index)">
+            <v-list-tile-content class="text-xs-center">
+              <v-list-tile-title class="title white--text text-xs-center">{{ item.title }}</v-list-tile-title>
             </v-list-tile-content>
           </v-list-tile>
-          <v-divider v-if="index + 1 < items.length" :key="index"></v-divider>
-        </template>
-      </v-list>
-    </div>
+        </v-flex>        
+      </v-layout>
+    </v-navigation-drawer>
+    <v-flex xs12 hidden-sm-and-down>
+      <div :class="'fixed' + menu">
+        <v-layout row wrap align-center>
+          <v-flex xs12 text-xs-left my-auto>
+            <router-link to="/" class="caja-logo2 px-1">
+              <Logo size="32px" fillColor="#5468FF"></Logo> <span class="logo-app">{{APP_NAME}}</span>
+            </router-link>
+          </v-flex>
+        </v-layout>
+        <div class="card-busqueda">
+          <v-toolbar flat color="greygit gris--text " height=44 class="pl-0">
+            <v-toolbar-title class="pl-0 ml-0">
+              <span class="body-1 font-weight-bold">
+                Administración
+              </span>
+            </v-toolbar-title>
+          </v-toolbar>
+          <v-divider></v-divider>
+          <v-list dense>
+            <template v-for="(item, index) in items">
+              <v-list-tile ripple @click="toggle(index)">
+                <v-list-tile-content>
+                  <v-list-tile-title :class="index == active ?  classActive : classList">
+                    <!-- <v-icon class="mr-2">{{item.icon}}</v-icon> -->{{ item.title }}</v-list-tile-title>
+                </v-list-tile-content>
+              </v-list-tile>
+              <v-divider v-if="index + 1 < items.length" :key="index"></v-divider>
+            </template>
+          </v-list>
+          <v-toolbar flat color="greygit gris--text " height=44 class="pl-0">
+            <v-toolbar-title class="pl-0 ml-0">
+              <span class="body-1 font-weight-bold">
+                Configuración
+              </span>
+            </v-toolbar-title>
+          </v-toolbar>
+          <v-divider></v-divider>
+          <v-list dense>
+            <template v-for="(item, index) in items_settings">
+              <v-list-tile ripple @click="toggle(index)">
+                <v-list-tile-content>
+                  <v-list-tile-title :class="(items.length + index+1) == active ?  classActive : classList">{{ item.title }}</v-list-tile-title>
+                </v-list-tile-content>
+              </v-list-tile>
+              <v-divider v-if="index + 1 < items.length" :key="index"></v-divider>
+            </template>
+          </v-list>
+        </div>
+      </div>
+    </v-flex>
   </div>
 </template>
 <script>
@@ -62,6 +92,7 @@ export default {
     return {
       APP_NAME: APP_NAME,
       selected: [2],
+      drawer: false,
       classActive: 'text-nebula-blue body-1 font-weight-regular',
       classList: 'text-cosmos-black body-1 font-weight-thin',
       items: [
@@ -88,6 +119,22 @@ export default {
       right: null
     }
   },
+  computed: {
+    menu() {
+      switch (this.$vuetify.breakpoint.name) {
+        case 'xs':
+          return 'medium'
+        case 'sm':
+          return 'medium'
+        case 'md':
+          return 'medium'
+        case 'lg':
+          return 'full'
+        case 'xl':
+          return 'full'
+      }
+    }
+  },
   methods: {
     toggle(index) {
       this.$router.push(this.items[index].url)
@@ -97,10 +144,19 @@ export default {
 
 </script>
 <style scoped>
-.menu{
-  width: 300px;
+.full {
+  width: 280px;
 }
+
+.medium {
+  width: 180px;
+}
+
+
 .text-nebula-blue {
-    color: #5468ff;
+  color: #5468ff;
+}
+.color-fondo{
+  background: linear-gradient(302deg, #060f2c, #3e3a6b) ! important;
 }
 </style>

@@ -161,7 +161,7 @@ router.beforeEach(function (to, from, next) {
 		|| path == '/doc/places'
 		|| path == '/doc/routes'
 		|| path == '/doc/prices'
-		|| path == '/doc/teamplates'
+		|| path == '/doc/templates'
 		|| path == '/doc/timetables'
 		|| path == '/doc/transport'
 		|| path == '/doc/users'

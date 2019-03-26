@@ -4,7 +4,8 @@
       <v-navigation-drawer fixed v-model="drawer" app disable-resize-watcher class="color-fondo">
         <v-layout wrap justify-space-between align-center pa-3>
           <v-flex class="caja-logo-navigation" text-xs-center my-auto>
-             <span class="logo white--text">{{APP_NAME}}</span>
+            <!-- <Logo size="32px" fillColor="#fff" ></Logo> -->
+             <span class="logo-app white--text">{{APP_NAME}}</span>
           </v-flex>
           <v-flex xs12 text-xs-center>
             <v-list-tile @click="$router.push('/')">
@@ -48,8 +49,8 @@
             </v-flex> -->
             <v-flex style="margin:auto">
 
-                 <router-link to="/" class="caja-logo2">
-                  <span class="logo">{{APP_NAME}}</span>
+                 <router-link to="/" class="caja-logo2 px-1">
+                  <span class="logo-app">{{APP_NAME}}</span>
                 </router-link>
 
             </v-flex>
