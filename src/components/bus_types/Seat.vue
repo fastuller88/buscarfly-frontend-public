@@ -1,5 +1,5 @@
 <template>
-  <div class="seat" v-if="data.visible">
+  <div class="seat" v-if="data.visible" :key="">
     <v-icon :color="getColor()" x-large @click.stop="change">event_seat</v-icon>
     <div style="margin-top: -13px">
       <small  :class="getColor()+'--text'">{{data.numero}}</small>
@@ -43,6 +43,7 @@ export default {
   data() {
     return {
       e6: 1,
+      key: 1,
       show: false,
       colorsTransition: ["secondary", "greengit"],
       color: "secondary",
@@ -53,7 +54,18 @@ export default {
       userId: ''
     }
   },
+  watch: {
+    "data.seleccionado": function(val){
+      this.key++;
+    }
+
+  },
   methods: {
+    stopLoading(){
+      setTimeout(()=>{
+         this.$emit("loading", false);
+      },2000);
+    },
     getColor() {
       //console.log(this.data)
       if (this.data.seleccionado)
@@ -67,6 +79,7 @@ export default {
     },
     // Funcion para cambiar el estado del asiento
     change() {
+      this.$emit("loading", true);
       //console.log("position" + this.positionColor)
       const formData = {
         tourId: this.data.horario,
@@ -98,13 +111,13 @@ export default {
               this.color = this.colorsTransition[this.positionColor]
               let seatToSend = { isAdd: true, seat: formData.seat }
               this.$emit("updateCounterSeat", seatToSend);
-              this.$emit("loading", false);
+              this.stopLoading();
             })
             .catch(e => {
               this.data.seleccionado = false;
               alert("Lo sentimos el asiento ha sido reservado, seleccione otro");
-              this.$emit("loading", false);
-              this.$emit("error");
+              this.$emit("reload");
+              this.stopLoading();
               console.log(e)
             })
 
@@ -130,7 +143,7 @@ export default {
             //console.log(response)
             let seatToSend = { isAdd: false, seat: formData.seat }
             this.$emit("updateCounterSeat", seatToSend);
-            this.$emit("loading", false);
+            this.stopLoading();
 
           })
           .catch(e => {

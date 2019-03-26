@@ -79,7 +79,7 @@
             <v-flex xs12 md5 text-xs-center v-show="paso == 1 && transporteAsigado">
               <v-slide-y-transition>
                 <div v-cloak>
-                  <BusType1 :key="idBusType" :selecteds="seatsSelected" @addOrRemoveSeat="updatePassangers($event)" @error="handerlError($event)" :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="100" :tramo="tramo" :fechaSalida="horario.fecha_salida" :cities="tramoCities">
+                  <BusType1 :key="idBusType" :selecteds="seatsSelected" @addOrRemoveSeat="updatePassangers($event)" @error="handlerReload($event)" :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="100" :tramo="tramo" :fechaSalida="horario.fecha_salida" :cities="tramoCities">
                   </BusType1>
                 </div>
               </v-slide-y-transition>
@@ -295,7 +295,7 @@ export default {
     }
   },
   methods: {
-    handerlError(val){
+    handlerReload(val){
       this.reloadSeats();
     },
     updateNumberPassBoard(val){
@@ -435,7 +435,7 @@ export default {
       socket.on('MESSAGE', (data) => {
         // esto es para actualizar la
         // vista de los otros usuarios sin perder sus propios selecionados
-        console.log("valor recibido" + data.number)
+        console.log("valor recibid o" + data.number)
         if (data.number) {
           let isTrackPartOfPath = this.isTrackPartOfPath(this.tramo, data.booking_tracks);
 

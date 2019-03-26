@@ -8,11 +8,11 @@
         <v-layout row wrap>
           <v-flex xs2 text-xs-center ma-0 pa-0 v-for="seat, index in takeGroupSeats(fila, 'left')">
              <!-- @loading="updateViewTransport($event)" -->
-            <Seat key="seat.number" @error="hanlderError($event)"  @loading="updateViewTransport($event)" :data="seat" :isCompleto="isCompleto" @updateCounterSeat="sumarSeat($event)"></Seat>
+            <Seat key="seat.number" @reload="hanlderReload($event)"  @loading="updateViewTransport($event)" :data="seat" :isCompleto="isCompleto" @updateCounterSeat="sumarSeat($event)"></Seat>
           </v-flex>
           <v-flex xs4></v-flex>
           <v-flex xs2 text-xs-center ma-0 pa-0 v-for="seat, index in takeGroupSeats(fila, 'rigth')">
-            <Seat key="seat.number"  @error="hanlderError($event)"  @loading="updateViewTransport($event)" :data="seat" :isCompleto="isCompleto" @updateCounterSeat="sumarSeat($event)"></Seat>
+            <Seat key="seat.number"  @reload="hanlderReload($event)"  @loading="updateViewTransport($event)" :data="seat" :isCompleto="isCompleto" @updateCounterSeat="sumarSeat($event)"></Seat>
           </v-flex>
         </v-layout>
       </v-flex>
@@ -70,8 +70,8 @@ export default {
     // }
   },
   methods: {
-    hanlderError(val){
-      this.$emit("error");
+    hanlderReload(val){
+      this.$emit("reload");
     },
     updateViewTransport(value) {
       this.loading = value;
