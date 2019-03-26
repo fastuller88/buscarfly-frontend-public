@@ -4,9 +4,9 @@
     <v-toolbar flat color="negro" dark>
       <v-toolbar-title class="ma-0 pa-0">
 
-        <router-link :to="COMPANY_DOMAIN+'/dashboard'" class="link">
+        <router-link :to="COMPANY_DOMAIN+'/dashboard'" class="link pr-1">
 
-          <span class="logo-app">{{APP_NAME}}</span><!-- <Logo size="32px" fillColor="#fff" ></Logo> -->
+          <span class="logo-app-white">{{APP_NAME}}</span><!-- <Logo size="32px" fillColor="#fff" ></Logo> -->
         </router-link>
 
       </v-toolbar-title>

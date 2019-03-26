@@ -279,6 +279,17 @@ section{
   text-decoration: none;
 }
 
+.logo-app-white {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 34px;
+  letter-spacing: -.07em;
+  font-weight: bold;
+  font-style: italic;
+  color: #fff;
+  text-decoration: none;
+}
+
+
 .logo-small {
   font-family: 'Montserrat', sans-serif;
   font-size: 30px;

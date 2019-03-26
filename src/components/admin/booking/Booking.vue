@@ -79,7 +79,7 @@
             <v-flex xs12 md5 text-xs-center v-show="paso == 1 && transporteAsigado">
               <v-slide-y-transition>
                 <div v-cloak>
-                  <BusType1 :key="idBusType" :selecteds="seatsSelected" @addOrRemoveSeat="updatePassangers($event)" :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="100" :tramo="tramo" :fechaSalida="horario.fecha_salida" :cities="tramoCities">
+                  <BusType1 :key="idBusType" :selecteds="seatsSelected" @addOrRemoveSeat="updatePassangers($event)" @error="handerlError($event)" :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="100" :tramo="tramo" :fechaSalida="horario.fecha_salida" :cities="tramoCities">
                   </BusType1>
                 </div>
               </v-slide-y-transition>
@@ -295,6 +295,9 @@ export default {
     }
   },
   methods: {
+    handerlError(val){
+      this.reloadSeats();
+    },
     updateNumberPassBoard(val){
       this.numberPassBoard++;
       if(this.numberPassBoard > this.passangersAfterPaid.length)
@@ -412,12 +415,12 @@ export default {
       // });
 
       socket.on('disconnect', () => {
-            console.log("conectado a desconetado " + socket.disconnected);
+            console.log("Desconetado " + socket.disconnected);
             socket.close();
       });
 
       socket.on('connect', ()=>{
-        console.log("conectado a socket " + socket.connected);
+        console.log("Conectado a socket " + socket.connected);
         socket.emit('ROOM', idTour);
         // Connected, let's sign-up for to receive messages for this room
         
@@ -446,7 +449,7 @@ export default {
             this.idBusType++;
           }
         } else {
-          console.log("me han pedido que actulice mi lista de asientos")
+          console.log("asientos recargados")
           this.reloadSeats();
         }
       });
@@ -455,7 +458,7 @@ export default {
     reloadSeats() {
       this.totalSeats = 0;
       //alert("dsjdshj")
-      this.$Progress.start();
+      //this.$Progress.start();
       const idTour = this.globalSession.idTour;
       const idTrack = this.globalSession.idTrack;
       const idUser = this.globalSession.idUser;
@@ -465,7 +468,7 @@ export default {
       if (idTour) {
         HTTP.get(`admin/tour/reload/seats/${idTour}/${idTrack}/${idUser}/${this.globalSession.code}`)
           .then(response => {
-            this.$Progress.finish();
+            //this.$Progress.finish();
             this.asientos = response.data.seats;
             this.totalSeats = this.horario.unity.seats[0].number - this.asientos.length;
             this.idBusType++;
@@ -565,7 +568,7 @@ export default {
           this.isCompleted = false;
           this.passangersAfterPaid = response.data.data;
           this.dialog = true;
-          console.log(this.passangersAfterPaid)
+          //console.log(this.passangersAfterPaid)
 
         })
         .catch(e => {
@@ -702,14 +705,14 @@ export default {
         this.tramo = response.data.tramo;
         this.horario = response.data.track;
         this.tramoCities = response.data.tramo_cities;
-        console.log(response)
+        //console.log(response)
         //this.prices = response.data.prices;
         this.horario.tourId = idTour;
         if (this.horario.unity) {
           this.transporteAsigado = true;
           this.totalSeats = this.horario.unity.seats[0].number;
           this.totalSeats = this.totalSeats - this.asientos.length;
-          console.log("dddd" + this.totalSeats, this.horario.unity.seats[0].number, this.asientos.length)
+          //console.log("dddd" + this.totalSeats, this.horario.unity.seats[0].number, this.asientos.length)
         } else {
           this.getUnitys();
           this.transporteAsigado = false;

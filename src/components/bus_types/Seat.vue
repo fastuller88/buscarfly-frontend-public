@@ -102,8 +102,9 @@ export default {
             })
             .catch(e => {
               this.data.seleccionado = false;
-              alert("Lo sentimos el asiento ha sido reservado, seleccione otro")
+              alert("Lo sentimos el asiento ha sido reservado, seleccione otro");
               this.$emit("loading", false);
+              this.$emit("error");
               console.log(e)
             })
 
