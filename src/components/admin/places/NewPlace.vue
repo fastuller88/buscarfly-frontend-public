@@ -171,7 +171,7 @@ export default {
 			mboxMapNewPlace: null,
 			descripcion: null,
 			estacion: null,
-			itemsTipoParadas: ["Terminal Terrestre", "Oficina", "Aeropuerto",'Parada'],
+			itemsTipoParadas: ["Terminal Terrestre", "Oficina", "Aeropuerto",'Parada', 'Estación'],
 			isVisible: false,
 			isValid: false,
 			totalName: "",

@@ -222,7 +222,7 @@ export default new Vuex.Store({
 			HTTP.get('user/token/' + token)
 				.then(response => {
 					let res = response.data.data
-					console.log(res)
+					//console.log(res)
 					if (res) {
 						localStorage.setItem('token', res.idToken)
 						localStorage.setItem('role', res.role)
@@ -309,7 +309,7 @@ export default new Vuex.Store({
 			}
 			HTTP.get('/users.json' + '?auth=' + state.idToken)
 				.then(res => {
-					console.log(res)
+					//console.log(res)
 					const data = res.data
 					const users = []
 					for (let key in data) {
