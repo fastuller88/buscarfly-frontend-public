@@ -10,22 +10,22 @@
           </v-flex>
           <v-flex xs12 mb-3 v-if="!isEdit" mt-4>
             <div class="subhead">
-            <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
-              Administración ·
-            </router-link>         
-            <router-link :to="COMPANY_DOMAIN+'/admin/routes/list-routes'" class="headline link">
-              Rutas ·
-            </router-link>                     
+              <router-link :to="COMPANY_DOMAIN+'/admin'" class="headline link">
+                Administración ·
+              </router-link>
+              <router-link :to="COMPANY_DOMAIN+'/admin/routes/list-routes'" class="headline link">
+                Rutas ·
+              </router-link>
               <span class="headline" v-if="!isEdit">Crear nueva ruta</span>
               <br />
-              <span  v-if="isEdit"  class="subheading negrita">Código de la ruta</span>
+              <span v-if="isEdit" class="subheading negrita">Código de la ruta</span>
               <v-chip v-if="isEdit" :color="backgroundChip" text-color="white">{{journeyNameStr}}</v-chip>
             </div>
-            <!-- 			 <v-progress-linear
-			      color="primary"
-			      height="12"
-			      :value="100/totalPasos * (paso-1)"
-			    ></v-progress-linear>			 -->
+            <!--       <v-progress-linear
+            color="primary"
+            height="12"
+            :value="100/totalPasos * (paso-1)"
+          ></v-progress-linear>      -->
           </v-flex>
           <v-flex>
             <v-slide-y-transition>
@@ -46,7 +46,7 @@
                                   <SortableItem :isEdit="isEdit" :index="index" :key="index" :item="item"></SortableItem>
                                 </v-flex>
                                 <v-flex xs2 text-xs-right>
-<!--                                   edita los lugares
+                                  <!--                                   edita los lugares
                                   <v-icon class="px-2" @click="handlerEditPlace(item)" small color="grey">edit</v-icon> -->
                                   <v-icon @click="removeStop(item)" v-if="!isEdit" small color="grey">close</v-icon>
                                 </v-flex>
@@ -55,50 +55,50 @@
                             <!--  seccion del buscador -->
                             <v-layout row wrap>
                               <v-flex xs12 class="stops-list-header transparent">
-                                    <v-layout wrap row>
-                                      <v-flex xs12 mt-2 v-if="!isEdit" pb-3>
-                                        <v-layout row wrap justify-center justify-space-between>
-                                          <v-autocomplete outline return-object @input="handleChangePlace" :items="placesList" item-text="label" v-model="lugarParada" :label="stopsList.length ==0 ? 'Terminal, dirección o ciudad de partida':' Terminal, dirección o ciudad de destino'" hide-details hide-selected prepend-inner-icon="trip_origin" clearable ref="selectplace">
-                                            <template slot="no-data">
-                                              <v-list-tile>
-                                                <v-list-tile-title>
-                                                  <span class="caption">
-																		            	Sin resultados. Agrega una nueva parada haciendo click en
-																		          	</span>
-                                                  <v-icon small color="primaryold" large>
-                                                    add_location
-                                                  </v-icon>
-                                                </v-list-tile-title>
-                                              </v-list-tile>
-                                            </template>
-                                            <template slot="item" slot-scope="{ item, tile }">
-                                              <v-list-tile-avatar color="primaryold" class="headline font-weight-light white--text">
-                                                {{ item.county ? item.county.charAt(0) : ''}}
-                                              </v-list-tile-avatar>
-                                              <v-list-tile-content>
-                                                <v-list-tile-title v-text="item.county"></v-list-tile-title>
-                                                <v-list-tile-sub-title v-text="item.name +', '+ item.country"></v-list-tile-sub-title>
-                                              </v-list-tile-content>
-                                              <v-list-tile-action>
-                                                <v-icon>mdi-coin</v-icon>
-                                              </v-list-tile-action>
-                                            </template>
-                                          </v-autocomplete>
-                                          </v-select>
-                                          <v-tooltip bottom class="mt-2 pl-3">
-                                            <v-icon color="primaryold" slot="activator" large @click="handlerAddPlace">
-                                              add_location
-                                            </v-icon>
-                                            <span>Agregar nuevo lugar</span>
-                                          </v-tooltip>
-                                          </v-tooltip>
-                                        </v-layout>
-                                      </v-flex>
-                                      <!-- 															      <v-flex xs12 mt-4>
-															      	<span class="caption verde--text negrita">Importante: </span>
-															      	<span class="caption gris--text">Empieza cada búsqueda con la palabra terminal, estación o aeropuerto <code class="primary--text">(Ej. Terminal Cuenca)</code>. En caso que no exista la ubicación, indica la dirección del lugar de partida o llegada <code class="primary--text">(Ej. Avenida España)</code>. Por último, si no encuentras lo buscado, solo escribe la ciudad <code class="primary--text">(Ej. Cuenca)</code>.</span><br/>
-															      </v-flex> -->
+                                <v-layout wrap row>
+                                  <v-flex xs12 mt-2 v-if="!isEdit" pb-3>
+                                    <v-layout row wrap justify-center justify-space-between>
+                                      <v-autocomplete outline return-object @input="handleChangePlace" :items="placesList" item-text="label" v-model="lugarParada" :label="stopsList.length ==0 ? 'Terminal, dirección o ciudad de partida':' Terminal, dirección o ciudad de destino'" hide-details hide-selected prepend-inner-icon="trip_origin" clearable ref="selectplace">
+                                        <template slot="no-data">
+                                          <v-list-tile>
+                                            <v-list-tile-title>
+                                              <span class="caption">
+                                                Sin resultados. Agrega una nueva parada haciendo click en
+                                              </span>
+                                              <v-icon small color="primaryold" large>
+                                                add_location
+                                              </v-icon>
+                                            </v-list-tile-title>
+                                          </v-list-tile>
+                                        </template>
+                                        <template slot="item" slot-scope="{ item, tile }">
+                                          <v-list-tile-avatar color="primaryold" class="headline font-weight-light white--text">
+                                            {{ item.county ? item.county.charAt(0) : ''}}
+                                          </v-list-tile-avatar>
+                                          <v-list-tile-content>
+                                            <v-list-tile-title v-text="item.county"></v-list-tile-title>
+                                            <v-list-tile-sub-title v-text="item.name +', '+ item.country"></v-list-tile-sub-title>
+                                          </v-list-tile-content>
+                                          <v-list-tile-action>
+                                            <v-icon>mdi-coin</v-icon>
+                                          </v-list-tile-action>
+                                        </template>
+                                      </v-autocomplete>
+                                      </v-select>
+                                      <v-tooltip bottom class="mt-2 pl-3">
+                                        <v-icon color="primaryold" slot="activator" large @click="handlerAddPlace">
+                                          add_location
+                                        </v-icon>
+                                        <span>Agregar nuevo lugar</span>
+                                      </v-tooltip>
+                                      </v-tooltip>
                                     </v-layout>
+                                  </v-flex>
+                                  <!--                                    <v-flex xs12 mt-4>
+                                      <span class="caption verde--text negrita">Importante: </span>
+                                      <span class="caption gris--text">Empieza cada búsqueda con la palabra terminal, estación o aeropuerto <code class="primary--text">(Ej. Terminal Cuenca)</code>. En caso que no exista la ubicación, indica la dirección del lugar de partida o llegada <code class="primary--text">(Ej. Avenida España)</code>. Por último, si no encuentras lo buscado, solo escribe la ciudad <code class="primary--text">(Ej. Cuenca)</code>.</span><br/>
+                                    </v-flex> -->
+                                </v-layout>
                               </v-flex>
                             </v-layout>
                           </v-layout>
@@ -142,12 +142,12 @@
                         </v-card>
                         <v-flex px-2>
                           <v-divider></v-divider>
-                        </v-flex>                             
+                        </v-flex>
                         <v-flex px-2 mt-3>
                           <span class="headline negro--text font-weight-black">Duraciones</span>
                         </v-flex>
                         <v-form v-model="validHoras" ref="formHoras" lazy-validation>
-                          <v-card flat  class="pl-2 pr-4 py-3 px-4">
+                          <v-card flat class="pl-2 pr-4 py-3 px-4">
                             <v-layout row wrap class="mb-1">
                               <v-flex md2>
                               </v-flex>
@@ -160,18 +160,18 @@
                                 <span class="negro--text subheading" v-show="stopsList.length > 2">Tiempo de espera</span>
                               </v-flex>
                               <v-flex md2 class="text-md-center">
-                                <!-- 																<span class="negro--text subheading">Reservable
-														   </span>
-														    <v-tooltip bottom
-														    >
-														      <v-icon
-														      class="ml-3 "
-														        slot="activator"
-														        color="white"
-														        dark
-														      >info</v-icon>
-														      <span>Marca las casillas donde se puedan comprar con anticipación</span>
-														    </v-tooltip> -->
+                                <!--                                <span class="negro--text subheading">Reservable
+                               </span>
+                                <v-tooltip bottom
+                                >
+                                  <v-icon
+                                  class="ml-3 "
+                                    slot="activator"
+                                    color="white"
+                                    dark
+                                  >info</v-icon>
+                                  <span>Marca las casillas donde se puedan comprar con anticipación</span>
+                                </v-tooltip> -->
                               </v-flex>
                             </v-layout>
                             <v-layout row wrap v-for="(route, index) in routesList" :key="route._id" v-show="route.tramo_secuencial == true" class="mb-1">
@@ -182,7 +182,7 @@
                                     <span class="caption negro--text">Lugar: {{route.lugar_origen.name}}</span>
                                   </v-flex>
                                   <v-flex xs12 sm12 md2>
-                                    <v-text-field  class="mt-1"  single-line outline @change="handeChangeTime" label="" suffix="hrs" prepend-inner-icon="timer" @blur="route.duracion_horas = minutesFormat(route.duracion_horas)" mask="###" value="000" v-model="route.duracion_horas" :rules="[rules.required]"></v-text-field>
+                                    <v-text-field class="mt-1" single-line outline @change="handeChangeTime" label="" suffix="hrs" prepend-inner-icon="timer" @blur="route.duracion_horas = minutesFormat(route.duracion_horas)" mask="###" value="000" v-model="route.duracion_horas" :rules="[rules.required]"></v-text-field>
                                   </v-flex>
                                   <v-flex xs12 sm12 md2>
                                     <v-text-field class="mt-1" single-line outline label="" @change="handeChangeTime" prepend-inner-icon="timer" mask="##" suffix="min" value="00" @blur="route.duracion_minutos = minutesFormat(route.duracion_minutos)" v-model="route.duracion_minutos" :rules="[rules.required, rules.minutes]"></v-text-field>
@@ -196,12 +196,12 @@
                                   </v-flex>
                                   <v-flex xs12 sm12 md2>
                                     <!-- <v-switch  v-model="route.isreservable" color="fly" dark label="" class="ml-5"></v-switch> -->
-                                    <!-- 													    <v-checkbox
-													    	class="ml-3 withe--text"
-													    	color="white"
-													      v-model="route.isreservable"
-													      label="Reservable"
-													    ></v-checkbox> -->
+                                    <!--                              <v-checkbox
+                                class="ml-3 withe--text"
+                                color="white"
+                                v-model="route.isreservable"
+                                label="Reservable"
+                              ></v-checkbox> -->
                                   </v-flex>
                                 </v-layout>
                               </v-flex>
@@ -210,10 +210,10 @@
                         </v-form>
                         <v-flex px-2>
                           <v-divider></v-divider>
-                        </v-flex>                          
+                        </v-flex>
                         <v-flex px-2 mt-3 v-show="stopsList.length > 2">
                           <span class="headline negro--text font-weight-black">Duraciones calculadas</span>
-                        </v-flex>                        
+                        </v-flex>
                         <v-card flat class="py-3 mt-3 px-4" v-show="stopsList.length > 2">
                           <v-flex xs12 mb-3 class="text-xs-center">
                             <span v-show="stopsList.length > 3" class="subheading negro--text">Rutas entre los distintos tramos</span>
@@ -237,20 +237,20 @@
                                 </v-flex>
                                 <v-flex xs12 sm12 md2>
                                   <v-text-field </v-flex> <v-flex xs12 sm12 md2>
-                                    <!-- 													    <v-switch
+                                    <!--                              <v-switch
 
 
-													    	class="ml-5 width--text"
-													    	color="fly"
-													      v-model="route.isreservable"
-												        v-show="route.lugar_destino.value !== stopsList[stopsList.length-1].value ||
-												          					 route.lugar_origen.value !== stopsList[0].value"
-												        :readonly="route.lugar_destino.value == stopsList[stopsList.length-1].value &&
-												          					 route.lugar_origen.value == stopsList[0].value"
-													      label=""
-													    ></v-switch> -->
+                                class="ml-5 width--text"
+                                color="fly"
+                                v-model="route.isreservable"
+                                v-show="route.lugar_destino.value !== stopsList[stopsList.length-1].value ||
+                                             route.lugar_origen.value !== stopsList[0].value"
+                                :readonly="route.lugar_destino.value == stopsList[stopsList.length-1].value &&
+                                             route.lugar_origen.value == stopsList[0].value"
+                                label=""
+                              ></v-switch> -->
                                     <v-tooltip bottom v-show="route.lugar_destino.value == stopsList[stopsList.length-1].value &&
-												          					 route.lugar_origen.value == stopsList[0].value">
+                                             route.lugar_origen.value == stopsList[0].value">
                                       <v-icon class="ml-5 pt-3" slot="activator" color="primary" dark>info</v-icon>
                                       <span>Ruta principal</span>
                                     </v-tooltip>
@@ -261,9 +261,9 @@
                         </v-card>
                         <v-flex px-2 v-show="stopsList.length > 2">
                           <v-divider></v-divider>
-                        </v-flex>                        
+                        </v-flex>
                         <v-flex xs12 sm12 md12 lg12 text-xs-right mt-3>
-                          <span class="red--text" v-if="showErrorMessage">Cierre la edición de parada antes de continuar<br/></span>
+                          <span class="red--text" v-if="showErrorMessage">Cierre la edición de parada antes de continuar<br /></span>
                           <v-btn large class="button-completion" @click="$router.push('?step=2')" :disabled="!validHoras">Continuar</v-btn>
                         </v-flex>
                       </v-flex>
@@ -273,7 +273,7 @@
               </v-card>
             </v-slide-y-transition>
           </v-flex>
-          <!-- 			Resumen paso 1 -->
+          <!--      Resumen paso 1 -->
           <v-flex xs6>
           </v-flex>
           <v-flex v-show="paso==2" xs6>
@@ -329,7 +329,7 @@
           <v-btn color="btndialog" flat="flat" @click.native="goToNewPrices()">Agregar precios</v-btn>
         </v-card-actions>
       </v-card>
-    </v-dialog>    
+    </v-dialog>
   </div>
 </template>
 <script>
@@ -352,7 +352,7 @@ const math = require('mathjs')
 const SortableList = {
   mixins: [ContainerMixin],
   template: `
-  	<v-flex xs12 class="list">
+    <v-flex xs12 class="list">
       <slot />
     </v-flex>
   `,
@@ -362,24 +362,24 @@ const SortableItem = {
   mixins: [ElementMixin],
   props: ['item', 'isEdit'],
   template: `
-  	<v-layout row wrap class="list-item">
-  		<v-flex xs1 pt-4 v-if="!isEdit">
-		  	<a><v-icon @click="$emit('removeStop', item)">more_vert</v-icon></a>
-	    </v-flex>
-  		<v-flex xs1 pt-4 v-if="isEdit">
-		  	<a><v-icon small>place</v-icon></a>
-	    </v-flex>
-	  	<v-flex xs11>
-	  	<span class="caption grey--text">{{index == 0 ? 'Lugar de Partida':'Parada'}}</span><br/>
-	  	<span class="body-1 grey--text">{{item.type == 'city' ? item.name : item.city}}</span><br/>
+    <v-layout row wrap class="list-item">
+      <v-flex xs1 pt-4 v-if="!isEdit">
+        <a><v-icon @click="$emit('removeStop', item)">more_vert</v-icon></a>
+      </v-flex>
+      <v-flex xs1 pt-4 v-if="isEdit">
+        <a><v-icon small>place</v-icon></a>
+      </v-flex>
+      <v-flex xs11>
+      <span class="caption grey--text">{{index == 0 ? 'Lugar de Partida':'Parada'}}</span><br/>
+      <span class="body-1 grey--text">{{item.type == 'city' ? item.name : item.city}}</span><br/>
 
-	  	<small class="grey--text">{{index == 0 ? 'Lugar de salida: ':'Lugar de llegada: '}}</small><small class="grey--text">{{item.name}}</small><br/>
+      <small class="grey--text">{{index == 0 ? 'Lugar de salida: ':'Lugar de llegada: '}}</small><small class="grey--text">{{item.name}}</small><br/>
 
-	  	<small class="grey--text">Descripción: {{item.description}}</small>
+      <small class="grey--text">Descripción: {{item.description}}</small>
 
 
-	  	<hr style=" height: 0px; border: 0;  border-top: 1px solid rgba(0, 0, 0, 0.1); border-bottom: 1px solid rgba(255, 255, 255, 0.3);" class="ma-0 pa-0"></hr>
-		</v-flex>
+      <hr style=" height: 0px; border: 0;  border-top: 1px solid rgba(0, 0, 0, 0.1); border-bottom: 1px solid rgba(255, 255, 255, 0.3);" class="ma-0 pa-0"></hr>
+    </v-flex>
     </v-layout>
   `,
 };
@@ -398,11 +398,42 @@ export default {
   },
   data() {
     return {
-  COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
-      color: ['#00A0B0', '#CC333F', '#EB6841', '#EDC951', '#42C916', '#9FF9F0', '#F77692', '#4AE2BC', '#54FFB4', '#BCE2FF', '#F7B2CE', '#5EED78', '#2EEAE1', '#BA13DB', '#F271DA', '#29AD3D', '#1B79B7', '#F7DC62', '#8437D6', '#22B5A8', '#5698B1', '#FDB8BD', '#FF4D9A', '#D92976', '#22B857', '#151FD2', '#8A50F9', '#E4DB7A', '#3064F7', '#C225A3'],
+      COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
+      color: [
+        '#3944a0',
+        '#565db6',
+        '#7178cc',
+        '#8c93e2',
+        '#a6b0f9',
+        '#008fba',
+        '#2da7cb',
+        '#5bbfdd',
+        '#88d6ee',
+        '#b5eeff',
+        '#3ab2bd',
+        '#61c5c8',
+        '#89d9d3',
+        '#b0ecde',
+        '#d7ffe9',
+        '#ec8b63',
+        '#f3a57e',
+        '#f8be9a',
+        '#fcd7b7',
+        '#fdf1d4',
+        '#ed5a6a',
+        '#f27885',
+        '#f695a0',
+        '#fbb3ba',
+        '#ffd0d5',
+        '#ae3e88',
+        '#d44fa4',
+        '#ea71bc',
+        '#f89ad3',
+        '#ffcae9',
+      ],
       backgroundChip: 'citrus',
       journeyNameStr: '',
-      dialogAddPrice:false,
+      dialogAddPrice: false,
       placeToEdit: {},
       money: {
         decimal: ',',
@@ -473,7 +504,7 @@ export default {
       },
       daysOfWeek: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'],
       iconDays: 'check_box_outline_blank',
-      isTour : false,
+      isTour: false,
       routeSaved: {},
     }
   },
@@ -491,14 +522,14 @@ export default {
       val && this.filterDestination(val);
     },
 
-  '$route' (to, from) {
-    let step = to.query.step;
-    if(step == "2"){
-      this.beforeStep2();
-    }else{
-      this.paso = 1;
+    '$route'(to, from) {
+      let step = to.query.step;
+      if (step == "2") {
+        this.beforeStep2();
+      } else {
+        this.paso = 1;
+      }
     }
-  }
 
   },
   created() {
@@ -509,9 +540,9 @@ export default {
 
   },
   mounted() {
-    if(this.$route.query.step==2){
+    if (this.$route.query.step == 2) {
       this.$router.replace("");
-      this.paso=1;
+      this.paso = 1;
     }
     this.$Progress.start();
     //console.log( store.state.companyId)
@@ -543,11 +574,11 @@ export default {
     //this.mboxMap.scrollWheelZoom.disable();
   },
   methods: {
-    goToNewPrices(){
+    goToNewPrices() {
       this.dialogAddPrice = false;
-      this.$router.push(this.COMPANY_DOMAIN+'/admin/route/'+this.routeSaved._id+'/prices/new');
+      this.$router.push(this.COMPANY_DOMAIN + '/admin/route/' + this.routeSaved._id + '/prices/new');
     },
-    showInfo(){
+    showInfo() {
       this.$notify({
         title: "Exitoso",
         message: "Ruta guardada",
@@ -555,13 +586,13 @@ export default {
         // offset: 50,
         // position: 'top-left'
       });
-    },    
+    },
     afterSave() {
       this.dialog = false;
       if (this.isEdit)
-        this.$router.push(this.COMPANY_DOMAIN+'/admin/route/' + this.routeToEdit._id);
-      else{
-        this.$router.push(this.COMPANY_DOMAIN+'/admin/routes/list-routes');
+        this.$router.push(this.COMPANY_DOMAIN + '/admin/route/' + this.routeToEdit._id);
+      else {
+        this.$router.push(this.COMPANY_DOMAIN + '/admin/routes/list-routes');
       }
     },
     closePlace() {
@@ -667,7 +698,7 @@ export default {
     toggleDays(sched) {
       console.log(sched)
       //this.schedules[sched._id].dias = this.daysOfWeek;
-      //	this.$nextTick(() => {
+      //  this.$nextTick(() => {
       if (this.likesAllDays(sched)) {
         this.schedules[sched._id].dias = []
       } else {
@@ -1354,12 +1385,12 @@ export default {
           if (res.status == 200) {
             this.routeSaved = res.data.data[0];
             console.log(this.routeSaved);
-            if(!this.isTour)
+            if (!this.isTour)
               //this.afterSave();
               this.dialogAddPrice = true;
-            else{
+            else {
               this.showInfo();
-              this.$router.push(this.COMPANY_DOMAIN+'/dashboard');
+              this.$router.push(this.COMPANY_DOMAIN + '/dashboard');
             }
             // this.dialog = true
           }
@@ -1460,9 +1491,9 @@ export default {
   border: 0;
   color: inherit;
   padding: 6px;
-  /*		border: 1px solid #999;
-		box-shadow: inset 0 -1px 5px 0 rgba(0, 0, 0, 0.2);
-		box-sizing: border-box;*/
+  /*    border: 1px solid #999;
+    box-shadow: inset 0 -1px 5px 0 rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;*/
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -1470,8 +1501,8 @@ export default {
 .new-stop {
   padding: 10px 16px 0px 16px;
   border: none;
-  /*		background: rgba(0, 0, 0, 0.003);
-		box-shadow: inset 0 -2px 1px rgba(0,0,0,0.03);*/
+  /*    background: rgba(0, 0, 0, 0.003);
+    box-shadow: inset 0 -2px 1px rgba(0,0,0,0.03);*/
 }
 
 .main {
@@ -1523,17 +1554,17 @@ label[for='toggle-all'] {
 }
 
 /*
-	.stops-list li.editing {
-		border-bottom: none;
-		padding: 0;
-	}
+  .stops-list li.editing {
+    border-bottom: none;
+    padding: 0;
+  }
 
-	.stops-list li.editing .edit {
-		display: block;
-		width: 506px;
-		padding: 12px 16px;
-		margin: 0 0 0 43px;
-	}*/
+  .stops-list li.editing .edit {
+    display: block;
+    width: 506px;
+    padding: 12px 16px;
+    margin: 0 0 0 43px;
+  }*/
 
 .stops-list li.editing .view {
   display: none;
@@ -1571,10 +1602,10 @@ label[for='toggle-all'] {
   transition: color 0.4s;
 }
 
-/*	.stops-list li.completed label {
-		color: #d9d9d9;
-		text-decoration: line-through;
-	}*/
+/*  .stops-list li.completed label {
+    color: #d9d9d9;
+    text-decoration: line-through;
+  }*/
 
 .stops-list li .destroy {
   display: none;
@@ -1612,9 +1643,9 @@ label[for='toggle-all'] {
 }
 
 /*
-	Hack to remove background from Mobile Safari.
-	Can't use it globally since it destroys checkboxes in Firefox
-	*/
+  Hack to remove background from Mobile Safari.
+  Can't use it globally since it destroys checkboxes in Firefox
+  */
 @media screen and (-webkit-min-device-pixel-ratio:0) {
 
   .toggle-all,
@@ -1699,33 +1730,33 @@ hr {
 }
 
 /*
-	.place::placeholder
-	    color: red;
-	    opacity: 1;
-	}
-	.ap-input{
-		border-top: none;
-		border-left: none;
-		border-right: none;
-		font-size: 16px ! important;
-		border-width: 1.5px;
-		border-bottom-style: solid;
-		border-color: #431195;
-		padding: 0px;
-		border-radius:0px !important;
-	}
+  .place::placeholder
+      color: red;
+      opacity: 1;
+  }
+  .ap-input{
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-size: 16px ! important;
+    border-width: 1.5px;
+    border-bottom-style: solid;
+    border-color: #431195;
+    padding: 0px;
+    border-radius:0px !important;
+  }
 
-	.ap-input::-webkit-input-placeholder {
-		font-weight: 400 ! important;
-		font-size: 16px ! important;
-		font-style: normal ! important;
-		color: grey ! important;
-	}
+  .ap-input::-webkit-input-placeholder {
+    font-weight: 400 ! important;
+    font-size: 16px ! important;
+    font-style: normal ! important;
+    color: grey ! important;
+  }
 
 
-	.ap-input-icon{
-		right: 8px;
-	}
+  .ap-input-icon{
+    right: 8px;
+  }
 */
 
 </style>

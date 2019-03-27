@@ -338,6 +338,9 @@ export default {
 			}
 		},
 		updateLocationToMap(addPoint = true, stop, zoom = true) {
+			let type = stop.type;
+			console.log(type)
+			let icon = type == "Aeropuerto" ? 'airport' : type == 'Terminal Terrestre' ? 'bus' : type == 'Oficina' ? 'place-of-worship'  : type == 'Estación' ? 'rail': 'marker'			
 			if (this.estacion) this.estacion.clearLayers();
 			let geojson = [];
 			let point = {
@@ -347,9 +350,10 @@ export default {
 					coordinates: [stop.latlng.lng, stop.latlng.lat]
 				},
 				properties: {
-					"marker-color": "#fd9426",
-					"marker-size": "small",
-					"marker-symbol": "bus"
+					"marker-color": "#5151c9",
+					// "marker-size": "large",
+					"marker-symbol": icon,
+					// "description": stop.name,					
 				}
 			};
 			geojson.push(point);

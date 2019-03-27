@@ -38,11 +38,12 @@
                       <span id="bubbleUser8" class="ind" style="top:10%; left:62%;">8</span>                      
                     </figure>
                   </v-flex>
-                  <v-flex xs12 text-xs-left>
-                    <span class="headline font-weight-bold">Crear nuevo usuario</span>
-                  </v-flex>
                   <v-flex xs12 mt-3>
                     <ListBubbles title="En esta pantalla" :list="bubblesUser"></ListBubbles>
+                  </v-flex>
+                  <p></p>
+                  <v-flex xs12 text-xs-left>
+                    <span class="headline font-weight-bold">Crear nuevo usuario</span>
                   </v-flex>
                   <v-flex xs12>
                     <figure class="screenshot">

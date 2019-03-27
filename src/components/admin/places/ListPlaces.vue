@@ -286,7 +286,7 @@ export default {
 	  },
 		getIcon(type){
 			console.log(type)
-			return type == "Aeropuerto" ? 'local_airport' : type == 'Terminal Terrestre' ? 'directions_bus' : type == 'Oficina' ? 'domain' : 'place'
+			return type == "Aeropuerto" ? 'local_airport' : type == 'Terminal Terrestre' ? 'directions_bus' : type == 'Oficina' ? 'domain' : type == 'Estación' ? 'train' : 'place'
 
 		},
 		goto(){
@@ -295,7 +295,7 @@ export default {
 		generatePoint(stop){
 			let type = stop.type;
 
-			let icon = type == "Aeropuerto" ? 'airport' : type == 'Terminal Terrestre' ? 'bus' : type == 'Oficina' ? 'place-of-worship' : 'marker'
+			let icon = type == "Aeropuerto" ? 'airport' : type == 'Terminal Terrestre' ? 'bus' : type == 'Oficina' ? 'place-of-worship'  : type == 'Estación' ? 'rail': 'marker'
 
 			let point = {
 				type: "Feature",

@@ -1,15 +1,15 @@
 <template>
   <div id="panelStastistics">
   <v-card  class="mx-auto card-resultado" max-width="350" flat>
-    <v-card-title class="gris3">
-      <v-sparkline :smooth="16" stroke-linecap="round" height=100 :labels="labels" :value="values" color="#5151c9" line-width="2" padding="16"></v-sparkline>
+    <v-card-title class="bg-st">
+      <v-sparkline :smooth="16" stroke-linecap="round" height=100 :labels="labels" :value="values" color="#5468ff" line-width="2" padding="16"></v-sparkline>
     </v-card-title>
     <v-flex text-xs-center py-2>
-      <div class="subheading font-weight-light mb-2">Ventas para los horarios de este día</div>
+      <div class="subheading gris--text font-weight-thin mb-2">Ventas para los horarios de este día</div>
     </v-flex>
     <v-divider></v-divider>    
     <v-card-actions class="justify-center">
-        <v-btn small block to="admin/tickets" flat>Ver reporte</v-btn>
+        <v-btn small class="gris--text" block to="admin/tickets" flat>Ver reporte</v-btn>
       </v-card-actions>
   </v-card>
     <v-container>
@@ -141,4 +141,7 @@ export default {
 
 </script>
 <style scoped>
+.bg-st{
+  background-color: #f5f5fa;
+}
 </style>

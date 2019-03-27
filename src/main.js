@@ -141,7 +141,8 @@ Vue.use(Vuetify, {
 		greealg: '#3ab2bd',
 		violetalg: '#ae3e88',
 		yellowalg: '#ec8b63',
-		orangealg: '#ed5a6a'
+		orangealg: '#ed5a6a',
+		colorlogo: '#5468ff'
 
 	}
 })
