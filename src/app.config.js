@@ -45,5 +45,4 @@ export const PLACES_ALGOLIA_TOKEN = 'EXAMPLE_GEOCODING_KEY_NOT_VALID'
 export const PLACES_ALGOLIA_API_ID = 'plPDIG46ZYXW'
 
 export const KEY_TIMEZONEDB = 'EXAMPLE_VALUE_NOT_VALID'
-
-export const URL_TIMEZINEDB = 'https://api.timezonedb.com'
+export const URL_TIMEZINEDB = 'https://api.timezonedb.com/'

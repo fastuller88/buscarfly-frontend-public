@@ -84,15 +84,6 @@
 											:rules="[rules.required, rules.max40]"
 										></v-text-field>
 									</v-flex>
-								    <v-text-field
-								      v-model="timeZone.zoneName"
-											outline
-											:loading="isLoadigTimeZone"
-											readonly
-											error-messages = "No se ha podido obtener la zona horaria"
-											:error="errorTimeZone"
-								    >
-								    </v-text-field>									
 								</v-layout>
 						    <v-alert
 						      :value="alert"
@@ -101,18 +92,25 @@
 						    >
 						      Complete todos los campos y seleccione un lugar en el mapa
 						    </v-alert>
+							  <el-alert
+							  	v-if="isLoadigTimeZone == false && errorTimeZone"
+							    title="No se pudo obtener la zona horaria. Inténtalo de nuevo"
+							    type="error">
+							  </el-alert>						    
 								<v-card-actions>
 									<v-btn
 										v-if="!isEdit"
 										large
 										class="button-completion"
 										@click="submit(true)"
+										:loading="isLoadigTimeZone"
 										>Crear Lugar</v-btn
 									>
 									<v-btn
 										v-if="isEdit"
 										large
 										class="button-completion"
+										:loading="isLoadigTimeZone"
 										@click="beforeUpdate"
 										>Actualizar Lugar</v-btn
 									>
@@ -140,6 +138,7 @@
 
 <script>
 import axios from 'axios';
+var unirest = require('unirest');
 require("../../../../static/css/style.css");
 import Menu from '../Menu'
 import {
@@ -163,7 +162,7 @@ export default {
 	data() {
 		return {
 			isTour: false,
-			COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),			
+			COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
 			placesList:[],
 			alert: false,
 			data: null,
@@ -203,7 +202,7 @@ export default {
 			return (
 				this.place.type && this.place.nameStation && this.place.description
 			);
-		},			
+		},
 	},
 	mounted() {
 		this.mboxMapNewPlace = L.mapbox
@@ -239,7 +238,7 @@ export default {
 				let place = this.data;
 				this.place = place;
 				this.isEdit = true;
-				
+
       })
       .catch(e => {
         console.log(e)
@@ -250,29 +249,20 @@ export default {
 	methods: {
 
 		getTimeZone(coords){
-			this.isLoadigTimeZone= true;
-			this.errorTimeZone = false;
-			console.log("obteniedo timezone")
-			console.log(coords);
-			let query = `${URL_TIMEZINEDB}/v2.1/get-time-zone?key=${KEY_TIMEZONEDB}&format=json&by=position&lat=${coords.lat}&lng=${coords.lng}`
-      try{
-      axios.get(query)
-	        .then(function(res) {
-	        	this.timeZone = res;
-	        	this.errorTimeZone = false;
-	        	this.isLoadigTimeZone= false;
-	          console.log(res);
+			return new Promise(function(resolve, reject) {
+				let query = `${URL_TIMEZINEDB}/v2.1/get-time-zone?key=${KEY_TIMEZONEDB}&format=json&by=position&lat=${coords.lat}&lng=${coords.lng}`
+				let request = unirest.get(query)
+				.end(function (res) {
+				  if(res.status == 200){
+						resolve(res.body)	
+				  }else{
+				  	reject("No se ha podido obtener timezone")
+				  }
 
-	        })
-	        .catch(function(err) {
-	        	this.errorTimeZone = true;
-	        	this.isLoadigTimeZone= false;
-	          console.log(err);
-	        });
-        }catch(err){
-	        	this.errorTimeZone = true;
-	        	this.isLoadigTimeZone = false;        	
-        }
+				});
+			});
+
+
 		},
     showInfo(){
       this.$notify({
@@ -282,7 +272,7 @@ export default {
         // offset: 50,
         // position: 'top-left'
       });
-    },    		
+    },
 		beforeUpdate() {
 			if (this.$refs.formPlaces.validate()) {
 				this.submit(false);
@@ -292,7 +282,6 @@ export default {
 			console.log(e);
 			this.updateLocationToMap(true, e, false);
 			this.obtenerDireccion(e.latlng);
-			this.getTimeZone(e.latlng);
 			this.isVisible = true;
 		},
 		handleSuggestionsPlaces(e) {
@@ -300,10 +289,49 @@ export default {
 				return;
 			}
 		},
+		updatePlace(){
+			this.place._id = this.data._id;
+			HTTP.post("places/edit", {
+				companyId: store.state.companyId,
+				place: this.place
+			})
+				.then(res => {
+					this.showInfo();
+					this.isLoadigTimeZone = false;
+					this.$router.push(this.COMPANY_DOMAIN+'/admin/places');
+					//console.log(res.data.data);
+
+				})
+				.catch(err => {
+					console.log(err);
+          this.$store.dispatch('emitError', err);
+				});
+		},
+		savePlace(){
+			HTTP.post("places/new", {
+						companyId: store.state.companyId,
+						place: this.place
+					})
+						.then(res => {
+							console.log(res);
+							//this.dialog = true;
+							this.isLoadigTimeZone = false;
+							this.showInfo();
+							if(!this.isTour)
+								this.$router.push(this.COMPANY_DOMAIN+'/admin/places');
+							else
+								this.$router.push(this.COMPANY_DOMAIN+'/dashboard');
+						})
+						.catch(err => {
+							console.log(err);
+              this.$store.dispatch('emitError', err);
+						});			
+		},
 		submit(isNew) {
-			console.log(this.errorTimeZone)
+			//console.log(this.place)
 			//let prefix = this.place.street == '' :
-			if (this.$refs.formPlaces.validate() && this.place.latlng && !this.errorTimeZone) {
+			if (this.$refs.formPlaces.validate() && this.place.latlng) {
+				this.isLoadigTimeZone = true;
 				let name = this.place.nameStation;
 				name = name
 					.replace("Terminal", "")
@@ -330,45 +358,27 @@ export default {
 				//this.place.value = this.place.city;
 				this.place.value = this.place.label;
 
-				if (isNew) {
-					HTTP.post("places/new", {
-						companyId: store.state.companyId,
-						place: this.place
-					})
-						.then(res => {
-							console.log(res);
-							//this.dialog = true;
-							this.showInfo();
-							if(!this.isTour)
-								this.$router.push(this.COMPANY_DOMAIN+'/admin/places');
-							else
-								this.$router.push(this.COMPANY_DOMAIN+'/dashboard');
-						})
-						.catch(err => {
-							console.log(err);
-              this.$store.dispatch('emitError', err);
+					this.getTimeZone(this.place.latlng).then(result =>{
+						let tz = {
+							abbreviation: result.abbreviation,
+							zoneName: result.zoneName
+						}
+						this.place.timezone = tz;
+						if(isNew) {
+							this.savePlace()
+						}else{
+							this.updatePlace();
+						}
+						//console.log(result)
+					}).catch(err=>{
+						console.log(err)
+						this.errorTimeZone = true;
+						this.isLoadigTimeZone = false;
+					});
 
-
-						});
-				} else {
-					this.place._id = this.data._id;
-					HTTP.post("places/edit", {
-						companyId: store.state.companyId,
-						place: this.place
-					})
-						.then(res => {
-							this.showInfo();
-							this.$router.push(this.COMPANY_DOMAIN+'/admin/places');
-							//console.log(res.data.data);
-
-						})
-						.catch(err => {
-							console.log(err);
-              this.$store.dispatch('emitError', err);
-						});
-				}
 			}else{
 				if(!this.place.latlng){
+					this.isLoadigTimeZone = false;
 					this.alert = true;
 				}
 			}
@@ -384,7 +394,7 @@ export default {
 		updateLocationToMap(addPoint = true, stop, zoom = true) {
 			let type = stop.type;
 			console.log(type)
-			let icon = type == "Aeropuerto" ? 'airport' : type == 'Terminal Terrestre' ? 'bus' : type == 'Oficina' ? 'place-of-worship'  : type == 'Estación' ? 'rail': 'marker'			
+			let icon = type == "Aeropuerto" ? 'airport' : type == 'Terminal Terrestre' ? 'bus' : type == 'Oficina' ? 'place-of-worship'  : type == 'Estación' ? 'rail': 'marker'
 			if (this.estacion) this.estacion.clearLayers();
 			let geojson = [];
 			let point = {
@@ -397,7 +407,7 @@ export default {
 					"marker-color": "#5151c9",
 					// "marker-size": "large",
 					"marker-symbol": icon,
-					// "description": stop.name,					
+					// "description": stop.name,
 				}
 			};
 			geojson.push(point);
