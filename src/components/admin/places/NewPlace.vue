@@ -84,6 +84,15 @@
 											:rules="[rules.required, rules.max40]"
 										></v-text-field>
 									</v-flex>
+								    <v-text-field
+								      v-model="timeZone.zoneName"
+											outline
+											:loading="isLoadigTimeZone"
+											readonly
+											error-messages = "No se ha podido obtener la zona horaria"
+											:error="errorTimeZone"
+								    >
+								    </v-text-field>									
 								</v-layout>
 						    <v-alert
 						      :value="alert"
@@ -130,13 +139,16 @@
 </template>
 
 <script>
+import axios from 'axios';
 require("../../../../static/css/style.css");
 import Menu from '../Menu'
 import {
 	HTTP,
 	MBOX_ACC_TOKEN,
 	PLACES_ALGOLIA_TOKEN,
-	PLACES_ALGOLIA_API_ID
+	PLACES_ALGOLIA_API_ID,
+	KEY_TIMEZONEDB,
+	URL_TIMEZINEDB
 } from "../../../app.config";
 import store from "../../../store";
 import { _ } from "underscore";
@@ -156,7 +168,11 @@ export default {
 			alert: false,
 			data: null,
 			dialog: false,
+			timeZone: {
+				zoneName: '',
+			},
 			isEdit: false,
+			errorTimeZone: false,
 			place: {},
 			form: {
 				label: null,
@@ -175,6 +191,7 @@ export default {
 			isVisible: false,
 			isValid: false,
 			totalName: "",
+			isLoadigTimeZone: false,
 			rules: {
 				required: value => !!value || "Requerido",
 				max40: v => (v ? v.length <= 40 || "Máximo 40 caracteres" : true)
@@ -186,7 +203,7 @@ export default {
 			return (
 				this.place.type && this.place.nameStation && this.place.description
 			);
-		}
+		},			
 	},
 	mounted() {
 		this.mboxMapNewPlace = L.mapbox
@@ -231,6 +248,32 @@ export default {
      }
 	},
 	methods: {
+
+		getTimeZone(coords){
+			this.isLoadigTimeZone= true;
+			this.errorTimeZone = false;
+			console.log("obteniedo timezone")
+			console.log(coords);
+			let query = `${URL_TIMEZINEDB}/v2.1/get-time-zone?key=${KEY_TIMEZONEDB}&format=json&by=position&lat=${coords.lat}&lng=${coords.lng}`
+      try{
+      axios.get(query)
+	        .then(function(res) {
+	        	this.timeZone = res;
+	        	this.errorTimeZone = false;
+	        	this.isLoadigTimeZone= false;
+	          console.log(res);
+
+	        })
+	        .catch(function(err) {
+	        	this.errorTimeZone = true;
+	        	this.isLoadigTimeZone= false;
+	          console.log(err);
+	        });
+        }catch(err){
+	        	this.errorTimeZone = true;
+	        	this.isLoadigTimeZone = false;        	
+        }
+		},
     showInfo(){
       this.$notify({
         title: "Exitoso",
@@ -249,6 +292,7 @@ export default {
 			console.log(e);
 			this.updateLocationToMap(true, e, false);
 			this.obtenerDireccion(e.latlng);
+			this.getTimeZone(e.latlng);
 			this.isVisible = true;
 		},
 		handleSuggestionsPlaces(e) {
@@ -257,9 +301,9 @@ export default {
 			}
 		},
 		submit(isNew) {
-			//console.log(this.place)
+			console.log(this.errorTimeZone)
 			//let prefix = this.place.street == '' :
-			if (this.$refs.formPlaces.validate() && this.place.latlng) {
+			if (this.$refs.formPlaces.validate() && this.place.latlng && !this.errorTimeZone) {
 				let name = this.place.nameStation;
 				name = name
 					.replace("Terminal", "")
@@ -383,7 +427,7 @@ export default {
 				18,
 				street => {
 					var direccion = street[0].properties;
-					//console.log(street);
+					console.log(street);
 					//var calle = direccion.road;
 
 					let name =

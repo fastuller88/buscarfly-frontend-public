@@ -1,6 +1,6 @@
 <template>
   <div id="panelStastistics">
-  <v-card  class="mx-auto card-resultado" max-width="350" flat>
+  <v-card  class="mx-auto card-st" max-width="350" flat>
     <v-card-title class="bg-st">
       <v-sparkline :smooth="16" stroke-linecap="round" height=100 :labels="labels" :value="values" color="#5468ff" line-width="2" padding="16"></v-sparkline>
     </v-card-title>
@@ -142,6 +142,10 @@ export default {
 </script>
 <style scoped>
 .bg-st{
-  background-color: #f5f5fa;
+  background-image: linear-gradient(180deg,#fff,#f5f5fa);
+}
+.card-st{
+  border-radius: 4px;
+  box-shadow: 0 4px 11px 0 rgba(37,44,97,.15), 0 1px 3px 0 rgba(93,100,148,.2) ! important;
 }
 </style>
