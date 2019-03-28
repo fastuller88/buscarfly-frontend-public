@@ -54,7 +54,7 @@
 </div>
 </template>
 <script>
-import Logo from "../../../static/img/icons/tururuta.vue"
+import Logo from "../../../static/img/icons/tururutaUnbox.vue"
 import axios from 'axios';
 import { HTTP, APP_NAME } from '../../app.config';
 

@@ -85,7 +85,7 @@
               </v-slide-y-transition>
             </v-flex>
             <v-flex xs12 mt-3 pb-5 hidden-md-and-up>
-              <v-btn large block v-show="paso == 1" color="buscar white--text" @click.native="siguiente">Continuar</v-btn>
+              <v-btn large block v-show="paso == 1" class="button-primary" color="white--text" @click.native="siguiente">Continuar</v-btn>
             </v-flex>
             <v-flex d-flex xs12>
               <!-- ++++++++++++++++++++++++++++ PASO 2 +++++++++++++++++++++++++++++++++ -->
@@ -153,8 +153,8 @@
         </v-flex>
         <v-flex xs12 sm12 md12 lg4 xl4 order-xs1 class="mt-4 pt-3">
           <SummaryTrip :key="idSummaryTrip" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros"></SummaryTrip>
-          <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block color="buscar white--text" @click.native="next" class="hidden-md-and-down">Continuar</v-btn>
-          <v-btn :loading="isCompleted" v-if="paso != 1" large block color="buscar white--text" @click.native="submit" class="hidden-md-and-down">Pagar</v-btn>
+          <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block  @click.native="next" class="white--text button-primary hidden-md-and-down">CONTINUAR</v-btn>
+          <v-btn :loading="isCompleted" v-if="paso != 1" large block color="white--text" @click.native="submit" class="button-completion hidden-md-and-down">PAGAR</v-btn>
         </v-flex>
       </v-layout>
     </v-container>
