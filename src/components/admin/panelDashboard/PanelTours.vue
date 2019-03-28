@@ -26,9 +26,12 @@
                 </div>
               </v-flex>
               <v-flex xs6>
-                <router-link :to="link(tour)" class="link-blue">
+                <router-link :to="link(tour)" class="link-blue" v-if="tour.status == 'ontime'">
                   <strong>{{tour.tramo}}</strong>
                 </router-link>
+                <div v-else>
+                   <strong class="gris--text">{{tour.tramo}}</strong>
+                </div>
                 <div class="caption">{{tour.tramo_extendido}}</div>
                 <div>
                   <v-icon :color="utilisation(tour)" small>event_seat</v-icon>
@@ -212,7 +215,7 @@ export default {
     HTTP.post('schedule/find/oneday', data)
       .then(response => {
         this.tours = response.data
-        //console.log(this.tours)
+        console.log(this.tours)
         this.tourOriginal = this.tours;
         this.isCompleted = true;
 
