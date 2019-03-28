@@ -25,7 +25,7 @@
 				<v-flex xs1>
 					<v-layout wrap row>
 						<v-flex xs12 text-xs-center>
-							<span class="subheading green--text">$ {{data.passanger ? data.passanger.value : ''}}</span>
+							<span class="subheading green--text">{{data.currency.symbol}} {{data.passanger ? data.passanger.value : ''}}</span>
 						</v-flex>
 						<v-flex x12 text-xs-center>
 							<span :class="getColorStatus(data.status)">{{getStatus(data.status)}}</span>

@@ -13,7 +13,7 @@
                 <span class="headline">Boletos</span><br />
                 <span class="gris--text subheading">Listado boletos</span><br />
                 <span class="negro--text subheading highlighted">Boletos</span><span class="ml-1 counter">{{listTickets.length}}</span>
-                <span class="ml-5 negro--text subheading highlighted">Monto total</span><span class="ml-2 subheading highlighted green--text">$ {{listTickets.length > 0 ? getTotal() : '0.00'}}</span>
+                <span class="ml-5 negro--text subheading highlighted">Monto total</span><span class="ml-2 subheading highlighted green--text">{{listTickets.length > 0 ? listTickets[0].currency.symbol : '$' }} {{listTickets.length > 0 ? getTotal() : '0.00'}}</span>
               </div>
             </v-flex>
             <v-spacer></v-spacer>

@@ -38,6 +38,7 @@
     "underscore": "^1.9.0",
     "unirest": "^0.6.0",
     "uuid": "^3.3.2",
+    "v-money": "^0.8.1",
     "voo-i18n": "^1.0.10",
     "vue": "^2.6.7",
     "vue-chartist": "^2.2.0",

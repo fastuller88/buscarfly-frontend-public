@@ -290,6 +290,7 @@ export default {
 			}
 		},
 		updatePlace(){
+			console.log("update place")
 			this.place._id = this.data._id;
 			HTTP.post("places/edit", {
 				companyId: store.state.companyId,

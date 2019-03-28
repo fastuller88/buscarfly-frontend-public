@@ -73,7 +73,7 @@
                         <span class="body-1 gris--text">Monto a favor del pasajero</span><br/>
                         <el-form :model="dataCancel" :rules="rulesCancel" ref="cancelForm">
                           <el-form-item  label-width="0" prop="valueForClient">
-                            <el-input v-model="dataCancel.valueForClient"></el-input>
+                            <el-input v-money="money"   v-model.lazy="dataCancel.valueForClient"></el-input>
                           </el-form-item>
                          </el-form>
                       </v-flex>
@@ -175,6 +175,7 @@
 </template>
 <script>
 // import ViewCardRoute from './ViewCardRoute'
+import {VMoney} from 'v-money'
 import print from 'print-js'
 import moment from 'moment'
 import Menu from '../Menu';
@@ -191,8 +192,11 @@ export default {
     Menu,
     TicketViewCard
   },
+  directives: {money: VMoney},  
   data() {
     var valdateDevolution = (rule, value, callback) => {
+      console.log(value)
+      value = value.split(' ')[1];
       if (value === '') {
         callback(new Error('Requerido'));
       } else {
@@ -203,6 +207,14 @@ export default {
       }
     };
     return {
+      money: {
+        decimal: '.',
+        thousands: '',
+        prefix: '$ ',
+        suffix: '',
+        precision: 2,
+        masked: false /* doesn't work with directive */
+      },      
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       isCompleted: true,
       isCancelTicket: false,
@@ -296,12 +308,13 @@ export default {
 
       this.$refs["cancelForm"].validate((valid) => {
           if (valid) {
+            let moneyForClient = this.dataCancel.valueForClient.split(' ')[1];
             this.$Progress.start();
             let data = {
               idTour: this.idTour,
               idTicket: this.idTicket,
               number: this.ticket.passanger.number,
-              value: this.ticket.passanger.value - this.dataCancel.valueForClient
+              value: parseFloat(this.ticket.passanger.value - moneyForClient)
             }
             HTTP.post('admin/tickets/cancel', data)
               .then(response => {
@@ -309,7 +322,7 @@ export default {
                 console.log(result)
                 this.showInfo();
                 this.$Progress.finish();
-                this.$router.replace(this.COMPANY_DOMAIN+"/admin/tickets");
+                this.$router.go(-1);
                 //console.log(response)
 
               })

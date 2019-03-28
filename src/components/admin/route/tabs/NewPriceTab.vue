@@ -32,6 +32,7 @@
                 <v-flex xs12 md12 text-xs-left mt-1 px-3>
                   <span class="highlighted subheading">Nombre del grupo de precios</span>
                 </v-flex>
+
                 <v-flex xs12 md4 text-xs-left selected="false" px-3>
                   <v-text-field counter="40" placeholder="Regular, feriado, etc." single-line label="Nombre" v-model="priceName" :rules="[rules.required, rules.max]" outline></v-text-field>
                 </v-flex>
@@ -41,12 +42,12 @@
                         <span class="font-weight-thin gris--text"><strong>Ventanilla:</strong> Precios a los que vendes en tus oficinas
                         </span><br/>
                         <span class="font-weight-thin gris--text"><strong>Internet:</strong> Precios de ventas en internet. {{APP_NAME}} aumenta el valor de las comisiones por lo que <strong>recomendamos que sean los mismos que en ventanilla.</strong>
-                        </span><br/>                            
+                        </span><br/>
                         <span class="font-weight-thin gris--text"><strong>Puntos de venta:</strong> Precios a los que vendes en puntos de ventas externos, como pueden ser agencias de viajes u otras tiendas (post-pago). Estos precios estarán solamente disponibles para tus usuarios vendedores externos.
-                        </span><br/><br/>    
+                        </span><br/><br/>
                       <span class="gris--text subheading">Estos son los tramos de tu ruta. Activa haciendo click
                         en <strong>vender boletos en este tramo</strong> para
-                        cofigurar los diferentes precios</span><br/>                                       
+                        cofigurar los diferentes precios</span><br/>
                     </v-flex>
                     <v-layout row wrap v-for="(track, index) in listTrackPrices" :key="index" align-center justify-center>
                       <v-flex xs12 mb-4>
@@ -110,14 +111,11 @@
                                   }}</span>
                               </v-flex>
                               <v-flex md1 t text-xs-rigth d-inline-flex my-auto class="align-center justify-center">
-                                <v-checkbox @change="handleActiveChanel(type)" :readonly="type.name == 'default'" v-model="type.active"></v-checkbox>
+                                <v-checkbox  :readonly="type.name == 'default'" v-model="type.active"></v-checkbox>
                               </v-flex>
                               <v-flex md2>
-                                <v-text-field v-if="type.active" :ref="'txt' + index + indexm" :id="'txt' + index + indexm" single-line @keypress="stripTheGarbage($event)" label="Precio" prepend-inner-icon="attach_money" v-model="type.types.adult" @blur="
-																		type.types.adult = formatDollars(
-																			type.types.adult
-																		)
-																	" :disabled="!type.active" :rules="[
+
+                                <v-text-field   v-if="type.active" :ref="'txt' + index + indexm" :id="'txt' + index + indexm" single-line  label="Precio"  v-money="money"  v-model.lazy="type.types.adult" :disabled="!type.active" :rules="[
 																		rules.required,
 																		rules.cantidad(
 																			type.types.adult,
@@ -126,11 +124,7 @@
 																	]" outline></v-text-field>
                               </v-flex>
                               <v-flex md2>
-                                <v-text-field single-line v-if="type.active" @keypress="stripTheGarbage($event)" :disabled="!type.active" label="Precio" prepend-inner-icon="attach_money" v-model="type.types.child" @blur="
-																		type.types.child = formatDollars(
-																			type.types.child
-																		)
-																	" :rules="[
+                                <v-text-field single-line v-if="type.active" v-money="money" :disabled="!type.active" label="Precio"  v-model.lazy="type.types.child" :rules="[
 																		rules.required,
 																		rules.cantidad(
 																			type.types.child,
@@ -139,11 +133,7 @@
 																	]" outline></v-text-field>
                               </v-flex>
                               <v-flex md2>
-                                <v-text-field single-line v-if="type.active" @keypress="stripTheGarbage($event)" :disabled="!type.active" label="Precio" prepend-inner-icon="attach_money" v-model="type.types.senior" @blur="
-																		type.types.senior = formatDollars(
-																			type.types.senior
-																		)
-																	" :rules="[
+                                <v-text-field single-line v-if="type.active" v-money="money" :disabled="!type.active" label="Precio"  v-model.lazy="type.types.senior" :rules="[
 																		rules.required,
 																		rules.cantidad(
 																			type.types.senior,
@@ -152,11 +142,7 @@
 																	]" outline></v-text-field>
                               </v-flex>
                               <v-flex md2>
-                                <v-text-field v-if="type.active" single-line :disabled="!type.active" @keypress="stripTheGarbage($event)" label="Precio" prepend-inner-icon="attach_money" v-model="type.types.special" @blur="
-																		type.types.special = formatDollars(
-																			type.types.special
-																		)
-																	" :rules="[
+                                <v-text-field v-if="type.active" single-line :disabled="!type.active" v-money="money"  label="Precio"  v-model.lazy="type.types.special"  :rules="[
 																		rules.required,
 																		rules.cantidad(
 																			type.types.special,
@@ -200,7 +186,8 @@
     </v-dialog>
   </div>
 </template>
-<script scoped>
+<script>
+import {VMoney} from 'v-money'
 require("../../../../../static/css/style.css");
 import { _ } from "underscore";
 import Menu from "../../Menu";
@@ -214,8 +201,18 @@ export default {
     MenuTabs,
     Menu
   },
+  directives: {money: VMoney},
   data() {
     return {
+        price: 123.45,
+        money: {
+          decimal: '.',
+          thousands: '',
+          prefix: '$ ',
+          suffix: '',
+          precision: 2,
+          masked: false /* doesn't work with directive */
+        },
     	APP_NAME: APP_NAME,
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       loading: false,
@@ -223,6 +220,7 @@ export default {
       dataMenu: [],
       data: [],
       route: "",
+      currencyCompany: {},
       isVisbleNew: false,
       form: {
         number: "",
@@ -236,8 +234,9 @@ export default {
         existe_codigo: v => this.existeCodigo(v) || "Ya existe este código",
         max: v => v.length <= 40 || "Máximo 40 caracteres",
         cantidad: (v, active) => {
+          let val = v.split(' ')[1];
           if (active)
-            if (v > 0) return true;
+            if (val > 0) return true;
             else return "Valor cero";
           else return true;
         },
@@ -260,7 +259,7 @@ export default {
       prices: {
         _id: "",
         name: "",
-        currency: "USD",
+        currency: "",
         types: []
       },
       dialog: false,
@@ -309,6 +308,7 @@ export default {
       type.types.senir = "0.00";
       type.types.special = "0.00";
     },
+    /*Ya no se usa*/
     formatDollars(price) {
       if (price) {
         var num = price;
@@ -337,6 +337,7 @@ export default {
         return num;
       }
     },
+    /*ya no se usa*/
     stripTheGarbage(e) {
       if ((e.keyCode < 48 && e.keyCode !== 46) || e.keyCode > 59) {
         e.preventDefault();
@@ -371,12 +372,32 @@ export default {
       return result;
     },
     submit(isNew = true) {
+
+      if(this.priceName == ""){
+        window.scrollTo(0,0);
+      }
       if (this.$refs.formPrices.validate()) {
+      let cloneListTrackPrices = JSON.parse( JSON.stringify( this.listTrackPrices ) );
+      _.each(this.listTrackPrices, (prices, idxpri)=>{
+        _.each(prices.types, (tp, idxp)=>{
+          _.each(tp.types, (t, idxt)=>{
+            let price = t;
+            price = price.split(" ");
+            if(price.length > 1){
+              price = price[price.length - 1]
+            }
+            else{
+              price = t;
+            }
+            cloneListTrackPrices[idxpri].types[idxp].types[idxt] = price;
+          })
+        })
+      })
         _.map(this.routeSelected.tracks, (track, index) => {
-          this.listTrackPrices[index].name = this.priceName.toUpperCase();
+          cloneListTrackPrices[index].name = this.priceName.toUpperCase();
           //console.log(!_.has(track, "prices"));
           if (!_.has(track, "prices")) track["prices"] = [];
-          return track.prices.push(this.listTrackPrices[index]);
+          return track.prices.push(cloneListTrackPrices[index]);
           //return track;
         });
         let data = {
@@ -404,10 +425,31 @@ export default {
       }
     },
     submitEdit() {
+      if(this.priceName == ""){
+        window.scrollTo(0,0);
+      }
+      let cloneListTrackPrices = JSON.parse( JSON.stringify( this.listTrackPrices ) );
+
       if (this.$refs.formPrices.validate()) {
         this.$Progress.start();
         this.loading = true;
-        let dataEdited = _.map(this.listTrackPrices, (price, index) => {
+      _.each(this.listTrackPrices, (prices, idxpri)=>{
+        _.each(prices.types, (tp, idxp)=>{
+          _.each(tp.types, (t, idxt)=>{
+            let price = t;
+            price = price.split(" ");
+            if(price.length > 1){
+              price = price[price.length - 1]
+            }
+            else{
+              price = t;
+            }
+            cloneListTrackPrices[idxpri].types[idxp].types[idxt] = price;
+          })
+        })
+      })
+
+        let dataEdited = _.map(cloneListTrackPrices, (price, index) => {
           price.name = this.priceName.toUpperCase();
           return price
         });
@@ -472,7 +514,7 @@ export default {
           _id: idx,
           name: this.priceName,
           isbooking: false,
-          currency: "USD",
+          currency: this.currencyCompany,
           types: [{
               name: "default",
               active: true,
@@ -559,9 +601,12 @@ export default {
         .then(response => {
           let result = response.data;
           this.data = result.data[0];
+          this.currencyCompany = this.data.currency;
+          this.prices = this.currencyCompany;
+          this.money.prefix = this.currencyCompany.symbol + " ";
           this.handleChangeRoute();
           this.$Progress.finish();
-          //console.log(this.data);
+          console.log(this.data);
         })
         .catch(e => {
           console.log(e);
@@ -586,3 +631,8 @@ export default {
 };
 
 </script>
+<style scoped>
+.v-input input {
+    text-align: right ! important;
+}
+</style>

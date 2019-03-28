@@ -46,7 +46,7 @@
 																	<span class="caption">{{track.lugar_destino.name}}</span>
 																</v-flex>
 																<v-flex text-xs-center xs4 pl-3>
-																	<v-switch readonly solo v-model="track.prices[idPrice].isbooking"  color="fly"  label="Vendes boleto en este tramo"></v-switch>
+																	<v-switch readonly solo v-model="track.prices[idPrice].isbooking"  color="greengit"  label="Vendes boleto en este tramo"></v-switch>
 																</v-flex>
 
 															</v-layout>
@@ -92,13 +92,11 @@
 																				  v-if="type.active"
 																				  readonly
 																				 	single-line
-																					@keypress="stripTheGarbage($event)"
 																          label="Precio"
-																          prepend-inner-icon="attach_money"
+
 																					v-model="type.types.adult"
-																				  @blur="type.types.adult=formatDollars(type.types.adult)"
-																					disabled
-																          :rules="[rules.required, rules.cantidad(type.types.adult, type.active)]"
+																				  																		disabled
+
 														            	outline
 																				></v-text-field>
 																			</v-flex>
@@ -106,13 +104,11 @@
 																				<v-text-field
 																				 	single-line
 																				 	v-if="type.active"
-																					@keypress="stripTheGarbage($event)"
 																					disabled
 																          label="Precio"
-																          prepend-inner-icon="attach_money"
+
 																					v-model="type.types.child"
-																          @blur="type.types.child=formatDollars(type.types.child)"
-																          :rules="[rules.required, rules.cantidad(type.types.child, type.active)]"
+
 														            	outline
 																				></v-text-field>
 																			</v-flex>
@@ -120,13 +116,11 @@
 																				<v-text-field
 																				 	single-line
 																				 	v-if="type.active"
-																					@keypress="stripTheGarbage($event)"
 																					disabled
 																          label="Precio"
-																          prepend-inner-icon="attach_money"
+
 																					v-model="type.types.senior"
-																          @blur="type.types.senior=formatDollars(type.types.senior)"
-																          :rules="[rules.required, rules.cantidad(type.types.senior, type.active)]"
+
 														            	outline
 																				></v-text-field>
 																			</v-flex>
@@ -135,12 +129,8 @@
 																					v-if="type.active"
 																				 	single-line
 																				 	disabled
-																					@keypress="stripTheGarbage($event)"
 																          label="Precio"
-																          prepend-inner-icon="attach_money"
 																					v-model="type.types.special"
-																          @blur="type.types.special=formatDollars(type.types.special)"
-																          :rules="[rules.required, rules.cantidad(type.types.special, type.active)]"
 														            	outline
 																				></v-text-field>
 																			</v-flex>

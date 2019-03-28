@@ -64,7 +64,7 @@ export default {
     stopLoading(){
       setTimeout(()=>{
          this.$emit("loading", false);
-      },2000);
+      },500);
     },
     getColor() {
       //console.log(this.data)

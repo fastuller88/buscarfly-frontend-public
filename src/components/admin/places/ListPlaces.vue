@@ -60,6 +60,9 @@
 		          			<v-flex xs12>
 		          				<strong class="gris--text">Decripción: </strong><span class="gris--text">{{place.description}}</span>
 		          			</v-flex>
+		          			<v-flex xs12>
+		          				<strong class="gris--text">Zona horaria: </strong><span class="gris--text">{{place.timezone ? place.timezone.zoneName : ''}}</span>
+		          			</v-flex>		          			
 		          			</v-layout>
 	          			</v-flex>
 	          			<v-flex xs3  text-xs-right >
