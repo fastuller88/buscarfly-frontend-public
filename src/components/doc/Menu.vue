@@ -32,7 +32,7 @@
         <v-layout row wrap align-center>
           <v-flex xs12 text-xs-left my-auto>
             <router-link to="/" class="caja-logo2 px-1">
-              <Logo size="32px" fillColor="#5468FF"></Logo> <span class="logo-app">{{APP_NAME}}</span>
+              <Logo size="31px" fillColor="#5468FF"></Logo> <span class="logo-app">{{APP_NAME}}</span>
             </router-link>
           </v-flex>
         </v-layout>

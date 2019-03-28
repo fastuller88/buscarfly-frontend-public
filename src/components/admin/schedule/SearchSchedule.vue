@@ -77,7 +77,13 @@
                   </v-menu>
                 </v-flex> -->
                 <v-flex >
-                  <el-button @click="buscarToGo" style='width:100%; height:38px' type="danger" class='body-2 pa-2'>Buscar</el-button>
+
+                  <v-layout align-start justify-center row fill-height px-2>
+                    <v-btn  block @click="buscarToGo" class="button-primary" color="white--text">Buscar</v-btn>
+                  </v-layout>                       
+
+                  <!-- <el-button @click="buscarToGo" style='width:100%; height:38px' type="danger" class='body-2 pa-2'>Buscar</el-button> -->
+               
                 </v-flex>
               </v-layout>
             </v-card>

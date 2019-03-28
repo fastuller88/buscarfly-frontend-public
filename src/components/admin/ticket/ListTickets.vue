@@ -54,9 +54,9 @@
                   <el-input v-model="codeTicket" size='small' style="width:100%" clearable></el-input>
                 </v-flex>
                 <v-flex xs12 md2>
-                  <v-layout row wrap  v-if="!isQueryListaPassangers">
+                  <v-layout row wrap v-if="!isQueryListaPassangers">
                     <v-flex xs12>
-                      <el-date-picker  style="width:100%" size='small' v-model="desde" type="date" placeholder="Desde" format="dd-MM-yyyy" value-format="dd-MM-yyyy">
+                      <el-date-picker style="width:100%" size='small' v-model="desde" type="date" placeholder="Desde" format="dd-MM-yyyy" value-format="dd-MM-yyyy">
                       </el-date-picker>
                     </v-flex>
                     <v-flex xs12>
@@ -69,19 +69,19 @@
                 <v-flex xs12 md2>
                   <v-layout row wrap>
                     <v-flex xs12>
-                  <el-select clearable v-model="trackSeleted" filterable size='small' placeholder="Trayecto" style="width:100%">
-                    <el-option v-for="item, index in listTracks" :key="index" :label="item" :value="item">
-                    </el-option>
-                  </el-select>
-                </v-flex>
-                    <v-flex xs12  v-if="!isQueryListaPassangers">
+                      <el-select clearable v-model="trackSeleted" filterable size='small' placeholder="Trayecto" style="width:100%">
+                        <el-option v-for="item, index in listTracks" :key="index" :label="item" :value="item">
+                        </el-option>
+                      </el-select>
+                    </v-flex>
+                    <v-flex xs12 v-if="!isQueryListaPassangers">
                       <el-date-picker style="width:100%" size='small' @change="handlerChangeDeparture" v-model="dateDeparture" type="date" placeholder="Partida" format="dd-MM-yyyy" value-format="dd-MM-yyyy">
                       </el-date-picker>
                     </v-flex>
-                 <v-flex xs12  v-if="!isQueryListaPassangers">
-                  <el-input v-model="numTransport"  placeholder="N° Transporte"  size='small'  clearable></el-input>
-                </v-flex>
-                </v-layout>
+                    <v-flex xs12 v-if="!isQueryListaPassangers">
+                      <el-input v-model="numTransport" placeholder="N° Transporte" size='small' clearable></el-input>
+                    </v-flex>
+                  </v-layout>
                 </v-flex>
                 <v-flex xs12 md1>
                 </v-flex>
@@ -91,8 +91,11 @@
                 <v-flex xs12 md2>
                   <el-input v-model="agent" size='small' style="width:100%" clearable></el-input>
                 </v-flex>
-                <v-flex xs12 md1 text-xs-right>
-                  <el-button @click="getData()" style='height:38px, width:100%' type="danger" class='body-2 pa-2'>Buscar</el-button>
+                <v-flex xs12 md1 text-xs-right ma-0>
+                  <v-layout align-start justify-center row fill-height>
+                    <v-btn small block @click="getData()" class="button-primary" color="white--text">Buscar</v-btn>
+                  </v-layout>
+                  <!-- <el-button @click="getData()" style='height:38px, width:100%' class='button-primary body-2 pa-2 white--text'>Buscar</el-button> -->
                 </v-flex>
                 <!--                 <v-flex xs1></v-flex> -->
                 <!--                 <v-flex xs1></v-flex> -->
@@ -132,15 +135,15 @@
         <v-card-actions class="pt-3">
           <v-layout row wrap>
             <v-flex xs12 text-xs-center mt-3>
-              <v-btn  color="button-secondary" @click.native="dialog=!dialog">Cerrar</v-btn>
-              <v-btn  class="button-completion" @click.native="$refs.passboard.print()">
+              <v-btn color="button-secondary" @click.native="dialog=!dialog">Cerrar</v-btn>
+              <v-btn class="button-completion" @click.native="$refs.passboard.print()">
                 <v-icon class="mr-1">print</v-icon>Reimprimir
               </v-btn>
             </v-flex>
           </v-layout>
         </v-card-actions>
       </v-card>
-    </v-dialog>    
+    </v-dialog>
   </div>
 </template>
 <script>
@@ -205,32 +208,32 @@ export default {
     }
   },
   methods: {
-    hanlderTicketSelected(val){
-        //console.log(val);
-        this.tour = {
-          company: val.company,
-          unity: val.unity,
-          departure: val.departure,
-          shortdate: val.shortdate,
-          lugar_origen: val.route.tracks[0].lugar_origen,
-          lugar_destino: val.route.tracks[0].lugar_destino,
-          tramo_corto: val.route.trayecto_corto,
-        }
-        val.passanger.ticket_code = val.ticket_code;
-        this.passangerPassBoard = [val.passanger];
-        //console.log(val)
-        this.dialog = true;
+    hanlderTicketSelected(val) {
+      //console.log(val);
+      this.tour = {
+        company: val.company,
+        unity: val.unity,
+        departure: val.departure,
+        shortdate: val.shortdate,
+        lugar_origen: val.route.tracks[0].lugar_origen,
+        lugar_destino: val.route.tracks[0].lugar_destino,
+        tramo_corto: val.route.trayecto_corto,
+      }
+      val.passanger.ticket_code = val.ticket_code;
+      this.passangerPassBoard = [val.passanger];
+      //console.log(val)
+      this.dialog = true;
     },
-    updateNumberPassBoard(val){
-        this.dialog = false;
-    },    
-    handlerChangeDeparture(){
+    updateNumberPassBoard(val) {
+      this.dialog = false;
+    },
+    handlerChangeDeparture() {
       this.desde = "";
       this.hasta = "";
     },
     getTotal() {
       return _.reduce(this.listTickets, function(memo, ticket) {
-        return memo + parseFloat(ticket.passanger ? ticket.passanger.value :0.00);
+        return memo + parseFloat(ticket.passanger ? ticket.passanger.value : 0.00);
       }, 0.00);
     },
     makeListPassanger() {
@@ -262,7 +265,7 @@ export default {
           n: contador++,
           boleto: ticket.ticket_code,
           fecha_venta: moment(ticket.date_created).format("DD-MM-YYYY"),
-          fecha_salida:  moment(ticket.shortdate).format("DD-MM-YYYY"),
+          fecha_salida: moment(ticket.shortdate).format("DD-MM-YYYY"),
           pasajero: ticket.passanger ? ticket.passanger.name + ' ' + ticket.passanger.last_name : '',
           asiento: ticket.passanger ? ticket.passanger.number : '',
           tramo: ticket.track,
@@ -303,9 +306,9 @@ export default {
         dataToPrint = this.makeListPassanger();
         console.log(dataToPrint)
         // titleToPrint = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY");
-        title = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY") +" ** Transporte: [" + this.listTickets[0].unity.number + "] " + this.listTickets[0].unity.owner + " ** Ruta: " + this.listTickets[0].route.name ;
+        title = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY") + " ** Transporte: [" + this.listTickets[0].unity.number + "] " + this.listTickets[0].unity.owner + " ** Ruta: " + this.listTickets[0].route.name;
         titleToPrint = title;
-       // propertiesToPrint = ['asiento', 'pasajero', 'tramo', 'agente'];
+        // propertiesToPrint = ['asiento', 'pasajero', 'tramo', 'agente'];
         propertiesToPrint = ['asiento', 'pasajero', 'tramo'];
       } else {
         dataToPrint = this.makeListReport();
@@ -338,21 +341,21 @@ export default {
     getData() {
       this.isCompleted = false;
       //console.log(moment(this.dateDeparture).isValid())
-      let shortdate =  moment(this.dateDeparture).isValid() ? moment(this.dateDeparture, "DD-MM-YYYY").format("DD-MM-YYYY") : '';
+      let shortdate = moment(this.dateDeparture).isValid() ? moment(this.dateDeparture, "DD-MM-YYYY").format("DD-MM-YYYY") : '';
       let tourId = this.$route.query.tour ? this.$route.query.tour : '';
       this.isQueryListaPassangers = tourId != '';
       let traksNames = [];
       this.$Progress.start();
       this.companyId = localStorage.getItem('companyId')
       console.log((this.hasta));
-      if(!shortdate){
+      if (!shortdate) {
         if (!this.desde) {
           this.desde = new Date();
         }
         if (!this.hasta) {
           this.hasta = new Date();
         }
-      }else{
+      } else {
         this.desde = "";
         this.hasta = "";
       }
@@ -367,7 +370,7 @@ export default {
         codeTicket: this.codeTicket,
         passanger: this.passanger,
         agent: this.agent,
-        shortdate:shortdate,
+        shortdate: shortdate,
         unity: this.numTransport,
         tour: tourId,
       }
@@ -416,7 +419,6 @@ export default {
 
 </script>
 <style scoped>
-.printing{
-  
-}
+.printing {}
+
 </style>

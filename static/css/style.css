@@ -271,20 +271,20 @@ section{
 }
 .logo-app {
   font-family: 'Montserrat', sans-serif;
-  font-size: 34px;
-  letter-spacing: -.07em;
-  font-weight: bold;
-  font-style: italic;
+  font-size: 31px;
+  letter-spacing: -.04em;
+  font-weight: 800;
+  /*font-style: italic;*/
   color: #5468FF;
   text-decoration: none;
 }
 
 .logo-app-white {
   font-family: 'Montserrat', sans-serif;
-  font-size: 34px;
-  letter-spacing: -.07em;
-  font-weight: bold;
-  font-style: italic;
+  font-size: 31px;
+  letter-spacing: -.04em;
+  font-weight:800;
+  /*font-style: italic;*/
   color: #fff;
   text-decoration: none;
 }
