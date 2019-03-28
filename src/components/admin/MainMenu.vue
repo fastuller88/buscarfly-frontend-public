@@ -1,27 +1,32 @@
 <template>
-  <div id="mainMenu" class="negro">
+  <div id="mainMenu" class="menu">
     <!--       <v-toolbar  flat class="negro container-lg" dark>     -->
-    <v-toolbar flat color="negro" dark>
-      <v-toolbar-title class="ma-0 pa-0">
-
+    <v-toolbar flat color="menu" dark>
+      <v-toolbar-title class="ma-0 pr-3">
         <router-link :to="COMPANY_DOMAIN+'/dashboard'" class="link pr-1">
+          <v-layout row wrap>
+            <v-flex>
+              <Logo size="46px" fillColor="#fff"></Logo>
+            </v-flex>
+            <v-flex>
+                <span class="logo-app-white">{{APP_NAME}}</span>
+            </v-flex>
+          </v-layout>
 
-          <span class="logo-app-white">{{APP_NAME}}</span><!-- <Logo size="32px" fillColor="#fff" ></Logo> -->
         </router-link>
-
       </v-toolbar-title>
       <v-toolbar-items class="hidden-sm-and-down ma-0 pa-0 text-xs-left">
       </v-toolbar-items>
       <v-spacer></v-spacer>
-                    <v-tooltip bottom max-width="200" color="primary">
-                      <v-icon @click="gotoPublicPage()" slot="activator" class="px-3" :color="getColor()">{{getIcon()}}</v-icon>
-                      <span v-if="getIcon()=='visibility'">Tus recorridos son visibles al público</span>
-                      <span v-else>Tus recorridos NO son visibles al público</span>
-                    </v-tooltip>
+      <v-tooltip bottom max-width="200" color="primary">
+        <v-icon @click="gotoPublicPage()" slot="activator" class="px-3" :color="getColor()">{{getIcon()}}</v-icon>
+        <span v-if="getIcon()=='visibility'">Tus recorridos son visibles al público</span>
+        <span v-else>Tus recorridos NO son visibles al público</span>
+      </v-tooltip>
       <!--       <h1 v-show="horario.logo" class="title gris--text mb-0">{{ horario.cooperativa }}</h1> -->
       <el-dropdown class="ma-0 pa-0">
         <div>
-          <img id="v-step-0" v-show="isLogo" height="35px"  :src="logo"  class="avatar-logo"></img>
+          <img id="v-step-0" v-show="isLogo" height="35px" :src="logo" class="avatar-logo"></img>
           <v-icon color="white">expand_more</v-icon>
         </div>
         <el-dropdown-menu slot="dropdown" class="my-2">
@@ -97,6 +102,11 @@ li {}
   padding: 5px
 }
 
+.menu {
+  background-color: #21243d ! important;
+  color: #fff;
+}
+
 </style>
 <script>
 import { URLWEB, APP_NAME } from "../../app.config"
@@ -112,31 +122,31 @@ export default {
   },
   data: () => ({
     APP_NAME: APP_NAME,
-    COMPANY_DOMAIN: '/'+localStorage.getItem('domain'),
+    COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
     logo: '',
     isLogo: true,
     userEmail: localStorage.getItem('userEmail')
   }),
   methods: {
-    gotoPublicPage(){
+    gotoPublicPage() {
       let priv = localStorage.getItem('private');
       //window.location.href = "https:/buscarfly.com/"+this.getDomain();
-      this.$router.push(this.COMPANY_DOMAIN+'/admin/settings/profile');
+      this.$router.push(this.COMPANY_DOMAIN + '/admin/settings/profile');
 
     },
-    getDomain(){
+    getDomain() {
       return localStorage.getItem('domain');
     },
-    getIcon(){
+    getIcon() {
       let priv = localStorage.getItem('private');
       return priv != 'true' ? 'visibility' : 'visibility_off';
     },
-    getColor(){
+    getColor() {
       let priv = localStorage.getItem('private');
       return priv != 'true' ? 'greengit' : 'gris3';
     },
     goToSettigns() {
-      this.$router.push(this.COMPANY_DOMAIN+'/admin/settings/profile')
+      this.$router.push(this.COMPANY_DOMAIN + '/admin/settings/profile')
     },
     logout() {
       this.$store.dispatch('logout')
@@ -144,9 +154,9 @@ export default {
     }
   },
   mounted() {
-    this.logo = URLWEB + "upload/" +  this.logo;
+    this.logo = URLWEB + "upload/" + this.logo;
   },
-  created(){
+  created() {
     this.logo = localStorage.getItem('logo') ? localStorage.getItem('logo') : 'company_default.svg';
   }
 };
