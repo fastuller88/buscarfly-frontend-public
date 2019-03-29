@@ -2,6 +2,7 @@
   <div id="listPrices">
     <Menu></Menu>
     <MenuTabs class="mb-4" :data="data" :active="0"></MenuTabs>
+    <div class="divi">
     <div class="container-lg">
       <v-layout row wrap justify-center align-center>
         <v-flex xs10 mt-0 v-if="data.tracks">
@@ -58,6 +59,7 @@
       </v-flex>
     </div>
   </div>
+</div>
 </template>
 <script>
 import { _ } from 'underscore'
@@ -114,3 +116,6 @@ export default {
 };
 
 </script>
+<style>
+
+</style>

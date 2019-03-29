@@ -64,7 +64,7 @@
               </v-flex>
               <v-flex xs12 mt-3>
                 <router-link :to="COMPANY_DOMAIN+'/admin/schedule/search'" class="link-blue">
-                  <span class="subheading">Boletría</span>
+                  <span class="subheading">Boletería</span>
                 </router-link><br/>
                 <span class="gris--text font-weight-thin">Busca aquí el recorrido creado para hacer una venta.</span>
               </v-flex>

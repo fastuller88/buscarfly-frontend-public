@@ -28,8 +28,10 @@
                           <v-flex xs12 text-xs-center>
                             <img src="../../../../static/img/ilustraciones/undraw_instant_support_elxh.svg" height="150px" />
                           </v-flex>
-                          <v-flex xs12 mt-3>
-                            <span class="title gris--text">Asientos no generados. Selecciona una de las siguientes unidades que has ingresado</span>
+                          <v-flex xs12 mt-3 text-xs-left>
+                            <!-- <span class="title gris--text">Asientos no generados. Selecciona una de las siguientes unidades que has ingresado</span> -->
+                            <el-alert :closable="false" title="Transporte no asignado" description="Elige una unidad de transporte de la lista." type="error">
+                            </el-alert>
                           </v-flex>
                           <v-flex xs12 mt-3>
                             <v-autocomplete single-line outline :items="listUnitys" return-object v-model="unitySelected" item-text="number" label="">
@@ -56,17 +58,19 @@
                           <v-flex xs12>
                             <v-btn class="button-completion" dark @click.native="putUnityInTour">ASIGNAR TRANSPORTE</v-btn>
                           </v-flex>
-                          <v-flex xs12 mt-3>
+                          <!--                           <v-flex xs12 mt-3>
                             <span class="gris--text">Si aún no has decidido que unidad de transporte es la que se asignará a este viaje, es buena idea seleccionar <router-link :to="COMPANY_DOMAIN+'/admin/units/list-unit'">(o crear si aún no lo has hecho)</router-link> un transporte temporal con un número de asientos discreto para evitar la sobre venta.</span>
-                          </v-flex>
+                          </v-flex> -->
                         </v-layout>
                       </v-flex>
-                      <v-flex xs12 v-if=" pasajeros.length==0 && transporteAsigado">
-                        <h2 class="fly--text">Seleccione al menos un asiento</h2>
+                      <v-flex xs12>
+                        <!-- <h2 class="violetalg--text">Seleccione al menos un asiento</h2> -->
+                        <el-alert v-if=" pasajeros.length==0 && transporteAsigado" title="Seleccione al menos un asiento" type="warning">
+                        </el-alert>
                         <!--  <LoadingCard> </LoadingCard> -->
                       </v-flex>
                       <v-flex xs12 v-if="pasajeros.length > 0" v-for="passanger, index in pasajeros">
-                         <Passang :ref="'p'+index" :isMain="index == 0" :data="passanger" @updatePassanger="updateTypePassaanger($event)"></Passang>
+                        <Passang :ref="'p'+index" :isMain="index == 0" :data="passanger" @updatePassanger="updateTypePassaanger($event)"></Passang>
                       </v-flex>
                       <v-flex xs6 mt-3 pb-5 hidden-sm-and-down>
                         <!-- <v-btn large block color="fly white--text" @click.native="siguiente">Continuar</v-btn> -->
@@ -153,7 +157,7 @@
         </v-flex>
         <v-flex xs12 sm12 md12 lg4 xl4 order-xs1 class="mt-4 pt-3">
           <SummaryTrip :key="idSummaryTrip" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros"></SummaryTrip>
-          <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block  @click.native="next" class="white--text button-primary hidden-md-and-down">CONTINUAR</v-btn>
+          <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block @click.native="next" class="white--text button-primary hidden-md-and-down">CONTINUAR</v-btn>
           <v-btn :loading="isCompleted" v-if="paso != 1" large block color="white--text" @click.native="submit" class="button-completion hidden-md-and-down">PAGAR</v-btn>
         </v-flex>
       </v-layout>
@@ -168,8 +172,8 @@
               <span class="title">Venta realizada</span>
             </v-flex>
             <v-flex xs12 class="text-align-right" mt-3>
-              <v-btn  color="button-secondary" @click.native="afterPayment">Cerrar</v-btn>
-              <v-btn  class="button-completion" @click.native="print">
+              <v-btn color="button-secondary" @click.native="afterPayment">Cerrar</v-btn>
+              <v-btn class="button-completion" @click.native="print">
                 <v-icon class="mr-1">print</v-icon>Imprimir Boleto {{numberPassBoard}}/{{passangersAfterPaid.length}}
               </v-btn>
             </v-flex>
@@ -271,7 +275,7 @@ export default {
       totalToPay: 0,
       globalSession: {},
       dataTicket: {},
-      passangersAfterPaid:[],
+      passangersAfterPaid: [],
       numberPassBoard: 1,
     };
   },
@@ -295,12 +299,12 @@ export default {
     }
   },
   methods: {
-    handlerReload(val){
+    handlerReload(val) {
       this.reloadSeats();
     },
-    updateNumberPassBoard(val){
+    updateNumberPassBoard(val) {
       this.numberPassBoard++;
-      if(this.numberPassBoard > this.passangersAfterPaid.length)
+      if (this.numberPassBoard > this.passangersAfterPaid.length)
         this.afterPayment();
     },
     print() {
@@ -415,15 +419,15 @@ export default {
       // });
 
       socket.on('disconnect', () => {
-            console.log("Desconetado " + socket.disconnected);
-            socket.close();
+        console.log("Desconetado " + socket.disconnected);
+        socket.close();
       });
 
-      socket.on('connect', ()=>{
+      socket.on('connect', () => {
         console.log("Conectado a socket " + socket.connected);
         socket.emit('ROOM', idTour);
         // Connected, let's sign-up for to receive messages for this room
-        
+
       });
 
       socket.on('USER_JOINED', (data) => {
@@ -481,7 +485,7 @@ export default {
     },
     sendSeat(seat) {
       //console.log("intentando mandar mensaje");
-      socket.emit('SEND_MESSAGE', {room: this.$route.params.idTour , seat:seat});
+      socket.emit('SEND_MESSAGE', { room: this.$route.params.idTour, seat: seat });
     },
     getUnitys() {
       let companyId = localStorage.getItem("companyId");
@@ -595,7 +599,7 @@ export default {
         this.deletePassager(seat.seat.number);
         this.seatsSelected = _.filter(this.seatsSelected, seat => { return seat.number != seatRecived.seat.number });
         this.totalSeats++
-        socket.emit('SEND_MESSAGE', {room: this.$route.params.idTour});
+        socket.emit('SEND_MESSAGE', { room: this.$route.params.idTour });
       }
       //console.log("----"+this.totalPasajeros)
 
@@ -620,7 +624,7 @@ export default {
         .then(response => {
           //luego de que se han borrado los aientos no comprados por este agente se avisa a los otros agentes o usuario
           //avisar a los otros clientes que he abandonado la página enviando en blaco los datos
-          socket.emit('SEND_MESSAGE', {room: this.$route.params.idTour});
+          socket.emit('SEND_MESSAGE', { room: this.$route.params.idTour });
         })
         .catch(e => {
           console.log(e);

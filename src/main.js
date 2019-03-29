@@ -97,8 +97,8 @@ Vue.use(Vuetify, {
 		primaryold: '#5151c9',
 		// primary: '#007eff',
 		primary: '#5151c9',
-		secondary: '#79589F',
-		accent: '#6b6bbe',
+		secondary: '#565db6',
+		accent: '#e36209',
 		// error: '#ff595e',
 		error: '#e04f69',
 		// error: '#ff595e',
@@ -142,7 +142,8 @@ Vue.use(Vuetify, {
 		violetalg: '#ae3e88',
 		yellowalg: '#ec8b63',
 		orangealg: '#ed5a6a',
-		colorlogo: '#5468ff'
+		colorlogo: '#5468ff',
+		greencompletion: '#4fab5e'
 
 	}
 })

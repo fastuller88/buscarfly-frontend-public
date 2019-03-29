@@ -45,7 +45,7 @@ export default {
       e6: 1,
       key: 1,
       show: false,
-      colorsTransition: ["secondary", "greengit"],
+      colorsTransition: ["secondary", "greencompletion"],
       color: "secondary",
       colorBussy: "gris4",
       colorIsWatching: "applecore2",

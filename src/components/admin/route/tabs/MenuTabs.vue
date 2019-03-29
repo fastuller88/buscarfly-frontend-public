@@ -101,6 +101,11 @@ export default {
 }
 .header-routes{
 	background-color: #fafbfc ! important;
-/*	border-bottom: 1px solid #e1e4e8 ! important;*/
+}
+.v-tabs__slider{
+	/*height: 3px ! important;*/
+}
+.v-tabs__div {
+	border-bottom: 1px solid #e1e4e8 ! important;
 }
 </style>

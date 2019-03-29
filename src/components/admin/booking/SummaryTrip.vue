@@ -5,7 +5,7 @@
         <div class="subheading">Detalles del Viaje</div>
         <span class="headline">{{horario.lugar_origen.city}}</span>
         <v-icon color="grey">trending_flat</v-icon><span class="ml-2 headline">{{horario.lugar_destino.city}}</span><br />
-        <small>{{horario.tramo_corto}}</small><br/>
+        <small>{{horario.tramo_corto}}</small><br />
         <span class="title mt-1"> {{passangers.length}} </span>
         <v-icon color="secondary">person</v-icon>
       </div>
@@ -13,14 +13,15 @@
     <div class="card-resumen-summary-inside">
       <v-layout row wrap>
         <v-flex d-felx xs6 text-xs-left>
-          <img v-show="horario.company.logo" height="35px" :src="url+horario.company.logo"></img><br />
+          <img v-show="horario.company.logo" height="45px" :src="url+horario.company.logo"></img><br />
         </v-flex>
         <v-flex d-felx xs6 text-xs-right>
           <span class="subheading">{{horario.company.name}}</span>
         </v-flex>
         <v-flex d-felx xs12 text-xs-right>
           <span v-if="horario.unity.number" class="headline">N° {{horario.unity.number}}</span>
-          <span v-else class="title red--text">TRANSPORTE NO ASIGNADO</span>
+          <el-alert :closable="false" v-else title="Transporte no asignado" type="error">
+          </el-alert>
         </v-flex>
         <v-flex xs12 mt-2>
           <span class="subheading">{{fechaSalidaConvert}}</span>
@@ -32,10 +33,10 @@
     </div>
     <div class="card-resumen-summary-inside">
       <v-layout row wrap>
-<!--         <v-flex xs9 class="caja-valores">
+        <!--         <v-flex xs9 class="caja-valores">
           <span class="caption">Pasajes ({{passangers.length}})</span><br /><br />
         </v-flex> -->
-<!--         <v-flex xs3 class="text-xs-right caja-valores">
+        <!--         <v-flex xs3 class="text-xs-right caja-valores">
           <span class="caption">{{$n(valorTotal, 'currency') }}</span><br /><br />
         </v-flex> -->
         <!--         <v-flex xs9 class="caja-valores">
@@ -46,8 +47,9 @@
         </v-flex>
  -->
         <v-flex xs8>
-          <span class="subheading negrita">Boletos: {{textTypesPassanger}} <!-- <span class="caption">(incluido impuestos)</span> -->
-        </span>
+          <span class="subheading negrita">Boletos: {{textTypesPassanger}}
+            <!-- <span class="caption">(incluido impuestos)</span> -->
+          </span>
         </v-flex>
         <v-flex xs4 class="text-xs-right caja-valores">
           <span class="title negrita">{{$n (valorTotal, 'currency') }}</span>
@@ -118,7 +120,7 @@ export default {
   methods: {
     reviewPrices() {
       this.textTypesPassanger = '',
-      this.listPrices = [];
+        this.listPrices = [];
       console.log("calculando")
       //console.log(this.passangers)
       let typesPrices = this.horario.prices.types[0].types;
@@ -144,7 +146,7 @@ export default {
 
       this.textTypesPassanger = _.reduce(this.listPrices, (memo, item, idx) => {
 
-        let typo = _.find(this.typesPassenger, types => {return types.value == item.type });
+        let typo = _.find(this.typesPassenger, types => { return types.value == item.type });
 
         console.log(typo)
 
@@ -180,9 +182,8 @@ export default {
 }
 
 .negrita {
-  font-weight: bold  ! important;;
+  font-weight: bold ! important;
+  ;
 }
-
-
 
 </style>

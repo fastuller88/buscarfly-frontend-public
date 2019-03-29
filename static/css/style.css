@@ -325,3 +325,8 @@ section{
   background: transparent;
   padding-right: 10px
 }
+.divi{
+    border-top: 1px solid #e1e4e8 ! important;
+    margin-top: -26px;
+    padding-top: 26px;
+  }
