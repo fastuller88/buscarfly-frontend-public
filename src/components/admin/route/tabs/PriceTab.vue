@@ -2,6 +2,7 @@
 	<div id="PriceTab">
 		<Menu></Menu>
 		<MenuTabs class="mb-4" :data="data" :active="1"></MenuTabs>
+		  <div class="divi">
 		<div class="container-lg">
 			<v-layout
 	      row
@@ -16,7 +17,7 @@
 						<span v-if="data.tracks[0].prices"  class="mr-3 highlighted gris--text">{{data.tracks[0].length === 1 ? 'Modelos de precios' : 'Modelo de precios'}}</span>
 				</v-flex>
 				<v-spacer></v-spacer>
-				<v-btn v-if="$can('create', 'prices')"  :to="COMPANY_DOMAIN+'/admin/route/'+data._id+'/prices/new'"  class="button-primary justify-end" color="primaryold white--text" small>Nuevo modelo de precios</v-btn>
+				<v-btn v-if="$can('create', 'prices')"  :to="COMPANY_DOMAIN+'/admin/route/'+data._id+'/prices/new'"  class="button-primary justify-end" color="primaryold white--text" small>Nuevos precios</v-btn>
 
 			</v-layout>
 				<v-flex xs12 mt-3>
@@ -79,6 +80,7 @@
 				</v-card-actions>
 			</v-card>
 		</v-dialog>
+		  </div>
 	</div>
 </template>
 

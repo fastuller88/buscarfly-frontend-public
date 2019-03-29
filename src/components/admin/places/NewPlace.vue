@@ -213,19 +213,19 @@ export default {
 		if (this.data !== null) {
 			//console.log(this.data);
 
-			console.log(this.place);
+			//console.log(this.place);
 			//this.obtenerDireccion(this.data.latlng);
 			//this.handleChangePlace(this.data)
 		}
 	},
 	created() {
 		this.isTour = this.$route.query.tour == 'true';
-		console.log(this.isTour)
+		//console.log(this.isTour)
 		L.mapbox.accessToken = MBOX_ACC_TOKEN;
 		if(this.$route.query.place){
     HTTP.get('company/places/' + localStorage.getItem('companyId'))
       .then(response => {
-        console.log(response)
+        //console.log(response)
         this.placesList = response.data;
 				let idPlace = this.$route.query.place
 				let filterPlace = _.filter(this.placesList, place=>{
@@ -279,7 +279,7 @@ export default {
 			}
 		},
 		changeMarker(e) {
-			console.log(e);
+			//console.log(e);
 			this.updateLocationToMap(true, e, false);
 			this.obtenerDireccion(e.latlng);
 			this.isVisible = true;
@@ -290,7 +290,7 @@ export default {
 			}
 		},
 		updatePlace(){
-			console.log("update place")
+			//console.log("update place")
 			this.place._id = this.data._id;
 			HTTP.post("places/edit", {
 				companyId: store.state.companyId,
@@ -314,7 +314,7 @@ export default {
 						place: this.place
 					})
 						.then(res => {
-							console.log(res);
+							//console.log(res);
 							//this.dialog = true;
 							this.isLoadigTimeZone = false;
 							this.showInfo();
@@ -394,7 +394,7 @@ export default {
 		},
 		updateLocationToMap(addPoint = true, stop, zoom = true) {
 			let type = stop.type;
-			console.log(type)
+			//console.log(type)
 			let icon = type == "Aeropuerto" ? 'airport' : type == 'Terminal Terrestre' ? 'bus' : type == 'Oficina' ? 'place-of-worship'  : type == 'Estación' ? 'rail': 'marker'
 			if (this.estacion) this.estacion.clearLayers();
 			let geojson = [];
@@ -438,7 +438,7 @@ export default {
 				18,
 				street => {
 					var direccion = street[0].properties;
-					console.log(street);
+					//console.log(street);
 					//var calle = direccion.road;
 
 					let name =

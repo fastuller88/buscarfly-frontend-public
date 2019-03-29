@@ -17,37 +17,37 @@
           <v-flex xs12>
             <v-card flat style='background-color:#fafbfc' class='pa-1 elevation-0'>
               <v-layout row wrap>
-                <v-flex xs12 sm3 md3 lg3>
+                <v-flex xs12 sm4 md4 lg4>
 <!--                   <el-autocomplete clearable popper-class="my-autocomplete" placeholder="Desde: Ciudad O Lugar" v-model="seleccionado_lugar_desde" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectOrigin" size='large' style="width:100%"></el-autocomplete> -->
 
               <el-select size='large' filterable  style="width:100%"  @change="handleSelectOrigin" v-model="seleccionado_lugar_desde" placeholder="Desde: Ciudad O Lugar">
                 <el-option
                   v-for="item in resultado_lugares"
                   :key="item.value"
-                  :label="item.city"
+                  :label="item.county"
                   :value="item">
-                  <span style="float: left">{{ item.city }}</span>
-                  <span style="float: right; color: #8492a6; font-size: 13px">{{ item.country }}</span>
+                  <span style="float: left">{{ item.county }}</span>
+                  <span style="float: right; color: #8492a6; font-size: 13px">{{ item.nameStation }}</span>
                 </el-option>
               </el-select>
                 </v-flex>
                 <v-icon  class="hidden-xs-only" @click="invertPlaces" color="primary">compare_arrows
                 </v-icon>
-                <v-flex xs12 sm3 md3 lg3>
+                <v-flex xs12 sm4 md4 lg4>
 <!--                   <el-autocomplete clearable v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad O Lugar" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectFinish" style="width:100%"></el-autocomplete>
                  -->
                 <el-select size='large' filterable  @change="handleSelectFinish" style="width:100%" v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad O Lugar">
                   <el-option
                     v-for="item in resultado_lugares"
                     :key="item.value"
-                    :label="item.city"
+                    :label="item.county"
                     :value="item">
-                    <span style="float: left">{{ item.city }}</span>
-                    <span style="float: right; color: #8492a6; font-size: 13px">{{ item.country }}</span>
+                    <span style="float: left">{{ item.county }}</span>
+                    <span style="float: right; color: #8492a6; font-size: 13px">{{ item.nameStation }}</span>
                   </el-option>
                 </el-select>
               </v-flex>
-                <v-flex xs12 sm2 md2 lg3>
+                <v-flex xs12 sm2 md2 lg2>
                   <el-date-picker v-model="dateSalida" type="date" style='width:100%' placeholder="Ida" format="dddd dd MMM" value-format="dd-MM-yyyy" :picker-options="pickerOptionsSalida">
                   </el-date-picker>
                 </v-flex>
@@ -106,7 +106,7 @@
                     <span class="texto-titulos-filtros body-2">TERMINALES</span>
                   </v-flex>
                   <v-flex xs12>
-                    <span class="texto-titulos-filtros body-2 text-capitalize">{{placeOriginSelected !=null ? placeOriginSelected.city : ''}}</span>
+                    <span class="texto-titulos-filtros body-2 text-capitalize">{{placeOriginSelected !=null ? placeOriginSelected.county : ''}}</span>
                   </v-flex>
                   <v-flex xs12 mb-1 py-0>
                     <div v-for="item in salidas" style="max-width: 300px;" class="pr-2">
@@ -114,7 +114,7 @@
                     </div>
                   </v-flex>
                   <v-flex xs12>
-                    <span class="texto-titulos-filtros body-2 text-capitalize">{{placeFinishSelected!=null ? placeFinishSelected.city : ''}}</span>
+                    <span class="texto-titulos-filtros body-2 text-capitalize">{{placeFinishSelected!=null ? placeFinishSelected.county : ''}}</span>
                   </v-flex>
                   <v-flex xs12 mb-1 py-0>
                     <div v-for="item in llegadas" style="max-width: 300px;" class="pr-2">
@@ -350,8 +350,8 @@ export default {
       let aux = this.placeOriginSelected;
       this.placeOriginSelected = this.placeFinishSelected;
       this.placeFinishSelected = aux;
-      this.seleccionado_lugar_desde = this.placeOriginSelected.city;
-      this.seleccionado_lugar_hasta = this.placeFinishSelected.city;
+      this.seleccionado_lugar_desde = this.placeOriginSelected.county;
+      this.seleccionado_lugar_hasta = this.placeFinishSelected.county;
 
     },
     clear() {
@@ -379,7 +379,7 @@ export default {
       _.each(filtroSalidas, function(s) {
         _.each(filtroLlegadas, function(l) {
           horario = _.filter(vm.horarioOriginal, function(h) {
-            console.log(s.lugar_origen)
+            //console.log(s.lugar_origen)
             return (s.lugar_origen.name == h.lugar_origen.name) && (l.lugar_destino.name == h.lugar_destino.name);
           });
           _.each(horario, function(horario) {
@@ -451,7 +451,7 @@ export default {
       //if(this.seleccionado_lugar_desde!= "" && this.seleccionado_lugar_hasta!="")
       this.isLoading = true;
       if (this.placeOriginSelected && this.placeFinishSelected) {
-        this.$router.push(`?ocity=${this.placeOriginSelected.city}&ocountry=${this.placeOriginSelected.country}&dcity=${this.placeFinishSelected.city}&dcountry=${this.placeFinishSelected.country}&date=${moment(this.dateSalida, "DD-MM-YYYY").format("DD-MM-YYYY")}`)
+        this.$router.push(`?ocity=${this.placeOriginSelected.county}&ocountry=${this.placeOriginSelected.country}&dcity=${this.placeFinishSelected.county}&dcountry=${this.placeFinishSelected.country}&date=${moment(this.dateSalida, "DD-MM-YYYY").format("DD-MM-YYYY")}`)
 
         this.buscar();
       } else {
@@ -469,16 +469,16 @@ export default {
           this.isLoading = true;
           this.timeDeparture = [0, 24]
           this.seleccionado_lugar_desde = _.filter(this.resultado_lugares, lugar => {
-            return lugar.city == this.$route.query.ocity && lugar.country == this.$route.query.ocountry
+            return lugar.county == this.$route.query.ocity && lugar.country == this.$route.query.ocountry
           });
           this.placeOriginSelected = this.seleccionado_lugar_desde[0];
-          this.seleccionado_lugar_desde = this.placeOriginSelected.city;
+          this.seleccionado_lugar_desde = this.placeOriginSelected.county;
 
           this.seleccionado_lugar_hasta = _.filter(this.resultado_lugares, lugar => {
-            return lugar.city == this.$route.query.dcity && lugar.country == this.$route.query.dcountry
+            return lugar.county == this.$route.query.dcity && lugar.country == this.$route.query.dcountry
           });
           this.placeFinishSelected = this.seleccionado_lugar_hasta[0];
-          this.seleccionado_lugar_hasta = this.placeFinishSelected.city
+          this.seleccionado_lugar_hasta = this.placeFinishSelected.county
 
           localStorage.setItem('seleccionado_lugar_desde', JSON.stringify(this.placeOriginSelected));
           localStorage.setItem('seleccionado_lugar_hasta', JSON.stringify(this.placeFinishSelected));
@@ -496,7 +496,7 @@ export default {
               companyId: companyId,
               date_salida: fechaEnviar
             }
-            //console.log(data)
+            console.log(data)
 
             HTTP.post('schedule/find/', data)
               .then(response => {
@@ -516,7 +516,7 @@ export default {
             this.horarios = []
           }
 
-          console.log(this.seleccionado_lugar_hasta)
+          //console.log(this.seleccionado_lugar_hasta)
         })
         .catch(e => {
           console.log(e)
@@ -550,7 +550,7 @@ export default {
 
     },
     handleSelectOrigin(item) {
-      console.log(item)
+      //console.log(item)
       this.placeOriginSelected = item
     },
     handleSelectFinish(item) {
@@ -659,11 +659,11 @@ export default {
 
     if (localStorage.getItem('seleccionado_lugar_desde')) {
       let origenValue = this.placeOriginSelected = JSON.parse(localStorage.getItem('seleccionado_lugar_desde'));
-      this.seleccionado_lugar_desde = origenValue.city || ''
+      this.seleccionado_lugar_desde = origenValue.county || ''
     }
     if (localStorage.getItem('seleccionado_lugar_hasta')) {
       let destinoValue = this.placeFinishSelected = JSON.parse(localStorage.getItem('seleccionado_lugar_hasta'));
-      this.seleccionado_lugar_hasta = destinoValue.city || ''
+      this.seleccionado_lugar_hasta = destinoValue.county || ''
     }
 
     //console.log(localStorage.getItem('seleccionado_lugar_hasta'))

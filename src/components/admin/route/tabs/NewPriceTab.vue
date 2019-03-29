@@ -2,6 +2,7 @@
   <div id="NewPriceTab">
     <Menu></Menu>
     <MenuTabs class="mb-1" :data="data" :active="1"></MenuTabs>
+    <div class="divir2">
     <div class="container-lg">
       <v-container grid-list-md>
         <v-form v-model="validPrice" ref="formPrices" lazy-validation>
@@ -18,7 +19,7 @@
  -->
           </v-layout>
           <v-flex xs12 text-xs-left>
-            <h1 v-if="!isEdit">Nuevo Modelo de Precios para {{data.name}}</h1>
+            <h1 v-if="!isEdit">Nuevo modelo de precios para {{data.name}}</h1>
             <h1 v-else>Editar Precios</h1>
 <!--             <v-chip text-color="gris">{{ fullName }}</v-chip>
             <v-tooltip bottom>
@@ -54,7 +55,7 @@
                         <v-layout row align-center justify-center wrap>
                           <v-flex xs3>
                             <span class="title">{{
-                              routeSelected.tracks[index].lugar_origen.city
+                              routeSelected.tracks[index].lugar_origen.county
                               }}</span><br />
                             <span class="caption">{{
                               routeSelected.tracks[index].lugar_origen.name
@@ -65,7 +66,7 @@
                           </v-flex>
                           <v-flex xs3 ml-4>
                             <span class="title">{{
-                              routeSelected.tracks[index].lugar_destino.city
+                              routeSelected.tracks[index].lugar_destino.county
                               }}</span><br />
                             <span class="caption">{{
                               routeSelected.tracks[index].lugar_destino.name
@@ -111,7 +112,7 @@
                                   }}</span>
                               </v-flex>
                               <v-flex md1 t text-xs-rigth d-inline-flex my-auto class="align-center justify-center">
-                                <v-checkbox  :readonly="type.name == 'default'" v-model="type.active"></v-checkbox>
+                                <v-checkbox color="greencompletion"  :readonly="type.name == 'default'" v-model="type.active"></v-checkbox>
                               </v-flex>
                               <v-flex md2>
 
@@ -172,6 +173,7 @@
         </v-form>
       </v-container>
     </div>
+  </div>
     <v-dialog v-model="dialog" max-width="320" persistent>
       <v-card>
         <v-card-title class="headline">
@@ -350,7 +352,7 @@ export default {
         this.resetValues();
         this.putNewTypesPrice();
       } else this.loadPrices();
-      console.log(this.routeSelected.name);
+      //console.log(this.routeSelected.name);
     },
     resetValues() {
       this.listTrackPrices = [];
@@ -366,7 +368,7 @@ export default {
         if (r.tracks.prices) return r.tracks.prices.name == this.fullName;
         else return true;
       });
-      console.log(result);
+      //console.log(result);
       //let r = result ? true : false;
       //return !r
       return result;
@@ -606,7 +608,7 @@ export default {
           this.money.prefix = this.currencyCompany.symbol + " ";
           this.handleChangeRoute();
           this.$Progress.finish();
-          console.log(this.data);
+          //console.log(this.data);
         })
         .catch(e => {
           console.log(e);

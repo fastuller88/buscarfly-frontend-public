@@ -169,7 +169,7 @@ export default {
 
     },
     consultarDomain() {
-      console.log(this.registro.domain.trim())
+      //console.log(this.registro.domain.trim())
       HTTP.get('user/auth/domain/name/' + this.registro.domain.trim())
         .then(response => {
           if (response.data.message === "ok")
@@ -188,7 +188,7 @@ export default {
         this.loading = true;
         axios.get('https://restcountries.eu/rest/v2/name/' + query)
           .then(function(response) {
-            console.log(response);
+            //console.log(response);
             vm.items = response.data
             vm.loading = false;
           })

@@ -5,7 +5,7 @@
 				<!-- <el-button class="headline negro--text" type="text">{{trayecto[0].name}}</el-button> -->
 				<router-link :to="link" class="headline link">
 						<span v-for="(stop, index) in trayecto[0].stops">
-							{{ stop.city }}
+							{{ stop.county }}
 							<span v-if="index < trayecto[0].stops.length - 1"> - </span></span
 						>
 				</router-link>
@@ -135,7 +135,7 @@ export default {
 	computed: {
 		link: function() {
 			let l =  this.COMPANY_DOMAIN+"/admin/route/" + this.trayecto[0]._id;
-			console.log(l)
+			//console.log(l)
 			return l;
 		}
 	},

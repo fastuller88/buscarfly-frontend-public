@@ -17,7 +17,7 @@
           <v-flex xs12 v-show="countCompleteSteps != messages.length">
             <v-layout v-for="step, idx in messages">
               <v-flex xs12 :class="messages[idx-1] ? messages[idx-1].value ? '' : 'disabled' : ''">
-                <v-checkbox hide-details readonly v-model="step.value" :label="step.title">
+                <v-checkbox hide-details color="greencompletion" readonly v-model="step.value" :label="step.title">
                   <!-- <div slot="label" v-if="!step.value"> -->
                   <div slot="label">
                     <router-link :to="COMPANY_DOMAIN+step.link" class="link-blue">
@@ -82,16 +82,19 @@
                 <span class="gris--text font-weight-thin">Configura los datos importantes sobre tu empresa</span>
               </v-flex>
               <v-flex xs12 mt-3>
-                <router-link to="/docs" class="link-blue">
+                <router-link to="/doc/" class="link-blue">
                   <span class="subheading">Documentación</span>
                 </router-link><br/>
                 <span class="gris--text font-weight-thin">Para conocer la totalidad de las funcionalidades de {{APP_NAME}} hecha un vistazo a la documentación</span>
               </v-flex>
               <v-flex xs12 mt-3>
-                <router-link :to="COMPANY_DOMAIN+'/reservaciones'" class="link-blue">
-                  <span class="subheading">Venta en línea</span>
-                </router-link><br/>
-                <span class="gris--text font-weight-thin">Tus clientes podrán comprar en línea por esta página. No olvides comunicarte con nosotros para activar tu cuenta.</span>
+                <a class="link-blue" :href="'https://www.buscarfly.com'+COMPANY_DOMAIN"> <span class="subheading">Venta en línea</span></a>
+                <br/>
+                <span class="gris--text font-weight-thin">Tus clientes podrán comprar en línea a través de <a class="link-blue" :href="'https://www.buscarfly.com'+COMPANY_DOMAIN"> <span>buscarfly.com{{COMPANY_DOMAIN}}</span></a>. No olvides
+                <router-link to="/contact" class="link-blue">
+                comunicarte
+                </router-link> con nosotros para activar tu cuenta.</span><br/>
+                <small class="gris--text"><strong>buscarfly.com</strong> en un sitio de ventas de boletos de transporte de la familia <strong>{{APP_NAME}}</strong>.</small>
               </v-flex>
               <v-flex xs12 mt-3>
                 <v-divider></v-divider>
@@ -103,9 +106,19 @@
                 <span class="gris--text font-weight-regular">Para poder vender en línea tendrás que completar los siguientes pasos:</span>
                 <ul>
                   <!-- <li class="gris--text font-weight-thin">Estar en modo operacional</li> -->
-                  <li class="gris--text font-weight-thin">Tu cuenta debe haber sido validada. Comunícate con nosotros y te ayudarémos activando tu cuenta {{APP_NAME}} y empezarás a vender en línea</li>
-                  <li class="gris--text font-weight-thin">Haber registrado una cuenta bancaria</li>                    
-                  <li class="gris--text font-weight-thin">Activar la visibilidad en el área general de las configuraciones</li>                
+                  <li class="gris--text font-weight-thin">Tu cuenta debe haber sido validada.
+                <router-link to="/contact" class="link-blue">
+                Comunícate
+                </router-link>
+                   con nosotros y te ayudarémos activando tu cuenta {{APP_NAME}} y empezarás a vender en línea.</li>
+                  <li class="gris--text font-weight-thin">Haber registrado una
+               <router-link :to="COMPANY_DOMAIN+'/admin/settings/payout'" class="link-blue">
+                 cuenta bancaria
+                </router-link> en la cual recibirás el dinero de tus ventas de boletos por internet.
+                  </li>
+                  <li class="gris--text font-weight-thin">Activar la
+                <router-link :to="COMPANY_DOMAIN+'/admin/settings/profile'" class="link-blue">
+                visibilidad </router-link>en el área general de las configuraciones. Por temas de seguridad, solamente podrás activar la visibilidad después de que {{APP_NAME}} haya validado la veracidad de tu empresa.</li>
                 </ul>
               </v-flex>
               <v-flex xs12 sm3 mt-3>
@@ -217,7 +230,8 @@ export default {
         },
         {
           value: false,
-          text: '¡Felicidades! 🎉🎉🎉 Tus recorridos están listos para ser reservados con',
+          text: 'Estás en el último paso para tener lista tu cuenta 🚀',
+                    //text: '¡Felicidades! 🎉🎉🎉 Tus recorridos están listos para ser reservados con',
           title: 'Registra las partidas  de tus recorridos',
           detail: 'Flexible planificación de recorridos.',
           link: '/admin/timetable/list-timetable',
@@ -262,7 +276,7 @@ export default {
         HTTP.post('admin/company', data)
           .then(response => {
             this.$router.go(this.COMPANY_DOMAIN+'/dashboard');
-            console.log("terminado tour")
+            //console.log("terminado tour")
           })
     },
     startTour(){
@@ -295,6 +309,9 @@ export default {
       }
 
       this.messageTitle = this.messages[messidx].text + ' ' + messagesPostFix;
+      if(this.countCompleteSteps == this.messages.length){
+        this.messageTitle = '¡Felicidades! 🎉🎉🎉 Tus recorridos están listos para ser reservados con ' + messagesPostFix;
+      }
     },
     getPlaces() {
       // console.log("recueprar lugares")
@@ -382,8 +399,8 @@ export default {
   created() {
     this.getPlaces();
     this.totalSteps = this.messages.length;
-    console.log("toatl steps" + this.totalSteps);
-    console.log("longitud mensajes"+this.messages.length)
+    //console.log("toatl steps" + this.totalSteps);
+    //console.log("longitud mensajes"+this.messages.length)
     this.isCompleted = false;
     let companyId = localStorage.getItem('companyId');
     HTTP.get('admin/company/' + companyId)

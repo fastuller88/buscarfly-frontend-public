@@ -3,8 +3,8 @@
     <v-card-title primary-title>
       <div>
         <div class="subheading">Detalles del Viaje</div>
-        <span class="headline">{{horario.lugar_origen.city}}</span>
-        <v-icon color="grey">trending_flat</v-icon><span class="ml-2 headline">{{horario.lugar_destino.city}}</span><br />
+        <span class="headline">{{horario.lugar_origen.county}}</span>
+        <v-icon color="grey">trending_flat</v-icon><span class="ml-2 headline">{{horario.lugar_destino.county}}</span><br />
         <small>{{horario.tramo_corto}}</small><br />
         <span class="title mt-1"> {{passangers.length}} </span>
         <v-icon color="secondary">person</v-icon>
@@ -52,7 +52,7 @@
           </span>
         </v-flex>
         <v-flex xs4 class="text-xs-right caja-valores">
-          <span class="title negrita">{{$n (valorTotal, 'currency') }}</span>
+          <span class="title negrita">{{currency}} {{valorTotal}}</span>
         </v-flex>
       </v-layout>
     </div>
@@ -67,7 +67,7 @@ export default {
   components: {
 
   },
-  props: ['horario', 'passangers'],
+  props: ['horario', 'passangers', 'currency'],
   data() {
     return {
       lenguaje: 'es',
@@ -121,7 +121,7 @@ export default {
     reviewPrices() {
       this.textTypesPassanger = '',
         this.listPrices = [];
-      console.log("calculando")
+      //console.log("calculando")
       //console.log(this.passangers)
       let typesPrices = this.horario.prices.types[0].types;
       let types = Object.keys(typesPrices);
@@ -148,13 +148,13 @@ export default {
 
         let typo = _.find(this.typesPassenger, types => { return types.value == item.type });
 
-        console.log(typo)
+        //console.log(typo)
 
 
         return memo + (item.amount + ' ' + (item.amount == 1 ? typo.label : typo.labelp) + (this.listPrices.length - 1 > idx ? ', ' : ''));
       }, '');
 
-      console.log(this.textTypesPassanger)
+      //console.log(this.textTypesPassanger)
 
     },
   },

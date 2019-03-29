@@ -82,8 +82,8 @@
                   </v-flex>
                   <v-flex text-xs-right xs12>
                     <v-btn  v-if="isCancelTicket"class="button-secondary" @click="closeCancel">Cerrar</v-btn>
-                    <v-btn v-if="!isCancelTicket" class="button-destruction" @click="isCancelTicket = !isCancelTicket">Cancelar pasaje</v-btn>
-                    <v-btn v-else class="button-destruction" @click="cancelTicket">Cancelar pasaje</v-btn>
+                    <v-btn v-if="!isCancelTicket" class="button-destruction" @click="isCancelTicket = !isCancelTicket">Cancelar boleto</v-btn>
+                    <v-btn v-else class="button-destruction" @click="cancelTicket">Cancelar boleto</v-btn>
                      <!-- <v-btn v-if="!isCancelTicket" class="button-warning">Mover a otro recorrido</v-btn> -->
                   </v-flex>
                   <v-flex xs12 mb-2 mt-3>
@@ -195,7 +195,7 @@ export default {
   directives: {money: VMoney},  
   data() {
     var valdateDevolution = (rule, value, callback) => {
-      console.log(value)
+      //console.log(value)
       value = value.split(' ')[1];
       if (value === '') {
         callback(new Error('Requerido'));
@@ -319,7 +319,7 @@ export default {
             HTTP.post('admin/tickets/cancel', data)
               .then(response => {
                 let result = response.data;
-                console.log(result)
+                //console.log(result)
                 this.showInfo();
                 this.$Progress.finish();
                 this.$router.go(-1);
@@ -349,7 +349,8 @@ export default {
           this.isCompleted= true;
           let result = response.data;
           this.ticket = result.data[0];
-          console.log(this.ticket)
+          this.money.prefix = this.ticket.currency.symbol + ' ';
+          //console.log(this.ticket)
           this.$Progress.finish();
 
           //console.log(response)
@@ -366,7 +367,7 @@ export default {
   created() {
     this.idTicket = this.$route.params.idTicket;
     this.idTour = this.$route.params.idTour;
-    console.log(this.idTour)
+    //console.log(this.idTour)
     this.getData();
 
   },

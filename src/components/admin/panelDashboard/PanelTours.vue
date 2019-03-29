@@ -53,7 +53,7 @@
                       </router-link>
                     </v-flex>
                     <v-flex xs6 text-xs-right>
-                      <span class="subheading font-weight-thin">$ {{getSales(tour, 'ventanilla')}}</span>
+                      <span class="subheading font-weight-thin">{{currency}} {{getSales(tour, 'ventanilla')}}</span>
                     </v-flex>
                     <v-flex xs6 v-show="tour.sales.internet > 0">
                       <router-link to="#" class="link">
@@ -72,7 +72,7 @@
                       </router-link>
                     </v-flex>
                     <v-flex xs6 text-xs-right>
-                      <span class="subheading font-weight-thin">$ {{sumTotal(tour)}}</span>
+                      <span class="subheading font-weight-thin">{{currency}} {{sumTotal(tour)}}</span>
                     </v-flex>
                   </v-layout>
                 </v-card>
@@ -118,6 +118,7 @@ export default {
       searchInput: "",
       tourOriginal: '',
       isCompletedSales: true,
+      currency: '',
     }
   },
   watch: {
@@ -215,8 +216,9 @@ export default {
     HTTP.post('schedule/find/oneday', data)
       .then(response => {
         this.tours = response.data
-        console.log(this.tours)
+        //console.log(this.tours)
         this.tourOriginal = this.tours;
+        this.currency = this.tours[0] ? this.tours[0].prices.currency.symbol : '';
         this.isCompleted = true;
 
       })

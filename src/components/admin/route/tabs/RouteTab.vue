@@ -22,31 +22,31 @@
                 <v-flex xs7>
                 </v-flex>
                 <v-flex xs3 text-xs-center>
-                  <h4 class="negro--text"><v-icon small color="primary">access_time</v-icon> Tiempo (hrs)</h4>
+                  <h4 class="negro--text"><v-icon small color="primary">access_time</v-icon> Tiempo (hrs.)</h4>
                 </v-flex>
                 <v-flex text-xs-center>
-                  <h4 class="negro--text"><v-icon small color="primary">timer</v-icon> Espera(min)</h4>
+                  <h4 class="negro--text"><v-icon small color="primary">timer</v-icon> Espera (min.)</h4>
                 </v-flex>
               </v-layout>
             </v-flex>
             <v-flex xs12 mb-5>
               <v-layout row wrap v-for="horario in data.tracks" :key="horario._id" align-center justify-center py-2>
                 <v-flex xs3>
-                  <span class="title">{{horario.lugar_origen.city}}</span><br />
+                  <span class="title">{{horario.lugar_origen.county}}</span><br />
                   <span class="caption">{{horario.lugar_origen.name}}</span>
                 </v-flex>
                 <v-flex xs1>
                   <v-icon color="primary">keyboard_arrow_right</v-icon>
                 </v-flex>
                 <v-flex xs3 pl-4>
-                  <span class="title">{{horario.lugar_destino.city}}</span><br />
+                  <span class="title">{{horario.lugar_destino.county}}</span><br />
                   <span class="caption">{{horario.lugar_destino.name}}</span>
                 </v-flex>
                 <v-flex xs3 text-xs-center>
                   <span class="title">{{horario.duracion_horas}}:{{horario.duracion_minutos}}</span><br />
                 </v-flex xs2>
                 <v-flex pl-2 text-xs-center>
-                  <span class="title">{{horario.tiempo_espera}}</span><br />
+                  <span v-if="horario.tiempo_espera !== '00'" class="title">{{horario.tiempo_espera}}</span><br />
                 </v-flex>
                 <v-flex xs12 mb-3>
                   <v-divider></v-divider>

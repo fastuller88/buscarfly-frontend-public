@@ -10,7 +10,7 @@
                 <v-layout row wrap>
                   <v-flex xs2>
                     <span class="headline gris--text  font-weight-black caja-nombres-ciudad">{{ horario.departure }}</span><br />
-                    <span class="title font-weight-thin">{{horario.lugar_origen.city }}</span>
+                    <span class="title font-weight-thin">{{horario.lugar_origen.county }}</span>
                   </v-flex>
                   <v-flex xs1 text-xs-center>
                     <v-icon color="grey">trending_flat</v-icon><br />
@@ -18,13 +18,13 @@
                   </v-flex>
                   <v-flex xs3 text-xs-left pl-4>
                     <span class="headline gris--text font-weight-black ">{{ getTimeArrived(horario.arrival_time) }}</span><br />
-                    <span class="title font-weight-thin">{{horario.lugar_destino.city }}</span><br />
+                    <span class="title font-weight-thin">{{horario.lugar_destino.county }}</span><br />
                   </v-flex>
                   <v-flex xs6 class="text-xs-right">
-                    <span class="caption mr-1">Precio a pagar por {{adultos}}</span>
+                    <span class="caption mr-1">Precio por {{adultos}} adulto</span>
                     <v-icon size="20px">person</v-icon>
                     <!-- <span class="body-1 ml-2 mr-1">$</span> -->
-                    <span class="headline font-weight-black negro--text">{{ $n(horario.prices.types[0].types.adult * adultos, 'currency') }}</span>
+                    <span class="headline font-weight-black negro--text">{{currency}} {{horario.prices.types[0].types.adult * adultos}}</span>
                   </v-flex>
                 </v-layout>
               </v-flex>
@@ -62,12 +62,12 @@
               <v-flex xs12 class="text-xs-left mt-3" style="margin-bottom:-10px;" hidden-sm-and-up>
                 <v-layout row wrap>
                   <v-flex xs3>
-                    <span class="body-1">{{ horario.lugar_origen.city  === 'Ciudad' ? horario.ciudad_origen.city : horario.lugar_origen.city }}</span>
+                    <span class="body-1">{{ horario.lugar_origen.county  === 'Ciudad' ? horario.ciudad_origen.county : horario.lugar_origen.county }}</span>
                   </v-flex>
                   <v-flex xs2>
                   </v-flex>
                   <v-flex xs2>
-                    <span class="body-1">{{ horario.lugar_destino.city === 'Ciudad' ? horario.ciudad_destino.city : horario.lugar_destino.city }}</span>
+                    <span class="body-1">{{ horario.lugar_destino.county === 'Ciudad' ? horario.ciudad_destino.county : horario.lugar_destino.county }}</span>
                   </v-flex>
                   <v-flex xs2>
                   </v-flex>
@@ -118,6 +118,7 @@ export default {
       isVisibleDetalles: false,
       url: "../../upload/",
       companyId: '',
+      currency: '',
     }
   },
   methods: {
@@ -132,7 +133,8 @@ export default {
     }
   },
   mounted() {
-    console.log(this.horario)
+    //console.log(this.horario)
+    this.currency = this.horario.prices.currency.symbol;
     this.companyId = localStorage.getItem('companyId');
   },
 

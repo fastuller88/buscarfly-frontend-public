@@ -13,7 +13,7 @@
                 <span class="headline">Boletos</span><br />
                 <span class="gris--text subheading">Listado boletos</span><br />
                 <span class="negro--text subheading highlighted">Boletos</span><span class="ml-1 counter">{{listTickets.length}}</span>
-                <span class="ml-5 negro--text subheading highlighted">Monto total</span><span class="ml-2 subheading highlighted green--text">{{listTickets.length > 0 ? listTickets[0].currency.symbol : '$' }} {{listTickets.length > 0 ? getTotal() : '0.00'}}</span>
+                <span class="ml-5 negro--text subheading highlighted">Monto total</span><span class="ml-2 subheading highlighted green--text">{{listTickets.length > 0 ? listTickets[0].currency.symbol : '' }} {{listTickets.length > 0 ? getTotal() : '0.00'}}</span>
               </div>
             </v-flex>
             <v-spacer></v-spacer>
@@ -304,7 +304,7 @@ export default {
       //console.log(this.listTickets[0])
       if (this.isQueryListaPassangers) {
         dataToPrint = this.makeListPassanger();
-        console.log(dataToPrint)
+        //console.log(dataToPrint)
         // titleToPrint = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY");
         title = "Lista de pasajeros " + this.listTickets[0].departure + " " + moment(this.listTickets[0].shortdate).format("DD-MM-YYYY") + " ** Transporte: [" + this.listTickets[0].unity.number + "] " + this.listTickets[0].unity.owner + " ** Ruta: " + this.listTickets[0].route.name;
         titleToPrint = title;
@@ -341,13 +341,16 @@ export default {
     getData() {
       this.isCompleted = false;
       //console.log(moment(this.dateDeparture).isValid())
-      let shortdate = moment(this.dateDeparture).isValid() ? moment(this.dateDeparture, "DD-MM-YYYY").format("DD-MM-YYYY") : '';
+      console.log(moment());
+      let shortdate = moment(this.dateDeparture, "DD-MM-YYYY").isValid() ? moment(this.dateDeparture, "DD-MM-YYYY").format("DD-MM-YYYY") : '';
       let tourId = this.$route.query.tour ? this.$route.query.tour : '';
       this.isQueryListaPassangers = tourId != '';
       let traksNames = [];
       this.$Progress.start();
       this.companyId = localStorage.getItem('companyId')
-      console.log((this.hasta));
+      
+      //console.log(shortdate);
+      
       if (!shortdate) {
         if (!this.desde) {
           this.desde = new Date();
@@ -375,7 +378,7 @@ export default {
         tour: tourId,
       }
 
-      console.log(filters)
+      //console.log(filters)
 
       HTTP.post('admin/tickets/find', filters)
         .then(response => {
@@ -383,7 +386,7 @@ export default {
           this.isCompleted = true;
           let result = response.data;
           this.listTickets = result;
-          console.log(response);
+          //console.log(response);
           if (this.listTracks.length == 0) {
             _.each(this.listTickets, ticket => {
               traksNames.push(ticket.track)
@@ -393,7 +396,7 @@ export default {
 
           this.$Progress.finish();
 
-          console.log(response)
+          //console.log(response)
 
         })
         .catch(e => {

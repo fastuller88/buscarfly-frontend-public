@@ -72,7 +72,7 @@
                 <span>Valor:</span>
               </th>
               <th>
-                <span>{{$n (passanger.value, 'currency') }}</span>
+                <span>{{currency}} {{passanger.value}}</span>
               </th>
             </tr>
             <tr>
@@ -115,7 +115,7 @@ export default {
   components: {
 
   },
-  props: ['horario', 'passangers'],
+  props: ['horario', 'passangers','currency'],
   data() {
     return {
       passanger:{},

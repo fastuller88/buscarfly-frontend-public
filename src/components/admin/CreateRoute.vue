@@ -2,6 +2,8 @@
   <div id="serachSchedule">
     <Menu></Menu>
     <MenuTabs v-if="isEdit" :data="routeToEdit" :active="0"></MenuTabs>
+    <div :class="isEdit  ? 'divir' : ''">
+
     <div class="container-lg">
       <v-container grid-list-md>
         <v-layout row wrap>
@@ -264,7 +266,12 @@
                         </v-flex>
                         <v-flex xs12 sm12 md12 lg12 text-xs-right mt-3>
                           <span class="red--text" v-if="showErrorMessage">Cierre la edición de parada antes de continuar<br /></span>
-                          <v-btn large class="button-completion" @click="$router.push('?step=2')" :disabled="!validHoras">Continuar</v-btn>
+                          <el-alert
+                            v-if="!validTotalTimeRoute"
+                            title="Los tiempos entre tramos no puede ser igual a cero"
+                            type="error">
+                          </el-alert>                          
+                          <v-btn large class="button-completion" @click="gotoNextStep" :disabled="!validHoras">Continuar</v-btn>
                         </v-flex>
                       </v-flex>
                     </v-layout>
@@ -305,6 +312,7 @@
         </v-layout>
       </v-container>
     </div>
+    </div>
     <v-dialog v-model="dialog" max-width="320" persistent>
       <v-card>
         <v-card-title class="headline">
@@ -330,6 +338,7 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+
   </div>
 </template>
 <script>
@@ -371,7 +380,7 @@ const SortableItem = {
       </v-flex>
       <v-flex xs11>
       <span class="caption grey--text">{{index == 0 ? 'Lugar de Partida':'Parada'}}</span><br/>
-      <span class="body-1 grey--text">{{item.type == 'city' ? item.name : item.city}}</span><br/>
+      <span class="body-1 grey--text">{{item.type == 'city' ? item.name : item.county}}</span><br/>
 
       <small class="grey--text">{{index == 0 ? 'Lugar de salida: ':'Lugar de llegada: '}}</small><small class="grey--text">{{item.name}}</small><br/>
 
@@ -432,6 +441,7 @@ export default {
         '#ffcae9',
       ],
       backgroundChip: 'citrus',
+      validTotalTimeRoute: true,
       journeyNameStr: '',
       dialogAddPrice: false,
       placeToEdit: {},
@@ -574,6 +584,21 @@ export default {
     //this.mboxMap.scrollWheelZoom.disable();
   },
   methods: {
+    gotoNextStep(){
+      this.validTotalTimeRoute == false;
+      //console.log(this.routesList);
+      _.each(this.routesList, route=>{
+        let tiempo = parseFloat(route.duracion_horas == null ? 0 : route.duracion_horas) + parseFloat(route.duracion_minutos == null ? 0 : route.duracion_minutos);
+          //route.duracion_horas = route.duracion_horas == null ? "00" : route.duracion_horas;
+          //route.duracion_minutos = route.duracion_minutos == null ? "00" : route.duracion_minutos;
+          console.log(tiempo)
+        this.validTotalTimeRoute = tiempo == 0 ? false : true;
+      })
+      //console.log(this.validTotalTimeRoute)
+      if(this.validTotalTimeRoute && this.$refs.formHoras.validate()){
+         this.$router.push('?step=2')  
+      }
+    },
     goToNewPrices() {
       this.dialogAddPrice = false;
       this.$router.push(this.COMPANY_DOMAIN + '/admin/route/' + this.routeSaved._id + '/prices/new');
@@ -692,11 +717,11 @@ export default {
       return this.schedules[sched._id].dias.length === this.daysOfWeek.length
     },
     likesSomeDays(sched) {
-      console.log(this.schedules[sched._id].dias.length)
+      //console.log(this.schedules[sched._id].dias.length)
       return this.schedules[sched._id].dias.length > 0 && !this.likesAllDays(sched)
     },
     toggleDays(sched) {
-      console.log(sched)
+      //console.log(sched)
       //this.schedules[sched._id].dias = this.daysOfWeek;
       //  this.$nextTick(() => {
       if (this.likesAllDays(sched)) {
@@ -726,7 +751,7 @@ export default {
       }
     },
     updatePlaceEdited(val) {
-      console.log(val)
+      //console.log(val)
       this.dialogPlaces = false;
       //console.log(place);
       this.updatePlacesList();
@@ -752,7 +777,7 @@ export default {
     },
     updatePlace(place) {
       this.dialogPlaces = false;
-      console.log(place);
+      //console.log(place);
       this.updatePlacesList();
       this.afterPlaceAdded(place);
 
@@ -836,7 +861,7 @@ export default {
 
     },
     handleChangePlace(lugar) {
-      console.log(lugar)
+      //console.log(lugar)
       if (lugar) {
         this.addStop(lugar)
         this.lugarParada = [];
@@ -865,7 +890,7 @@ export default {
     handleSuggestionsPlaces(e) {
       //markers.forEach(removeMarker);
       //markers = [];
-      console.log(e)
+      //console.log(e)
       if (e.suggestions.length === 0) {
         //map.setView(new L.LatLng(0, 0), 1);
         return;
@@ -873,12 +898,12 @@ export default {
 
       //e.suggestions.forEach(addMarker);
       //findBestZoom();
-      console.log(e)
+      //console.log(e)
 
     },
     clear: function() {
       //this.$refs.address.clear()
-      console.log(clear)
+      //console.log(clear)
     },
     //google
     getAddressData: function(addressData, placeResultData, id) {
@@ -890,6 +915,7 @@ export default {
         tipo_lugar: 'Ciudad',
         lugar: addressData.locality
       }
+      //console.log(addressData)
       this.addStop(addressParse)
       //this.$refs.address.focus();
       //this.$refs.address.blur();
@@ -1005,15 +1031,15 @@ export default {
 
     },
     generateRoutesCrash() {
-      console.log(this.stopsList)
+      //console.log(this.stopsList)
       if (this.stopsList.length > 1) {
 
         //console.log(this.stopsList)
         this.routesList = [];
-        console.log("generating route")
+        //console.log("generating route")
 
         for (let i = 0; i < this.stopsList.length - 1; i++) {
-          console.log("dsdadsa" + i)
+          //console.log("dsdadsa" + i)
           const origin = this.stopsList[i]
           const dest = this.stopsList[i + 1]
           let tramo_secuencial = true
@@ -1043,7 +1069,7 @@ export default {
     },
     generateRoutes() {
       this.getRandom();
-      this.journeyNameStr = _.reduce(this.stopsList, (memo, item, idx) => { return memo + (idx > 0 ? '-' : '') + item.city.substr(0, 4).toUpperCase() }, '');
+      this.journeyNameStr = _.reduce(this.stopsList, (memo, item, idx) => { return memo + (idx > 0 ? '-' : '') + item.county.substr(0, 4).toUpperCase() }, '');
 
       let codeStops = '';
       _.each(this.stopsList, (stop) => {
@@ -1067,7 +1093,7 @@ export default {
         let valorigen = null;
         let tramo_secuencial = false
         let master_path = false
-        console.log("generating route")
+       //console.log("generating route")
         for (let pair of cmb) {
           // console.log("j is" + j)
           const origin = this.stopsList[pair[0]]
@@ -1084,7 +1110,7 @@ export default {
             tramo = tramo + this.stopsList[i].name + (i < indexEnd ? ' - ' : '');
           }
 
-          console.log(stopsTrack);
+          //console.log(stopsTrack);
 
           tramo_secuencial = true
           //console.log(this.routesList)
@@ -1112,7 +1138,7 @@ export default {
             _id: i++,
             lugar_origen: origin,
             lugar_destino: dest,
-            tramo: origin.city + ' - ' + dest.city,
+            tramo: origin.county + ' - ' + dest.county,
             tramo_corto: origin.name + ' - ' + dest.name,
             tramo_extendido: tramo,
             duracion_horas: null,
@@ -1126,7 +1152,7 @@ export default {
           }
           this.routesList.push(route);
         }
-        console.log(this.routesList)
+        //console.log(this.routesList)
 
       }
 
@@ -1155,8 +1181,8 @@ export default {
           durationMemo = this.sumOfTimes(durationMemo, route.duracion);
           //console.log("durationMemo:" + durationMemo );
 
-          console.log("ruta")
-          console.log(route)
+          //console.log("ruta")
+          //console.log(route)
           //console.log(pair)
           return {
             pair: pair,
@@ -1182,7 +1208,7 @@ export default {
       // this.schedules.push(this.defaultItem);
     },
     addSelection(sched) {
-      console.log(sched)
+      //console.log(sched)
       sched.selected = !sched.selected;
       if (sched.selected) {
         this.selectedSchedules.push(_.clone(sched));
@@ -1260,17 +1286,17 @@ export default {
 
       if (times[1] >= 60) {
         const hours = (times[1] / 60) << 0;
-        console.log("hours" + hours);
+        //console.log("hours" + hours);
         times[0] += hours;
         times[1] -= 60 * hours;
       }
       if (times[0] >= 24) {
         let tmp = this.simplificarDays(times[0]);
-        console.log("tmp" + tmp)
+        //console.log("tmp" + tmp)
         times[0] = tmp;
         //times[1] -= 60 * hours;
       }
-      console.log(times)
+      //console.log(times)
       return ('0' + times[0]).slice(-2) + ':' + ('0' + times[1]).slice(-2);
 
     },
@@ -1284,7 +1310,7 @@ export default {
       //console.log(this.routesList);
       if (this.routesList.length > 0 && t1) {
         const ruta = _.find(this.routesList, (route) => { return route.master_path });
-        console.log("duraion ruta" + ruta.duracion)
+        //console.log("duraion ruta" + ruta.duracion)
         const t2 = ruta.duracion;
         return this.sumOfTimes(t1, t2)
       }
@@ -1320,19 +1346,19 @@ export default {
       const listaRutas = this.routesList;
       var horarios = [];
       for (let i = 0; i < this.schedules.length; i++) {
-        console.log(i)
+        //console.log(i)
         this.updateTimeDeparture(this.schedules[i].hora_salida).then(function(routesUpdated) {
           console.log(routesUpdated)
           this.schedules[i].tracks.push(routesUpdated);
         });
         //break;
       }
-      console.log(this.schedules)
+      //console.log(this.schedules)
 
     },
     saveNewRecord() {
       const journeyStr = _.reduce(this.stopsList, (memo, item, idx) => { return memo + (idx > 0 ? ' - ' : '') + item.value }, '');
-      const journeyCitiesStr = _.reduce(this.stopsList, (memo, item, idx) => { return memo + (idx > 0 ? ' - ' : '') + item.city }, '');
+      const journeyCitiesStr = _.reduce(this.stopsList, (memo, item, idx) => { return memo + (idx > 0 ? ' - ' : '') + item.county }, '');
       const journeyShortStr = _.reduce(this.stopsList, (memo, item, idx) => { return memo + (idx > 0 ? ' - ' : '') + item.name }, '');
 
       const newRecord = _.map(this.schedules, (sched, idx) => {
@@ -1384,7 +1410,7 @@ export default {
           //console.log(res);
           if (res.status == 200) {
             this.routeSaved = res.data.data[0];
-            console.log(this.routeSaved);
+            //console.log(this.routeSaved);
             if (!this.isTour)
               //this.afterSave();
               this.dialogAddPrice = true;
@@ -1401,7 +1427,7 @@ export default {
         });
     },
     saveEditRecord() {
-      this.journeyNameStr = _.reduce(this.stopsList, (memo, item, idx) => { return memo + (idx > 0 ? '-' : '') + item.city.substr(0, 4).toUpperCase() }, '');
+      this.journeyNameStr = _.reduce(this.stopsList, (memo, item, idx) => { return memo + (idx > 0 ? '-' : '') + item.county.substr(0, 4).toUpperCase() }, '');
 
       let codeStops = '';
       _.each(this.stopsList, (stop) => {

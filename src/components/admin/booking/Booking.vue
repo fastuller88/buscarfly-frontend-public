@@ -156,7 +156,7 @@
           </v-layout>
         </v-flex>
         <v-flex xs12 sm12 md12 lg4 xl4 order-xs1 class="mt-4 pt-3">
-          <SummaryTrip :key="idSummaryTrip" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros"></SummaryTrip>
+          <SummaryTrip :currency="currency" :key="idSummaryTrip" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros"></SummaryTrip>
           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block @click.native="next" class="white--text button-primary hidden-md-and-down">CONTINUAR</v-btn>
           <v-btn :loading="isCompleted" v-if="paso != 1" large block color="white--text" @click.native="submit" class="button-completion hidden-md-and-down">PAGAR</v-btn>
         </v-flex>
@@ -164,7 +164,7 @@
     </v-container>
     <v-dialog full-width v-model="dialog" max-width="360" persistent @keydown.esc="afterPayment" @keydown.enter="print">
       <v-card class="pa-3">
-        <PassBoard v-if="dialog" ref="passboard" :horario="horario" :passangers="passangersAfterPaid" @updateNumberPassBoard="updateNumberPassBoard($event)"></PassBoard>
+        <PassBoard v-if="dialog"  :currency="currency" ref="passboard" :horario="horario" :passangers="passangersAfterPaid" @updateNumberPassBoard="updateNumberPassBoard($event)"></PassBoard>
         <v-card-actions class="pt-3">
           <v-layout row wrap>
             <v-flex xs12 mt-1>
@@ -251,6 +251,7 @@ export default {
       transporteAsigado: true,
       isCompleted: false,
       dialog: false,
+      currency: '',
       seatsSelected: [],
       showSummary: false,
       codeView: '',
@@ -709,7 +710,7 @@ export default {
         this.tramo = response.data.tramo;
         this.horario = response.data.track;
         this.tramoCities = response.data.tramo_cities;
-        //console.log(response)
+        this.currency = response.data.track.prices.currency.symbol;
         //this.prices = response.data.prices;
         this.horario.tourId = idTour;
         if (this.horario.unity) {

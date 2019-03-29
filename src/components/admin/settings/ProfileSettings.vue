@@ -79,16 +79,27 @@
                       <v-flex xs12 mt-4>
                         <span class="body-2">Visibilidad</span>
                       </v-flex>
+                      
+                    <el-alert
+                      v-if="data.status !== 'valid'"
+                      title="Cuenta no verificada"
+                      description="Asegúrate de completar la información de tu empresa y comunícate con nosotros para que puedas activar la visibilidad."
+                      :closable="false"
+                      type="warning">
+                    </el-alert>
+
                       <v-flex xs12>
                         <v-switch
                           color="greengit"
+                          :disabled = "data.status !== 'valid'"
                           v-model="data.private"
                           hide-details
                         ></v-switch>
-                         <br/><small class="gris--text">Si su tienda estará o no disponible para los clientes. Útil para hacer su tienda "privada" hasta que todo esté configurado.<br/>Cuando está visible tus clientes pueden revisar tus recorridos en <a :href="'https://www.buscarfly.com'+COMPANY_DOMAIN">{{'www.buscarfly.com'+COMPANY_DOMAIN}}</a> y comprar boletos si en tus precios has activado la venta por internet</small>
+                         <br/>
+                         <small class="gris--text">Si tu empresa estará o no disponible para los clientes. Útil para hacer su tienda "privada" hasta que todo esté configurado.<br/>Cuando está visible tus clientes pueden revisar tus recorridos en <a :href="'https://www.buscarfly.com'+COMPANY_DOMAIN">{{'www.buscarfly.com'+COMPANY_DOMAIN}}</a> y comprar boletos si en tus precios has activado la venta por internet</small>
                       </v-flex>
                       <v-flex xs12 mt-3>
-                        <v-btn  @click="updatePrivacyCompany" class="button-secondary">Actualizar visibilidad</v-btn>
+                        <v-btn  :disabled = "data.status !== 'valid'"  @click="updatePrivacyCompany" class="button-secondary">Actualizar visibilidad</v-btn>
                       </v-flex>
                     </v-layout>
                   </el-form>
@@ -222,7 +233,7 @@ export default {
 
     },
     validDomain(value){
-      console.log(value)
+      //console.log(value)
       const pattern = /^[a-z0-9]*$/;
       let isvalid = pattern.test(value.trim())
       return isvalid ;
@@ -244,7 +255,7 @@ export default {
           }
           HTTP.post('admin/company', data)
             .then(response => {
-              console.log(response)
+              //console.log(response)
               this.originalDomain = this.data.domain;
               this.enabledDomain = true;
               this.showInfo("Cambios realizados");
@@ -280,7 +291,7 @@ export default {
           this.logo = this.nameFile;
           this.keyMenu = this.keyMenu + 1;
           localStorage.setItem('logo', this.nameFile)
-          console.log(this.nameFile)
+          //console.log(this.nameFile)
           if (this.nameFile == "") {
             this.data.logo = this.logoDefault
             localStorage.setItem('logo', this.logoDefault)
@@ -296,7 +307,7 @@ export default {
       HTTP.get('admin/company/' + this.companyId)
         .then(response => {
           this.data = response.data.company
-          console.log(this.data)
+          //console.log(this.data)
           this.originalDomain =  this.data.domain;
           if (this.data.logo == "") {
             this.data.logo = this.logoDefault
