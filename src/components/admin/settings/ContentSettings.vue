@@ -256,7 +256,7 @@ export default {
             Términos legales del uso de tu servicio de transporte
           </p>
           <blockquote>
-            Esto solo es una plantilla todo del texto puede ser modificado y con tu formato
+            Esto solo es una plantilla. Todo el texto puede ser modificado y con tu formato.
           </blockquote>
         `,
         onUpdate: ({ getJSON, getHTML }) => {
@@ -317,7 +317,7 @@ export default {
             Términos legales del uso de tu servicio de transporte
           </p>
           <blockquote>
-            Esto solo es una plantilla todo del texto puede ser modificado y con tu formato
+            Esto solo es una plantilla. Todo el texto puede ser modificado y con tu formato
           </blockquote>
         `;
           contenido = this.data.terms_service ?  this.data.terms_service : contenido;

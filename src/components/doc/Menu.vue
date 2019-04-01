@@ -66,9 +66,9 @@
           <v-divider></v-divider>
           <v-list dense>
             <template v-for="(item, index) in items_settings">
-              <v-list-tile ripple @click="toggle(index)">
+              <v-list-tile ripple @click="toggleSettings(index)">
                 <v-list-tile-content>
-                  <v-list-tile-title :class="(items.length + index+1) == active ?  classActive : classList">{{ item.title }}</v-list-tile-title>
+                  <v-list-tile-title :class="items.length - index == active ?  classActive : classList">{{ item.title }}</v-list-tile-title>
                 </v-list-tile-content>
               </v-list-tile>
               <v-divider v-if="index + 1 < items.length" :key="index"></v-divider>
@@ -104,9 +104,9 @@ export default {
         { title: 'Plantillas', icon: 'question_answer', url: 'templates' },
         { title: 'Planificación', icon: 'question_answer', url: 'timetables' },
         { title: 'Usuarios', icon: 'question_answer', url: 'users' },
-        { title: 'Boletería', icon: 'question_answer', url: 'tickets' },
-        { title: 'Consulta de Boletos', icon: 'question_answer', url: 'list-tickets' },
-        { title: 'Dashboard', icon: 'question_answer', url: 'dashboard' },
+        { title: 'Boletería', icon: 'question_answer', url: 'ticketshop' },
+        { title: 'Consulta de Boletos', icon: 'question_answer', url: 'ticket' },
+        { title: 'Dashboard', icon: 'question_answer', url: 'tablero' },
         // { title: 'Apariencia', icon: 'question_answer' },
         // { title: 'Servicios externos', icon: 'question_answer' },
       ],
@@ -138,7 +138,10 @@ export default {
   methods: {
     toggle(index) {
       this.$router.push(this.items[index].url)
-    }
+    },
+    toggleSettings(index) {
+      this.$router.push(this.items_settings[index].url)
+    }    
   }
 };
 

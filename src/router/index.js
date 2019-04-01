@@ -252,7 +252,42 @@ const routerOptions = [
 		path: '/doc/users',
 		meta: 'both',
 		component: 'doc/UserDoc'
+	},
+		{
+		path: '/doc/ticketshop',
+		meta: 'both',
+		component: 'doc/TicketShopDoc'
 	},										
+		{
+		path: '/doc/ticket',
+		meta: 'both',
+		component: 'doc/TicketDoc'
+	},										
+		{
+		path: '/doc/tablero',
+		meta: 'both',
+		component: 'doc/DashboardDoc'
+	},	
+		{
+		path: '/doc/profile',
+		meta: 'both',
+		component: 'doc/ProfileDoc'
+	},
+		{
+		path: '/doc/company',
+		meta: 'both',
+		component: 'doc/CompanyDoc'
+	},
+		{
+		path: '/doc/payout',
+		meta: 'both',
+		component: 'doc/PayoutDoc'
+	},
+		{
+		path: '/doc/terms',
+		meta: 'both',
+		component: 'doc/TermsDoc'
+	},																			
 //////////////////////////////////////////////
 
 

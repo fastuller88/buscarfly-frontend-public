@@ -81,7 +81,7 @@
 											label="Descripción"
 											placeholder="Ej. Directamente en el terminal, andenes del 10 al 15"
 											v-model="place.description"
-											:rules="[rules.required, rules.max40]"
+											:rules="[rules.required, rules.max120]"
 										></v-text-field>
 									</v-flex>
 								</v-layout>
@@ -193,7 +193,8 @@ export default {
 			isLoadigTimeZone: false,
 			rules: {
 				required: value => !!value || "Requerido",
-				max40: v => (v ? v.length <= 40 || "Máximo 40 caracteres" : true)
+				max40: v => (v ? v.length <= 40 || "Máximo 40 caracteres" : true),
+				max120: v => (v ? v.length <= 120 || "Máximo 120 caracteres" : true)
 			}
 		};
 	},

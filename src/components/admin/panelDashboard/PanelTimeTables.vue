@@ -5,7 +5,7 @@
 							<v-layout row wrap align-center>
 								<v-flex>
 									<router-link to="admin/timetable/list-timetable" class="link">
-										<span class="subheading font-weight-bold">Planificación de horarios</span>
+										<span class="subheading font-weight-bold">Planificación de recorridos</span>
 									</router-link>
 								</v-flex>
 								<v-spacer></v-spacer>

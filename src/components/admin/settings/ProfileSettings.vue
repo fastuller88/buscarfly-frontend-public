@@ -40,7 +40,7 @@
                           </el-input>
                         </el-form-item>
                         <el-button size="small" @click="changeEditDomain" type="text">{{enabledDomain == true ? 'Editar dominio' : 'Cancelar edición dominio'}}</el-button><br/>
-                        <small class="gris--text">Editar tu dominio puede tener efectos negativos, como la ruptura de enlaces ya direccionados al nombre previamente elegido. <strong>Cámbialo solomante si aún no lo has hecho público</strong>  </small>
+                        <small class="gris--text">Editar tu dominio puede tener efectos negativos, como la ruptura de enlaces ya direccionados al nombre previamente elegido. <strong>Cámbialo solamente si aún no lo has hecho público</strong>  </small>
                       </v-flex>
                       <v-flex xs12 mt-3>
                         <span class="body-2">Idioma</span>

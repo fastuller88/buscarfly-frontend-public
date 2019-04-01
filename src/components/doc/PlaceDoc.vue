@@ -53,6 +53,8 @@
                   </v-flex>
                 </v-layout>
               </section>
+
+
               <section id="myPlaces">
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 text-xs-left>
@@ -62,23 +64,19 @@
                     <p class="font-pha">
                       Para acceder a la pantalla siguiente tienes que pinchar Mis Lugares en el cuadro Lugares.
                     </p>
-                    <figure>
-                      <v-img :src="url+'static/img/doc/lugar/tururuta_lugar_mislugares.png'" max-height="350" contain></v-img>
-                      <figcaption>Pantalla principal de Mis Lugares</figcaption>
+                    <figure class="screenshot">
+                      <v-img :src="url+'static/img/doc/lugar/tururuta_lugar_mislugares.png'" max-height="450" contain></v-img>
+                      <figcaption>Lista de planificaciones</figcaption>
+                      <span id="bubblePlace1" class="ind" style="top:25%; left:45%;">1</span>
+                      <span id="bubblePlace2" class="ind" style="top:30%; left:45%;">2</span>
+                      <span id="bubblePlace3" class="ind" style="top:12%; left:20%;">3</span>
+                      <span id="bubblePlace4" class="ind" style="top:12%; left:80%;">4</span>
                     </figure>
-                    <p>
-                      En est página se puede hacer:
-                    </p>
-                    <ul>
-                      <li>Editar un lugar</li>
-                      <li>Eliminar un lugar</li>
-                      <li>Buscar un lugar en la lista</li>
-                      <li>Crear un nuevo lugar</li>
-                      <li>Ver la cantidad de lugares que se tiene registrado</li>
-                    </ul>
-                    <p>
-                      En el mapa se enseña todos los lugares ya añadidos. Si quiere volver a la pantalla de administración se tiene que pinchar Administración.
-                    </p>
+                  </v-flex>
+                  <v-flex xs12 mt-3>
+                    <ListBubbles title="En esta pantalla" :list="bubblesPlace"></ListBubbles>
+                  </v-flex>
+                  <v-flex xs12 text-xs-left>
                     <p>
                       <span class="headline font-weight-bold">Editar o eliminar lugares</span>
                     </p>
@@ -111,6 +109,13 @@
                   </v-flex>
                 </v-layout>
               </section>
+
+
+
+
+
+
+
               <!-- /-------------------- AQUI TERMINA EL CONTENIDO ------------------------- -->
             </v-layout>
              <app_footer></app_footer>
@@ -126,6 +131,8 @@ import app_menu from '../Menu'
 import app_footer from './Footer'
 import MenuVertical from './Menu'
 import List from './List'
+import ListBubbles from './ListBubbles'
+
 import { APP_NAME, URLWEB } from '../../app.config'
 require('../../../static/css/style_doc.css')
 export default {
@@ -134,12 +141,20 @@ export default {
     app_menu,
     app_footer,
     MenuVertical,
-    List
+    List,
+    ListBubbles
   },
   data() {
     return {
       keyMenu: '1',
       url: URLWEB,
+      bubblesPlace: [
+        { text: '<strong>Editar</strong>', idBubble: 'bubblePlace1' },
+        { text: '<strong>Eliminar</strong>', idBubble: 'bubblePlace2' },
+        { text: '<strong>Buscar lugar</strong>', idBubble: 'bubblePlace3' },
+        { text: '<strong>Nuevo lugar</strong>', idBubble: 'bubblePlace4' },
+
+      ],
       list:[
         {name: 'Nuevo lugar', href:'newPlace'},
         {name: 'Mis lugares', href:'myPlaces'},

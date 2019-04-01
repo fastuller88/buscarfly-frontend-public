@@ -268,7 +268,7 @@
 		<v-dialog v-model="dialog" max-width="320" persistent>
 			<v-card>
 				<v-card-title class="headline"><v-icon x-large color="verde" class="mr-2">info</v-icon><span class="title">Plantilla guardada</span></v-card-title>
-				<v-card-text>Tu plantilla esta lista para ser usada en la planificación de reocrridos</v-card-text>
+				<v-card-text>Tu plantilla esta lista para ser usada en la planificación de recorridos</v-card-text>
 				<v-card-actions>
 					<v-spacer></v-spacer>
 					<v-btn

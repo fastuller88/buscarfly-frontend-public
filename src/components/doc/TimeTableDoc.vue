@@ -79,11 +79,11 @@
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/recorridos/tururuta_recorridos.png'" max-height="350" contain></v-img>
                       <figcaption>Lista de planificaciones</figcaption>
-                      <span id="bubbleListTimeTable1" class="ind" style="top:80%; left:68%;">1</span>
-                      <span id="bubbleListTimeTable2" class="ind" style="top:80%; left:75%;">2</span>
-                      <span id="bubbleListTimeTable3" class="ind" style="top:80%; left:80%;">3</span>
-                      <span id="bubbleListTimeTable4" class="ind" style="top:20%; left:25%;">4</span>
-                      <span id="bubbleListTimeTable5" class="ind" style="top:10%; left:75%;">5</span>
+                      <span id="bubbleListTimeTable1" class="ind" style="top:80%; left:74%;">1</span>
+                      <span id="bubbleListTimeTable2" class="ind" style="top:80%; left:83%;">2</span>
+                      <span id="bubbleListTimeTable3" class="ind" style="top:80%; left:87%;">3</span>
+                      <span id="bubbleListTimeTable4" class="ind" style="top:20%; left:15%;">4</span>
+                      <span id="bubbleListTimeTable5" class="ind" style="top:12%; left:83%;">5</span>
                       <span id="bubbleListTimeTable6" class="ind" style="top:10%; left:25%;">6</span>
                       <span id="bubbleListTimeTable7" class="ind" style="top:10%; left:62%;">7</span>
                     </figure>
@@ -226,11 +226,11 @@ export default {
         { text: '<strong>Número de planificaciones</strong>: total de planificaciones creadas', idBubble: 'bubbleListTimeTable7' }
       ],
       bubblesmyTimeTable: [
-        { text: '<strong>Añadir un recorrido en específico:</strong> haz click en el plus, y luego añadir toda la información que se necesita. Cuando llenaste los campos, tienes que hacer click en el diskette para guardar tu recorrido.', idBubble: 'bubblemyTimeTable1' },
-        { text: '<strong>Eliminar un recorrido en específico</strong>: guardar las planificaciones cuando ya no se utilizan. Solo se pueden archivar cuando ya no hay tours pendientes.', idBubble: 'bubblemyTimeTable2' },
+        { text: '<strong>Añadir un recorrido</strong> haz click en el plus, y luego añadir toda la información que se necesita. Cuando llenaste los campos, tienes que hacer click en el diskette para guardar tu recorrido.', idBubble: 'bubblemyTimeTable1' },
+        { text: '<strong>Eliminar un recorrido</strong>', idBubble: 'bubblemyTimeTable2' },
         { text: '<strong>Asignar una unidad de transporte</strong>: elige la unidad que sale a este horario. Hacer click el dikette para guardar el cambio.', idBubble: 'bubblemyTimeTable3' },
-        { text: '<strong>Cambiar una unidad de transporte</strong>: De la misma manera que asignar un unidad, hacer click en el cuadro de la unidad y elegir la nueva unidad. Hacer click en el diskette. Un correo electrónico se mandará automáticamente a sus clientes que ya tienen comprado sus boletos.', idBubble: 'bubblemyTimeTable4' },
-        { text: '<strong>Ver la lista de pasajeros de un recorrido</strong>: Haz click para ver la lista de pasajeros. En la pantalla que se abre puedes imprimir la lista, ver el monto total de las ventas, y cancelar un boleto. De igual manera puede ver esta lista en el tablero principal.', idBubble: 'bubblemyTimeTable5' },
+        { text: '<strong>Cambiar una unidad de transporte</strong>: De la misma manera que asignar una unidad, hacer click en el cuadro de la unidad y elegir la nueva unidad. Hacer click en el diskette. Un correo electrónico se mandará automáticamente a sus clientes que ya tienen comprado sus boletos.', idBubble: 'bubblemyTimeTable4' },
+        { text: '<strong>Ver la lista de pasajeros de un recorrido</strong>: Haz click para ver la lista de pasajeros. En la pantalla que se abre puedes imprimir la lista, ver el monto total de las ventas y cancelar un boleto. De igual manera puede ver esta lista en el tablero principal.', idBubble: 'bubblemyTimeTable5' },
         { text: '<strong>Overbooking</strong>: activa el overbooking cuando son horarios de alta demanda para vender más boletos de los que existen.', idBubble: 'bubblemyTimeTable6' },
         { text: '<strong>Horario</strong>: escribe el horario de salida de tu unidad de transporte.', idBubble: 'bubblemyTimeTable7' },
         { text: '<strong>Ruta</strong>: elige una ruta que ya ingresaste. ', idBubble: 'bubblemyTimeTable8' },

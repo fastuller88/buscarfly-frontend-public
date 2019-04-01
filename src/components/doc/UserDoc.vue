@@ -28,14 +28,14 @@
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/usuarios/tururuta_usuario1.png'" max-height="450" contain></v-img>
                       <figcaption>Lista de planificaciones</figcaption>
-                      <span id="bubbleUser1" class="ind" style="top:80%; left:68%;">1</span>
-                      <span id="bubbleUser2" class="ind" style="top:80%; left:75%;">2</span>
-                      <span id="bubbleUser3" class="ind" style="top:80%; left:80%;">3</span>
-                      <span id="bubbleUser4" class="ind" style="top:20%; left:25%;">4</span>
-                      <span id="bubbleUser5" class="ind" style="top:10%; left:75%;">5</span>
-                      <span id="bubbleUser6" class="ind" style="top:10%; left:25%;">6</span>
-                      <span id="bubbleUser7" class="ind" style="top:10%; left:62%;">7</span>
-                      <span id="bubbleUser8" class="ind" style="top:10%; left:62%;">8</span>                      
+                      <span id="bubbleUser1" class="ind" style="top:20%; left:85%;">1</span>
+                      <span id="bubbleUser2" class="ind" style="top:55%; left:87%;">2</span>
+                      <span id="bubbleUser3" class="ind" style="top:55%; left:78%;">3</span>
+                      <span id="bubbleUser4" class="ind" style="top:48%; left:15%;">4</span>
+                      <span id="bubbleUser5" class="ind" style="top:48%; left:30%;">5</span>
+                      <span id="bubbleUser6" class="ind" style="top:48%; left:40%;">6</span>
+                      <span id="bubbleUser7" class="ind" style="top:48%; left:5%;">7</span>
+                      <span id="bubbleUser8" class="ind" style="top:20%; left:12%;">8</span>                      
                     </figure>
                   </v-flex>
                   <v-flex xs12 mt-3>
@@ -49,10 +49,11 @@
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/usuarios/tururuta_usuario.png'" max-height="450" contain></v-img>
                       <figcaption>Lista de planificaciones</figcaption>
-                      <span id="bubbleUsernew1" class="ind" style="top:80%; left:68%;">1</span>
-                      <span id="bubbleUsernew2" class="ind" style="top:80%; left:75%;">2</span>
-                      <span id="bubbleUsernew3" class="ind" style="top:80%; left:80%;">3</span>
-                      <span id="bubbleUsernew4" class="ind" style="top:20%; left:25%;">4</span>
+                      <span id="bubbleUsernew1" class="ind" style="top:25%; left:25%;">1</span>
+                      <span id="bubbleUsernew2" class="ind" style="top:35%; left:25%;">2</span>
+                      <span id="bubbleUsernew3" class="ind" style="top:35%; left:50%;">3</span>
+                      <span id="bubbleUsernew4" class="ind" style="top:35%; left:80%;">4</span>
+                      <span id="bubbleUsernew5" class="ind" style="top:45%; left:25%;">5</span>
                     </figure>
                   </v-flex>
                   <v-flex xs12 mt-3>
@@ -103,8 +104,9 @@ export default {
       bubblesUserNew: [
         { text: '<strong>Tipo de usuario</strong>: administrador, agente, exterior.', idBubble: 'bubbleUsernew1' },
         { text: '<strong>Nombre del agente</strong>', idBubble: 'bubbleUsernew2' },
-        { text: '<strong>Correo electrónico</strong>: un mensaje de confirmación será mandado asu agente para que configuera su cuenta ', idBubble: 'bubbleUsernew3' },
-        { text: '<strong>Teléfono</strong>: para poder llamar a tus agentes', idBubble: 'bubbleUsernew4' }
+        { text: '<strong>Correo electrónico</strong>: un mensaje de confirmación será mandado a su agente para que configure su cuenta. ', idBubble: 'bubbleUsernew3' },
+        { text: '<strong>Teléfono</strong>: para poder llamar a tus agentes.', idBubble: 'bubbleUsernew4' },
+        { text: '<strong>Oficina</strong>: cada oficina tiene un tablero diferente que permite tener salidas que les corresponden.', idBubble: 'bubbleUsernew5' }
       ]
     }
   },

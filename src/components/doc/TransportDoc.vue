@@ -42,7 +42,7 @@
                       <figcaption>Segundo paso de creación de unidad de transporte</figcaption>
                     </figure>
                     <p class="font-pha">
-                      Llenar todos los campos precisisamente y pinchar Crear Vehículo una vez que hayas terminado.
+                      Llenar todos los campos y hacer click en Crear Vehículo.
                     </p>
                   </v-flex>
                 </v-layout>
