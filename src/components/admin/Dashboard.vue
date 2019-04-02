@@ -41,10 +41,44 @@
           </v-card>
         </v-flex>
         <v-flex md6 v-if="data.status!='initial'" class="text-xs-left panel-tours" px-2 order-xs2 order-md1>
-          <PanelTours></PanelTours>
+          <PanelTours :date="date"></PanelTours>
         </v-flex>
         <v-flex md3 class="" pr-3 mt-4 v-if="data.status!='initial'" order-xs1 order-md2>
-          <PanelStatistics></PanelStatistics>
+          <v-layout row wrap>
+<!-- 
+                <v-menu
+                  lazy
+                  :close-on-content-click="true"
+                  v-model="menuDate"
+                  transition="scale-transition"
+                  offset-y
+                  full-width
+                  :nudge-right="40"
+                  max-width="290px"
+                  min-width="290px"
+                >
+                  <v-text-field
+                    readonly
+                    
+                    slot="activator"
+                    label="Fecha"
+                    :value="convertDate"
+                    append-icon="event"
+                  ></v-text-field>
+                  <v-date-picker
+                    v-model="date"
+                    locale="es"
+                    scrollable
+                    actions
+                  >
+                  </v-date-picker>
+                </v-menu>  -->        
+            <v-flex xs12 mb-3 text-xs-center px-2>
+                <v-date-picker color="colorlogo" header-color="primary" class="card-st" full-width v-model="date" locale="es"></v-date-picker>
+            </v-flex>
+            <v-flex xs12 text-xs-center>
+              <PanelStatistics></PanelStatistics>
+            </v-flex>
 
   <!--           <v-card class="mx-auto card-resultado my-3" max-width="400" flat>
               <v-card-title>
@@ -55,7 +89,7 @@
               <small class="gris--text">Alguna información extra -</small> <small class="gris--text"> Otra mierda</small>
               </v-card-text>
             </v-card> -->
-
+        </v-layout>
         </v-flex>
         <v-flex md9 v-else class="text-xs-left" px-2>
           <PanelSteps></PanelSteps>
@@ -97,6 +131,7 @@ export default {
       showUpload: false,
       imageUrl: '',
       isCompleteLoad: false,
+      date:  new Date().toISOString().substr(0, 10),
     }
   },
   methods: {
@@ -137,5 +172,13 @@ export default {
 }
 .panel-tours{
   min-height: 800px;
+}
+
+.bg-st{
+  background-image: linear-gradient(180deg,#fff,#f5f5fa);
+}
+.card-st{
+  border-radius: 4px;
+  box-shadow: 0 4px 11px 0 rgba(37,44,97,.15), 0 1px 3px 0 rgba(93,100,148,.2) ! important;
 }
 </style>

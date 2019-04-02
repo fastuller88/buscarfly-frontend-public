@@ -181,6 +181,7 @@ router.beforeEach(function (to, from, next) {
     path == '/companies' ||
     path == '/about-us' ||
     path == '/terms' ||
+    path == '/faq' ||
     path == '/timeout' ||
     path == '/account/reset-password' ||
     path == '/account/reset' ||

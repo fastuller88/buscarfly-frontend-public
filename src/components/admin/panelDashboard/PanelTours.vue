@@ -3,12 +3,13 @@
     <v-card flat class="transparent">
       <v-card-title>
         <v-layout row wrap>
-          <v-flex xs12 my-3>
-            <span class="headline font-weight-thin">Recorridos del día de hoy</span><br />
+          <v-flex xs12 md12 my-3>
+            <span class="headline font-weight-thin">Recorridos <strong>{{convertDate}}</strong></span>
           </v-flex>
+       
           <v-flex xs6 mb-1>
-            <el-input placeholder="Buscar horario..." v-model="searchInput" size="small" style="width:100%" clearable></el-input>
-          </v-flex>
+            <el-input placeholder="Filtrar recorridos..." v-model="searchInput" size="small" style="width:100%" clearable></el-input>
+         </v-flex>
         </v-layout>
       </v-card-title>
       <v-card-text class="py-0">
@@ -103,9 +104,11 @@ require('../../../../static/css/style.css');
 import { HTTP, MBOX_ACC_TOKEN } from '../../../app.config';
 import store from '../../../store'
 import moment from 'moment'
+moment.locale("es");
 
 var _ = require('lodash');
 export default {
+  props: ['date'],
   isCompleted: true,
   name: 'panel-tours',
   components: {
@@ -118,10 +121,14 @@ export default {
       searchInput: "",
       tourOriginal: '',
       isCompletedSales: true,
+      menuDate: false,
       currency: '',
     }
   },
   watch: {
+    date(val){
+      this.getTours();
+    },
     searchInput(val) {
       this.tours = _.filter(this.tourOriginal, function(o) {
         //busqueda tipo like
@@ -130,7 +137,9 @@ export default {
     }
   },
   computed: {
-
+     convertDate () {
+        return this.date ? moment(this.date).format('dddd, DD MMMM YYYY') : ''
+      },    
   },
   methods: {
     getSales(tour, channel){
@@ -200,33 +209,36 @@ export default {
     },
     link: function(tour) {
       return 'admin/booking/tour/' + tour.idTour + '/track/' + tour.id
+    },
+    getTours(){
+      this.isCompleted = false;
+      let companyId = localStorage.getItem('companyId');
+      let fechaEnviar = moment(this.date , "YYYY-MM-DD").format("DD-MM-YYYY");
+      let data = {
+        companyId: companyId,
+        date_salida: fechaEnviar
+      }
+
+      HTTP.post('schedule/find/oneday', data)
+        .then(response => {
+          this.tours = response.data
+          //console.log(this.tours)
+          this.tourOriginal = this.tours;
+          this.currency = this.tours[0] ? this.tours[0].prices.currency.symbol : '';
+          this.isCompleted = true;
+
+        })
+        .catch(e => {
+          console.log(e)
+          this.isCompleted = true;
+
+        })      
+
     }
   },
 
   created() {
-    this.isCompleted = false;
-    let companyId = localStorage.getItem('companyId');
-
-    let fechaEnviar = moment().format("DD-MM-YYYY")
-    let data = {
-      companyId: companyId,
-      date_salida: fechaEnviar
-    }
-
-    HTTP.post('schedule/find/oneday', data)
-      .then(response => {
-        this.tours = response.data
-        //console.log(this.tours)
-        this.tourOriginal = this.tours;
-        this.currency = this.tours[0] ? this.tours[0].prices.currency.symbol : '';
-        this.isCompleted = true;
-
-      })
-      .catch(e => {
-        console.log(e)
-        this.isCompleted = true;
-
-      })
+      this.getTours();
 
   }
 };

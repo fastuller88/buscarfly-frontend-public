@@ -265,6 +265,7 @@ export default {
 
 
 		},
+	
     showInfo(){
       this.$notify({
         title: "Exitoso",

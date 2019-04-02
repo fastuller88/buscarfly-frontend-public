@@ -120,15 +120,15 @@
                                     <span style="margin-left:20px" class="body-2">{{ pasajero.nombre }}
                                       {{ pasajero.apellido }}</span>
                                   </v-flex>
-                                  <v-flex xs12 mt-2 class="mb-1">
+<!--                                   <v-flex xs12 mt-2 class="mb-1">
                                     <v-icon small color="secondary">email</v-icon>
-                                    <span class="body-1">Sus boletos serán enviados a:</span><br />
+                                    <span class="body-1">Los boletos serán enviados a:</span><br />
                                     <span style="margin-left:20px" class="body-2">{{ pasajeros[0].email }}</span>
-                                  </v-flex>
+                                  </v-flex> -->
                                 </v-layout>
                               </v-flex>
                               <v-flex xs12 sm4 md4 lg4 xl4 mt-2>
-                                <span class="body-1">Asientos seleccionados</span>
+                                <span class="body-1">Asientos seleccionados:</span>
                                 <div class="mt-2">
                                   <div v-for="pasajero in pasajeros" class="mb-1">
                                     <v-icon color="secondary">event_seat</v-icon>
@@ -440,7 +440,7 @@ export default {
       socket.on('MESSAGE', (data) => {
         // esto es para actualizar la
         // vista de los otros usuarios sin perder sus propios selecionados
-        console.log("valor recibid o" + data.number)
+        console.log("valor recibido " + data.number)
         if (data.number) {
           let isTrackPartOfPath = this.isTrackPartOfPath(this.tramo, data.booking_tracks);
 

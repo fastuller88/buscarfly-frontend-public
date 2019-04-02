@@ -223,6 +223,15 @@ export default {
 		L.mapbox.accessToken = MBOX_ACC_TOKEN;
 	},
 	methods: {
+    showError(){
+      this.$notify({
+        title: "Error",
+        message: "No se pueden eliminar lugares que ya se han vinculado a rutas.",
+        type: "error"
+        // offset: 50,
+        // position: 'top-left'
+      });
+    },			
 		loadData(){
 	    HTTP.get('company/places/' + localStorage.getItem('companyId'))
 	      .then(response => {
@@ -263,6 +272,7 @@ export default {
 					console.log(err);
 					 this.$Progress.fail();
 					 this.dialog = false;
+					 this.showError();
 					 this.$store.dispatch('emitError', err);
 				});
 		},
