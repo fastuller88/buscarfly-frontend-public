@@ -5,7 +5,7 @@
       <v-container grid-list-md>
         <v-layout row wrap>
           <v-flex md3>
-            <MenuVertical active="11"></MenuVertical>
+            <MenuVertical active="12"></MenuVertical>
           </v-flex>
           <v-flex md9>
             <v-layout row wrap mx-4 class="text-cosmos-black leading-normal">
@@ -13,33 +13,25 @@
               <section class="w-full">
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 d->
-                    <span class="display-1 font-weight-black">General</span>
+                    <span class="display-1 font-weight-black">Empresa</span>
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <figure class="screenshot">
-                      <v-img :src="url+'static/img/doc/profile/tururuta_profile.png'" max-height="700" contain></v-img>
-                      <figcaption>General</figcaption>
-                      <span id="bubbleProfile1" class="ind" style="top:10%; left:40%;">1</span>
-                      <span id="bubbleProfile2" class="ind" style="top:20%; left:40%;">2</span>
-                      <span id="bubbleProfile3" class="ind" style="top:30%; left:40%;">3</span>
+                      <v-img :src="url+'static/img/doc/company/tururuta_company.png'" max-height="700" contain></v-img>
+                      <figcaption>Empresa</figcaption>
+                      <span id="bubbleCompany1" class="ind" style="top:11%; left:40%;">1</span>
+                      <span id="bubbleCompany2" class="ind" style="top:20%; left:40%;">2</span>
+                      <span id="bubbleCompany3" class="ind" style="top:30%; left:40%;">3</span>
+                      <span id="bubbleCompany4" class="ind" style="top:40%; left:40%;">4</span>
+                      <span id="bubbleCompany5" class="ind" style="top:49%; left:40%;">5</span>
+                      <span id="bubbleCompany6" class="ind" style="top:59%; left:40%;">6</span>
+                      <span id="bubbleCompany7" class="ind" style="top:71%; left:40%;">7</span>
+                      <span id="bubbleCompany8" class="ind" style="top:80%; left:40%;">8</span>
                     </figure>
                   </v-flex>
                   <v-flex xs12 mt-3>
-                    <ListBubbles title="En esta pantalla" :list="bubblesProfile"></ListBubbles>
+                    <ListBubbles title="En esta pantalla" :list="bubblesCompany"></ListBubbles>
                   </v-flex>
-                  <v-flex xs12 text-xs-left>
-                    <figure class="screenshot">
-                      <v-img :src="url+'static/img/doc/profile/tururuta_profile2.png'" max-height="700" contain></v-img>
-                      <figcaption>General</figcaption>
-                      <span id="bubbleProfiles1" class="ind" style="top:7%; left:40%;">1</span>
-                      <span id="bubbleProfiles2" class="ind" style="top:23%; left:40%;">2</span>
-                      <span id="bubbleProfiles3" class="ind" style="top:30%; left:40%;">3</span>
-                    </figure>
-                  </v-flex>
-                  <v-flex xs12 mt-3>
-                    <ListBubbles title="En esta pantalla" :list="bubblesProfiles"></ListBubbles>
-                  </v-flex>
-
                 </v-layout>
               </section>
               <!-- /-------------------- AQUI TERMINA EL CONTENIDO ------------------------- -->
@@ -72,15 +64,15 @@ export default {
     return {
       keyMenu: '1',
       url: URLWEB,
-      bubblesProfile: [
-        { text: '<strong>Nombre</strong>', idBubble: 'bubbleProfile1' },
-        { text: '<strong>Dominio</strong>', idBubble: 'bubbleProfile2' },
-        { text: '<strong>Idioma</strong>', idBubble: 'bubbleProfile3' },
-      ],
-       bubblesProfiles: [
-        { text: '<strong>Moneda</strong>', idBubble: 'bubbleProfiles1' },
-        { text: '<strong>Zona horaria</strong>', idBubble: 'bubbleProfiles2' },
-        { text: '<strong>Visibilidad</strong>', idBubble: 'bubbleProfiles3' }
+      bubblesCompany: [
+        { text: '<strong>Nombre legal</strong>', idBubble: 'bubbleCompany1' },
+        { text: '<strong>Ruc de la empresa</strong>', idBubble: 'bubbleCompany2' },
+        { text: '<strong>Dirección</strong>', idBubble: 'bubbleCompany3' },
+        { text: '<strong>País</strong>', idBubble: 'bubbleCompany4' },
+        { text: '<strong>Número de teléfono</strong>', idBubble: 'bubbleCompany5' },
+        { text: '<strong>Correo Electrónico de soporte</strong>', idBubble: 'bubbleCompany6' },
+        { text: '<strong>Página web</strong>', idBubble: 'bubbleCompany7' },
+        { text: '<strong>Correo para notificaciones</strong>', idBubble: 'bubbleCompany8' },
       ]
     }
   },

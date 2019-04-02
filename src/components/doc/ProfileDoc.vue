@@ -17,11 +17,12 @@
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <figure class="screenshot">
-                      <v-img :src="url+'static/img/doc/profile/tururuta_profile.png'" max-height="700" contain></v-img>
+                      <v-img :src="url+'static/img/doc/profile/tururuta_profile3.png'" max-height="700" contain></v-img>
                       <figcaption>General</figcaption>
-                      <span id="bubbleProfile1" class="ind" style="top:10%; left:40%;">1</span>
-                      <span id="bubbleProfile2" class="ind" style="top:20%; left:40%;">2</span>
-                      <span id="bubbleProfile3" class="ind" style="top:30%; left:40%;">3</span>
+                      <span id="bubbleProfile1" class="ind" style="top:23%; left:40%;">1</span>
+                      <span id="bubbleProfile2" class="ind" style="top:43%; left:40%;">2</span>
+                      <span id="bubbleProfile3" class="ind" style="top:75%; left:40%;">3</span>                      
+                      <span id="bubbleProfile4" class="ind" style="top:22%; left:85%;">4</span>
                     </figure>
                   </v-flex>
                   <v-flex xs12 mt-3>
@@ -31,9 +32,9 @@
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/profile/tururuta_profile2.png'" max-height="700" contain></v-img>
                       <figcaption>General</figcaption>
-                      <span id="bubbleProfiles1" class="ind" style="top:7%; left:40%;">1</span>
-                      <span id="bubbleProfiles2" class="ind" style="top:23%; left:40%;">2</span>
-                      <span id="bubbleProfiles3" class="ind" style="top:30%; left:40%;">3</span>
+                      <span id="bubbleProfiles1" class="ind" style="top:6%; left:20%;">1</span>
+                      <span id="bubbleProfiles2" class="ind" style="top:21%; left:20%;">2</span>
+                      <span id="bubbleProfiles3" class="ind" style="top:68%; left:20%;">3</span>
                     </figure>
                   </v-flex>
                   <v-flex xs12 mt-3>
@@ -76,6 +77,7 @@ export default {
         { text: '<strong>Nombre</strong>', idBubble: 'bubbleProfile1' },
         { text: '<strong>Dominio</strong>', idBubble: 'bubbleProfile2' },
         { text: '<strong>Idioma</strong>', idBubble: 'bubbleProfile3' },
+        { text: '<strong>Cambiar imagen</strong>', idBubble: 'bubbleProfile4' },
       ],
        bubblesProfiles: [
         { text: '<strong>Moneda</strong>', idBubble: 'bubbleProfiles1' },

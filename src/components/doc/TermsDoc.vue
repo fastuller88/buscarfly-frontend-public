@@ -13,20 +13,15 @@
               <section class="w-full">
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 d->
-                    <span class="display-1 font-weight-black">Términos</span>
+                    <span class="display-1 font-weight-black">Términos del servicio</span>
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/terms/tururuta_terms.png'" max-height="700" contain></v-img>
-                      <figcaption>General</figcaption>
-                      <span id="bubbleProfile1" class="ind" style="top:10%; left:40%;">1</span>
-                      <span id="bubbleProfile2" class="ind" style="top:20%; left:40%;">2</span>
-                      <span id="bubbleProfile3" class="ind" style="top:30%; left:40%;">3</span>
                     </figure>
                   </v-flex>
-                  <v-flex xs12 mt-3>
-                    <ListBubbles title="En esta pantalla" :list="bubblesTerms"></ListBubbles>
-                  </v-flex>
+                    <p>Tienes que escribir todas las obligaciones que tiene que cumplir el pasajero subiendo en una unidad tuya; por ejemplo, la prohibición de animales a bordo o la obligación de venir 10 minutos antes la hora de salida.</p>
+                    <p>Este texto será visible por los pasajeros. Asímismo, tiene que ser bien redactado y con un buen diseño para que tu cliente pueda entender fácilmente los términos de tu empresa.</p>
                 </v-layout>
               </section>
               <!-- /-------------------- AQUI TERMINA EL CONTENIDO ------------------------- -->

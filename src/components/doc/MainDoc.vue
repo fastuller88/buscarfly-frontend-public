@@ -22,15 +22,18 @@
                   </v-flex>                  
                 </v-layout>
               </section>
-              <section id="newPlace">
+              <section>
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 text-xs-left>
                     <span class="headline font-weight-bold">Qué es {{APP_NAME}}?</span>
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <p class="font-pha">
-                      Añadir nuevos lugares es importante para que tus rutas sean bien completas. Se recomienda crear todos los lugares donde suben y bajan pasajeros, paradas fijas en terminales o en la calle, y lugares de importancia turística; por ejemplo, si tu ruta es Cuenca-Guayaquil pasando por el parque Nacional Cajas sería interesante que pongas una parada ahí.
-                    </p>
+                        tururuta es una plataforma para la administración de flotas de transporte, venta y comercialización en línea de boletos de autobús o tren. Está especialmente desarrollada para las necesidades de las empresas de transporte de pasajeros, tales como largas distancias, autobuses interurbanos, servicios de enlaces con los aeropuertos, operadores ferroviarios privados y vuelos chárter. 
+
+                        La plataforma está diseñada para que resulte amigable y fácil de usar. Está optimizada para cualquier tipo de dispositivo. 
+
+                        tururuta permite la venta de boletos mediante diversos canales de distribución: los transportistas pueden vender boletos en ventanilla y en línea, pero también por medio de agencias o puntos de de venta sobre una base de pospago.                    </p>
  
                   </v-flex>
                   <v-flex xs12 text-xs-left>
@@ -40,10 +43,7 @@
                     <p class="font-pha">
                       Añadir nuevos lugares es importante para que tus rutas sean bien completas. Se recomienda crear todos los lugares donde suben y bajan pasajeros, paradas fijas en terminales o en la calle, y lugares de importancia turística; por ejemplo, si tu ruta es Cuenca-Guayaquil pasando por el parque Nacional Cajas sería interesante que pongas una parada ahí.
                     </p>
-                  </v-flex>
-                  <v-flex xs12 mt-3>
-                    <List title="En esta página" :list="list"></List>
-                  </v-flex>                                    
+                  </v-flex>                                   
                 </v-layout>
               </section>
               <!-- /-------------------- AQUI TERMINA EL CONTENIDO ------------------------- -->
@@ -76,13 +76,6 @@ export default {
       APP_NAME: APP_NAME,
       keyMenu: '1',
       url: URLWEB,
-      list:[
-        {name: 'Nuevo lugar', href:'newPlace'},
-        {name: 'Mis lugares', href:'myPlaces'},
-        {name: 'Editar', href:'editPlace'},
-        {name: 'Eliminar', href:'deletePlace'},
-
-      ]
     }
   },
   filters: {

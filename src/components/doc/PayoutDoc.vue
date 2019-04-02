@@ -10,19 +10,19 @@
           <v-flex md9>
             <v-layout row wrap mx-4 class="text-cosmos-black leading-normal">
               <!-- ---------------- AQUI EMPIEZA EL CONTENIDO ----------------------------- -->
-              <section id="dashboardAdminCentral">
+              <section>
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 d->
-                    <span class="dispay-1 font-weight-black">Métodos de pago</span>
+                    <span class="display-1 font-weight-black">Métodos de pago</span>
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/payout/tururuta_payout.png'" max-height="450" contain></v-img>
                       <figcaption>Métodos de pago</figcaption>
-                      <span id="bubbleListPayout1" class="ind" style="top:20%; left:45%;">1</span>
-                      <span id="bubbleListPayout2" class="ind" style="top:23%; left:30%;">2</span>
-                      <span id="bubbleListPayout3" class="ind" style="top:23%; left:65%;">3</span>
-                      <span id="bubbleListPayout4" class="ind" style="top:25%; left:40%;">4</span>                     
+                      <span id="bubbleListPayout1" class="ind" style="top:28%; left:30%;">1</span>
+                      <span id="bubbleListPayout2" class="ind" style="top:42%; left:30%;">2</span>
+                      <span id="bubbleListPayout3" class="ind" style="top:55%; left:30%;">3</span>
+                      <span id="bubbleListPayout4" class="ind" style="top:69%; left:30%;">4</span>                     
                     </figure>
                   </v-flex>
                   <v-flex xs12 mt-3>
@@ -61,10 +61,10 @@ export default {
       keyMenu: '1',
       url: URLWEB,
       bubblesPayout: [
-        { text: '<strong>Nombre de la ruta</strong>', idBubble: 'bubbleListPayout1' },
-        { text: '<strong>Número de la unidad</strong>', idBubble: 'bubbleListPayout2' },
-        { text: '<strong>Ganancias</strong>', idBubble: 'bubbleListPayout3' },
-        { text: '<strong>Número de pasajeros</strong>', idBubble: 'bubbleListPayout4' }
+        { text: '<strong>Institución financiera</strong>', idBubble: 'bubbleListPayout1' },
+        { text: '<strong>Tipo de cuentas</strong>', idBubble: 'bubbleListPayout2' },
+        { text: '<strong>Beneficiario</strong>', idBubble: 'bubbleListPayout3' },
+        { text: '<strong>Número de la cuenta</strong>', idBubble: 'bubbleListPayout4' }
       ]
     }
   },
