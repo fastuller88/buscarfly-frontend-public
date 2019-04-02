@@ -10,9 +10,10 @@
         <v-flex md1></v-flex>
         <v-flex xs12 sm12 md2 mb-5 pr-3>
           <router-link to="/" class="link-blue">
-           <span class="logonegativo ">{{APP_NAME}}</span><br />
+          <span class="logo-app" style="font-size:20px">{{APP_NAME}}</span>
+           <br />
          </router-link>
-           © 2018 <br/>
+           © 2017 <br/>
 
            <!-- <div class="subheading highlighted color-texto">Hecho con <v-icon color='buscar'>favorite</v-icon> en Cuenca</div> -->
         </v-flex>

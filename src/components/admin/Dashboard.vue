@@ -77,7 +77,7 @@
                 <v-date-picker color="colorlogo" header-color="primary" class="card-st" full-width v-model="date" locale="es"></v-date-picker>
             </v-flex>
             <v-flex xs12 text-xs-center>
-              <PanelStatistics></PanelStatistics>
+              <PanelStatistics :date="date"></PanelStatistics>
             </v-flex>
 
   <!--           <v-card class="mx-auto card-resultado my-3" max-width="400" flat>

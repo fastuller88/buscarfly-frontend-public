@@ -10,11 +10,22 @@
           <v-flex xs6 mb-1>
             <el-input placeholder="Filtrar recorridos..." v-model="searchInput" size="small" style="width:100%" clearable></el-input>
          </v-flex>
+          <v-flex xs6 mb-1 text-xs-right>
+            <v-btn-toggle v-model="onTime">
+              <v-btn flat value="all">
+                Todos
+              </v-btn>
+              <v-btn flat value="ontime">
+                A tiempo
+              </v-btn>
+            </v-btn-toggle>                
+           
+         </v-flex>         
         </v-layout>
       </v-card-title>
       <v-card-text class="py-0">
         <v-timeline align-top dense>
-          <v-timeline-item :color="tour.status == 'let' ? 'grey' : tour.color" small :icon="tour.status == 'let' ? 'close' : ''" v-for="tour in tours">
+          <v-timeline-item v-if="tour.status == 'ontime' || onTime == 'all'" :color="tour.status == 'let' ? 'grey' : tour.color" small :icon="tour.status == 'let' ? 'close' : ''" v-for="tour in tours">
             <v-layout pt-3>
               <v-flex xs3>
                 <div>
@@ -123,6 +134,7 @@ export default {
       isCompletedSales: true,
       menuDate: false,
       currency: '',
+      onTime: "ontime",
     }
   },
   watch: {
@@ -142,6 +154,12 @@ export default {
       },    
   },
   methods: {
+    getIcon() {
+      return this.onTime != 'true' ? 'visibility' : 'visibility_off';
+    },
+    getColor() {
+      return this.onTime != 'true' ? 'greengit' : 'gris3';
+    },        
     getSales(tour, channel){
       var total = parseFloat(0.0);
       _.each(tour.seats, seat=>{

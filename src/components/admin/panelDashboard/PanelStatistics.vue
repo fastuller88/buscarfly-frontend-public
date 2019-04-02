@@ -5,7 +5,8 @@
       <v-sparkline :smooth="16" stroke-linecap="round" height=100 :labels="labels" :value="values" color="#5468ff" line-width="2" padding="16"></v-sparkline>
     </v-card-title>
     <v-flex text-xs-center py-2>
-      <div class="subheading gris--text font-weight-thin mb-2">Ventas para los horarios de este día</div>
+      <div class="body-2 gris--text font-weight-thin">Boletos vendidos en este día</div>
+      <small class="gris--text">{{convertDate}}</small>
     </v-flex>
     <v-divider></v-divider>    
     <v-card-actions class="justify-center">
@@ -41,6 +42,7 @@ export default {
   components: {
 
   },
+  props:['date'],
   data() {
     return {
       tours: '',
@@ -63,6 +65,9 @@ export default {
     }
   },
   watch: {
+    date(val){
+      this.getTours();
+    },    
     searchInput(val) {
       this.tours = _.filter(this.tourOriginal, function(o) {
         //busqueda tipo like
@@ -71,10 +76,15 @@ export default {
     }
   },
   computed: {
+     convertDate () {
+        return this.date ? moment(this.date).format('ddd DD MMM YYYY') : ''
+      },       
 
   },
   methods: {
     startConfigStatistics(){
+      this.labels = [];
+      this.values = [];
       _.each(this.sales, (sale, index)=>{
         let sum = this.configStatistics(sale.range)
         //console.log(sale.label+'  '+sum)
@@ -109,13 +119,11 @@ export default {
     },
     link: function(tour) {
       return '/admin/booking/tour/' + tour.idTour + '/track/' + tour.id
-    }
-  },
-
-  created() {
+    },
+    getTours(){
     this.isCompleted = false;
     let companyId = localStorage.getItem('companyId');
-    let fechaEnviar = moment().format("DD-MM-YYYY")
+    let fechaEnviar = moment(this.date , "YYYY-MM-DD").format("DD-MM-YYYY");
     let data = {
       companyId: companyId,
       date_salida: fechaEnviar
@@ -135,6 +143,13 @@ export default {
         this.isCompleted = true;
 
       })
+
+
+    }
+  },
+
+  created() {
+    this.getTours();
 
   }
 };
