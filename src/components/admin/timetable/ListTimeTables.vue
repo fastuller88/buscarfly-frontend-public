@@ -61,6 +61,7 @@
 									<v-btn class="button-secondary" color="gris3" @click="cancel">Cancelar</v-btn>
 									<v-btn
 										class="button-completion"
+										:loading="loading"
 										@click="submit"
 										:disabled="!isValid"
 										>Guardar</v-btn
@@ -186,6 +187,7 @@ export default {
 			toDelete: "",
 			companyId: null,
 			activeTab: false,
+			loading: false,
 		};
 	},
 	computed: {
@@ -284,6 +286,7 @@ export default {
 		},
 		submit() {
 			if (this.$refs.formPla.validate()) {
+				this.loading = true;
 			let data = {
 				name: this.name.toUpperCase(),
 				active: true,
@@ -299,6 +302,7 @@ export default {
 				.then(res => {
 					if (res.status == 200) {
 						let id = res.data.data._id;
+						this.loading = false;
 						//this.isVisbleNew = false
 						this.$router.push(this.COMPANY_DOMAIN+"/admin/timetable/" + id + "/edit");
 					}

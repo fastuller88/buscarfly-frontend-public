@@ -68,10 +68,10 @@
             <template v-for="(item, index) in items_settings">
               <v-list-tile ripple @click="toggleSettings(index)">
                 <v-list-tile-content>
-                  <v-list-tile-title :class="items.length - index == active ?  classActive : classList">{{ item.title }}</v-list-tile-title>
+                  <v-list-tile-title :class="getClass(index)">{{ item.title }}</v-list-tile-title>
                 </v-list-tile-content>
               </v-list-tile>
-              <v-divider v-if="index + 1 < items.length" :key="index"></v-divider>
+              <v-divider v-if="index + 1 !== items_settings.length"></v-divider>
             </template>
           </v-list>
         </div>
@@ -136,6 +136,10 @@ export default {
     }
   },
   methods: {
+    getClass(index){
+      let cal = this.active - this.items.length;
+      return cal == index ?   this.classActive : this.classList;
+    },
     toggle(index) {
       this.$router.push(this.items[index].url)
     },

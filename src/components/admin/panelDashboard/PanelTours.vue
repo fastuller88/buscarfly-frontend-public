@@ -11,7 +11,7 @@
             <el-input placeholder="Filtrar recorridos..." v-model="searchInput" size="small" style="width:100%" clearable></el-input>
          </v-flex>
           <v-flex xs6 mb-1 text-xs-right>
-            <v-btn-toggle v-model="onTime">
+            <v-btn-toggle v-model="onTime" mandatory>
               <v-btn flat value="all">
                 Todos
               </v-btn>

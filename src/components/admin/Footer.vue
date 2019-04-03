@@ -24,9 +24,9 @@
               <!-- <div class="color-texto">Hecho con <v-icon color='buscar'>favorite</v-icon> en Cuenca</div> -->
             </v-flex>
             <v-flex xs12 md2 py-2 text-xs-center order-sm4 order-xs5>
-              <router-link to="/contact" class="link-blue">
+              <a href="mailto:smtp-user@example.invalid" class="link-blue">
                 <span class=" caption font-weight-thin">Contactar {{APP_NAME}}</span>
-              </router-link>
+              </a>
             </v-flex>
             <v-flex xs12 md2 py-2 text-xs-center order-sm5 order-xs6>
               <router-link to="/about-us" class="link-blue">

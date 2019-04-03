@@ -72,14 +72,14 @@
                     </v-tooltip>
                   </v-flex>
                   <v-flex xs12 sm12 md1>
-                    <v-tooltip bottom max-width="200" color="primaryold">
+<!--                     <v-tooltip bottom max-width="200" color="primaryold">
                       <span slot="activator" class="highlighted"
                       >
                       Ov.</span>
                       <span>En los horarios de alta demanda puedes activar
                       overbooking para vender más boletos de los
                       disponibles.</span>
-                    </v-tooltip>
+                    </v-tooltip> -->
                   </v-flex>
                   <v-flex xs12 sm12 md1> </v-flex>
                   <v-flex xs12 mt-2>
@@ -160,7 +160,7 @@
                         <v-text-field single-line :disabled="!$can('update', 'timetables')" outline label="Anticipación" mask="###" suffix="min" v-model="tour.lead" :rules="[rules.required]"></v-text-field>
                       </v-flex>
                       <v-flex xs1>
-                        <v-switch :disabled="!$can('update', 'timetables')" v-model="tour.overbooking" color="primary" label="Ov." class="ml-2"></v-switch>
+<!--                         <v-switch :disabled="!$can('update', 'timetables')" v-model="tour.overbooking" color="primary" label="Ov." class="ml-2"></v-switch> -->
                       </v-flex>
                       <v-flex xs1 mt-2 text-xs-center>
                         <v-btn icon :loading="isProccesing(tour)" class="mx-0" @click="saveOneTour(tour)">

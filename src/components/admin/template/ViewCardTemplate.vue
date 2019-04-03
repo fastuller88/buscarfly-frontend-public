@@ -1,7 +1,7 @@
 <template>
 	<div id="viewCardTemplate">
 		<v-layout justify-center align-center row wrap mt-1>
-			<v-flex xs11 mb-1>
+			<v-flex xs11 mb-1 @click="editar">
 				 <router-link :to="COMPANY_DOMAIN+'/admin/template/new-template?template='+data._id" class="link">
 				<span class="headline">{{ data.name }}</span>
 			</router-link>
@@ -26,7 +26,7 @@
 					}}</v-icon>
 				</v-btn>
 			</v-flex>
-			<v-flex xs12 mt-0>
+			<v-flex xs12 mt-0 @click="editar">
 				<span class="counter-tramos">{{ data.tours.length }}</span>
 				<span class="mr-3 highlighted gris--text">Horarios</span>
 			</v-flex>
@@ -72,9 +72,9 @@
 									</td>
 									<td>{{ props.item.prices.name }}</td>
 									<td>{{ props.item.lead }} min</td>
-									<td class="text-xs-left">
+<!-- 									<td class="text-xs-left">
 										{{ props.item.overbooking == false ? "No" : "Sí" }}
-									</td>
+									</td> -->
 								</tr>
 							</template>
 						</v-data-table>
@@ -123,12 +123,12 @@ export default {
 				{ text: "Ruta", value: "name", align: "left", sortable: true },
 				{ text: "Precio", value: "prices.name", align: "left", sortable: true },
 				{ text: "Aticipación", value: "lead", align: "left", sortable: false },
-				{
-					text: "Overbooking",
-					value: "overbooking",
-					align: "left",
-					sortable: false
-				}
+				// {
+				// 	text: "Overbooking",
+				// 	value: "overbooking",
+				// 	align: "left",
+				// 	sortable: false
+				// }
 			]
 		};
 	},

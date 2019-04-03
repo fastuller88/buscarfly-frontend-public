@@ -80,20 +80,18 @@
                       <span>
                                     Son los
                                     minutos con anticipación que se puede comprar boletos por
-                                    internet. En los horarios de alta demanda puedes activar
-                                    overbooking para vernder más boeltos de los
-                                    disponibles.</span>
+                                    internet.</span>
                     </v-tooltip>
 									</v-flex>
 									<v-flex xs12 sm12 md1>
-                    <v-tooltip bottom max-width="200" color="primary">
+<!--                     <v-tooltip bottom max-width="200" color="primary">
                       <span slot="activator" class="highlighted"
                       >
                       Ov.</span>
                       <span>En los horarios de alta demanda puedes activar
                       overbooking para vernder más boeltos de los
                       disponibles.</span>
-                    </v-tooltip>
+                    </v-tooltip> -->
 									</v-flex>
 									<v-flex xs12 sm12 md1> </v-flex>
 									<v-flex xs12 mt-2>
@@ -218,12 +216,12 @@
 												></v-text-field>
 											</v-flex>
 											<v-flex xs1>
-												<v-switch
+<!-- 												<v-switch
 													v-model="tour.overbooking"
 													color="primary"
 													label="Ov."
 													class="ml-2"
-												></v-switch>
+												></v-switch> -->
 											</v-flex>
 											<v-flex
 												xs12

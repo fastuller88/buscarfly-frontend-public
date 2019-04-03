@@ -120,6 +120,15 @@ export default {
 		}
 	},
 	methods: {
+    showError(){
+      this.$notify({
+        title: "Error",
+        message: "No se pueden eliminar esta ruta debido a la vinculación con plantillas",
+        type: "error"
+        // offset: 50,
+        // position: 'top-left'
+      });
+    },			
 		querySearch(queryString, cb) {
 			var t = this.trayectos;
 
@@ -150,7 +159,9 @@ export default {
 				})
 				.catch(err => {
 					console.log(err);
-					this.$store.dispatch('emitError', e);
+					this.showError();
+					this.dialog = false;
+					this.$store.dispatch('emitError', err);
 				});
 		},
 		cargarCompany() {

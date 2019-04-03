@@ -7,7 +7,7 @@
         wrap
         mt-1
 			 >
-				<v-flex xs10 mb-1>
+				<v-flex xs10 mb-1 @click="edit(link)">
 					<router-link v-if="data.active" :to="link" class="headline link">
 					 {{data.name}}
 					</router-link>
@@ -27,7 +27,7 @@
 		         		<v-icon small color="negro" class="mr-1">unarchive</v-icon><span class="negro--text">Desarchivar</span>
 		       	</v-btn>				
 				</v-flex>				
-				<v-flex xs12 mt-0>
+				<v-flex xs12 mt-0  @click="edit(link)">
 			      <span  class="counter-tramos">{{data.total}}</span>
  						<span class="mr-3 highlighted gris--text">Horarios en total</span>
 				</v-flex>

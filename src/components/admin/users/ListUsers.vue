@@ -229,7 +229,7 @@ export default {
         required: (value) => !!value || 'Requerido',
         email: (value) => {
           const pattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
-          return pattern.test(value.trim()) || 'Correo electrónico inválido'
+          return pattern.test(value ? value.trim() : '') || 'Correo electrónico inválido'
         },
         nombre: (v) => v && v.length <= 64 || 'Tamaño máximo 64 caracteres',
         email_unico: (v) => {
@@ -253,7 +253,7 @@ export default {
   },
   watch: {
     "formUpdate.status"(val){
-      console.log(val)
+      //console.log(val)
       this.status = val == "enable" ? true : false;
     },
     "formUpdate.role"(val){
@@ -271,7 +271,7 @@ export default {
     searchInput(val) {
       let result = _.filter(this.dataOriginal,
         function(o) {
-          console.log(o)
+          //console.log(o)
           let isPlace = o.place ?  o.place.name.toLowerCase().indexOf(val.toLowerCase()) > -1  : false;
           return o.name.toLowerCase().indexOf(val.toLowerCase()) > -1 ||
             o.email.toLowerCase().indexOf(val.toLowerCase()) > -1 || isPlace
@@ -282,7 +282,7 @@ export default {
   },
   methods: {
     disabled(prop){
-      console.log(user)
+      //console.log(user)
       let user = prop.item;
       let isSameUser = user._id == localStorage.getItem("userId");
       return isSameUser
@@ -310,7 +310,7 @@ export default {
     loadPlaces(){
       HTTP.get('company/places/' + localStorage.getItem('companyId'))
         .then(response => {
-          console.log(response);
+          //console.log(response);
           this.listPlaces = response.data;
         });
     },
@@ -322,7 +322,7 @@ export default {
     },
     consultarEmail(email) {
       let mailIsSameUser = this.originalEmail == email;
-      console.log("Correo del mismo usuario " + mailIsSameUser +" "+this.originalEmail + " " + email) ;
+      //console.log("Correo del mismo usuario " + mailIsSameUser +" "+this.originalEmail + " " + email) ;
       if(!mailIsSameUser){
         HTTP.get('user/auth/' + email)
           .then(response => {
@@ -375,7 +375,7 @@ export default {
         observations: '',
         place: ''
       }
-      this.formUpdate = null;
+      this.formUpdate = {};
     },
     submit() {
       if (this.$refs.formUser.validate()) {
@@ -383,7 +383,7 @@ export default {
         this.isVisbleNew = false
         this.form.company = this.companyId;
 
-        console.log(this.form)
+        //console.log(this.form)
 
         this.$http.post('user/new', this.form).then((res) => {
             if (res.status == 200) {
@@ -414,7 +414,7 @@ export default {
               observations: this.formUpdate.observations
           }
         };
-        console.log(data)
+        //console.log(data)
       this.updateUser(data);
       if (this.$refs.formUserUpdate.validate()) {
           props.expanded = !props.expanded
@@ -424,7 +424,7 @@ export default {
       this.isVisbleNew = true;
     },
     deleteUser(user) {
-      console.log(user)
+      //console.log(user)
       this.toDelete = user
       this.dialog = true
     },

@@ -41,7 +41,7 @@
           <v-flex xs12 sm12 md4 lg4 xl4 mb-5>
             <span class="title-why display-1 textpres2--text">Cuenta con nosotros</span>
             <br /><br />
-            <span class="text-why textpres3--text font-weight-thin">Cualquiera que sean tu requerimientos, {{APP_NAME}} te puede ayudar durante todo el proceso. Si te viene cualquier duda puedes contactarnos a través de <a>service@{{APP_NAME}}.com</a> y estaremos encantados de ayudarte en todo lo que necesites.</span>
+            <span class="text-why textpres3--text font-weight-thin">Cualquiera que sean tu requerimientos, {{APP_NAME}} te puede ayudar durante todo el proceso. Si te viene cualquier duda puedes contactarnos a través de <a href="mailto:smtp-user@example.invalid">service@{{APP_NAME}}.com</a> y estaremos encantados de ayudarte en todo lo que necesites.</span>
           </v-flex>
         </v-layout>
       </div>

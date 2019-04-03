@@ -46,8 +46,14 @@
 
         <v-flex md2 sm4 pr-3 pb-5>
           <span class="subheading highlighted textpres2--text ">Contacto</span>
-          <ul class="mt-4 text-lowercase">
-              <li><router-link to="#">service@{{APP_NAME}}.com</router-link></li>
+          <ul class="mt-4">
+              <li>
+              <a href="mailto:smtp-user@example.invalid">
+                <span class="colorlogo--text highlighted">Contactar {{APP_NAME}}</span>
+              </a><br/>                
+              <span>+593983802060</span><br/>
+              <span>Cuenca, Ecuador</span>
+              </li>
               <li>
                 <facebookIco class="icon"/>
                 <instagramIco class="icon"/>

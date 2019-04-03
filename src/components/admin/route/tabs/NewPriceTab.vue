@@ -40,15 +40,27 @@
                 <v-flex xs12>
                   <v-card flat class="px-3 pt-3" v-if="this.routeSelected.name">
                     <v-flex xs12 md12 text-xs-left mb-5>
-                        <span class="font-weight-thin gris--text"><strong>Ventanilla:</strong> Precios a los que vendes en tus oficinas
-                        </span><br/>
-                        <span class="font-weight-thin gris--text"><strong>Internet:</strong> Precios de ventas en internet. {{APP_NAME}} aumenta el valor de las comisiones por lo que <strong>recomendamos que sean los mismos que en ventanilla.</strong>
-                        </span><br/>
-                        <span class="font-weight-thin gris--text"><strong>Puntos de venta:</strong> Precios a los que vendes en puntos de ventas externos, como pueden ser agencias de viajes u otras tiendas (post-pago). Estos precios estarán solamente disponibles para tus usuarios vendedores externos.
-                        </span><br/><br/>
+                      <v-layout row wrap>
+                        <v-flex xs12 sm1><span class="font-weight-thin gris--text"><strong>Ventanilla:</strong></span></v-flex>
+                        <v-flex xs12 sm11>
+                         <span class="font-weight-thin gris--text">Precios a los que vendes en tus oficinas.</span>
+                        </span>
+                        </v-flex>
+                        <v-flex xs12 sm1><span class="font-weight-thin gris--text"><strong>Internet:</strong></span></v-flex>
+                        <v-flex xs12 sm11>
+                         <span class="font-weight-thin gris--text"> Precios de ventas en internet. {{APP_NAME}} aumenta el valor de las comisiones por lo que recomendamos que sean los mismos que en ventanilla.</span>
+                        </v-flex>
+                        <v-flex xs12 sm1><span class="font-weight-thin gris--text"><strong>Puntos de venta:</strong></span></v-flex>
+                        <v-flex xs12 sm11>
+                         <span class="font-weight-thin gris--text">Precios a los que vendes en puntos de ventas externos, como pueden ser agencias de viajes u otras tiendas (post-pago). Estos precios estarán solamente disponibles para tus usuarios vendedores externos.</span>
+                        </v-flex>
+                      </v-layout>
+                      <v-flex xs12 mt-3>
+
                       <span class="gris--text subheading">Estos son los tramos de tu ruta. Activa haciendo click
                         en <strong>vender boletos en este tramo</strong> para
                         cofigurar los diferentes precios</span><br/>
+                      </v-flex>
                     </v-flex>
                     <v-layout row wrap v-for="(track, index) in listTrackPrices" :key="index" align-center justify-center>
                       <v-flex xs12 mb-4>
