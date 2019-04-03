@@ -172,6 +172,9 @@ router.beforeEach(function (to, from, next) {
 		|| path == '/doc/company'
 		|| path == '/doc/payout'
 		|| path == '/doc/terms'
+		|| path == '/doc/ticketshop'
+		|| path == '/doc/ticket'
+		|| path == '/doc/tablero'
 //////////////////////////////////////////////////////  	
   	|| path == '/' ||
     path == '/account/signup' ||

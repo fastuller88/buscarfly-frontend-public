@@ -22,68 +22,68 @@
     </section>
     <section>
       <v-layout row wrap full-width justify-center class="">
-      <div style="max-width:950px;"> 
+      <div class="container-lg"> 
         <v-flex xs12 md6 mt-2 text-xs-left>
-          <span class="headline font-weight-bold">¿Cómo cambiar el nombre de mi empresa?</span>
+          <span class="headline font-weight-black textpres2--text">¿Cómo cambiar el nombre de mi empresa?</span>
         </v-flex>
         <v-flex xs12 text-xs-left>
-          <p class="font-pha">
+          <p class="subheading textpres3--text">
             Tienes que ir en la pantalla de configuración. En la parte general puedes cambiar el nombre que se enseña a tus clientes y en la pantalla empresa puedes cambiar el nombre legal de su empresa.           
           </p>
         </v-flex>
-        <v-flex xs12 mt-8 text-xs-left>
-          <span class="headline font-weight-bold">¿Cómo hacer para que mis clientes vean mi información en Buscarfly?</span>
+        <v-flex xs12 mt-5 pt-3 text-xs-left>
+          <span class="headline font-weight-bold textpres2--text">¿Cómo hacer para que mis clientes vean mi información en Buscarfly?</span>
         </v-flex>
         <v-flex xs12 text-xs-left>
-          <p class="font-pha">
+          <p class="subheading textpres3--text">
             En la pantalla de configuración, en la parte general, el botón Visibilidad le permite de habilitar la visibilidad de su información en Buscarfly.
           </p>
         </v-flex>
-        <v-flex xs12 mt-8 text-xs-left>
-          <span class="headline font-weight-bold"> ¿Cómo hacer para habilitar la venta en internet?</span>
+        <v-flex xs12 mt-5 pt-3 text-xs-left>
+          <span class="headline font-weight-bold textpres2--text"> ¿Cómo hacer para habilitar la venta en internet?</span>
         </v-flex>
         <v-flex xs12 text-xs-left>
-          <p class="font-pha">
+          <p class="subheading textpres3--text">
             Primero tiene que llenar toda la información de la configuración, llenar las informaciones para proceder al pago y mandarnos los documentos que pedimos para verificar la veracidad de su empresa. Finalmente tiene que llenar la información de sus rutas que quiere habilitar a la venta en internet.
           </p>
         </v-flex>
-        <v-flex xs12 mt-8 text-xs-left>
-          <span class="headline font-weight-bold">Una de mis direcciones de parada cambió, ¿cómo la puedo modificar?</span>
+        <v-flex xs12 mt-5 pt-3 text-xs-left>
+          <span class="headline font-weight-bold textpres2--text">Una de mis direcciones de parada cambió, ¿cómo la puedo modificar?</span>
         </v-flex>
         <v-flex xs12 text-xs-left>
-          <p class="font-pha">
+          <p class="subheading textpres3--text">
             En la parte administración, en mis lugares, se puede editar la ruta. Ahí puede cambiar su dirección eligiendo un nuevo punto en el mapa. Tendrá que llenar de nuevo la información relativa a este lugar.
           </p>
         </v-flex>
-        <v-flex xs12 mt-8 text-xs-left>
-          <span class="headline font-weight-bold">No sé todavía que unidad va a salir, ¿cómo tengo que hacer para empezar a vender boletos en este trayecto?</span>
+        <v-flex xs12 mt-5 pt-3 text-xs-left>
+          <span class="headline font-weight-bold textpres2--text">No sé todavía que unidad va a salir, ¿cómo tengo que hacer para empezar a vender boletos en este trayecto?</span>
         </v-flex>
         <v-flex xs12 text-xs-left>
-          <p class="font-pha">
+          <p class="subheading textpres3--text">
             Tiene que crear una unidad facticia que se llama TEMPORAL. Esta unidad tendrá un número de asientos mínimo, no tendrá dueño ni servicios. Se asignará esta unidad para cualquier trayecto que todavía no tiene unidad designada.
           </p>
         </v-flex>
-        <v-flex xs12 mt-8 text-xs-left>
-          <span class="headline font-weight-bold">Se puede vender boletos en tiendas, ¿cómo se hace?</span>
+        <v-flex xs12 mt-5 pt-3 text-xs-left>
+          <span class="headline font-weight-bold textpres2--text">Se puede vender boletos en tiendas, ¿cómo se hace?</span>
         </v-flex>
         <v-flex xs12 text-xs-left>
-          <p class="font-pha">
+          <p class="subheading textpres3--text">
             Tiene que hablar con el gerente de la tienda que usted desea para negociar el precio de la comisión. Una vez acordado de la comisión usted tendrá que crear una cuenta de usuario a su vendedor, y en las listas de precios de sus rutas crear una nueva línea de precios específicos para ventas en tiendas que comprende la comisión del vendedor.
           </p>
         </v-flex>
-        <v-flex xs12 mt-8 text-xs-left>
-          <span class="headline font-weight-bold">Una unidad no va a salir, ¿qué tengo que hacer?</span>
+        <v-flex xs12 mt-5 pt-3 text-xs-left>
+          <span class="headline font-weight-bold textpres2--text">Una unidad no va a salir, ¿qué tengo que hacer?</span>
         </v-flex>
         <v-flex xs12 text-xs-left>
-          <p class="font-pha">
+          <p class="subheading textpres3--text">
             Si ya existen ventas para este trayecto, tiene que asignar otra unidad. Un correo electrónico será mandado a sus clientes para avisarles del cambio. 
           </p>
         </v-flex>  
-        <v-flex xs12 mt-8 text-xs-left>
-          <span class="headline font-weight-bold">¿Cómo dejar un boleto abierto?</span>
+        <v-flex xs12 mt-5 pt-3 text-xs-left>
+          <span class="headline font-weight-bold textpres2--text">¿Cómo dejar un boleto abierto?</span>
         </v-flex>
         <v-flex xs12 text-xs-left>
-          <p class="font-pha">
+          <p class="subheading textpres3--text">
             Para dejar un boleto abierto, tienes que ir en boletos en la pantalla principal del tablero y ir para cancelar un boleto. Tienes que dar un vale de la misma suma de dinero que el precedente. Con este vale el cliente podrá restar esa suma a su próxima compra. 
           </p>
         </v-flex>
@@ -95,6 +95,7 @@
 </template>
 <script>
 require('../../static/css/style.css')
+require('../../static/css/style_doc.css')
 import {APP_NAME } from "../app.config"
 import app_menu from './Menu'
 import app_footer from './Footer'

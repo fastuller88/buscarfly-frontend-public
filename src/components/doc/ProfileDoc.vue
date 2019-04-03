@@ -16,6 +16,11 @@
                     <span class="display-1 font-weight-black">General</span>
                   </v-flex>
                   <v-flex xs12 text-xs-left>
+                    <p>
+                      En las caracteristicas generales podrás cambiar toda la información que se enseña al público, por ejmplo el nombre de tu compania de transporte o tu logo. También podrás en esta pantalla activar la visibilidad de tu empresa en la web para poder empezar a vender boletos en internet.</p>
+                      <p> 
+                      Las informaciones generales de tu compania se enseña en la página <code>Configuración > General</code>.
+                    </p>
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/profile/tururuta_profile3.png'" max-height="700" contain></v-img>
                       <figcaption>General</figcaption>
