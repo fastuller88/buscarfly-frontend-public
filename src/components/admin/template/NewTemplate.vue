@@ -170,6 +170,7 @@
 													v-model="tour.prices"
 													:disabled="tour.name == ''"
 													item-text="name"
+													item-value="_id"
 													label="Precio ..."
 												>
 													<template slot="no-data">

@@ -74,7 +74,7 @@
                   </v-date-picker>
                 </v-menu>  -->        
             <v-flex xs12 mb-3 text-xs-center px-2>
-                <v-date-picker color="colorlogo" header-color="primary" class="card-st" full-width v-model="date" locale="es"></v-date-picker>
+                <v-date-picker  @change="changeDate" color="colorlogo" header-color="primary" class="card-st" full-width v-model="date" locale="es"></v-date-picker>
             </v-flex>
             <v-flex xs12 text-xs-center>
               <PanelStatistics :date="date"></PanelStatistics>
@@ -131,10 +131,23 @@ export default {
       showUpload: false,
       imageUrl: '',
       isCompleteLoad: false,
-      date:  new Date().toISOString().substr(0, 10),
+      date:  null,
     }
   },
+  watch: {
+    '$route'(to, from) {
+      let date = to.query.date;
+      if(date)
+          this.date = date;
+      else 
+          this.date = new Date().toISOString().substr(0, 10);
+    }    
+  },
   methods: {
+    changeDate(){
+        //console.log(this.date)
+        this.$router.push("?date="+this.date)
+    },
     getClass(){
       return this.data.status == "initial" ? "white" : "greygit";   
     },
@@ -151,6 +164,15 @@ export default {
     this.logo = URLWEB + "/upload/" + localStorage.getItem('logo');
     //this.$Progress.start();
     this.companyId = localStorage.getItem('companyId')
+
+    let dateQuery = this.$route.query.date;
+    if(dateQuery)
+      this.date = dateQuery
+    else
+      this.date = new Date().toISOString().substr(0, 10);
+
+    console.log(this.date)
+
     HTTP.get('admin/company/' + this.companyId)
       .then(response => {
         let infoCompany = response.data.company

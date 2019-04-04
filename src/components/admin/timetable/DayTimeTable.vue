@@ -111,7 +111,7 @@
                         </v-autocomplete>
                       </v-flex>
                       <v-flex md2>
-                        <v-autocomplete single-line outline return-object :rules="[rules.listRequired]" :items="getPrices(tour)" v-model="tour.prices" :disabled="(tour.name == '' || getTicketsBooked(tour) > 0) || !$can('update', 'timetables')" item-text="name" label="Precio ...">
+                        <v-autocomplete single-line outline return-object :rules="[rules.listRequired]" :items="getPrices(tour)" v-model="tour.prices" :disabled="(tour.name == '' || getTicketsBooked(tour) > 0) || !$can('update', 'timetables')" item-value="_id" item-text="name" label="Precio ...">
                           <template slot="no-data">
                             <v-list-tile>
                               <v-list-tile-title>
@@ -398,7 +398,7 @@ export default {
       return isP[0] ? isP[0].value : false;
     },
     validIsNotRepeat(tour){
-      console.log("+++++++++")
+      //console.log("+++++++++")
       let tourForComapre = _.filter(this.listTours, sched=>{
         return sched.route._id == tour.route._id && sched.departure == tour.departure && sched.prices._id == tour.prices._id
       });
@@ -423,7 +423,7 @@ export default {
               data: listTour,
               dataO: this.listToursOriginal
             };
-            console.log(data)
+            //console.log(data)
             HTTP.post("admin/timetable/tour/one/insert", data)
               .then(res => {
                 if (res.status == 200) {
@@ -452,7 +452,7 @@ export default {
       this.sendUpdateOneTour(tour, true);
     },
     sendUpdateOneTour(tour, hasTickets = false){
-      console.log(this.messageReasonChange)
+      //console.log(this.messageReasonChange)
       this.updateLoadings(tour, true);
       let date = this.date;
       let start = moment(date, "DD-MM-YYYY");
@@ -614,7 +614,7 @@ export default {
       };
     },
     confirmDeleteTour(tour){
-      console.log(tour)
+      //console.log(tour)
       if (!tour.isNew) {
           let data = {
             tour: tour,

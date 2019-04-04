@@ -122,6 +122,7 @@
 								return-object
 								v-model="template"
 								item-text="name"
+								item-value="_id"
 								label="Plantilla ..."
 								clearable
 								return-object

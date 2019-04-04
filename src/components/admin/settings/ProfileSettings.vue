@@ -114,7 +114,7 @@
                         <el-button type="text" @click="showUpload=true; nameFile=''; imageUrl=''">Cambiar imagen</el-button>
                       </v-flex>
                       <v-flex xs12 text-xs-center layout align-center justify-center  v-if="showUpload">
-                        <el-upload :headers='uploadHeader' class="avatar-uploader" name="foo" :action="urlEndPoint" :show-file-list="false" accept="image/*" :on-success="handleAvatarSuccess">
+                        <el-upload :headers='uploadHeader' class="avatar-uploader" name="foo" :action="urlEndPoint" :show-file-list="false" accept="image/*" :on-success="handleAvatarSuccess" :before-upload="beforeAvatarUpload">
                           <img v-if="imageUrl" :src="imageUrl" class="avatar">
                           <i v-else class="el-icon-plus avatar-uploader-icon"></i>
                         </el-upload>
@@ -215,13 +215,30 @@ export default {
   watch: {
   },
   methods: {
+      beforeAvatarUpload(file) {
+        const isJPG = file.type === 'image/jpeg' || file.type === 'image/png';
+        const isLt2M = file.size / 1024 / 1024 < 2;
+
+        if (!isJPG) {
+          this.showError('La imagen debe estar en formato JPG o PNG!');
+        }
+        if (!isLt2M) {
+          this.showError('La imagen excede los 2MB!');
+        }
+        return isJPG && isLt2M;
+      },    
+    showError(message){
+      this.$notify({
+        title: "Error",
+        message: message,
+        type: "error"
+      });
+    },
     showInfo(message){
       this.$notify({
         title: "Exitoso",
         message: message,
         type: "success"
-        // offset: 50,
-        // position: 'top-left'
       });
     },
     changeEditDomain(){
