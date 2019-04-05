@@ -39,7 +39,7 @@
                       <span class=" textpres2--text  headline font-weight-bold">Ventas en línea y ventanilla en un solo lugar</span>
                     </v-flex>
                     <v-flex xs12 mt-2>
-                      <span class="text-idea textpres3--text">No necesitas adpataciones especiales para vender también en línea. Con {{APP_NAME}} mantienes la integridad de tus reservas, así que tanto tus clientes en línea como tus vendedores conocerán exactamente  los asientos están disponibles, ocupados o que están siendo observados. </span>
+                      <span class="text-idea textpres3--text">No necesitas adaptaciones especiales para vender también en línea. Con {{APP_NAME}} mantienes la integridad de tus reservas, así que tanto tus clientes en línea como tus vendedores conocerán exactamente  los asientos que están disponibles, ocupados o que están siendo observados.</span>
                     </v-flex>
                   </v-layout>
                 </v-card>

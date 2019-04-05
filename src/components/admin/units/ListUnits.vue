@@ -221,7 +221,7 @@ export default {
         owner: '',
         floor: 'Uno',
         color: '',
-        type: 'bus',
+        type: '',
         company: '',
         seats: [{floor: '1', number: ''}]
       },
@@ -269,7 +269,7 @@ export default {
   },
   watch: {
     "form.type"(val){
-      if(this.form && val)
+      //if(this.form && val)
         // this.showBusType = val.value == 'bus' && this.form.seats[0].number > 0
         this.showBusType = this.form.seats[0].number > 0
     },
@@ -285,7 +285,8 @@ export default {
   methods: {
     handlerChangeNumberSeat(){
       // if(this.form)
-      //   this.showBusType = this.form.type == 'bus' && this.form.seats[0].number > 0      
+      //   this.showBusType = this.form.type == 'bus' && this.form.seats[0].number > 0    
+      this.showBusType = this.form.seats[0].number > 0  
       this.keyBus++
     },
     handleChangeFloors(floor){
@@ -334,7 +335,7 @@ export default {
         owner: '',
         floor: '1',
         color: '',
-        type: 'bus',
+        type: '',
         company: this.company,
         seats: [{floor: '1', number: ''}]
       }
