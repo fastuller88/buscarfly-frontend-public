@@ -17,6 +17,12 @@
                   </v-flex>
                   <v-flex xs12 mt-3>
                     <List title="En esta página" :list="list"></List>
+                      <p class="mt-3">
+                      En la página del tablero se puede hacer reservaciones de boletos, ver el monto ganado por el chofer, acceder a la lista de boletos de una unidad, ver las proximas salidas y ver el reporte de la venta. 
+                      </p>
+                      <p> 
+                      Este tablero se puede acceder haciendo click en tururuta.
+                     </p>
                   </v-flex>
                 </v-layout>
               </section>
@@ -36,7 +42,8 @@
                       <span id="bubbleListDashboardCentral5" class="ind" style="top:37%; left:30%;">5</span>
                       <span id="bubbleListDashboardCentral6" class="ind" style="top:10%; left:40%;">6</span>
                       <span id="bubbleListDashboardCentral7" class="ind" style="top:10%; left:80%;">7</span>
-                      <span id="bubbleListDashboardCentral8" class="ind" style="top:45%; left:40%;">8</span>                      
+                      <span id="bubbleListDashboardCentral8" class="ind" style="top:45%; left:40%;">8</span>
+                      <span id="bubbleListDashboardCentral9" class="ind" style="top:70%; left:80%;">9</span>                      
                     </figure>
                   </v-flex>
                   <v-flex xs12 mt-3>
@@ -134,8 +141,9 @@ export default {
         { text: '<strong>Número de pasajeros</strong>', idBubble: 'bubbleListDashboardCentral4' },
         { text: '<strong>Hora de salida de la unidad </strong>', idBubble: 'bubbleListDashboardCentral5' },
         { text: '<strong>Buscar un horario</strong>', idBubble: 'bubbleListDashboardCentral6' },
-        { text: '<strong>Reporte de las ventas del día</strong>', idBubble: 'bubbleListDashboardCentral7' },
-        { text: '<strong>Lista de pasajeros</strong>: haciendo click te permite ver la lista de pasajeros para este recorrido y imprimirla.', idBubble: 'bubbleListDashboardCentral8' }
+        { text: '<strong>Calendario</strong>: haciendo click puedes cambiar el día que se enseña en el tablero', idBubble: 'bubbleListDashboardCentral7' },
+        { text: '<strong>Lista de pasajeros</strong>: haciendo click te permite ver la lista de pasajeros para este recorrido y imprimirla.', idBubble: 'bubbleListDashboardCentral8' },
+          { text: '<strong>Reporte de las ventas del día</strong>', idBubble: 'bubbleListDashboardCentral9' }
       ],
       bubblesDashboardLeft: [
         { text: '<strong>Recorrido:</strong> Haz click para buscar un tour para la compra', idBubble: 'bubbleListDashboardLeft1' },

@@ -66,7 +66,7 @@
                       <v-img :src="url+'static/img/doc/rutas/tururuta_ruta.png'" max-height="350" contain></v-img>
                       <figcaption>Pantalla principal de Mis Rutas</figcaption>
                     </figure>
-                    <p>
+                    <p class="mt-3">
                       En est página se puede hacer:
                     </p>
                     <ul>
@@ -76,7 +76,7 @@
                       <li>Crear una nueva ruta</li>
                       <li>Ver la cantidad de rutas que se tiene registrado</li>
                     </ul>
-                    <p>
+                    <p class="mt-3">
                       <span class="headline font-weight-bold">Editar o eliminar rutas</span>
                     </p>
                     <p id="editRoute">

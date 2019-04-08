@@ -25,7 +25,7 @@
               <section>
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 text-xs-left>
-                    <span class="headline font-weight-bold">Qué es {{APP_NAME}}?</span>
+                    <span class="headline font-weight-bold">¿Qué es {{APP_NAME}}?</span>
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <p class="font-pha">
@@ -33,15 +33,32 @@
 
                         La plataforma está diseñada para que resulte amigable y fácil de usar. Está optimizada para cualquier tipo de dispositivo. 
 
-                        tururuta permite la venta de boletos mediante diversos canales de distribución: los transportistas pueden vender boletos en ventanilla y en línea, pero también por medio de agencias o puntos de de venta sobre una base de pospago.                    </p>
- 
+                        tururuta permite la venta de boletos mediante diversos canales de distribución: los transportistas pueden vender boletos en ventanilla y en línea, pero también por medio de agencias o puntos de de venta sobre una base de pospago.                    
+                      </p> 
                   </v-flex>
                   <v-flex xs12 text-xs-left>
-                    <span class="headline font-weight-bold">Como empezar?</span>
+                    <span class="headline font-weight-bold">¿Qué necesito para utilizar tururuta en mis oficinas?</span>
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <p class="font-pha">
-                      Añadir nuevos lugares es importante para que tus rutas sean bien completas. Se recomienda crear todos los lugares donde suben y bajan pasajeros, paradas fijas en terminales o en la calle, y lugares de importancia turística; por ejemplo, si tu ruta es Cuenca-Guayaquil pasando por el parque Nacional Cajas sería interesante que pongas una parada ahí.
+                      Necesitas una computadora o una tableta por oficina, una conexión a internet y cualquier impresora de boletos (espon, bematech, etc.).
+                    </p>
+                  </v-flex> 
+                  <v-flex xs12 text-xs-left>
+                    <span class="headline font-weight-bold">¿Cómo empezar?</span>
+                  </v-flex>
+                  <v-flex xs12 text-xs-left>
+                    <p class="font-pha">
+                      Primero, create una cuenta indicando tu nombre completo, el nombre de tu empresa, el país, tu correo electrónico y tu contraseña.
+                    </p>
+                    <p>
+                      Cuando empiezas a utilizar tururuta, te acompañamos en la creación de tu primera ruta. Un tutorial te explica paso a paso como funciona tururuta. Primero empiezas creando dos lugares, o más, en función de tu ruta. Luego, creas tu ruta, y los precios que corresponden. Y por finalizar creas tu planificación. Si quieres, podrás añadir directamente uno de tus usuarios. Al completar la parte de la administración, terminarás el tutorial y accederás al tablero de tu companía.
+                    </p>
+                    <p>
+                      Para empezar a vender boletos tendrás que llenar toda la información relativa a la configuración de tu empresa. Esta información servirá a tus usuarios para encontrar tu dominio, ver tu nombre aparecer en el boleto, o poder contactarte si necesitan.
+                    </p>
+                    <p>
+                      Si necesitas más información, te recomendamos que leas esta documentación.
                     </p>
                   </v-flex>                                   
                 </v-layout>

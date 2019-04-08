@@ -17,6 +17,12 @@
                   </v-flex>
                   <v-flex xs12 mt-3>
                     <List title="En esta página" :list="list"></List>
+                      <p class="font-pha">
+                      Un lugar en tu ruta es dónde tu unidad se para para recoger pasajeros, o lugares dónde se encuentran tus oficinas.
+                    </p>
+                    <p> 
+                      Los lugares se enseñan en la página <code>Administración > Lugares</code>.
+                     </p>
                   </v-flex>
                 </v-layout>
               </section>
@@ -27,13 +33,13 @@
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <p class="font-pha">
-                      Añadir nuevos lugares es importante para que tus rutas sean bien completas. Se recomienda crear todos los lugares donde suben y bajan pasajeros, paradas fijas en terminales o en la calle, y lugares de importancia turística; por ejemplo, si tu ruta es Cuenca-Guayaquil pasando por el parque Nacional Cajas sería interesante que pongas una parada ahí.
+                      Se recomienda crear todos los lugares donde suben y bajan pasajeros, paradas fijas en terminales o en la calle, y lugares de importancia turística; por ejemplo, si tu ruta es Cuenca-Guayaquil pasando por el parque Nacional Cajas sería interesante que pongas una parada ahí.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/lugar/tururuta_pantallaprincadmin.png'" max-height="350" contain></v-img>
                       <figcaption>Pantalla principal de la administración</figcaption>
                     </figure>
-                    <p>
+                    <p class="mt-3">
                       Se tiene que pinchar Nuevo en el cuadro Lugares.
                     </p>
                     <figure>
@@ -53,8 +59,6 @@
                   </v-flex>
                 </v-layout>
               </section>
-
-
               <section id="myPlaces">
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 text-xs-left>
@@ -77,7 +81,7 @@
                     <ListBubbles title="En esta pantalla" :list="bubblesPlace"></ListBubbles>
                   </v-flex>
                   <v-flex xs12 text-xs-left>
-                    <p>
+                    <p class="mt-3">
                       <span class="headline font-weight-bold">Editar o eliminar lugares</span>
                     </p>
                     <p id="editPlace">
@@ -93,7 +97,7 @@
                       <v-img :src="url+'static/img/doc/lugar/tururuta_lugar_editar.png'" max-height="350" contain></v-img>
                       <figcaption>Pantalla de edición de lugares</figcaption>
                     </figure>
-                    <p>
+                    <p class="mt-3">
                       En esta pantalla puedes cambiar la dirección pinchando en el mapa, cambiar el tipo de lugar, el nombre o la descripción. Una vez que terminaste tienes que pinchar el botón Actualizar.
                     </p>
                     <p></p>

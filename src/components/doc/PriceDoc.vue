@@ -27,28 +27,28 @@
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <p class="font-pha">
-                      Crear un nuevo modelo de precio para tu ruta es indispensable para poder planificarla. Al fin de cada creación de ruta se pide si quieres crear un modelo de precios, si pinchaste que no querias o que te falta un modelo, este tutorial es para ti.
+                      Crear un nuevo modelo de precio para tu ruta es indispensable para poder planificarla. Al fin de cada creación de ruta se pregunta si quieres crear un modelo de precios, si hiciste click en no o que te falta un modelo, este tutorial es para ti.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/precios/tururuta_precio_nuevo2.png'" max-height="350" contain></v-img>
                       <figcaption>Pantalla principal de los precios</figcaption>
                     </figure>
                     <p>
-                      Se tiene que pinchar Nuevo en el cuadro precios.
+                      Se tiene que hacer click en Nuevo en el cuadro precios.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/precios/tururuta_precio_nuevo1.png'" max-height="350" contain></v-img>
                       <figcaption>Otra manera de crear un precio</figcaption>
                     </figure>
                     <p class="font-pha">
-                      Tienes que pinchar la ruta que quieres en Mis  Rutas. Ahí tienes que pinchar en la pestña precios y ahí elegir nuevo.
+                      Tienes que hacer click en la ruta que quieres en Mis  Rutas. Luego, tienes que hacer click en en la pestña precios y elegir nuevo.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/precios/tururuta_precio_nuevo3.png'" max-height="350" contain></v-img>
                       <figcaption>Segundo paso de creación de precios</figcaption>
                     </figure>
                     <p class="font-pha">
-                      Escribir el nombre del grupo de precios que deseas. Por ejemplo, puedes nombrarlo Regular o Normal para precios corrientes. Para habilitar un tramo a la venta (que es lo mínimo para crear un grupo de precios), tienes que pinchar en el switch.
+                      Escribe el nombre del grupo de precios que deseas. Por ejemplo, puedes nombrarlo Regular o Normal para precios corrientes. Para habilitar un tramo a la venta (que es lo mínimo para crear un grupo de precios), tienes que hacer click en en el switch.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/precios/tururuta_precio_nuevo4.png'" max-height="350" contain></v-img>
@@ -68,14 +68,14 @@
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <p class="font-pha">
-                      Para acceder a la pantalla siguiente tienes que pinchar Mis Rutas, pinchar sobre una ruta, e ir en la pestaña de precios.
+                      Para acceder a la pantalla siguiente tienes que hacer click en <code> Mis Rutas > Ruta > Precios</code>.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/precios/tururuta_precio_editar.png'" max-height="350" contain></v-img>
                       <figcaption>Pantalla principal de Mis Precios</figcaption>
                     </figure>
-                    <p>
-                      En est página se puede hacer:
+                    <p class="mt-3">
+                      En est página se puede:
                     </p>
                     <ul>
                       <li>Editar un modelo de precios</li>
@@ -83,28 +83,28 @@
                       <li>Crear un nuevo modelo de precios</li>
                       <li>Ver la cantidad de modelos de precios que se tiene registrados</li>
                     </ul>
-                    <p>
+                    <p class="mt-3">
                       <span class="headline font-weight-bold">Editar o eliminar precios</span>
                     </p>
                     <p id="editPrice">
                       <h3>Editar</h3>
                     </p>
                     <p class="font-pha">
-                      Para poder editar un modelo de precios tienes que ir al lugar donde se ven tus grupos de precios para una ruta dada.  Pincha EDITAR. Ahí podrás:
+                      Haz click en EDITAR. En esta pantalla puedes:
                     <ul>
-                      <li>Habilitar un tramo para la venta en internet, pinchando la checkbox morada y llenando los precios</li>
-                      <li>Habilitar un nuevo tramo a la venta pinchando el switch y llenando los precios.</li>
+                      <li>Habilitar un tramo para la venta en internet, haciendo click en la checkbox morada y llenando los precios</li>
+                      <li>Habilitar un nuevo tramo a la venta haciendo click en el switch y llenando los precios.</li>
                     </ul>
                     </p>
                     <p>
-                      Al fin de la actualización, no olvides de pinchar guardar.
+                      Al fin de la actualización, no olvides de hacer click en guardar.
                     </p>
                     <p></p>
                     <p id="deletePrice">
                       <h3>Eliminar</h3>
                     </p>
                     <p>
-                      Para poder eliminar un modelo de precios tienes que ir al lugar donde se ven tus grupos de precios para una ruta dada. Ahí, al lado de cada modelo se encuentra el botón ELIMINAR. Te aparecerá un mensaje de aviso para preguntar si de verdad quieres eliminar tu gupo de precios, tendrás que pinchar el botón Aceptar.
+                      Al lado de cada modelo se encuentra el botón ELIMINAR. Te aparecerá un mensaje de aviso, tendrás que hacer click en el botón Aceptar.
                       Cuidado: tu ruta tiene que tener al mínimo un grupo de precios, sino ya no la podrás planificar. 
                     </p>
                   </v-flex>

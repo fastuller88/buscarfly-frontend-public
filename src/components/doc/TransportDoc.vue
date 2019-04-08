@@ -17,6 +17,9 @@
                   </v-flex>
                   <v-flex xs12 mt-3>
                     <List title="En esta página" :list="list"></List>
+                      <p class="mt-3"> 
+                      Tus unidades de transporte se enseña en la página <code>Administración > Unidad</code>.
+                     </p>
                   </v-flex>
                 </v-layout>
               </section>
@@ -33,16 +36,15 @@
                       <v-img :src="url+'static/img/doc/unidad/tururuta_unidad_nuevo1.png'" max-height="350" contain></v-img>
                       <figcaption>Primer paso de creación de unidad de transporte</figcaption>
                     </figure>
-                    <p class="font-pha">
-                      Pinchar Mis Unidades en la caja Unidades de transporte y hacer click en Nuevo Vehículo.
- 
+                    <p class="font-pha mt-3">
+                      Hacer click en <code>Mis Unidades > Unidades de transporte > Nuevo Vehículo </code>.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/unidad/tururuta_unidad_nuevo2.png'" max-height="350" contain></v-img>
                       <figcaption>Segundo paso de creación de unidad de transporte</figcaption>
                     </figure>
-                    <p class="font-pha">
-                      Llenar todos los campos y hacer click en Crear Vehículo.
+                    <p class="font-pha mt-3">
+                      Llenar todos los campos y hacer click en Crear Vehículo. Puedes elegir en tipo el tipo de transporte de tu unidad: bus, buseta, tren, carro, bote, avión. Si necesitas planos de tu unidad de una forma más precisa, por favor, <a href="mailto:smtp-user@example.invalid">contáctanos</a>.
                     </p>
                   </v-flex>
                 </v-layout>
@@ -57,8 +59,8 @@
                       <v-img :src="url+'static/img/doc/unidad/tururuta_unidad.png'" max-height="350" contain></v-img>
                       <figcaption>Pantalla principal de Mis Rutas</figcaption>
                     </figure>
-                    <p>
-                      En est página se puede hacer:
+                    <p class="mt-3">
+                      En esta página se puede:
                     </p>
                     <ul>
                       <li>Editar una unidad</li>
@@ -67,14 +69,14 @@
                       <li>Crear una nueva unidad</li>
                       <li>Ver la cantidad de unidades que se tiene registrado</li>
                     </ul>
-                    <p>
+                    <p class="mt-3">
                       <span class="headline font-weight-bold">Editar o eliminar unidad</span>
                     </p>
                     <p id="editTransport">
                       <h3>Editar</h3>
                     </p>
                     <p class="font-pha">
-                      Pinchar EDITAR al lado de la unidad deseada. Modifica los campos. Una vez que terminaste de cambiarles, pincha GUARDAR CAMBIOS. Tendrás cuidado al momento de cambiar el número de asientos de tu unidad si ya hay boletos comprados con ella. Si el número de boletos vendidos supera el nuevo número de asientos, tienes que asignar otra unidad.
+                      Hacer click en EDITAR al lado de la unidad deseada. Modifica los campos. Una vez que terminaste de cambiarles, pincha GUARDAR CAMBIOS. Tendrás cuidado al momento de cambiar el número de asientos de tu unidad si ya hay boletos comprados con ella. Si el número de boletos vendidos supera el nuevo número de asientos, tienes que asignar otra unidad.
                     </p>
                     <p></p>
                     <p id="deleteTransport">

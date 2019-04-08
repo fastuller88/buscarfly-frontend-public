@@ -79,13 +79,13 @@
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/recorridos/tururuta_recorridos.png'" max-height="350" contain></v-img>
                       <figcaption>Lista de planificaciones</figcaption>
-                      <span id="bubbleListTimeTable1" class="ind" style="top:80%; left:74%;">1</span>
-                      <span id="bubbleListTimeTable2" class="ind" style="top:80%; left:83%;">2</span>
-                      <span id="bubbleListTimeTable3" class="ind" style="top:80%; left:87%;">3</span>
-                      <span id="bubbleListTimeTable4" class="ind" style="top:20%; left:15%;">4</span>
-                      <span id="bubbleListTimeTable5" class="ind" style="top:12%; left:83%;">5</span>
-                      <span id="bubbleListTimeTable6" class="ind" style="top:10%; left:25%;">6</span>
-                      <span id="bubbleListTimeTable7" class="ind" style="top:10%; left:62%;">7</span>
+                      <span id="bubbleListTimeTable1" class="ind" style="top:80%; left:68%;">1</span>
+                      <span id="bubbleListTimeTable2" class="ind" style="top:80%; left:73%;">2</span>
+                      <span id="bubbleListTimeTable3" class="ind" style="top:80%; left:77%;">3</span>
+                      <span id="bubbleListTimeTable4" class="ind" style="top:20%; left:25%;">4</span>
+                      <span id="bubbleListTimeTable5" class="ind" style="top:12%; left:73%;">5</span>
+                      <span id="bubbleListTimeTable6" class="ind" style="top:12%; left:20%;">6</span>
+                      <span id="bubbleListTimeTable7" class="ind" style="top:10%; left:60%;">7</span>
                     </figure>
                     <v-flex xs12 mt-3>
                       <ListBubbles title="En esta pantalla" :list="bubblesListTimeTable"></ListBubbles>
@@ -103,8 +103,8 @@
                       <v-img :src="url+'static/img/doc/recorridos/tururuta_recorridos_nuevo2.png'" max-height="350" contain></v-img>
                       <figcaption>Pantalla principal del calendario</figcaption>
                     </figure>
-                    <p>
-                      En esta página se puede:
+                    <p class="mt-3">
+                      En esta página puedes:
                     </p>
                     <ul>
                       <li>Aplicar una plantilla</li>
@@ -115,7 +115,7 @@
                       <h3>Aplicar una plantilla</h3>
                     </p>
                     <p class="font-pha">
-                      Para aplicar una plantilla se puede hacer click un día en la plantilla o hacer un click y arrastrar para poder aplicarla a varios días.
+                      Para aplicar una plantilla puedes hacer click un día en la plantilla o hacer un click y arrastrar para poder aplicarla a varios días.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/recorridos/tururuta_recorridos_nuevo3.png'" max-height="350" contain></v-img>
