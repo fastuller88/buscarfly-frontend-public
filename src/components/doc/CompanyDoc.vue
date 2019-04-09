@@ -14,14 +14,14 @@
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 d->
                     <span class="display-1 font-weight-black">Empresa</span>
-                  </v-flex>
-                  <v-flex xs12 text-xs-left>
                       <p>
-                      En la página empresa podrás llenar toda la información legal ligada a tu companía, por ejemplo el nombre legal o el RUC que son informaciones necesarias para poder activar la cuenta. También poidrás añadir el correo electrónico de soporte a los pasajeros o tu número de tlefono para que te puedan contactar.
+                      En la página empresa podrás llenar toda la información legal ligada a tu companía, por ejemplo el nombre legal o el RUC que son informaciones necesarias para poder activar la cuenta. También poidrás añadir el correo electrónico de soporte a los pasajeros o tu número de teléfono para que te puedan contactar.
                       </p>
                       <p> 
                       Las informaciones legales de tu companía se enseña en la página <code>Configuración > Empresa</code>.
                      </p>
+                  </v-flex>
+                  <v-flex xs12 text-xs-left>
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/company/tururuta_company.png'" max-height="700" contain></v-img>
                       <figcaption>Empresa</figcaption>

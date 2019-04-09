@@ -14,6 +14,12 @@
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 d->
                     <span class="display-1 font-weight-black">Plantillas</span>
+                      <p class="font-pha">
+                        Una plantilla es un grupo de recorridos, es decir un grupo de movimientos de vehículos en rutas, partiendo a fechas y horas dadas.
+                      </p>
+                      <p> 
+                      Las plantillas se enseñan en la página <code> Administración > Plantillas</code>.
+                    </p>
                   </v-flex>
                   <v-flex xs12 mt-3>
                     <List title="En esta página" :list="list"></List>
@@ -28,21 +34,20 @@
                   <v-flex xs12 text-xs-left>
                     <p class="font-pha">
                       Una plantilla es útil cuando tus horarios se repiten en el tiempo. Por ejemplo, si cada día un bus Cuenca Quito sale cuatro veces siempre a la misma hora, es recomendable crear una plantilla de día. Se recomienda crear plantillas por ciudad de salida.
-                      Pinchar plantillas en la página principal de adminisatrción. 
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/plantilla/tururuta_plantilla_nuevo1.png'" max-height="350" contain></v-img>
                       <figcaption>Primer paso de creación de plantillas</figcaption>
                     </figure>
                     <p class="font-pha">
-                      Pinchar nueva plantilla.
+                      Hacer click en nueva plantilla.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/plantilla/tururuta_plantilla_nuevo2.png'" max-height="350" contain></v-img>
                       <figcaption>Segundo paso de creación de rutas</figcaption>
                     </figure>
                     <p class="font-pha">
-                      Escribir el nombre para identificar la plantilla. Llenar las horas de salida, las rutas correspondientes, el grupo de precio que se quiere aplicar. Si quieres añadir otras horas, pincha el botón plus.
+                      Escribir el nombre para identificar la plantilla. Llenar las horas de salida, las rutas correspondientes, el grupo de precio que se quiere aplicar. Si quieres añadir otras horas, haz click en el botón plus.
                     </p>
                   </v-flex>
                 </v-layout>
@@ -57,15 +62,15 @@
                       <v-img :src="url+'static/img/doc/plantilla/tururuta_plantilla.png'" max-height="350" contain></v-img>
                       <figcaption>Pantalla principal de Mis plantillas</figcaption>
                     </figure>
-                    <p>
-                      En est página se puede hacer:
+                    <p class="mt-3">
+                      En esta página puedes:
                     </p>
-                    <ul>
+                    <ul class="mb-3">
                       <li>Editar una plantilla</li>
                       <li>Eliminar una plantilla</li>
                       <li>Buscar una plantilla en la lista</li>
                       <li>Crear una nueva plantilla</li>
-                      <li>Ver la cantidad de plantillas que se tiene registrado</li>
+                      <li>Ver la cantidad de plantillas que tienes registrado</li>
                     </ul>
                     <p>
                       <span class="headline font-weight-bold">Editar o eliminar plantillas</span>
@@ -82,17 +87,17 @@
                       <li>Eliminar un recorrido</li>
                     </ul>
                     <p>
-                      Haciendo click sobre tu plantilla, se abre un menu, haz click sobre EDITAR. Cada modificación con los recorridos tienen que ser guardados pinchando el diskette verde. Cuando se cambia el nombre se guarda automáticamente.
+                      Haciendo click sobre tu plantilla, se abre un menu, haz click sobre EDITAR. Cada modificación con los recorridos tienen que ser guardados haciendo click en el diskette verde. Cuando se cambia el nombre se guarda automáticamente.
                     </p>
                     <p></p>
                     <p id="deleteTemplate">
                       <h3>Eliminar</h3>
                     </p>
                     <p>
-                      Eliminar una plantilla puede ser útil cuando ya no se utiliza. Si todavía esta en una planificación, no pasará nada si se elimina, los horarios que están en la planificación seguirán ahí. Si se elimina una plantilla de un día ya no se podrá recuperar.
+                      Eliminar una plantilla puede ser útil cuando ya no se utiliza. Si todavía esta en una planificación, no pasará nada si se elimina, los horarios que están en la planificación seguirán ahí. Si se elimina una plantilla ya no se podrá recuperar.
                     </p>
                     <p class="font-pha">
-                      Pincharla plantilla que deseas eliminar, aparece el menú, y pinchar el botón rojo Eliminar. 
+                      Hacer click en la plantilla que deseas eliminar, aparece el menú, y hacer click en el botón rojo Eliminar. 
                     </p>
                   </v-flex>
                 </v-layout>

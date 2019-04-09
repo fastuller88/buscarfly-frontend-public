@@ -14,12 +14,16 @@
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 d->
                     <span class="display-1 font-weight-black">Unidad de transporte</span>
+                      <p class="mt-3"> 
+                      Una unidad de transporte es un vehículo que puede ser un tren, un bus, una buseta, un carro, un avión o un bote.
+                     </p>                      
+                     <p> 
+                      Tus unidades de transporte se enseña en la página <code>Administración > Unidad</code>.
+                     </p>
                   </v-flex>
                   <v-flex xs12 mt-3>
                     <List title="En esta página" :list="list"></List>
-                      <p class="mt-3"> 
-                      Tus unidades de transporte se enseña en la página <code>Administración > Unidad</code>.
-                     </p>
+
                   </v-flex>
                 </v-layout>
               </section>

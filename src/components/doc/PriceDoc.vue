@@ -14,6 +14,12 @@
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 d->
                     <span class="display-1 font-weight-black">Precios</span>
+                    <p class="font-pha">
+                      En la página de precios vas a poder activar o desactivar tramos para la venta, elegir precios diferenciales (adulto, niño, etc.) o habilitar un tramo para la venta en internet o por los vendedores externos.
+                    </p>
+                    <p> 
+                      Los precios se enseñan en la página <code> Administración > Precios</code>.
+                    </p>
                   </v-flex>
                   <v-flex xs12 mt-3>
                     <List title="En esta página" :list="list"></List>
@@ -41,7 +47,7 @@
                       <figcaption>Otra manera de crear un precio</figcaption>
                     </figure>
                     <p class="font-pha">
-                      Tienes que hacer click en la ruta que quieres en Mis  Rutas. Luego, tienes que hacer click en en la pestña precios y elegir nuevo.
+                      Tienes que hacer click en la ruta que quieres en Mis  Rutas. Luego, tienes que hacer click en en la pestaña precios y elegir nuevo.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/precios/tururuta_precio_nuevo3.png'" max-height="350" contain></v-img>
