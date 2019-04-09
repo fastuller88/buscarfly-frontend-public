@@ -14,6 +14,12 @@
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 d->
                     <span class="display-1 font-weight-black">Planificaciones</span>
+                      <p class="font-pha">
+                        Una planificación es un grupo de recorridos durante un tiempo dado. Tener una planificación es indispensable para poder vender boletos. 
+                      </p>
+                      <p> 
+                        Las planificaciones se enseñas en la página <code> Administración > Planificación</code>.
+                    </p>
                   </v-flex>
                   <v-flex xs12 mt-3>
                     <List title="En esta página" :list="list"></List>
@@ -27,10 +33,7 @@
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <p class="font-pha">
-                      Una planificación es un grupo de recorridos durante un tiempo dado. Si tus salidas son recurrentes, se recomienda crear plantillas y aplicarlas; si solo son recorridos que no aplican patrones, se pueden crear recorridos específicos. Se recomienda crear planificaciones mensuales, bimensuales, trimestrales etc... Las planificaciones con muchos recorridos podrían ser complicadas de mantener.
-                    </p>
-                    <p class="font-pha">
-                      Hacer click en planificación en la página principal de la administración.
+                      Si tus salidas son recurrentes, se recomienda crear plantillas y aplicarlas; si solo son recorridos que no aplican patrones, se pueden crear recorridos específicos. Se recomienda crear planificaciones mensuales, bimensuales, trimestrales etc... Las planificaciones con muchos recorridos podrían ser complicadas de mantener.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/recorridos/tururuta_recorridos_nuevo1.png'" max-height="350" contain></v-img>
@@ -125,11 +128,11 @@
                       Una vez que se aplicó, este pop-up aparece. Se tiene que elegir una plantilla y luego hacer click Aplicar plantilla.
                     </p>
                     <p></p>
-                    <p id="deleteTimetables">
+                    <p id="deleteTimeTables">
                       <h3>Eliminar varios días</h3>
                     </p>
                     <p>
-                      Solo se puede eliminar los horarios que están por venir y los que no tienen reservaciones. Arrastrar varios días y hacer click eliminar.
+                      Solo se puede eliminar los horarios que están por venir y los que no tienen reservaciones. Arrastrar varios días y hacer click en eliminar.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/recorridos/tururuta_recorridos_eliminardia.png'" max-height="350" contain></v-img>
@@ -139,7 +142,7 @@
                       <h3>Eliminar los horarios de un día</h3>
                     </p>
                     <p>
-                      Solo se puede eliminar los horarios que están por venir y los que no tienen reservaciones. Hacer click sobre un día y hacer click eliminar.
+                      Solo se puede eliminar los horarios que están por venir y los que no tienen reservaciones. Hacer click sobre un día y hacer click en eliminar.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/recorridos/tururuta_recorridos_nuevo4.png'" max-height="350" contain></v-img>

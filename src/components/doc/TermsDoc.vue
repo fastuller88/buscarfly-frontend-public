@@ -14,13 +14,16 @@
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 d->
                     <span class="display-1 font-weight-black">Términos del servicio</span>
+                      <p> 
+                      Los términos de servicio de tu companía se enseña en la página <code>Configuración > Términos de servicio</code>.
+                     </p>
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/terms/tururuta_terms.png'" max-height="700" contain></v-img>
                     </figure>
                   </v-flex>
-                    <p>Tienes que escribir todas las obligaciones que tiene que cumplir el pasajero subiendo en una unidad tuya; por ejemplo, la prohibición de animales a bordo o la obligación de venir 10 minutos antes la hora de salida.</p>
+                    <p>La página términos del servicio te ofrece un interfaz para poder escribir todas las obligaciones que tiene que cumplir el pasajero subiendo en una unidad tuya; por ejemplo, la prohibición de animales a bordo o la obligación de venir 10 minutos antes la hora de salida.</p>
                     <p>Este texto será visible por los pasajeros. Asímismo, tiene que ser bien redactado y con un buen diseño para que tu cliente pueda entender fácilmente los términos de tu empresa.</p>
                 </v-layout>
               </section>

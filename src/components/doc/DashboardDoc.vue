@@ -13,28 +13,28 @@
               <section class="w-full">
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 d->
-                    <span class="display-1 font-weight-black">Dashboard</span>
+                    <span class="display-1 font-weight-black">Tablero</span>
+                      <p class="mt-3">
+                        En la página del tablero se puede hacer reservaciones de boletos, ver el monto ganado por el chofer, acceder a la lista de boletos de una unidad, ver las proximas salidas y ver el reporte de la venta. 
+                      </p>
+                      <p> 
+                        Este tablero se puede acceder haciendo click en tururuta.
+                      </p>
                   </v-flex>
                   <v-flex xs12 mt-3>
                     <List title="En esta página" :list="list"></List>
-                      <p class="mt-3">
-                      En la página del tablero se puede hacer reservaciones de boletos, ver el monto ganado por el chofer, acceder a la lista de boletos de una unidad, ver las proximas salidas y ver el reporte de la venta. 
-                      </p>
-                      <p> 
-                      Este tablero se puede acceder haciendo click en tururuta.
-                     </p>
                   </v-flex>
                 </v-layout>
               </section>
               <section id="dashboardAdminCentral">
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 d->
-                    <span class="headline font-weight-black">Dashboard del administrador: recorridos</span>
+                    <span class="headline font-weight-black">Tablero del administrador: recorridos</span>
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/dashboard/tururuta_dashboard.png'" max-height="450" contain></v-img>
-                      <figcaption>Dashboard del administrador</figcaption>
+                      <figcaption>Tablero del administrador</figcaption>
                       <span id="bubbleListDashboardCentral1" class="ind" style="top:20%; left:45%;">1</span>
                       <span id="bubbleListDashboardCentral2" class="ind" style="top:23%; left:30%;">2</span>
                       <span id="bubbleListDashboardCentral3" class="ind" style="top:23%; left:65%;">3</span>
@@ -54,12 +54,12 @@
               <section id="DashboardAdminLeft">
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 text-xs-left>
-                    <span class="headline font-weight-bold">Dashboard del administrador: boletería, planificación y rutas</span>
+                    <span class="headline font-weight-bold">Tablero del administrador: boletería, planificación y rutas</span>
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/dashboard/tururuta_dashboard.png'" max-height="350" contain></v-img>
-                      <figcaption>Dashboard administrador</figcaption>
+                      <figcaption>Tablero administrador</figcaption>
                       <span id="bubbleListDashboardLeft1" class="ind" style="top:6%; left:6%;">1</span>
                       <span id="bubbleListDashboardLeft2" class="ind" style="top:6%; left:15%;">2</span>
                       <span id="bubbleListDashboardLeft3" class="ind" style="top:20%; left:6%;">3</span>
@@ -77,24 +77,16 @@
               <section id="DashboardAg">
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 text-xs-left>
-                    <span class="headline font-weight-bold">Dashboard del agente</span>
+                    <span class="headline font-weight-bold">Tablero del agente</span>
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <figure class="screenshot">
-                      <v-img :src="url+'static/img/doc/recorridos/tururuta_recorridos.png'" max-height="350" contain></v-img>
-                      <figcaption>Lista de planificaciones</figcaption>
-                      <span id="bubbleListDashboardAg1" class="ind" style="top:80%; left:74%;">1</span>
-                      <span id="bubbleListDashboardAg2" class="ind" style="top:80%; left:83%;">2</span>
-                      <span id="bubbleListDashboardAg3" class="ind" style="top:80%; left:87%;">3</span>
-                      <span id="bubbleListDashboardAg4" class="ind" style="top:20%; left:15%;">4</span>
-                      <span id="bubbleListDashboardAg5" class="ind" style="top:12%; left:83%;">5</span>
-                      <span id="bubbleListDashboardAg6" class="ind" style="top:10%; left:25%;">6</span>
-                      <span id="bubbleListDashboardAg7" class="ind" style="top:10%; left:62%;">7</span>
-                      <span id="bubbleListDashboardAg8" class="ind" style="top:10%; left:92%;">8</span>
+                      <v-img :src="url+'static/img/doc/dashboard/tururuta_dashboardag.png'" max-height="350" contain></v-img>
+                      <figcaption>Tablero del agente</figcaption>
                     </figure>
-                    <v-flex xs12 mt-3>
-                      <ListBubbles title="En esta pantalla" :list="bubblesDashboardAg"></ListBubbles>
-                    </v-flex>
+                        <p class="mt-3">
+                        El tablero del agente es muy similar al del administrador, el minimo cambio es que no puede acceder a las rutas y crear planificaciones. 
+                      </p>
                   </v-flex>
                 </v-layout>
               </section>
@@ -129,9 +121,9 @@ export default {
       keyMenu: '1',
       url: URLWEB,
       list: [
-        { name: 'Dashboard Administrador: recorridos', href: 'dashboardAdminCentral' },
-        { name: 'Dashboard Administrador: boletería, planificación y rutas', href: 'DashboardAdminLeft' },
-        { name: 'Dashboard Agente', href: 'DashboardAg' }
+        { name: 'Tablero Administrador: recorridos', href: 'dashboardAdminCentral' },
+        { name: 'Tablero Administrador: boletería, planificación y rutas', href: 'DashboardAdminLeft' },
+        { name: 'Tablero Agente', href: 'DashboardAg' }
 
       ],
       bubblesDashboardCentral: [

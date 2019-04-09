@@ -14,6 +14,12 @@
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 d->
                     <span class="display-1 font-weight-black">Rutas</span>
+                      <p class="font-pha">
+                        Una ruta es una cadena de paradas y su duración entre cada una. Se recomienda crear rutas dónde los lugares turísticos y las paradas en las calles donde se suben y bajan pasajeros esten presentes. Si tu ruta es directa, pero quieres especificar un lugar por dónde pasa para ser más preciso, igual tendrás que poner las duraciones entre esos lugares; es más tarde, cuando vas a editar los precios, que no vas a activar esos tramos para la venta y que entonces tu ruta se volverá directa.
+                      </p>
+                      <p> 
+                        Las rutas se enseñan en la página <code> Administración > Rutas</code>.
+                      </p>
                   </v-flex>
                   <v-flex xs12 mt-3>
                     <List title="En esta página" :list="list"></List>
@@ -27,14 +33,14 @@
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <p class="font-pha">
-                      Pinchar el botón Nuevo lugar en el cuadro de Rutas. Se crea un ruta cuando te falta una ruta o que tienes que añadir o quitar una parada a una ruta que ya tienes.
+                      Hacer click en el botón Nuevo lugar en el cuadro de Rutas. Se crea un ruta cuando te falta una ruta o que tienes que añadir o quitar una parada a una ruta que ya tienes.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/rutas/tururuta_ruta_nuevo1.png'" max-height="350" contain></v-img>
                       <figcaption>Primer paso de creación de rutas</figcaption>
                     </figure>
                     <p class="font-pha">
-                      Se ingresa primero el lugar de partida de la ruta; puedes pinchar en el cuadro directamente para elegir un lugar o escribir una parte del lugar para encontrarlo más rápidamente. El mapa se va a ubicar en el lugar elegido. Se repite la manipulación con los otros lugares que se encuentran en la ruta. Si te equivocas en el orden de las paradas, puedes mover los lugares haciendo clic sobre los tres puntos que se encuentran al borde del cuadro y arrastrando la caja hacia arriba o hacia abajo para reubicar tu lugar.
+                      Se ingresa primero el lugar de partida de la ruta; puedes hacer click en en el cuadro directamente para elegir un lugar o escribir una parte del lugar para encontrarlo más rápidamente. El mapa se va a ubicar en el lugar elegido. Se repite la manipulación con los otros lugares que se encuentran en la ruta. Si te equivocas en el orden de las paradas, puedes mover los lugares haciendo clic sobre los tres puntos que se encuentran al borde del cuadro y arrastrando la caja hacia arriba o hacia abajo para reubicar tu lugar.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/rutas/tururuta_ruta_nuevo3.png'" max-height="350" contain></v-img>
@@ -48,7 +54,7 @@
                       <figcaption>Tercer paso de creación de rutas</figcaption>
                     </figure>
                     <p class="font-pha">
-                      Esta pantalla es un resumen de tu ruta. Si ves que algo está mal, puedes regresar a la pantalla interior para corregir el error haciendo clic en RUTA. Si todo está correcto, pinchar Crear Ruta… .
+                      Esta pantalla es un resumen de tu ruta. Si ves que algo está mal, puedes regresar a la pantalla interior para corregir el error haciendo clic en RUTA. Si todo está correcto, hacer click en Crear Ruta… .
                     </p>
                   </v-flex>
                 </v-layout>
@@ -60,7 +66,7 @@
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <p class="font-pha">
-                      Para acceder a la pantalla siguiente tienes que pinchar Mis Rutas en el cuadro Ruta.
+                      Para acceder a la pantalla siguiente tienes que hacer click en Mis Rutas en el cuadro Ruta.
                     </p>
                     <figure>
                       <v-img :src="url+'static/img/doc/rutas/tururuta_ruta.png'" max-height="350" contain></v-img>
@@ -86,7 +92,7 @@
                       Editar una ruta puede servir a la hora de poner al día sus tiempos de recorrido o de pausa. No se puede añadir una parada editando una ruta. Si quieres añadir una nueva parada a tu ruta, tiene que crear una nueva.
                     </p>
                     <p>
-                      En la pantalla de Mis rutas pinchar <strong>Editar</strong>, o pinchar sobre la ruta, ahí aparece el resumen de la ruta y pinchar editar.
+                      En la pantalla de Mis rutas hacer click en <strong>Editar</strong>, o hacer click en sobre la ruta, ahí aparece el resumen de la ruta y hacer click en editar.
                     </p>
                     <p>
                       En la pantalla que se abre, cambia todas las duraciones que necesitas. Una vez que los cambios se han realizados, pincha Continuar para poder guardar los cambios.
@@ -96,7 +102,7 @@
                       <h3>Eliminar</h3>
                     </p>
                     <p>
-                      En Mis Rutas pinchar <strong>Eliminar</strong>. Te aparecerá un mensaje de aviso para preguntar si de verdad quieres eliminar tu ruta, tendrás que pinchar el botón Aceptar.
+                      En Mis Rutas hacer click en <strong>Eliminar</strong>. Te aparecerá un mensaje de aviso para preguntar si de verdad quieres eliminar tu ruta, tendrás que hacer click en el botón Aceptar.
                     </p>
                     <p class="font-pha">
                       Si ya tienes esta ruta en tu planificación y que la borras, no pasa nada, se quedará allí hasta que termines la planificación, pero se borrará de tus plantillas de un día, y ya no podrás planificarla en el futuro.

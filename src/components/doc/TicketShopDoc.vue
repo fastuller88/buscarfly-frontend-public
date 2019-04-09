@@ -14,6 +14,12 @@
                 <v-layout row wrap class="doc-style content">
                   <v-flex xs12 d->
                     <span class="display-1 font-weight-black">Boletería</span>
+                        <p class="font-pha">
+                        La boletería es el lugar donde vas a poder vender todos tu boletos, proceder al pago y imprimir los boletos.
+                      </p>
+                      <p> 
+                        La boletería se ingresa por <code> Administración > Boletería</code>, o por <code> Tablero > Recorridos</code>.
+                      </p>
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                     <figure class="screenshot">
@@ -38,11 +44,11 @@
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/ticketshop/tururuta_ticketshop2.png'" max-height="450" contain></v-img>
                       <figcaption>Paso 2</figcaption>
-                      <span id="bubbleTicketsShop1" class="ind" style="top:45%; left:50%;">1</span>
-                      <span id="bubbleTicketsShop2" class="ind" style="top:31%; left:24%;">2</span>
-                      <span id="bubbleTicketsShop3" class="ind" style="top:52%; left:10%;">3</span>
-                      <span id="bubbleTicketsShop4" class="ind" style="top:40%; left:10%;">4</span>
-                      <span id="bubbleTicketsShop5" class="ind" style="top:52%; left:30%;">5</span>
+                      <span id="bubbleTicketsShop1" class="ind" style="top:42%; left:50%;">1</span>
+                      <span id="bubbleTicketsShop2" class="ind" style="top:20%; left:24%;">2</span>
+                      <span id="bubbleTicketsShop3" class="ind" style="top:42%; left:10%;">3</span>
+                      <span id="bubbleTicketsShop4" class="ind" style="top:31%; left:10%;">4</span>
+                      <span id="bubbleTicketsShop5" class="ind" style="top:42%; left:30%;">5</span>
                     </figure>
                   </v-flex>
                   <v-flex xs12 mt-3>
@@ -54,17 +60,12 @@
                   </v-flex>
                   <v-flex xs12>
                     <figure class="screenshot">
-                      <v-img :src="url+'static/img/doc/usuarios/tururuta_usuario.png'" max-height="450" contain></v-img>
-                      <figcaption>Paso 2</figcaption>
-                      <span id="bubbleTicketsShopPaso1" class="ind" style="top:25%; left:25%;">1</span>
-                      <span id="bubbleTicketsShop2Paso" class="ind" style="top:35%; left:25%;">2</span>
-                      <span id="bubbleTicketsShopPaso3" class="ind" style="top:35%; left:50%;">3</span>
-                      <span id="bubbleTicketsShopPaso4" class="ind" style="top:35%; left:80%;">4</span>
-                      <span id="bubbleTicketsShopPaso5" class="ind" style="top:45%; left:25%;">5</span>
+                      <v-img :src="url+'static/img/doc/ticketshop/tururuta_ticketshop3.png'" max-height="450" contain></v-img>
+                      <figcaption>Paso 3</figcaption>
                     </figure>
-                  </v-flex>
-                  <v-flex xs12 mt-3>
-                    <ListBubbles title="En esta pantalla" :list="bubblesTicketShopPaso3"></ListBubbles>
+                    <p class="font-pha">
+                     Este ultimo paso sirve de resumen para verificar si toda la información ingresada es correcta. Haciendo click en pagar, se abre una pantalla para imprimir los boletos. Hacer click en Enter en el teclado hasta terminar de imprimir todos los boletos. 
+                    </p>
                   </v-flex>
                 </v-layout>
               </section>
@@ -111,7 +112,7 @@ export default {
         { text: '<strong>Nombre completo del primer pasajero</strong>: solamente el nombre y el apellido del primer pasajero es obligatorio.', idBubble: 'bubbleTicketsShop2' },
         { text: '<strong>Correo electrónico del pasajero</strong>: permite mandar el boleto y la factura electrónica', idBubble: 'bubbleTicketsShop3' },
         { text: '<strong>Identificación</strong>', idBubble: 'bubbleTicketsShop4' },       
-        { text: '<strong>Tipo de pasajero</strong>: adulto, niño, discapacitado, anciano', idBubble: 'bubbleTicketsShop5' },
+        { text: '<strong>Tipo de pasajero</strong>: adulto, niño, discapacitado, tercer edad', idBubble: 'bubbleTicketsShop5' },
       ],
       bubblesTicketShopPaso3: [
         { text: '<strong>Nombre y Apellido de la pasajero que quiere su factura</strong>', idBubble: 'bubbleTicketShopPaso1' },

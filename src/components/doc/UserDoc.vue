@@ -17,17 +17,17 @@
                   </v-flex>
                   <v-flex xs12 text-xs-left>
                    <p>
-                      Existen diferentes tipos de usuarios:
+                      Un usuario es cada persona que interactúa con la tienda. Existen diferentes tipos de usuarios:
                    </p>
                    <p></p>
-                   <ul>
+                   <ul class="mb-3">
                       <li><strong>Administrador</strong>: los administradores tienen permitido de realizar cualquier tarea, incluzo cambiar la cuenta bancaria. Asigna este rol a alguien en quien confias.</li>
                       <li><strong>Agente</strong>: asigna est rol a un agente de oficina. Puede vender, cancelar un boleto y dar un vale; también puede asignar y cambiar un bus.</li>
                       <li><strong>Externo</strong>: practica ventas de post-pago, puede vender y cancelar boletos. </li>
                     </ul>
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/usuarios/tururuta_usuario1.png'" max-height="450" contain></v-img>
-                      <figcaption>Lista de planificaciones</figcaption>
+                      <figcaption>Pantalla general de usuarios</figcaption>
                       <span id="bubbleUser1" class="ind" style="top:20%; left:85%;">1</span>
                       <span id="bubbleUser2" class="ind" style="top:55%; left:87%;">2</span>
                       <span id="bubbleUser3" class="ind" style="top:55%; left:78%;">3</span>
@@ -48,7 +48,7 @@
                   <v-flex xs12>
                     <figure class="screenshot">
                       <v-img :src="url+'static/img/doc/usuarios/tururuta_usuario.png'" max-height="450" contain></v-img>
-                      <figcaption>Lista de planificaciones</figcaption>
+                      <figcaption>Pantalla de nuevo usuario</figcaption>
                       <span id="bubbleUsernew1" class="ind" style="top:25%; left:25%;">1</span>
                       <span id="bubbleUsernew2" class="ind" style="top:35%; left:25%;">2</span>
                       <span id="bubbleUsernew3" class="ind" style="top:35%; left:50%;">3</span>
