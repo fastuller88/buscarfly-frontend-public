@@ -7,16 +7,13 @@ let url
 let server
 
 if (process.env.NODE_ENV === 'production') {
-	endpoint = 'https://tururuta.com/api/'
-	url = 'https://tururuta.com/'
-	server = 'https://tururuta.com/'
+	endpoint = 'https://buscarfly.com/api/'
+	url = 'https://buscarfly.com/'
+	server = 'https://buscarfly.com/'
 } else {
 	endpoint = 'http://localhost:3000/lomodeboa/'
 	url = 'http://localhost:8080/'
 	server = 'http://localhost:3000'
-	// endpoint = 'https://tururuta.com/api/'
-	// url = 'https://tururuta.com/'
-	// server = 'https://tururuta.com/'
 }
 
 export const URLWEB = url
@@ -46,3 +43,9 @@ export const PLACES_ALGOLIA_API_ID = 'plPDIG46ZYXW'
 
 export const KEY_TIMEZONEDB = 'EXAMPLE_VALUE_NOT_VALID'
 export const URL_TIMEZINEDB = 'https://api.timezonedb.com/'
+
+const TOKEN_TURURUTA = 'EXAMPLE_BCF_TOKEN_NOT_VALID'
+
+export const SERVICE_TOURS = [
+	{name: "tururuta", token: TOKEN_TURURUTA, url: "https://tururuta.com/api/"}
+]

@@ -12,14 +12,14 @@
               @click="isVuelta = false"
               >Ida
             </v-btn>
-            <v-btn
+<!--             <v-btn
               style="width:100px"
               small
               v-bind:style="[!isVuelta ? styleUnSelect : '']"
               class="highlighted ml-0 mr-0"
               @click="isVuelta = true"
               >Ida y Vuelta
-            </v-btn>
+            </v-btn> -->
           </v-flex>
           <v-flex xs12 sm12 md12 lg12 class="mt-2">
             <v-select
@@ -154,7 +154,7 @@
               </v-date-picker>
             </v-menu>
           </v-flex>
-
+<!-- 
           <v-flex xs6 class="pr-1">
             <v-menu
               offset-y
@@ -271,7 +271,7 @@
                 </v-list>
               </v-card>
             </v-menu>
-          </v-flex>
+          </v-flex> -->
           <v-flex xs12>
             <v-btn large block color="buscar" dark @click="buscarViajes">
               Buscar

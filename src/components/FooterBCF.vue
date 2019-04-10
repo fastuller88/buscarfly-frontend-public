@@ -43,7 +43,7 @@
         <v-flex md2 sm4 pr-3 pb-5>
           <span class="subheading highlighted">Contacto</span>
           <ul class="mt-4">
-              <li><router-link to="#">smtp-user@example.invalid</router-link></li>
+              <li><a href="mailto:smtp-user@example.invalid">smtp-user@example.invalid</a></li>
               <li>
                 <facebookIco class="icon"/>
                 <instagramIco class="icon"/>
