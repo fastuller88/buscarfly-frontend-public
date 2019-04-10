@@ -21,8 +21,8 @@ import '../static/theme-primary/index.css'
 import 'vue-material-design-icons/styles.css'
 
 // -----------CASL-----------------------
-import ability from './security/ability'
-import { abilitiesPlugin } from '@casl/vue'
+// import ability from './security/ability'
+// import { abilitiesPlugin } from '@casl/vue'
 // TODO: the next line is added for debugging purposes and should be removed for production build
 // window.ability = ability
 // ----------------------------------------
@@ -30,11 +30,11 @@ import { abilitiesPlugin } from '@casl/vue'
 // graficos estadísticos
 import 'chartist/dist/chartist.min.css'
 
-import VueTour from 'vue-tour'
+//import VueTour from 'vue-tour'
 
 import { APIENDPOINT } from './app.config'
 import axios from 'axios'
-Vue.use(abilitiesPlugin, ability)
+//Vue.use(abilitiesPlugin, ability)
 Vue.use(require('vue-chartist'))
 
 Vue.use(VueI18n)
@@ -42,7 +42,7 @@ Vue.use(VueI18n)
 Vue.use(ElementUI, { locale })
 require('vue-tour/dist/vue-tour.css')
 
-Vue.use(VueTour)
+//Vue.use(VueTour)
 axios.create({
 	baseURL: APIENDPOINT
 })
@@ -94,9 +94,9 @@ const i18n = new VueI18n({
 Vue.use(Vuetify, {
 	theme: {
 		// primaryold: '#431195',
-		primaryold: '#5151c9',
+		primary: '#431195',
 		// primary: '#007eff',
-		primary: '#5151c9',
+		//primary: '#5151c9',
 		secondary: '#565db6',
 		accent: '#e36209',
 		// error: '#ff595e',
@@ -153,65 +153,11 @@ Vue.config.productionTip = false
 router.beforeEach(function (to, from, next) {
 	let path = to.path
 	let resolved = router.resolve(path)
-	// document.title = to.meta.title(to);
 	document.title = path.slice(1, path.length)
 	window.scrollTo(0, 0)
-	let isFree =
-  	path == '/account/login'
-///////////////////////////docs////////////////////////
-		|| path == '/doc/'
-		|| path == '/doc/places'
-		|| path == '/doc/routes'
-		|| path == '/doc/prices'
-		|| path == '/doc/templates'
-		|| path == '/doc/timetables'
-		|| path == '/doc/transport'
-		|| path == '/doc/users'
-		|| path == '/doc/tickets'
-		|| path == '/doc/profile'
-		|| path == '/doc/company'
-		|| path == '/doc/payout'
-		|| path == '/doc/terms'
-		|| path == '/doc/ticketshop'
-		|| path == '/doc/ticket'
-		|| path == '/doc/tablero'
-//////////////////////////////////////////////////////  	
-  	|| path == '/' ||
-    path == '/account/signup' ||
-    path == '/about' ||
-    path == '/infocom' ||
-    path == '/features' ||
-    path == '/companies' ||
-    path == '/about-us' ||
-    path == '/terms' ||
-    path == '/faq' ||
-    path == '/timeout' ||
-    path == '/account/reset-password' ||
-    path == '/account/reset' ||
-    path == '/account/invite' ||
-    path == '*' ||
-    resolved.route.name == '404'
+	next()
 
-	if (isFree) {
-		if (localStorage.getItem('token')) {
-			if (to.meta == 'both') {
-				next()
-			} else {
-				store.dispatch('tryAutoLogin')
-				if (path = '/') {
-					next('/' + localStorage.getItem('domain') + '/dashboard')
-				}
-			}
-		}
-		next()
-	} else {
-		if (localStorage.getItem('token')) {
-			store.dispatch('fillData')
-			next()
-		} else {
-			next('/account/login')
-		}
-	}
+
 })
 
 /* eslint-disable no-new */

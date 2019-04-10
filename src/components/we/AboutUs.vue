@@ -1,6 +1,5 @@
 <template>
   <div class="page">
-    <app_menu></app_menu>
     <section class="steps">
       <v-layout row wrap class="space-top-info">
         <div class="container-lg">
@@ -78,17 +77,15 @@ La plataforma está diseñado para que resulte amigable y fácil de usar. Está 
         </v-layout>
       </v-container>
     </section>
-    <app_footer></app_footer>
   </div>
 </template>
 <script>
 require('../../../static/css/style.css')
 import app_menu from '../Menu'
-import app_footer from '../Footer'
 import {APP_NAME } from "../../app.config"
 
 export default {
-  components: { app_menu, app_footer },
+  components: { app_menu},
   data() {
     return {
       APP_NAME:APP_NAME,

@@ -34,7 +34,7 @@
         <v-flex md2 sm4 pr-3 pb-5>
           <span class="subheading highlighted">Transportistas</span>
           <ul class="mt-4">
-              <li><a href="/infocom">Vende tus boletos</a></li>
+              <li><a href="https://tururuta.com/">Vende tus boletos</a></li>
               <!-- <li><router-link to="/infocom">Preguntas frecuentes</router-link></li>     -->
           </ul>
         </v-flex>

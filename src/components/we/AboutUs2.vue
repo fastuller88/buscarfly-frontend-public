@@ -1,12 +1,10 @@
 <template>
   <div>
-    <app_menu></app_menu>
-    <section>
-      <div class="header">
+      <div class="header-about">
         <div class="container-lg">
           <v-container fill-height>
-            <v-layout row wrap full-width justify-center style="padding-top:75px">
-              <v-flex xs12 pt-5 class="text-xs-center">
+            <v-layout row wrap full-width justify-center>
+              <v-flex xs12 pt-5 my-5 class="text-xs-center">
                 <span class="white--text title-head">Nuestra Visión</span><br />
                 <span class="white--text sub-title-head">Proveer una platorma para facilitar los viajes</span>
               </v-flex>
@@ -14,6 +12,7 @@
           </v-container>
         </div>
       </div>
+      <div>
       <v-container fill-height>
         <v-layout row wrap justify-center class="container-lg">
           <v-flex xs12 mt-5>
@@ -51,32 +50,18 @@
           </v-flex>
         </v-layout>
       </v-container>
-    </section>
-    <app_footer></app_footer>    
+    </div>
   </div>
 </template>
 <script>
-import app_menu from '../Menu'
-import app_footer from '../Footer'
 require('../../../static/css/style.css')
-export default {
-  components: { app_menu, app_footer },
-  data() {
-    message: ""
-  }
-};
 
 </script>
 <style scoped>
-.header {
-  background-color: #fff !important;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
+.header-about {
   margin-top: -75px;
-  font-weight: bold;
-  line-height: 56px !important;
-  letter-spacing: -0.8px !important;
+  padding:0px ! important;
+  background-color: #24292e  !important;
 }
 
 /*color: #484848 !important;*/

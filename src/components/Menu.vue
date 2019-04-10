@@ -14,7 +14,7 @@
               </v-list-tile-content>
             </v-list-tile>
           </v-flex>
-          <v-flex xs12 text-xs-center>
+<!--           <v-flex xs12 text-xs-center>
             <v-list-tile @click="$router.push('/features')">
               <v-list-tile-content>
                 <v-list-tile-title class="title white--text text-xs-center">SABER MÁS</v-list-tile-title>
@@ -34,7 +34,7 @@
                 <v-list-tile-title class="title white--text text-xs-center">INICIAR SESIÓN</v-list-tile-title>
               </v-list-tile-content>
             </v-list-tile>
-          </v-flex>
+          </v-flex> -->
         </v-layout>
       </v-navigation-drawer>
       <v-toolbar height="75px" style="margin:auto; background-color:transparent" class="elevation-0 pr-2" v-if="$route.path != '/account/login' && $route.path != '/account/reset-password'
@@ -50,8 +50,8 @@
               <router-link to="/" class="caja-logo2 pr-3">
                 <v-layout row wrap>
          
-                    <Logo size="33px" fillColor="#5468ff"></Logo>
-                    <span class="logo-app display-1 font-weight-black">{{APP_NAME}}</span>
+                    <!-- <Logo size="33px" fillColor="#431195"></Logo> -->
+                    <span class="logo-app display-1 font-weight-black white--text">{{APP_NAME}}</span>
 
                 </v-layout>
               </router-link>
@@ -72,10 +72,10 @@
           <v-toolbar color="transparent" flat>
             <v-spacer></v-spacer>
             <v-toolbar-items>
-              <v-btn @click="$router.push('/features')" class="textpres--text" flat>Saber más</v-btn>
+<!--               <v-btn @click="$router.push('/features')" class="textpres--text" flat>Saber más</v-btn> -->
               <!--               <v-btn @click="$router.push('/doc')" class="textpres--text" flat>Documentación</v-btn> -->
-              <v-btn @click="$router.push('/account/signup')" class="textpres--text" flat>CREAR UNA CUENTA</v-btn>
-              <v-btn @click="$router.push('/account/login')" class="textpres--text" flat>Iniciar sesión</v-btn>
+<!--               <v-btn @click="$router.push('/account/signup')" class="textpres--text" flat>CREAR UNA CUENTA</v-btn>
+              <v-btn @click="$router.push('/account/login')" class="textpres--text" flat>Iniciar sesión</v-btn> -->
             </v-toolbar-items>
           </v-toolbar>
           <!--            <el-dropdown class="ml-3">
@@ -166,9 +166,20 @@ a {
   font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, SimSun, sans-serif;
 }
 
+
 .caja-logo-navigation {
   height: 100px;
 }
+
+  .logonegativo{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 25px;
+    letter-spacing: -.07em;
+    font-weight: bold;
+    font-style: italic;
+    color: #431195
+  }
+
 
 </style>
 <script>

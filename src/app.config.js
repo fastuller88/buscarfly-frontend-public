@@ -27,7 +27,7 @@ export const APIENDPOINT = endpoint
 
 export const VALOR_SERVICIO = 1.20
 
-export const APP_NAME = 'tururuta'
+export const APP_NAME = 'buscarfly'
 
 export const TIEMPO_CADUCA = 60
 

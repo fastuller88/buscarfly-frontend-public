@@ -90,7 +90,6 @@
       </div>                                    
       </v-layout>
     </section>
-    <app_footer></app_footer>
   </div>
 </template>
 <script>
@@ -98,10 +97,9 @@ require('../../static/css/style.css')
 require('../../static/css/style_doc.css')
 import {APP_NAME } from "../app.config"
 import app_menu from './Menu'
-import app_footer from './Footer'
 
 export default {
-  components: { app_menu, app_footer },
+  components: { app_menu},
   data() {
     return {
       isVisibleDetalles: false,

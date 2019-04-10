@@ -1,37 +1,32 @@
 <template>
   <v-app class="white">
-<!--     <div v-cloak> -->
+      <app_menu></app_menu>
       <router-view style="min-height:750px"/>
-      <!-- set progressbar -->
       <vue-progress-bar></vue-progress-bar>
-      <app_footer v-if="token"></app_footer>
-<!--    </div> -->
+      <app_footer></app_footer>
   </v-app>
 
 </template>
 <script>
-import app_footer from './components/admin/Footer';
+import app_menu from './components/Menu';
+import app_footer from './components/FooterBCF';
 export default {
-  components: {app_footer},
+  components: {app_footer, app_menu},
   name: 'app',
   data() {
     return {
-      token: localStorage.getItem("token") ? true : false,
-      stopWait: false,
+
     }
   },
   watch: {
-    stopWait: function(val){
-      console.log(val);
 
-    }
   },
   methods: {
 
   },
   created() {
-      this.$store.dispatch('tryAutoLogin')
-    
+
+
   },
   mounted(){
     //setTimeout(function(){this.stopWait = true }, 500);
