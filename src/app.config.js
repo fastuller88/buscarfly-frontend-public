@@ -44,8 +44,12 @@ export const PLACES_ALGOLIA_API_ID = 'plPDIG46ZYXW'
 export const KEY_TIMEZONEDB = 'EXAMPLE_VALUE_NOT_VALID'
 export const URL_TIMEZINEDB = 'https://api.timezonedb.com/'
 
+// const TOKEN_TURURUTA = 'EXAMPLE_BCF_TOKEN_NOT_VALID'
+
+//localhost
 const TOKEN_TURURUTA = 'EXAMPLE_BCF_TOKEN_NOT_VALID'
 
 export const SERVICE_TOURS = [
-	{name: "tururuta", token: TOKEN_TURURUTA, url: "https://tururuta.com/api/"}
+	// {name: "tururuta", token: TOKEN_TURURUTA, url: "https://tururuta.com/api/"}
+	{name: "tururuta", token: TOKEN_TURURUTA, url: "http://localhost:3000/lomodeboa/"}
 ]

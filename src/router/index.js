@@ -4,46 +4,49 @@ import store from '../store'
 
 Vue.use(Router)
 
-const routerOptions = [
-	{
-  		path: '/',
-  		meta: 'public',
-		component: 'Home'
+const routerOptions = [{
+    path: '/',
+    meta: 'public',
+    component: 'Home'
 
-	},
-	{
-  		path: '/features',
-  		meta: 'public',
-		component: 'Features'
+  },
+  {
+    path: '/features',
+    meta: 'public',
+    component: 'Features'
 
-	},
-	{
-		path: '/infocom',
-		meta: 'public',
-		component: 'InfoCompanies'
-	},
+  },
+  {
+    path: '/infocom',
+    meta: 'public',
+    component: 'InfoCompanies'
+  },
+  {
+    path: '/:domain',
+    meta: 'public',
+    component: 'search/schedule/SearchSchedule'
 
-
-	{
-		path: '/faq',
-		meta: 'both',
-		component: 'Faq'
-	},
-	{
-		path: '/about-us',
-		meta: 'both',
-		component: 'we/AboutUs2'
-	},
-	{
-		path: '/terms',
-		meta: 'both',
-		component: 'we/Terms'
-	},
-	{
-		path: '/search/origen/:lugar_desde/destino/:lugar_destino/fsalida/:fecha_salida/' +
-    'isvuelta/:isvuelta/fvuelta/:fecha_vuelta/adultos/:adultos/manana/:ismanana/tarde/:istarde/noche/:isnoche',
-		component: 'ResultadoBusqueda'
-	},
+  },
+  {
+    path: '/faq',
+    meta: 'both',
+    component: 'Faq'
+  },
+  {
+    path: '/about-us',
+    meta: 'both',
+    component: 'we/AboutUs2'
+  },
+  {
+    path: '/terms',
+    meta: 'both',
+    component: 'we/Terms'
+  },
+  {
+    path: '/search/origen/:lugar_desde/destino/:lugar_destino/fsalida/:fecha_salida/' +
+      'isvuelta/:isvuelta/fvuelta/:fecha_vuelta/adultos/:adultos/manana/:ismanana/tarde/:istarde/noche/:isnoche',
+    component: 'ResultadoBusqueda'
+  },
 
 
 
@@ -52,16 +55,16 @@ const routerOptions = [
 ]
 
 const routes = routerOptions.map(route => {
-	return {
-		...route,
-		component: () => import(`@/components/${route.component}.vue`)
-	}
+  return {
+    ...route,
+    component: () => import(`@/components/${route.component}.vue`)
+  }
 })
 
 // let domain = localStorage.getItem('domain') !=null ? ('/' + localStorage.getItem('domain')): 'nada';
 
 export default new Router({
-	routes,
-	base: '/',
-	mode: 'history'
+  routes,
+  base: '/',
+  mode: 'history'
 })
