@@ -2,7 +2,7 @@
 	<div id="horarios" style="margin-top:-10px;">
 		  <v-layout column>
 		    <v-flex v-for="horario in horarios" xs12>
-		    	<ScheduleCard :adultos="adultos" :horario="horario" :fechaSalida="fechaSalida"></ScheduleCard>
+		    	<ScheduleCard :adultos="adultos" :horario="horario" :fechaSalida="fechaSalida" :company="company"></ScheduleCard>
 			</v-flex>
 		  </v-layout>
 	</div>
@@ -14,7 +14,7 @@
     components: {
       ScheduleCard
     },
-    props: ['adultos', 'horarios', 'fechaSalida'],
+    props: ['adultos', 'horarios', 'fechaSalida', 'company'],
     data () {
       return {
       }

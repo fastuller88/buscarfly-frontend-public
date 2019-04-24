@@ -56,6 +56,20 @@
                   <v-flex xs6 mt-2 text-xs-right>
                     <span class="subheading gris--text"><span class="strong font-weight-black">{{horario. amount_seats_unity - horario.amount_seats_booking}}</span> asientos <br/>disponibles</span>
                   </v-flex>
+                  <v-flex xs12 v-if="String(horario.prices.types[1].active) == String('false')">
+                    <v-layout row wrap>
+                       <v-flex xs12 md6>
+                       </v-flex>
+                      <v-flex xs12 md6>
+                        <el-alert
+                          title="Este tramo solo se vende en ventanilla"
+                          type="warning"
+                          :closable="false"
+                          >
+                        </el-alert>                    
+                      </v-flex>
+                  </v-layout>
+                </v-flex>
                 </v-layout>
               </v-flex>
               <!-- ********************** version phone ******************** -->
@@ -86,7 +100,7 @@
           </v-card-title>
           <v-card-actions class="hidden-xs-only">
             <v-flex xs12 class="ml-2 mr-2">
-              <v-layout justify-center align-center row>
+              <v-layout justify-center align-center row>              
                 <v-flex xs12 class="grey lighten-3 text-xs-center mr-1">
                   <span class="caption">{{ horario.departure }}</span>
                   <v-icon class="ml-3 mr-3" size="15px" color="primaryold">directions_bus</v-icon>
@@ -111,10 +125,9 @@ export default {
   components: {
 
   },
-  props: ['adultos', 'horario', 'fechaSalida'],
+  props: ['adultos', 'horario', 'fechaSalida', 'company'],
   data() {
     return {
-      COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       isVisibleDetalles: false,
       url: "../../upload/",
       companyId: '',
@@ -126,14 +139,15 @@ export default {
       return val.substring(0, 5)
     },
     goToBooking() {
-      const idTour = this.horario.idTour;
-      const idTrack = this.horario.id;
-      this.$router.push(this.COMPANY_DOMAIN+`/admin/booking/tour/${idTour}/track/${idTrack}`);
-
+      if(String(this.horario.prices.types[1].active) == String("true")){
+        const idTour = this.horario.idTour;
+        const idTrack = this.horario.id;
+        this.$router.push(this.company.domain+`/booking/tour/${idTour}/track/${idTrack}`);
+      }
     }
   },
   mounted() {
-    //console.log(this.horario)
+    //console.log(this.company)
     this.currency = this.horario.prices.currency.symbol;
     this.companyId = localStorage.getItem('companyId');
   },

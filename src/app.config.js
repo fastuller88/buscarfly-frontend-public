@@ -5,20 +5,25 @@ import axios from 'axios'
 var endpoint
 let url
 let server
+let serverTururuta
 
 if (process.env.NODE_ENV === 'production') {
 	endpoint = 'https://buscarfly.com/api/'
 	url = 'https://buscarfly.com/'
 	server = 'https://buscarfly.com/'
+	serverTururta = 'https://tururuta.com/'
 } else {
 	endpoint = 'http://localhost:3000/lomodeboa/'
 	url = 'http://localhost:8080/'
 	server = 'http://localhost:3000'
+	serverTururuta = 'https://tururuta.com'
 }
 
 export const URLWEB = url
 
 export const SERVER = server
+
+export const SERVER_TURURUTA = serverTururuta
 
 export const APIENDPOINT = endpoint
 
@@ -44,12 +49,13 @@ export const PLACES_ALGOLIA_API_ID = 'plPDIG46ZYXW'
 export const KEY_TIMEZONEDB = 'EXAMPLE_VALUE_NOT_VALID'
 export const URL_TIMEZINEDB = 'https://api.timezonedb.com/'
 
-// const TOKEN_TURURUTA = 'EXAMPLE_BCF_TOKEN_NOT_VALID'
-
-//localhost
 const TOKEN_TURURUTA = 'EXAMPLE_BCF_TOKEN_NOT_VALID'
 
+//localhost
+//const TOKEN_TURURUTA = 'EXAMPLE_BCF_TOKEN_NOT_VALID'
+
 export const SERVICE_TOURS = [
-	// {name: "tururuta", token: TOKEN_TURURUTA, url: "https://tururuta.com/api/"}
-	{name: "tururuta", token: TOKEN_TURURUTA, url: "http://localhost:3000/lomodeboa/"}
+//el id se refiere al id de usuario en tururuta
+	{name: "tururuta", token: TOKEN_TURURUTA, url: "https://tururuta.com/api/", id:"5cae26eb201c6d7d7857e316"}
+	//{name: "tururuta", token: TOKEN_TURURUTA, url: "http://localhost:3000/lomodeboa/"}
 ]

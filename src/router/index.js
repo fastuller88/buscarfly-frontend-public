@@ -28,6 +28,10 @@ const routerOptions = [{
 
   },
   {
+    path: '/:company/booking/tour/:idTour/track/:idTrack',
+    component: 'booking/Booking'
+  },  
+  {
     path: '/faq',
     meta: 'both',
     component: 'Faq'

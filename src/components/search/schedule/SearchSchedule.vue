@@ -4,8 +4,20 @@
     <!-- <v-container grid-list-md v-bind:style='[styleContainerSearch]'>    -->
     <div class="container-xl mx-auto">
       <v-container grid-list-md>
-        <div class="subhead">
-        </div><br />
+         <v-layout row wrap align-center >
+         <v-flex my-2>
+          <span class="headline font-weight-black negro--text">{{companyData.name}}</span>
+         </v-flex>
+         <v-spacer>
+         </v-spacer>
+        <v-flex text-xs-right>
+            <img height="55px" :src="companyData.logo"></img>
+          </v-flex>
+
+         <v-flex xs12 mb-3>
+          <v-divider></v-divider>
+         </v-flex>
+        </v-layout>
         <v-layout row wrap class="card-busqueda mb-2">
           <v-flex xs12>
             <v-card flat style='background-color:#fafbfc' class='pa-1 elevation-0'>
@@ -129,7 +141,7 @@
             </v-card>
           </v-flex>
           <v-flex xs12 sm12 md8>
-            <ScheduleGroup :adultos="numeroPasajeros" :horarios="horarios" :fechaSalida="$route.params.fecha_salida">
+            <ScheduleGroup :company="companyData" :adultos="numeroPasajeros" :horarios="horarios" :fechaSalida="$route.params.fecha_salida">
             </ScheduleGroup>
             <v-layout v-if="horarios.length==0 && isBuscar && !isLoading" my-3 justify-center align-center row wrap class="box-no-result">
               <v-flex xs12 text-xs-center>
@@ -291,6 +303,9 @@ export default {
       search_desde: null,
       search_hasta: null,
       numeroPasajeros: 1,
+      serviceTour: '',
+      companyData: '',
+      config: '',
       styleContainerSearch: { 'max-width': '1012px' },
       pickerOptionsSalida: {
         disabledDate(time) {
@@ -442,25 +457,26 @@ export default {
       }
     },
     buscar() {
-      HTTP.get('company/places/' + localStorage.getItem('companyId'))
+      axios.get(this.serviceTour.url + 'company/places/domain/' + this.domain, this.config)
         .then(response => {
-          //alert("dasdas")
           clearInterval(this.$options.interval)
           this.$options.interval = setInterval(this.log, 60000)
-          this.resultado_lugares = response.data
+          this.resultado_lugares = response.data.places
           this.isLoading = true;
           this.timeDeparture = [0, 24]
           this.seleccionado_lugar_desde = _.filter(this.resultado_lugares, lugar => {
             return lugar.county == this.$route.query.ocity && lugar.country == this.$route.query.ocountry
           });
+
+          console.log(this.placeOriginSelected)
           this.placeOriginSelected = this.seleccionado_lugar_desde[0];
-          this.seleccionado_lugar_desde = this.placeOriginSelected.county;
+          this.seleccionado_lugar_desde = this.placeOriginSelected ? this.placeOriginSelected.county : '';
 
           this.seleccionado_lugar_hasta = _.filter(this.resultado_lugares, lugar => {
             return lugar.county == this.$route.query.dcity && lugar.country == this.$route.query.dcountry
           });
           this.placeFinishSelected = this.seleccionado_lugar_hasta[0];
-          this.seleccionado_lugar_hasta = this.placeFinishSelected.county
+          this.seleccionado_lugar_hasta = this.placeFinishSelected ? this.placeFinishSelected.county : '';
 
           localStorage.setItem('seleccionado_lugar_desde', JSON.stringify(this.placeOriginSelected));
           localStorage.setItem('seleccionado_lugar_hasta', JSON.stringify(this.placeFinishSelected));
@@ -468,19 +484,18 @@ export default {
           try {
             this.dateSalida = this.$route.query.date
             let companyId = localStorage.getItem('companyId')
-
             let fechaEnviar = moment(this.$route.query.date, "DD-MM-YYYY").format("DD-MM-YYYY")
-
 
             let data = {
               salida: this.placeOriginSelected,
               destino: this.placeFinishSelected,
-              companyId: companyId,
-              date_salida: fechaEnviar
+              companyId: this.companyData.id,
+              date_salida: fechaEnviar,
+              global: true,
             }
             console.log(data)
 
-            HTTP.post('schedule/find/', data)
+            axios.post(this.serviceTour.url + 'schedule/find/', data, this.config)
               .then(response => {
                 this.horarios = response.data
                 console.log(this.horarios)
@@ -624,18 +639,27 @@ export default {
       }
     },
     loadData() {
-      let serviceTour = SERVICE_TOURS[0]
-      // console.log(serviceTour)
-
-      let config = {
-        headers: {
-          Authorization: 'Bearer ' + serviceTour.token 
-        }
-      }
-
-      axios.get(serviceTour.url + 'company/places/domain/' + this.domain, config)
+      axios.get(this.serviceTour.url + 'company/places/domain/' + this.domain, this.config)
         .then(response => {
-          this.resultado_lugares = response.data
+          console.log(response)
+          this.resultado_lugares = response.data.places;
+          this.companyData = response.data.company;
+          console.log(this.companyData.private)
+          if(String(this.companyData.private) == String('false')){
+            if (localStorage.getItem('seleccionado_lugar_desde')) {
+              let origenValue = this.placeOriginSelected = JSON.parse(localStorage.getItem('seleccionado_lugar_desde'));
+              this.seleccionado_lugar_desde = origenValue.county || ''
+            }
+            if (localStorage.getItem('seleccionado_lugar_hasta')) {
+              let destinoValue = this.placeFinishSelected = JSON.parse(localStorage.getItem('seleccionado_lugar_hasta'));
+              this.seleccionado_lugar_hasta = destinoValue.county || ''
+            }
+
+            //console.log(localStorage.getItem('seleccionado_lugar_hasta'))
+            if (this.$route.query.ocity && this.$route.query.dcity) {
+              this.buscar();
+            }
+          }
         })
         .catch(e => {
           console.log(e)
@@ -654,23 +678,16 @@ export default {
   mounted() {
     mapSimple = L.mapbox.map('map_search', 'mapbox.streets').setView([0, 0], 1);
     mapSimple.scrollWheelZoom.disable();
+      this.serviceTour = SERVICE_TOURS[0]
+      this.config = {
+        headers: {
+          Authorization: 'Bearer ' + this.serviceTour.token
+        }
+      }
+
     this.loadData();
 
-    if (localStorage.getItem('seleccionado_lugar_desde')) {
-      let origenValue = this.placeOriginSelected = JSON.parse(localStorage.getItem('seleccionado_lugar_desde'));
-      this.seleccionado_lugar_desde = origenValue.county || ''
-    }
-    if (localStorage.getItem('seleccionado_lugar_hasta')) {
-      let destinoValue = this.placeFinishSelected = JSON.parse(localStorage.getItem('seleccionado_lugar_hasta'));
-      this.seleccionado_lugar_hasta = destinoValue.county || ''
-    }
 
-    //console.log(localStorage.getItem('seleccionado_lugar_hasta'))
-
-
-    if (this.$route.query.ocity && this.$route.query.dcity) {
-      this.buscar();
-    }
 
   },
   created() {
@@ -678,7 +695,7 @@ export default {
     L.mapbox.accessToken = MBOX_ACC_TOKEN;
     //window.scrollTo(0, 0);
     this.domain = this.$route.params.domain
-    console.log(this.domain)
+    //console.log(this.domain)
     const ahora = moment().format("YYYY-MM-DD")
     this.dateSalida = new Date()
 

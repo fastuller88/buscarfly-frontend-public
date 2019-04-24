@@ -32,7 +32,8 @@
 
 </style>
 <script>
-import { HTTP } from '../../app.config';
+import { HTTP, SERVICE_TOURS } from '../../app.config';
+import axios from "axios";
 require('../../../static/css/style.css')
 export default {
   props: {
@@ -51,7 +52,9 @@ export default {
       colorIsWatching: "applecore2",
       positionColor: 0,
       idBooking: '',
-      userId: ''
+      userId: '',
+      serviceTour:'',
+      config: '',
     }
   },
   watch: {
@@ -88,10 +91,10 @@ export default {
           booking_tracks: [{
             name: this.data.tramo,
             track: this.data.cities,
-            is_local_sale: true,
+            is_local_sale: false,
             is_payment: false,
             status: 'checking',
-            seller: this.userId,
+            seller: SERVICE_TOURS.id,
             code: this.data.code
           }]
         }
@@ -103,7 +106,9 @@ export default {
         this.$emit("loading", true);
         if (!this.isCompleto) {
           // Marcar tramo en la base de datos
-          HTTP.post('admin/seat/booking', formData)
+
+
+          axios.post(this.serviceTour.url +'admin/seat/booking', formData,  this.config)
             .then(response => {
               //console.log(response.data.data.booking_tracks[0].id_ticket)
               formData.seat.id_ticket = response.data.data.booking_tracks[0].id_ticket;
@@ -138,7 +143,10 @@ export default {
         this.color = this.colorsTransition[this.positionColor]
 
         //console.log(formData)
-        HTTP.post('admin/seat/unbooking', formData)
+
+
+
+        axios.post(this.serviceTour.url + 'admin/seat/unbooking', formData, this.config)
           .then(response => {
             //console.log(response)
             let seatToSend = { isAdd: false, seat: formData.seat }
@@ -155,6 +163,12 @@ export default {
     }
   },
   mounted() {
+    this.serviceTour = SERVICE_TOURS[0]
+    this.config = {
+      headers: {
+        Authorization: 'Bearer ' + this.serviceTour.token
+      }
+    }    
     this.idBooking = this.$route.query.id;
     this.userId = localStorage.getItem('userId');
     //console.log("selecionado seat " + this.data.seleccionado)
