@@ -1,5 +1,6 @@
 <template>
   <div>
+  <app_menu></app_menu>
       <div class="header-about">
         <div class="container-lg">
           <v-container fill-height>
@@ -55,7 +56,24 @@
 </template>
 <script>
 require('../../../static/css/style.css')
+import app_menu from '../Menu'
+import {APP_NAME } from "../../app.config"
 
+export default {
+  components: { app_menu},
+  data() {
+    return {
+      APP_NAME:APP_NAME,
+      isVisibleDetalles: false,
+    }
+  },
+  created() {
+    // Scrolls to top when view is displayed
+    window.scrollTo(0, 0);
+  }
+};
+
+</script>
 </script>
 <style scoped>
 .header-about {

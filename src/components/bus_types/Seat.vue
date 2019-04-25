@@ -2,14 +2,15 @@
   <div class="seat" v-if="data.visible" :key="">
     <v-icon :color="getColor()" x-large @click.stop="change">event_seat</v-icon>
     <div style="margin-top: -13px">
-      <small  :class="getColor()+'--text'">{{data.numero}}</small>
-    </div>  
+      <small :class="getColor()+'--text'">{{data.numero}}</small>
+    </div>
   </div>
 </template>
 <style>
-.color-number{
+.color-number {
   color: #58606991
 }
+
 .seat {
   background-color: transparent;
   margin-bottom: 0px;
@@ -53,21 +54,24 @@ export default {
       positionColor: 0,
       idBooking: '',
       userId: '',
-      serviceTour:'',
+      serviceTour: '',
       config: '',
     }
   },
   watch: {
-    "data.seleccionado": function(val){
+    // isCompleto: function(val){
+    //   console.log(val)
+    // },
+    "data.seleccionado": function(val) {
       this.key++;
     }
 
   },
   methods: {
-    stopLoading(){
-      setTimeout(()=>{
-         this.$emit("loading", false);
-      },500);
+    stopLoading() {
+      setTimeout(() => {
+        this.$emit("loading", false);
+      }, 500);
     },
     getColor() {
       //console.log(this.data)
@@ -82,7 +86,7 @@ export default {
     },
     // Funcion para cambiar el estado del asiento
     change() {
-      this.$emit("loading", true);
+      
       //console.log("position" + this.positionColor)
       const formData = {
         tourId: this.data.horario,
@@ -94,7 +98,7 @@ export default {
             is_local_sale: false,
             is_payment: false,
             status: 'checking',
-            seller: SERVICE_TOURS.id,
+            seller: this.serviceTour.id,
             code: this.data.code
           }]
         }
@@ -102,13 +106,16 @@ export default {
 
       if (!this.data.isOcupado && !this.data.seleccionado) {
 
-        this.data.seleccionado = true;
-        this.$emit("loading", true);
-        if (!this.isCompleto) {
+
+
+        console.log(this.$parent.$data)
+        if (this.$parent.$data.countSeatSelected < 5) {
+          this.data.seleccionado = true;
+          this.$emit("loading", true);
           // Marcar tramo en la base de datos
 
 
-          axios.post(this.serviceTour.url +'admin/seat/booking', formData,  this.config)
+          axios.post(this.serviceTour.url + 'admin/seat/booking', formData, this.config)
             .then(response => {
               //console.log(response.data.data.booking_tracks[0].id_ticket)
               formData.seat.id_ticket = response.data.data.booking_tracks[0].id_ticket;
@@ -131,13 +138,14 @@ export default {
           // this.$message.error('La fotografía tiene que estar en formato JPG o PNG, por favor elimine y agregue una nueva, de otra forma esta no será registrada');
           this.$notify({
             title: 'Oops',
-            message: 'Parece que has superado el límite de asientos',
+            message: 'Has superado el límite de asientos',
             type: 'warning',
-            offset: 50,
-            position: 'top-left'
+            offset: 10,
+            position: 'top-right'
           });
+          //this.stopLoading();
         }
-      } else if(this.data.seleccionado){
+      } else if (this.data.seleccionado) {
         this.$emit("loading", true);
         this.positionColor = 0;
         this.color = this.colorsTransition[this.positionColor]
@@ -168,7 +176,7 @@ export default {
       headers: {
         Authorization: 'Bearer ' + this.serviceTour.token
       }
-    }    
+    }
     this.idBooking = this.$route.query.id;
     this.userId = localStorage.getItem('userId');
     //console.log("selecionado seat " + this.data.seleccionado)

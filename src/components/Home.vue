@@ -1,5 +1,6 @@
 <template>
   <div id="home">
+    <app_menu></app_menu>
     <section class="header">
       <div id="fondo" v-bind:style="[styleSearch]" class="hidden-xs-only">
         <v-layout justify-center row wrap class="pt-5">
@@ -77,7 +78,7 @@
           <v-flex xs12 sm8 md8 lg8 xl8>
             <p class="text-xs-center mt-4 white--text display-1 highlighted">
 
-            <Logo size="83px" fillColor="#431195"></Logo>
+            <Logo size="83px" fillColor="#5151c9"></Logo>
 
 <!--               <svg height="130px" enable-background="new 0 0 841.9 595.3" viewBox="0 0 841.9 595.3" xmlns="http://www.w3.org/2000/svg">
                 <path class="st0" d="M562.7,349.8l-62-56.9c0,0-11.5-7.5-1-19.5l66-62.1c0.8-0.7,4.8-4.6,6.7-12.2c2.3-9.1,0.8-19.7-4.5-31.4
@@ -196,6 +197,7 @@ import { APIENDPOINT } from '../app.config';
 import moment from 'moment'
 import SearchMain from './search/SearchMain'
 import Logo from "../../static/img/icons/tururuta.vue"
+import app_menu from './Menu';
 require('../../static/css/style.css')
 
 var list_background = ['background4.jpg', 'background10.jpg', 'background2.jpg',
@@ -204,7 +206,7 @@ var list_background = ['background4.jpg', 'background10.jpg', 'background2.jpg',
 
 export default {
   components: {
-    SearchMain, Logo
+    SearchMain, Logo, app_menu
   },
   data() {
     return {

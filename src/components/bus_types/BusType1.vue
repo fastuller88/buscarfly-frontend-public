@@ -107,11 +107,11 @@ export default {
         this.countSeatSelected--;
         this.$emit("addOrRemoveSeat", seat);
       }
-
       if (this.countSeatSelected < this.maxSeatSelected)
         this.isCompleto = false
-      else
+      else{
         this.isCompleto = true
+      }
     },
     isValid() {
       return this.countSeatSelected > 0;

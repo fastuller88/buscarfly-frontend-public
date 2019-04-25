@@ -1,6 +1,5 @@
 <template>
   <v-app class="white">
-      <app_menu></app_menu>
       <router-view style="min-height:750px"/>
       <vue-progress-bar></vue-progress-bar>
       <app_footer></app_footer>

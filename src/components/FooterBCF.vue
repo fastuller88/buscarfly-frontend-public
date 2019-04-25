@@ -16,9 +16,9 @@
         <v-flex md2 sm4 pr-3 pb-5>
           <span class="subheading highlighted">Empresa</span>
           <ul class="mt-4">
-              <li><a href="/about-us">Nosotros</a></li>
+              <li><a href="/company/about-us">Nosotros</a></li>
               <!-- <li><router-link to="/infocom">Empresas Asociadas</router-link></li>    -->
-              <li><a href="/terms">Políticas y privacidad</a></li>
+              <li><a href="/company/terms">Políticas y privacidad</a></li>
           </ul>
         </v-flex>
 
@@ -76,7 +76,7 @@
     letter-spacing: -.07em;
     font-weight: bold;
     font-style: italic;
-    color: #431195
+    color: #5151c9
   }
   a:hover{
     color:#5151c9 !important;

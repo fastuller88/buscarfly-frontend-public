@@ -1,12 +1,12 @@
 <template>
   <div id="serachSchedule">
-    <!-- <Menu class="mb-3"></Menu> -->
+    <Menu class="mb-3" color="primary--text"></Menu>
     <!-- <v-container grid-list-md v-bind:style='[styleContainerSearch]'>    -->
     <div class="container-xl mx-auto">
       <v-container grid-list-md>
-         <v-layout row wrap align-center >
+         <v-layout row wrap align-center >        
          <v-flex my-2>
-          <span class="headline font-weight-black negro--text">{{companyData.name}}</span>
+          <span class="display-1 font-weight-thin negro--text">{{companyData.name}}</span>
          </v-flex>
          <v-spacer>
          </v-spacer>
@@ -217,7 +217,7 @@ import axios from 'axios';
 import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS } from '../../../app.config';
 import ScheduleGroup from './ScheduleGroup'
 import ScheduleCard from './ScheduleCard'
-// import Menu from '../../Menu'
+import Menu from '../../Menu'
 import BusIcon from "vue-material-design-icons/bus-school.vue"
 import AmanecerIcon from "../../../../static/img/icons/weather-sunset-up.vue"
 import SunIcon from "../../../../static/img/icons/weather-sunny.vue"
@@ -238,7 +238,7 @@ export default {
     NocheIcon,
     ScheduleCard,
     mixins: [VueTimers],
-    // Menu
+    Menu
 
   },
   props: ["lugar_salida", "lugar_llegada"],
@@ -775,4 +775,7 @@ export default {
 
 .slider__thumb--label {}
 
+.container{
+  padding-top: 0px ! important;
+}
 </style>

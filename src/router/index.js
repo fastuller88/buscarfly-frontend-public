@@ -11,13 +11,13 @@ const routerOptions = [{
 
   },
   {
-    path: '/features',
+    path: '/company/features',
     meta: 'public',
     component: 'Features'
 
   },
   {
-    path: '/infocom',
+    path: '/company/infocom',
     meta: 'public',
     component: 'InfoCompanies'
   },
@@ -32,17 +32,17 @@ const routerOptions = [{
     component: 'booking/Booking'
   },  
   {
-    path: '/faq',
+    path: '/company/faq',
     meta: 'both',
     component: 'Faq'
   },
   {
-    path: '/about-us',
+    path: '/company/about-us',
     meta: 'both',
     component: 'we/AboutUs2'
   },
   {
-    path: '/terms',
+    path: '/company/terms',
     meta: 'both',
     component: 'we/Terms'
   },

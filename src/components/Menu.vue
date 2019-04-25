@@ -51,7 +51,7 @@
                 <v-layout row wrap>
          
                     <!-- <Logo size="33px" fillColor="#431195"></Logo> -->
-                    <span class="logo-app display-1 font-weight-black white--text">{{APP_NAME}}</span>
+                    <span :class="'logonegativo font-weight-black ' +color">{{APP_NAME}}</span>
 
                 </v-layout>
               </router-link>
@@ -121,6 +121,55 @@
     </div>
   </div v-if="$route.path == '/admin'">
 </template>
+
+<script>
+require('../../static/css/style.css')
+import Logo from "../../static/img/icons/tururuta.vue"
+import { URLWEB, APP_NAME } from '../app.config';
+import store from '../store'
+
+export default {
+  props: {
+    // isOcupado: {default: false, type: Boolean},
+    color: { default: 'white--text', type: String },
+  },
+  components: {
+    Logo,
+  },
+  data() {
+    return {
+      url: URLWEB,
+      APP_NAME: APP_NAME,
+      drawer: false,
+      idiomaSeleccionado: "Español",
+      session: false,
+      idioma: [
+        { nombre: "Español", valor: "es" },
+        { nombre: "Inglés", valor: "en" },
+        { nombre: "Francés", valoro: "fr" },
+      ]
+    }
+  },
+  methods: {
+    cambiarIdioma(command) {
+      this.idiomaSeleccionado = command
+    },
+    logout() {
+      this.$store.dispatch('logout')
+      this.session = this.$store.getters.isAuthenticated
+      console.log("Salir")
+    }
+  },
+
+  created() {
+    console.log(this.$store.getters.isAuthenticated)
+    this.session = this.$store.getters.isAuthenticated
+
+  }
+};
+
+</script>
+
 <style scoped>
 .color-fondo {
   background: linear-gradient(302deg, #060f2c, #3e3a6b) ! important;
@@ -172,56 +221,14 @@ a {
 }
 
   .logonegativo{
-    font-family: 'Montserrat', sans-serif;
-    font-size: 25px;
-    letter-spacing: -.07em;
-    font-weight: bold;
+    font-family: Montserrat,sans-serif;
+    font-size: 36px ! important;
+    letter-spacing: -.07em ! important;
+    font-weight: 700;
     font-style: italic;
-    color: #431195
+    color: #fff;
+    padding: 5px;
   }
 
 
 </style>
-<script>
-require('../../static/css/style.css')
-import Logo from "../../static/img/icons/tururuta.vue"
-import { URLWEB, APP_NAME } from '../app.config';
-import store from '../store'
-
-export default {
-  components: {
-    Logo,
-  },
-  data() {
-    return {
-      url: URLWEB,
-      APP_NAME: APP_NAME,
-      drawer: false,
-      idiomaSeleccionado: "Español",
-      session: false,
-      idioma: [
-        { nombre: "Español", valor: "es" },
-        { nombre: "Inglés", valor: "en" },
-        { nombre: "Francés", valoro: "fr" },
-      ]
-    }
-  },
-  methods: {
-    cambiarIdioma(command) {
-      this.idiomaSeleccionado = command
-    },
-    logout() {
-      this.$store.dispatch('logout')
-      this.session = this.$store.getters.isAuthenticated
-      console.log("Salir")
-    }
-  },
-
-  created() {
-    console.log(this.$store.getters.isAuthenticated)
-    this.session = this.$store.getters.isAuthenticated
-
-  }
-}
-
-</script>

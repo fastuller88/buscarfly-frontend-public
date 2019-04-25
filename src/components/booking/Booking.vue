@@ -1,18 +1,17 @@
 <template>
   <div id="booking">
-<!--     <Menu></Menu> -->
+    <Menu color="primary--text"></Menu>
     <v-container grid-list-xs style="max-width:85%;">
       <v-layout row wrap>
-        <v-flex xs12 mb-2>
+        <!--         <v-flex xs12 mb-2>
           <div>
             <span class="headline">Venta de boletos</span><br />
             <span class="counter-tramos">{{totalSeats}}</span><span class="mr-3 highlighted gris--text"> Asientos disponibles</span>
-            <!--      <span class="gris--text subheading">Mira todos los precios asignados a una ruta</span><br/> -->
           </div>
         </v-flex>
         <v-flex xs12 mb-3>
           <v-divider></v-divider>
-        </v-flex>
+        </v-flex> -->
         <v-flex d-flex xs12 sm12 md12 lg8 xl8 order-sm2 order-md2 order-lg1 order-xs3 mt-1>
           <v-layout row wrap>
             <v-flex xs12 md7 v-show="paso == 1">
@@ -55,7 +54,6 @@
                               </template>
                             </v-autocomplete>
                           </v-flex>
-
                           <!--                           <v-flex xs12 mt-3>
                             <span class="gris--text">Si aún no has decidido que unidad de transporte es la que se asignará a este viaje, es buena idea seleccionar <router-link :to="COMPANY_DOMAIN+'/admin/units/list-unit'">(o crear si aún no lo has hecho)</router-link> un transporte temporal con un número de asientos discreto para evitar la sobre venta.</span>
                           </v-flex> -->
@@ -81,7 +79,7 @@
             <v-flex xs12 md5 text-xs-center v-show="paso == 1 && transporteAsigado">
               <v-slide-y-transition>
                 <div v-cloak>
-                  <BusType1 :key="idBusType" :selecteds="seatsSelected" @addOrRemoveSeat="updatePassangers($event)" @error="handlerReload($event)" :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="100" :tramo="tramo" :fechaSalida="horario.fecha_salida" :cities="tramoCities">
+                  <BusType1 :key="idBusType" :selecteds="seatsSelected" @addOrRemoveSeat="updatePassangers($event)" @error="handlerReload($event)" :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="5" :tramo="tramo" :fechaSalida="horario.fecha_salida" :cities="tramoCities">
                   </BusType1>
                 </div>
               </v-slide-y-transition>
@@ -118,7 +116,7 @@
                                     <span style="margin-left:20px" class="body-2">{{ pasajero.nombre }}
                                       {{ pasajero.apellido }}</span>
                                   </v-flex>
-<!--                                   <v-flex xs12 mt-2 class="mb-1">
+                                  <!--                                   <v-flex xs12 mt-2 class="mb-1">
                                     <v-icon small color="secondary">email</v-icon>
                                     <span class="body-1">Los boletos serán enviados a:</span><br />
                                     <span style="margin-left:20px" class="body-2">{{ pasajeros[0].email }}</span>
@@ -139,13 +137,12 @@
                         </v-layout>
                       </v-card>
                     </v-flex>
-                    <!--                     <v-flex xs12 mt-4 mb-3>
-                      <span class="subheading negrita"
-                      >2. SELECCIONE LA FORMA DE PAGO</span>
+                    <v-flex xs12 mt-4 mb-3>
+                      <span class="subheading negrita">2. SELECCIONE LA FORMA DE PAGO</span>
                     </v-flex>
                     <v-flex xs11 mb-3>
                       <Payment :valorTotal="valorTotal"></Payment>
-                    </v-flex> -->
+                    </v-flex>
                     <v-flex xs1></v-flex>
                   </v-layout>
                 </v-card>
@@ -156,13 +153,23 @@
         <v-flex xs12 sm12 md12 lg4 xl4 order-xs1 class="mt-4 pt-3">
           <SummaryTrip :currency="currency" :key="idSummaryTrip" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros"></SummaryTrip>
           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block @click.native="next" class="white--text button-primary hidden-md-and-down">CONTINUAR</v-btn>
-          <v-btn :loading="isCompleted" v-if="paso != 1" large block color="white--text" @click.native="submit" class="button-completion hidden-md-and-down">PAGAR</v-btn>
+          <v-layout row wrap v-if="paso != 1">
+            <v-flex xs12 >
+              <span class="caption grey--text">Por hacer click en el botón pagar</span><br/>
+              <span class="caption grey--text">1. Yo acepto los <a>términos y condiciones</a> de Buscarfly</span><br/>
+              <span class="caption grey--text">2. Estoy de acuerdo con el procesamiento y uso de mis datos según las <a>políticas de privacidad</a> de Buscarfly</span><br/>
+
+            </v-flex>   
+          <v-btn :loading="isCompleted"  large block color="white--text" @click.native="submit" class="button-completion hidden-md-and-down">PAGAR</v-btn>                     
+          </v-layout>
+
+
         </v-flex>
       </v-layout>
     </v-container>
     <v-dialog full-width v-model="dialog" max-width="360" persistent @keydown.esc="afterPayment" @keydown.enter="print">
       <v-card class="pa-3">
-        <PassBoard v-if="dialog"  :currency="currency" ref="passboard" :horario="horario" :passangers="passangersAfterPaid" @updateNumberPassBoard="updateNumberPassBoard($event)"></PassBoard>
+        <PassBoard v-if="dialog" :currency="currency" ref="passboard" :horario="horario" :passangers="passangersAfterPaid" @updateNumberPassBoard="updateNumberPassBoard($event)"></PassBoard>
         <v-card-actions class="pt-3">
           <v-layout row wrap>
             <v-flex xs12 mt-1>
@@ -277,7 +284,7 @@ export default {
       passangersAfterPaid: [],
       numberPassBoard: 1,
       serviceTour: '',
-      config:''
+      config: ''
     };
   },
   watch: {
@@ -449,9 +456,9 @@ export default {
       const idUser = this.globalSession.idUser;
       //console.log("----------------------")
       //console.log(`admin/tour/reload/seats/${idTour}/${idTrack}/${idUser}/${this.globalSession.code}`)
-      console.log("----------------------"+ this.globalSession.code)
+      console.log("----------------------" + this.globalSession.code)
       if (idTour) {
-      axios.get(this.serviceTour.url+ `admin/tour/reload/seats/${idTour}/${idTrack}/${idUser}/${this.globalSession.code}`, this.config)        
+        axios.get(this.serviceTour.url + `admin/tour/reload/seats/${idTour}/${idTrack}/${idUser}/${this.globalSession.code}`, this.config)
           .then(response => {
             //this.$Progress.finish();
             this.asientos = response.data.seats;
@@ -523,7 +530,7 @@ export default {
       const payment = {
         total: this.totalToPay,
         payer: payer,
-        agent: this.userId,
+        agent: this.serviceTour.id,
         channel: 'internet'
       };
 
@@ -538,9 +545,9 @@ export default {
         payment: payment,
       };
 
+      console.log(formData)
 
-
-      axios.post(this.serviceTour.url +'admin/seat/booking/pay', formData, this.config)
+      axios.post(this.serviceTour.url + 'admin/seat/booking/pay', formData, this.config)
         .then(response => {
           this.$Progress.finish();
           this.isCompleted = false;
@@ -595,7 +602,7 @@ export default {
       //console.log(data)
       //se recupera los aientos, borrando todo lo que no este guardado por este agente
       console.log("código a borrar " + data.code);
-      axios.get(this.serviceTour.url +`admin/tour/seats/${data.idTour}/${data.idTrack}/${data.idUser}/${data.code}`, this.config)
+      axios.get(this.serviceTour.url + `admin/tour/seats/${data.idTour}/${data.idTrack}/${data.idUser}/${data.code}`, this.config)
         .then(response => {
           //luego de que se han borrado los aientos no comprados por este agente se avisa a los otros agentes o usuario
           //avisar a los otros clientes que he abandonado la página enviando en blaco los datos
@@ -700,7 +707,7 @@ export default {
           this.totalSeats = this.totalSeats - this.asientos.length;
           //console.log("dddd" + this.totalSeats, this.horario.unity.seats[0].number, this.asientos.length)
         } else {
-  
+
           this.transporteAsigado = false;
           let minimalUnity = { seats: 20 }
           this.horario.unity = minimalUnity;

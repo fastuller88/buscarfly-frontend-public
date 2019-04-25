@@ -1,5 +1,6 @@
 <template>
 	<div>
+		  <app_menu color="primary--text"></app_menu>
     <section class="steps">
       <v-layout row wrap class="space-top-info">
         <div class="container-lg">
