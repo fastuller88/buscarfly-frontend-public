@@ -1,26 +1,28 @@
 <template>
   <div>
-  <app_menu></app_menu>
-      <div class="header-about">
+    <app_menu color="primary--text"></app_menu>
+    <section class="steps">
+      <v-layout row wrap class="space-top-info">
         <div class="container-lg">
           <v-container fill-height>
             <v-layout row wrap full-width justify-center>
-              <v-flex xs12 pt-5 my-5 class="text-xs-center">
-                <span class="white--text title-head">Nuestra Visión</span><br />
-                <span class="white--text sub-title-head">Proveer una platorma para facilitar los viajes</span>
+              <v-flex xs12 pt-5 class="text-xs-center">
+                <span class="display-3 spa textpres2--text font-weight-bold">TODOS LOS DESTINOS EN UN SOLO LUGAR</span><br />
+                <!-- <span class="headline spa textpres3--text font-weight-thin">Proveer una platorma para facilitar los viajes</span><br />                 -->
               </v-flex>
             </v-layout>
           </v-container>
         </div>
-      </div>
-      <div>
+      </v-layout>
+    </section>
+    <div>
       <v-container fill-height>
         <v-layout row wrap justify-center class="container-lg">
           <v-flex xs12 mt-5>
             <span class="blockquote display-1 mx-0 px-0">Nosotros</span>
           </v-flex>
           <v-flex xs12 class="text-xs-center">
-            <img height="250px" src="static/img/ilustraciones/undraw_fans.svg"></img>
+            <img height="250px" src="../../../static/img/ilustraciones/undraw_fans.svg"></img>
           </v-flex>
           <v-flex xs12>
             <blockquote class="blockquote mx-0 px-0 mb-5">
@@ -31,7 +33,7 @@
             <span class="blockquote mx-0 px-0 display-1">Como ha empezado</span>
           </v-flex>
           <v-flex xs12 class="text-xs-center">
-            <img height="250px" src="static/img/ilustraciones/undraw_to_the_stars.svg"></img>
+            <img height="250px" src="../../../static/img/ilustraciones/undraw_to_the_stars.svg"></img>
           </v-flex>
           <v-flex xs12>
             <blockquote class="blockquote mx-0 px-0 mb-5">
@@ -42,7 +44,7 @@
             <span class="blockquote mx-0 px-0 display-1">Somos únicos</span>
           </v-flex>
           <v-flex xs12 class="text-xs-center">
-            <img height="250px" src="static/img/ilustraciones/undraw_taken.svg"></img>
+            <img height="250px" src="../../../static/img/ilustraciones/undraw_taken.svg"></img>
           </v-flex>
           <v-flex xs12>
             <blockquote class="blockquote mx-0 px-0 mb-5">
@@ -57,13 +59,13 @@
 <script>
 require('../../../static/css/style.css')
 import app_menu from '../Menu'
-import {APP_NAME } from "../../app.config"
+import { APP_NAME } from "../../app.config"
 
 export default {
-  components: { app_menu},
+  components: { app_menu },
   data() {
     return {
-      APP_NAME:APP_NAME,
+      APP_NAME: APP_NAME,
       isVisibleDetalles: false,
     }
   },
@@ -76,10 +78,24 @@ export default {
 </script>
 </script>
 <style scoped>
+.steps {
+  background-image: url(/static/img/ilustraciones/swoosh-background.svg);
+  /*color: #484848 !important;*/
+  background-repeat: no-repeat;
+  min-height: 750px;
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  margin-top: -75px;
+  font-weight: bold;
+  line-height: 42px !important;
+  letter-spacing: -0.8px !important;
+}
+
 .header-about {
   margin-top: -75px;
-  padding:0px ! important;
-  background-color: #24292e  !important;
+  padding: 0px ! important;
+  background-color: #24292e !important;
 }
 
 /*color: #484848 !important;*/

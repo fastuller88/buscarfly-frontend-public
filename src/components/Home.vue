@@ -5,14 +5,14 @@
       <div id="fondo" v-bind:style="[styleSearch]" class="hidden-xs-only">
         <v-layout justify-center row wrap class="pt-5">
           <v-flex xs12 hidden-sm-and-up style="margin-top:-10px; margin-bottom:-95px">
-            <div class="headline white--text text-xs-center font-weight-black mt-5 pt-1 pb-0 pl-2 pr-2">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>
+            <div class="headline white--text text-xs-center font-weight-black mt-5 pt-1 pb-0 pl-2 pr-2">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</div>
           </v-flex>
           <v-flex xs12 sm6 lg4 md5 xl4 mt-5 pa-3 pl-4 pr-4>
             <SearchMain class="mt-5 ml-4" :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
           </v-flex>
           <v-flex xs12 sm6 lg8 md7 xl8 hidden-xs-only mt-5 pt-5 pl-2 pr-3 text-xs-center>
-            <div class="display-3 white--text text-xs-center font-weight-black mt-5 pt-3">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>
-            <span class="display-1 white--text text-xs-center font-weight-black">La mejor forma de planificar tu viaje</span>
+            <div class="display-3 white--text text-xs-center font-weight-black mt-5 pt-3 text-tit">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</div>
+            <span class="display-1 white--text text-xs-center font-weight-black">Recorre Ecuador de cabo a rabo</span>
           </v-flex>
           <v-flex xs12 lg1></v-flex>
         </v-layout>
@@ -28,18 +28,18 @@
         </v-layout>
       </div>
     </section>
-    <section class='sub-header pa-4' style="z-index:1;">
+    <section class='sub-header pa-5' style="z-index:1;">
       <v-container class="pb-0 " grid-list-xl style="max-width:80%;">
         <v-layout row wrap class="pt-4" justify-center>
           <v-flex xs12 lg4 md4 sm4>
             <v-card class="elevation-0 transparent">
               <v-card-title primary-title class="pt-0 layout justify-center">
                 <div class="text-ico-head title text-xs-center">
-                  <v-icon large class="text-ico-head">weekend</v-icon>
-                  Cómodo
+                  <v-icon large class="textpres2--text" color="primary">fas fa-couch</v-icon>
+                  <span class="textpres2--text font-weight-black">Cómodo</span>
                 </div>
               </v-card-title>
-              <v-card-text class="pt-0 text-ico-head text-xs-center subheading">
+              <v-card-text class="pt-0 textpres3--text text-xs-center subheading">
                 Planifica tu viaje desde cualquier lugar que te encuentres
               </v-card-text>
             </v-card>
@@ -47,11 +47,12 @@
           <v-flex xs12 lg4 md4 sm4>
             <v-card class="elevation-0 transparent">
               <v-card-title primary-title class="pt-0 layout justify-center ">
-                <div class="title text-ico-head text-xs-center">
-                  <v-icon large class="text-ico-head">tag_faces</v-icon> Fácil
+                <div class="title textpres2--text text-xs-center">
+                  <v-icon large class="textpres2--text">fas fa-smile</v-icon> 
+                  <span class="textpres2--text font-weight-black">Fácil</span>
                 </div>
               </v-card-title>
-              <v-card-text class="pt-0 text-ico-head text-xs-center subheading">
+              <v-card-text class="pt-0 textpres3--text text-xs-center subheading">
                 Todos los tipos de transporte, horarios y ciudades en un mismo sitio
               </v-card-text>
             </v-card>
@@ -59,11 +60,12 @@
           <v-flex xs12 lg4 md4 sm4>
             <v-card class="elevation-0 transparent">
               <v-card-title primary-title class="pt-0 layout justify-center">
-                <div class="title text-ico-head text-xs-center ">
-                  <v-icon left large class="text-ico-head">av_timer</v-icon> Rápido
+                <div class="title textpres2--text text-xs-center ">
+                  <v-icon left large class="textpres2--text">fas fa-tachometer-alt</v-icon> 
+                  <span class="textpres2--text font-weight-black">Rápido</span>
                 </div>
               </v-card-title>
-              <v-card-text class="pt-0 text-ico-head text-xs-center subheading">
+              <v-card-text class="pt-0 textpres2--text text-xs-center subheading">
                 Compara y llega a tu destino con la mejor opción para ti
               </v-card-text>
             </v-card>
@@ -71,29 +73,15 @@
         </v-layout>
       </v-container>
     </section>
-    <section class="section-purple-dark">
-      <v-container grid-list-gl style="min-height:500px" fluid fill-height>
+
+    <section class="color-caja-infocom-public start">
+      <v-container class="container-xl mx-auto pa-5">
         <v-layout row wrap align-center justify-center>
           <v-flex xs12 sm1 md1 lg1 xl1></v-flex>
           <v-flex xs12 sm8 md8 lg8 xl8>
             <p class="text-xs-center mt-4 white--text display-1 highlighted">
 
             <Logo size="83px" fillColor="#5151c9"></Logo>
-
-<!--               <svg height="130px" enable-background="new 0 0 841.9 595.3" viewBox="0 0 841.9 595.3" xmlns="http://www.w3.org/2000/svg">
-                <path class="st0" d="M562.7,349.8l-62-56.9c0,0-11.5-7.5-1-19.5l66-62.1c0.8-0.7,4.8-4.6,6.7-12.2c2.3-9.1,0.8-19.7-4.5-31.4
-  c-1.1-2.9-7.9-20.6-21.9-38.5c-20.3-26-46.1-39.8-74.6-39.8H339.7c0,0-15.1-0.5-14.4,14l-0.1,7.6c1,11.2-5.5,5-5.5,5l-30.4-23.8
-  c-3.5-1.9-6.8-2.8-9.9-2.8c-9.7,0-15.2,6.5-15.6,15.2l0,0.2v354.2c0,0,3.4,25.2,27.4,7l24.1-21.2c9.3-6.5,10.2,1.7,10.2,1.7
-  c0.2,7-1,26.4,13.7,26.1l140.1,0c0.8,0,19.2-0.5,39.9-12.1c18.8-10.5,43.2-32.4,53.3-77.5c0.1-0.2,0.2-0.4,0.3-0.7
-  C575.9,373.6,575,360.4,562.7,349.8z M325.4,168L325,394.1c0,0,1.3,8.4-5,14.2l-22,18c0,0-8.8,5.2-8.7-9.5V135c0.9-11.8,9-4.2,9-4.2
-  l23.2,24.6C321.3,155.3,326.8,160.3,325.4,168z M350.1,146.1v-26.8c0.1,0-0.7-6.8,7.1-6.8h119.5c0,0,49.9-1.9,74.4,62.6
-  c0,0,7.1,13.7,0,20.5l-71.9,68c-5.1,2.1-8.8,0.8-10.3-0.2c0.1,0.1,0.1,0.1,0.2,0.2l-0.2-0.2c-0.9-0.5-1.1-0.9-0.5-0.5l-107.9-99.6
-  C350,155.5,350.1,146.1,350.1,146.1z M360.1,192.1l91.1,84.7c6,6.4,0,10.7,0,10.7L356.8,377c0,0-6.7,5.2-6.7-7.1v-175
-  C350.1,194.9,350.6,183.3,360.1,192.1z M553.7,384.8c0,0-12.7,53.1-57.7,64.9c0,0-3.8,1.5-17.5,3.1l-119.2-0.2c-9.9,1-9.2-10-9.2-10
-  v-23c0,0-0.8-8,6.4-13.7l105.7-97.4c10.5-11.7,18.2-5.7,18.2-5.7l70,66.5C550.4,369.4,557.5,375.5,553.7,384.8z" fill="white" storke="none" fill-rule="evenodd" />
-              </svg> -->
-
-
             </p>
             <p class="text-xs-center mt-4 white--text display-1 highlighted">¿Por qué Buscarfly?</p>
             <p class="white--text text-xs-center blockquote headline">
@@ -104,11 +92,12 @@
         </v-layout>
       </v-container>
     </section>
-<!--     <section class="my-3 pb-2">
+
+    <section class="my-3 pb-2">
       <v-container fluid grid-list-xl style="max-width:95%">
         <v-layout row wrap justify-center>
           <v-flex xs12>
-            <p class="text-xs-left mb-3 color-texto-titulos display-1 highlighted">Destinos destacados</p>
+            <p class="text-xs-left mb-3 color-texto-titulos display-1 highlighted">Próximos destinos</p>
           </v-flex>
           <v-flex xs12 sm6 md3 v-for="(item, index) in popularCities">
             <a>
@@ -133,8 +122,8 @@
           </v-flex>
         </v-layout>
       </v-container>
-    </section> -->
-    <!--   <section class="my-3 pb-2">
+    </section>
+<!--       <section class="my-3 pb-2">
     <v-container fluid grid-list-xl style="max-width:95%" >
       <v-layout row wrap justify-center>
         <v-flex xs12>
@@ -168,8 +157,26 @@
       </v-flex>
       </v-layout>
     </v-container>
-  </section>    -->
-<!--     <section class="bluego">
+  </section>   -->
+
+    <section class="section-tururuta">
+      <v-container class="container-xl mx-auto pa-5">
+        <v-layout  row wrap  justify-center align-center justify-space-between>
+          <v-flex xs12 sm6 md6 text-xs-center order-xs2>
+            <span class="mt-4 title-head display-2 font-weight-regular">¿Quieres tu empresa de transporte en este sitio?</span>
+            <br /><br />
+ <span class="mt-4 title-head title font-weight-regular text-turi"><strong>Buscarfly</strong> se conecta automáticamente a <strong>Tururuta</strong> , plataforma para la administración de flotas de transporte de pasajeros.</span><br/>
+
+                <v-btn href="https://tururuta.com/"  round class="btn-pri" large dark style="height:50px; width:200px" color="white">Saber más</v-btn>
+          </v-flex>
+          <v-flex xs12 sm6 md6 class="text-xs-center" order-xs1>
+            <img height="55%" width="55%" src="static/img/ilustraciones/undraw_content_creator_xeju.svg" />
+            </v-flex>
+        </v-layout>
+      </v-container>
+    </section>
+<!-- 
+    <section class="bluego">
       <v-container grid-list-gl style="min-height:500px" fluid fill-height>
         <v-layout row wrap align-center justify-center>
           <v-flex xs12 sm12 md12>
@@ -201,7 +208,7 @@ import app_menu from './Menu';
 require('../../static/css/style.css')
 
 var list_background = ['background4.jpg', 'background10.jpg', 'background2.jpg',
-  'background12.jpg', 'background13.jpg', 'background14.jpg', 'background15.jpg', 'background20.jpg', 'background21.jpg'
+  'background12.jpg', 'background13.jpg', 'background14.jpg', 'background2.jpg', 'background21.jpg'
 ]
 
 export default {
@@ -249,7 +256,7 @@ export default {
       return Math.floor(Math.random() * (max - min + 1)) + min
     },
     getRandom() {
-      this.randomBackground = list_background[this.getRandomInt(0, 8)]
+      this.randomBackground = list_background[this.getRandomInt(0, 7)]
     },
     cambiarDestino(destino) {
       this.origen = this.ciudad
@@ -315,11 +322,42 @@ export default {
       })
 
   }
-}
+};
 
 </script>
 
 <style scoped>
+.text-turi{
+  line-height: 10px ! important;
+  letter-spacing: -0.8px !important;
+}
+
+.section-tururuta {
+  color: #484848 !important;
+  background-size: 100%;
+  padding-top: 100px;
+  padding-bottom: 100px;
+  min-height: 500px;
+  background-position: left top;
+  background-repeat: no-repeat;
+  background-position: center;
+  /*font-weight: bold;*/
+  line-height: 42px !important;
+  letter-spacing: -0.8px !important;
+  background-image: url(/static/img/ilustraciones/hero-4dce6e5e.svg);
+}
+
+.start{
+  background-image:url(/static/img/ilustraciones/bg_shape.png);
+  width: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: right top;
+}
+
+.text-tit{
+  line-height: 58px ! important;
+}
 
 a {
   text-decoration-line: none;
@@ -377,9 +415,9 @@ a {
 
 .sub-header {
   background-color: white;
-  box-shadow: 0 -85px 50px rgba(0, 0, 0, 0.025);
-  border-top: 1px solid #d3d3d3;
-  border-bottom: 1px solid #d3d3d3;
+  /*box-shadow: 0 -85px 50px rgba(0, 0, 0, 0.025);*/
+  /*border-top: 1px solid #d3d3d3;*/
+  /*border-bottom: 1px solid #d3d3d3;*/
 }
 
 .texto-sub-header {
@@ -402,6 +440,10 @@ a {
 
 .ico-gray {
   color: 666666;
+}
+
+.color-caja-infocom-public {
+  background-color: #5151c9 !important;
 }
 
 .el-notification__title {
