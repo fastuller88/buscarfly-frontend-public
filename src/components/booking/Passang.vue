@@ -112,17 +112,17 @@ export default {
           { min: 3, max: 50, message: 'Tamaño máximo 50 caracteres', trigger: 'blur' }
         ],
         email: [
-          // { required: true, message: 'Requerido', trigger: 'blur' },
+           { required: true, message: 'Requerido', trigger: 'blur' },
            { type: 'email', message: 'Formato incorrecto', trigger: ['blur', 'change'] }
         ],
         pais: [
           // { required: true, message: 'Requerido', trigger: 'blur, change' }
         ],
         identifiacion: [
-          // { required: true, message: 'Requerido', trigger: 'blur' }
+          { required: true, message: 'Requerido', trigger: 'blur' }
         ],
         tipo_identificacion: [
-          // { required: true, message: 'Requerido', trigger: 'blur, change' }
+          { required: true, message: 'Requerido', trigger: 'blur, change' }
         ],
 
       },

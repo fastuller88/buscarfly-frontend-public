@@ -141,51 +141,80 @@
                       <span class="subheading negrita">2. SELECCIONE LA FORMA DE PAGO</span>
                     </v-flex>
                     <v-flex xs11 mb-3>
-                      <Payment :valorTotal="valorTotal"></Payment>
+                      <Payment ref="paycomp" :data="dataPayment"></Payment>
                     </v-flex>
                     <v-flex xs1></v-flex>
                   </v-layout>
                 </v-card>
               </v-slide-y-transition>
             </v-flex>
+
+
+
+
+
+            <v-flex d-flex xs12>
+              <!-- ++++++++++++++++++++++++++++ PASO 3 +++++++++++++++++++++++++++++++++ -->
+              <v-slide-y-transition>
+                <v-card flat v-show="paso == 3" class="transparent">
+                  <v-layout row wrap>
+                    <v-flex 12>
+                      <v-card flat v-show="paso == 3" class="transparent">
+                        <v-layout row wrap>
+            <v-flex xs12  text-xs-center mx-5>
+  <el-alert
+    title="PAGO EXITOSO. Tus boletos han sido enviados a tu correo electrónico."
+    :closable="false"
+    type="success">
+  </el-alert>              
+            </v-flex>                           
+            <v-flex x12 text-xs-center mt-3>
+              <span class="display-1 negro--text font-weight-black">Prepara tus maletas</span>
+            </v-flex>
+           
+            <v-flex xs12 mt-5  text-xs-center>
+               <img height="200" src="../../../static/img/ilustraciones/undraw_adventure_4hum.svg"></img>
+            </v-flex>                          
+
+                        </v-layout>
+                      </v-card>
+                    </v-flex>
+                  </v-layout>
+                </v-card>
+              </v-slide-y-transition>
+            </v-flex>
+
+
+
+
+
+
+
+
+
+
+
+
+
           </v-layout>
         </v-flex>
         <v-flex xs12 sm12 md12 lg4 xl4 order-xs1 class="mt-4 pt-3">
-          <SummaryTrip :currency="currency" :key="idSummaryTrip" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros"></SummaryTrip>
+          <SummaryTrip method="debit" :currency="currency" :key="idSummaryTrip" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros"></SummaryTrip>
           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block @click.native="next" class="white--text button-primary hidden-md-and-down">CONTINUAR</v-btn>
-          <v-layout row wrap v-if="paso != 1">
+          <v-layout row wrap v-if="paso != 1 && paso != 3">
             <v-flex xs12 >
               <span class="caption grey--text">Por hacer click en el botón pagar</span><br/>
               <span class="caption grey--text">1. Yo acepto los <a>términos y condiciones</a> de Buscarfly</span><br/>
               <span class="caption grey--text">2. Estoy de acuerdo con el procesamiento y uso de mis datos según las <a>políticas de privacidad</a> de Buscarfly</span><br/>
 
             </v-flex>   
-          <v-btn :loading="isCompleted"  large block color="white--text" @click.native="submit" class="button-completion hidden-md-and-down">PAGAR</v-btn>                     
+          <v-btn :loading="isCompleted"  large block color="white--text" @click.native="preSubmit" class="button-completion hidden-md-and-down">PAGAR</v-btn>                     
           </v-layout>
 
 
         </v-flex>
       </v-layout>
     </v-container>
-    <v-dialog full-width v-model="dialog" max-width="360" persistent @keydown.esc="afterPayment" @keydown.enter="print">
-      <v-card class="pa-3">
-        <PassBoard v-if="dialog" :currency="currency" ref="passboard" :horario="horario" :passangers="passangersAfterPaid" @updateNumberPassBoard="updateNumberPassBoard($event)"></PassBoard>
-        <v-card-actions class="pt-3">
-          <v-layout row wrap>
-            <v-flex xs12 mt-1>
-              <v-icon color="greengit">fas fa-check-circle</v-icon>
-              <span class="title">Venta realizada</span>
-            </v-flex>
-            <v-flex xs12 class="text-align-right" mt-3>
-              <v-btn color="button-secondary" @click.native="afterPayment">Cerrar</v-btn>
-              <v-btn class="button-completion" @click.native="print">
-                <v-icon class="mr-1">print</v-icon>Imprimir Boleto {{numberPassBoard}}/{{passangersAfterPaid.length}}
-              </v-btn>
-            </v-flex>
-          </v-layout>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
     <v-dialog v-model="dialogTimeout" max-width="380" persistent>
       <v-card flat class="pa-4">
         <v-layout row wrap align-center justify-center>
@@ -246,6 +275,7 @@ export default {
   },
   data() {
     return {
+      dataPayment:{nombre: "", apellido:"", numeroTarjeta: "", expiracion: "", cvv: "", mes :"", anio:"", valid: false},
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       prices: {},
       dialogError: false,
@@ -479,7 +509,24 @@ export default {
     afterPayment() {
       this.$router.push("/")
     },
+    preSubmit(){
+      this.$refs.paycomp.validPayment().then(res =>{
+        if(res){
+          this.submit();
+        }else{
+          this.$notify({
+            title: "Oops",
+            message: "La información del método de pago es incorrecta",
+            type: "warning"
+            // offset: 50,
+            // position: 'top-left'
+          });        
+        }      
+      });
+
+    },
     submit() {
+
       this.isCompleted = true;
       this.$Progress.start();
 
@@ -552,7 +599,8 @@ export default {
           this.$Progress.finish();
           this.isCompleted = false;
           this.passangersAfterPaid = response.data.data;
-          this.dialog = true;
+          //this.$router.replace("/payment/after");
+           this.paso++;
           //console.log(this.passangersAfterPaid)
 
         })

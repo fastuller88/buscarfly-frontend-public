@@ -11,12 +11,12 @@ if (process.env.NODE_ENV === 'production') {
 	endpoint = 'https://buscarfly.com/api/'
 	url = 'https://buscarfly.com/'
 	server = 'https://buscarfly.com/'
-	serverTururta = 'https://tururuta.com/'
+	serverTururuta = 'https://tururuta.com/'
 } else {
 	endpoint = 'http://localhost:3000/lomodeboa/'
-	url = 'http://localhost:8080/'
+	url = 'http://localhost:8081/'
 	server = 'http://localhost:3000'
-	// serverTururuta = 'https://tururuta.com'
+	//serverTururuta = 'https://tururuta.com'
 	serverTururuta = 'http://localhost:3000'
 }
 
@@ -30,7 +30,15 @@ export const APIENDPOINT = endpoint
 
 export const VALOR_SERVICIO = 1.20
 
-export const APP_NAME = 'buscarfly'
+export const FEED_BANK = {"credit" : 0.045, "debit":0.0224};
+
+export const FEED_PASA = {"credit" : 0.015, "debit":0.005};
+
+export const FEED_BCF = 0.07;
+
+export const IVA = 0.12;
+
+export const APP_NAME = 'buscarfly';
 
 export const TIEMPO_CADUCA = 60
 
@@ -50,14 +58,14 @@ export const PLACES_ALGOLIA_API_ID = 'plPDIG46ZYXW'
 export const KEY_TIMEZONEDB = 'EXAMPLE_VALUE_NOT_VALID'
 export const URL_TIMEZINEDB = 'https://api.timezonedb.com/'
 
-// const TOKEN_TURURUTA = 'EXAMPLE_BCF_TOKEN_NOT_VALID'
+//const TOKEN_TURURUTA = 'EXAMPLE_BCF_TOKEN_NOT_VALID'
 
 //localhost
 const TOKEN_TURURUTA = 'EXAMPLE_BCF_TOKEN_NOT_VALID'
 
 export const SERVICE_TOURS = [
 //el id se refiere al id de usuario en tururuta
-	// {name: "tururuta", token: TOKEN_TURURUTA, url: "https://tururuta.com/api/", id:"5cae26eb201c6d7d7857e316"}
+	//{name: "tururuta", token: TOKEN_TURURUTA, url: "https://tururuta.com/api/", id:"5cae26eb201c6d7d7857e316"}
 	{name: "tururuta", token: TOKEN_TURURUTA, url: "http://localhost:3000/lomodeboa/", id: "5cbfd427e127fd901a9ba185"}
 	
 ]

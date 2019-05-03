@@ -13,7 +13,7 @@
     <div class="card-resumen-summary-inside">
       <v-layout row wrap>
         <v-flex d-felx xs6 text-xs-left>
-          <img v-show="horario.company.logo" height="45px" :src="url+horario.company.logo"></img><br />
+          <img v-show="horario.company.logo" height="45px" :src="horario.company.logo"></img><br />
         </v-flex>
         <v-flex d-felx xs6 text-xs-right>
           <span class="subheading">{{horario.company.name}}</span>
@@ -42,37 +42,61 @@
         <!--         <v-flex xs9 class="caja-valores">
           <span class="caption">Servicio</span><br /><br />
         </v-flex>
-        <v-flex xs3 class="text-xs-right caja-valores">
-          <span class="caption">{{$n(horario.valor_servicio, 'currency') }}</span><br /><br />
-        </v-flex>
+
  -->
         <v-flex xs8>
-          <span class="subheading negrita">Boletos: {{textTypesPassanger}}
+          <span class="subheading">Boletos: {{textTypesPassanger}}
             <!-- <span class="caption">(incluido impuestos)</span> -->
           </span>
         </v-flex>
         <v-flex xs4 class="text-xs-right caja-valores">
-          <span class="title negrita">{{currency}} {{valorTotal}}</span>
+          <span class="title">{{currency}} {{valorTotal}}</span>
+        </v-flex>
+        <v-flex xs8>
+          <span class="subheading">Impuestos:
+            <!-- <span class="caption">(incluido impuestos)</span> -->
+          </span>
+        </v-flex>
+        <v-flex xs4 class="text-xs-right caja-valores">
+          <span class="title">{{currency}} {{feed}}</span>
         </v-flex>
       </v-layout>
     </div>
+    <div class="card-resumen-summary-inside">
+      <v-layout row wrap>
+        <v-flex xs8>
+          <span class="subheading negrita">Total:
+            <!-- <span class="caption">(incluido impuestos)</span> -->
+          </span>
+        </v-flex>
+        <v-flex xs4 class="text-xs-right caja-valores">
+          <span class="title negrita">{{currency}} {{valorPagar}}</span>
+        </v-flex>
+      </v-layout>
+    </div>
+
   </v-card>
 </template>
 <script>
 import moment from 'moment'
-import { URLWEB } from '../../app.config';
+import { URLWEB, FEED_BANK, FEED_PASA, IVA, FEED_BCF } from '../../app.config';
 import { _ } from 'underscore';
 
 export default {
   components: {
 
   },
-  props: ['horario', 'passangers', 'currency'],
+  props: ['horario', 'passangers', 'currency', 'method'],
   data() {
     return {
       lenguaje: 'es',
       url: 'https://tururuta.com/upload/',
+      feed: 0,
       valorTotal: 0,
+      total_transaccion_banco: 0,
+      total_comision_pasarela: 0,
+      total_comision_banco: 0,
+      total_servicio_bcf:0,
       listPrices: [],
       textTypesPassanger: '',
       typesPassenger: [{
@@ -95,6 +119,29 @@ export default {
     }
   },
   watch: {
+    valorTotal:function(val){
+      console.log(FEED_BANK[this.method])
+      //////BANCOS//////////
+      this.total_comision_banco = parseFloat(val) * parseFloat(FEED_BANK[this.method]);
+      this.total_transaccion_banco = parseFloat(val) + parseFloat(this.total_comision_banco);
+      console.log("bancos " + this.total_comision_banco);
+
+      ////PASARELA/////////
+      this.total_comision_pasarela = (this.total_transaccion_banco * FEED_PASA[this.method]) +
+      ((this.total_transaccion_banco * FEED_PASA[this.method]) * IVA);
+      console.log("total pasarela" + this.total_comision_pasarela)
+
+      ///TURURUTA/////////////////
+      this.total_servicio_bcf = (FEED_BCF * val) + ((FEED_BCF * val)*IVA);
+      console.log("BCF " + this.total_servicio_bcf);
+
+      //*******************
+      let total_por_servicios = this.total_comision_banco + this.total_comision_pasarela + this.total_servicio_bcf;
+      let valor_boleto_internet = val + total_por_servicios;
+
+
+      this.feed = total_por_servicios.toFixed(2);
+    },
     passangers: function() {
       this.reviewPrices();
     }
@@ -105,8 +152,8 @@ export default {
     },
     valorPagar: function() {
       // `this` points to the vm instance
-      let valor = this.valorTotal + this.horario.valor_servicio;
-      return valor;
+      let valor = parseFloat(this.valorTotal) + parseFloat(this.feed);
+      return valor.toFixed(2);
     },
     fechaSalidaConvert: function() {
       //console.log("fecha  "+this.horario.fecha_salida)
@@ -141,6 +188,8 @@ export default {
       this.valorTotal = _.reduce(this.listPrices, (memo, item, idx) => {
         return memo + (item.price * item.amount)
       }, 0);
+
+      this.valorTotal = this.valorTotal.toFixed(2)
 
       this.$emit("updateTotalToPay", this.valorTotal);
 

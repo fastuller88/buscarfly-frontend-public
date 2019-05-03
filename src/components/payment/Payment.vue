@@ -1,5 +1,5 @@
 <template>
-	<el-form :model="datosPago" :rules="rules" ref="ruleForm">
+	<el-form :model="data" :rules="rules" ref="ruleForm">
 		 <v-layout row wrap>
 				<v-flex xs12 mt-2 mb-3>
 					<v-icon small color="secondary">credit_card</v-icon>
@@ -9,7 +9,7 @@
 					<span class="body-1">Nombres</span>
 					<el-form-item prop="nombre">
 						<el-input
-						  v-model="datosPago.nombre"
+						  v-model="data.nombre"
 						  clearable
 						  >
 						</el-input>
@@ -19,7 +19,7 @@
 					<span class="body-1">Apellidos</span>
 					<el-form-item prop="apellido">
 						<el-input
-						  v-model="datosPago.apellido"
+						  v-model="data.apellido"
 						  clearable
 						  >
 						</el-input>
@@ -29,7 +29,7 @@
 					<span class="body-1">Número de tarjeta</span>
 					<el-form-item prop="numeroTarjeta">
 						<el-input
-						  v-model.number="datosPago.numeroTarjeta"
+						  v-model.number="data.numeroTarjeta"
 						  clearable
 						  >
 						</el-input>
@@ -38,18 +38,35 @@
 				<v-flex xs12 sm6 md6 lg6 xl6></v-flex>
 				<v-flex md3>
 					<span class="body-1">Fecha de expiración</span>
-					<el-form-item prop="fecha">
+					<v-layout row wrap>
+						<v-flex xs6>
+					<el-form-item prop="mes">
 						<el-input
-						  v-model="datosPago.expiracion"
+						placeholder="mes"
+						  v-model.number="data.mes"
 						  >
 						</el-input>
-					</el-form-item>
+					</el-form-item>							
+						</v-flex>
+						<v-flex xs6>
+					<el-form-item prop="anio">
+						<el-input
+						placeholder="año"
+						  v-model.number="data.anio"
+						  >
+						</el-input>
+					</el-form-item>									
+						</v-flex>
+					</v-layout>
+					
+
+			
 				</v-flex>
 				<v-flex md3>
 					<span class="body-1">CVV</span>
 					<el-form-item prop="cvv">
 						<el-input
-						  v-model.number="datosPago.cvv"
+						  v-model.number="data.cvv"
 						  >
 						</el-input>
 					</el-form-item>
@@ -72,10 +89,11 @@
   export default {
 		props: {
 			valorTotal: {default: 0, type: Number},
+			data: {default: {}, type: Object}
 		},
 		data () {
 			return {
-			  datosPago:{nombre: "", apellido:"", numeroTarjeta: "", expiracion: "", cvv: ""},
+				isComponentValid : false,
 				rules: {
 					 nombre: [
 				   	{ required: true, message: 'Requerido', trigger: 'blur' },
@@ -89,37 +107,69 @@
 				   	{ required: true, message: 'Requerido', trigger: 'blur' },
 				   	{ type: 'number', message: 'Ingrese números'}
 				 	],
-					 fecha: [
+					 mes: [
 				   	{ required: true, message: 'Requerido', trigger: 'blur' },
-				   	{ type: 'number', message: 'Ingrese números'}
+				   	{ type: 'number', message: 'Ingrese números'},
 				 	],
+					 anio: [
+				   	{ required: true, message: 'Requerido', trigger: 'blur' },
+				   	{ type: 'number', message: 'Ingrese números'},
+				 	],				 	
 					 cvv: [
 				   	{ required: true, message: 'Requerido', trigger: 'blur' },
 				   	{ type: 'number', message: 'Ingrese números'},
-				    { min: 3, max: 3, message: 'cvv inválido', trigger: 'blur' }
 				 	],
 				},
 			}
 		},
-		methods: {
-      pay() {
-	      this.$refs.ruleForm.validate((valid) => {
-	          if (valid) {
-	          	alert("pagado")
-	            return true;
-	          } else {
-			        this.$notify({
-			          title: 'Aviso',
-			          message: 'Todos los campos son requeridos',
-			          type: 'warning',
- 						 		offset: 50,
- 						 		position: 'top-left'
-			        });
-	            return false;
-	          }
-	        });
+  watch: {
+    "data.nombre": function(val) {
+      this.submitForm();
+      this.data.valid = this.isComponentValid
 
-      }
+    },
+    "data.apellido": function(val) {
+      this.submitForm();
+      this.data.valid = this.isComponentValid
+    },
+    "data.numeroTarjeta": function(val) {
+      this.submitForm();
+      this.data.valid = this.isComponentValid
+    },
+    "data.mes": function(val) {
+      this.submitForm();
+      this.data.valid = this.isComponentValid
+    },
+    "data.anio": function(val) {
+      this.submitForm();
+      this.data.valid = this.isComponentValid
+    },  
+    "data.anio": function(val) {
+      this.submitForm();
+      this.data.valid = this.isComponentValid
+    },          
+  },		
+		methods: {
+    submitForm() {
+      this.$refs.ruleForm.validate((valid) => {
+        if (valid) {
+        	console.log("válido")
+
+          return true;
+        } else {
+          this.isComponentValid = false;
+          return false;
+        }
+      });
+    },
+    validPayment(){
+    	return new Promise((resolve, reject) => {
+	      this.$refs.ruleForm.validate((valid) => {
+	      	resolve(valid);
+	      });
+	    });
+	    
+    }
     }
 	}
 </script>
