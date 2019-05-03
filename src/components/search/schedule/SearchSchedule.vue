@@ -29,7 +29,7 @@
                             <span style="float: right; color: #8492a6; font-size: 13px">{{ item.nameStation }}</span>
                           </el-option>
                         </el-select> -->
-                        <v-select prepend-inner-icon="trip_origin" @change="handleSelectOrigin" return-object outline single-line hide-details item-value="name" item-text="county" :items="resultado_lugares" v-model="seleccionado_lugar_desde" placeholder=" Desde: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
+                        <v-select prepend-inner-icon="trip_origin" @change="handleSelectOrigin" return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_desde" placeholder=" Desde: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
                           <template slot="no-data">
                             <v-list-tile>
                               <v-list-tile-title>
@@ -42,7 +42,7 @@
                               <v-icon height="30" color="textpres2">{{item.type == 'city' ? 'fas fa-map-marker-alt' : item.type == 'Terminal Terrestre' ? 'fas fa-bus' : item.type == 'Aeropuerto' ? 'fas fa-plane' : item.type == 'Estacion' ?'fas fa-train' : item.type == 'Oficina' ? 'fas fa-store-alt' : item.type = 'Parada' ? 'fas fa-street-view' : ''}}</v-icon>
                             </v-list-tile-avatar>
                             <v-list-tile-content>
-                              <v-list-tile-title class="subheading textpres2--text" v-text="item.county"></v-list-tile-title>
+                              <v-list-tile-title class="subheading textpres2--text" v-text="item.name"></v-list-tile-title>
                             </v-list-tile-content>
                             <v-list-tile-action>
                               <small class="gris--text">{{item.country}}</small>
@@ -61,7 +61,7 @@
                             <span style="float: right; color: #8492a6; font-size: 13px">{{ item.nameStation }}</span>
                           </el-option>
                         </el-select> -->
-                        <v-select @change="handleSelectFinish" prepend-inner-icon="fas fa-map-marker-alt" return-object outline single-line hide-details item-value="name" item-text="county" :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder=" Hasta: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
+                        <v-select @change="handleSelectFinish" prepend-inner-icon="fas fa-map-marker-alt" return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder=" Hasta: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
                           <template slot="no-data">
                             <v-list-tile>
                               <v-list-tile-title>
@@ -74,7 +74,7 @@
                               <v-icon height="30" color="textpres2">{{item.type == 'city' ? 'fas fa-map-marker-alt' : item.type == 'Terminal Terrestre' ? 'fas fa-bus' : item.type == 'Aeropuerto' ? 'fas fa-plane' : item.type == 'Estacion' ?'fas fa-train' : item.type == 'Oficina' ? 'fas fa-store-alt' : item.type = 'Parada' ? 'fas fa-street-view' : ''}}</v-icon>
                             </v-list-tile-avatar>
                             <v-list-tile-content>
-                              <v-list-tile-title class="subheading textpres2--text" v-text="item.county"></v-list-tile-title>
+                              <v-list-tile-title class="subheading textpres2--text" v-text="item.name"></v-list-tile-title>
                             </v-list-tile-content>
                             <v-list-tile-action>
                               <small class="gris--text">{{item.country}}</small>
