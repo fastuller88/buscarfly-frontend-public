@@ -134,6 +134,7 @@ Vue.use(Vuetify, {
 		header: '#fafbfc',
 		greengit: '#28a745',
 		gris4: '#bdbdbd',
+		gris5: '#f1f2f6',
 		textalgolia: '#132968',
 		textpres: '#3e396b',
 		textpres2: '#3a416f',

@@ -16,7 +16,7 @@
             </v-btn> -->
           </v-flex>
           <v-flex xs12 sm12 md12 lg12 class="mt-2">
-            <v-select return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_desde" placeholder="Desde: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
+            <v-select prepend-inner-icon="trip_origin" return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_desde" placeholder=" Desde: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
               <template slot="no-data">
                 <v-list-tile>
                   <v-list-tile-title>
@@ -37,10 +37,8 @@
               </template>
             </v-select>
           </v-flex>
-
-
           <v-flex xs12 sm12 md12 lg12 class="mt-2">
-            <v-select return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder="Desde: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
+            <v-select prepend-inner-icon="fas fa-map-marker-alt" return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder=" Hasta: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
               <template slot="no-data">
                 <v-list-tile>
                   <v-list-tile-title>
@@ -61,9 +59,7 @@
               </template>
             </v-select>
           </v-flex>
-
-
-<!--           <v-flex xs12 sm12 md12 lg12 mt-2>
+          <!--           <v-flex xs12 sm12 md12 lg12 mt-2>
             <v-select outline single-line item-text="city" hide-details :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad, lugar ó terminal" no-data-text="Sin resultados" append-icon="" max-height="155" dense autocomplete :search-input.sync="search_hasta"></v-select>
           </v-flex> -->
           <v-flex xs12 sm12 md12 lg12 v-if="isVuelta" mt-2>
@@ -71,14 +67,14 @@
               <v-flex xs12 sm6 pr-1>
                 <v-menu lazy :close-on-content-click="true" v-model="menuDateSalida" transition="scale-transition" offset-y full-width :nudge-right="40" max-width="290px" min-width="290px">
                   <v-text-field outline single-line hide-details readonly slot="activator" class="elevation-0" v-model="dateSalidaFormatted" append-icon="event"></v-text-field>
-                  <v-date-picker :min="minDate" v-model="dateSalida" locale="es" @input="dateSalidaFormatted = formatDate($event)" no-title scrollable actions>
+                  <v-date-picker color="primary" :min="minDate" v-model="dateSalida" locale="es" @input="dateSalidaFormatted = formatDate($event)" no-title scrollable actions>
                   </v-date-picker>
                 </v-menu>
               </v-flex>
               <v-flex xs12 sm6 pl-1 mt-2>
                 <v-menu lazy :close-on-content-click="true" v-model="menuDateVuelta" transition="scale-transition" offset-y full-width :nudge-right="40" max-width="290px" min-width="290px">
                   <v-text-field outline hide-details readonly slot="activator" label="Vuelta" class="elevation-0" v-model="dateVueltaFormatted" append-icon="event"></v-text-field>
-                  <v-date-picker :min="minDateVuelta" v-model="dateVuelta" locale="es" @input="dateVueltaFormatted = formatDate($event)" no-title scrollable :show-current="minDateVuelta" :events="functionEvents" event-color="primary" actions>
+                  <v-date-picker color="primary" :min="minDateVuelta" v-model="dateVuelta" locale="es" @input="dateVueltaFormatted = formatDate($event)" no-title scrollable :show-current="minDateVuelta" :events="functionEvents" event-color="primary" actions>
                   </v-date-picker>
                 </v-menu>
               </v-flex>
@@ -86,8 +82,8 @@
           </v-flex>
           <v-flex xs12 sm12 md12 lg12 v-if="!isVuelta" mt-2>
             <v-menu lazy :close-on-content-click="true" v-model="menuDateSalida" transition="scale-transition" offset-y full-width :nudge-right="40" max-width="290px" min-width="290px">
-              <v-text-field outline single-line hide-details readonly slot="activator" label="Salida" class="elevation-0" v-model="dateSalidaFormatted" append-icon="event"></v-text-field>
-              <v-date-picker :min="minDate" v-model="dateSalida" locale="es" @input="dateSalidaFormatted = formatDate($event)" no-title scrollable actions>
+              <v-text-field outline single-line hide-details readonly slot="activator" label=" Salida" class="elevation-0" v-model="dateSalidaFormatted" prepend-inner-icon="event"></v-text-field>
+              <v-date-picker color="primary" :min="minDate" v-model="dateSalida" locale="es" @input="dateSalidaFormatted = formatDate($event)" no-title scrollable actions>
               </v-date-picker>
             </v-menu>
           </v-flex>
@@ -285,6 +281,7 @@ export default {
       }
     };
   },
+
   watch: {
     search_desde(val) {
       val && this.querySelectionsDesde(val);
@@ -344,6 +341,7 @@ export default {
       return moment(date).format('ddd D MMM');
     },
     buscarViajes() {
+      console.log(this.seleccionado_lugar_desde)
       if (this.$refs.form.validate()) {
         localStorage.setItem(
           'seleccionado_lugar_desde',
@@ -355,13 +353,9 @@ export default {
         );
 
         this.$router.push(
-          `/search/origen/${this.seleccionado_lugar_desde}/destino/${
-            this.seleccionado_lugar_hasta
-          }/fsalida/${this.dateSalida}/isvuelta/${this.isVuelta}/fvuelta/${
-            this.dateVuelta
-          }/adultos/${this.numeroPasajeros}/manana/${this.isManana}/tarde/${
-            this.isTarde
-          }/noche/${this.isNoche}`
+          `/results?departure=${this.seleccionado_lugar_desde.name}&dcountry=${this.seleccionado_lugar_desde.country}&arrival=${this.seleccionado_lugar_hasta.name}&acountry=${this.seleccionado_lugar_hasta.country}&departure_date=${moment(this.dateSalida, "YYYY-MM-DD").format("DD-MM-YYYY")}&isreturn=${this.isVuelta}&return_date=${
+            moment(this.dateVuelta, "YYYY-MM-DD").format("DD-MM-YYYY")
+          }&adult=${this.numeroPasajeros}`
         );
       }
     },
@@ -420,9 +414,28 @@ export default {
 
 </script>
 <style>
-.theme--light.v-text-field--outline>.v-input__control>.v-input__slot {
-  border: 1.2px solid rgba(0, 0, 0, .34) ! important
+.theme--light.v-icon {
+  color: rgba(0, 0, 0, .34);
 }
+
+.v-menu__content {
+  z-index: 99999 ! important;
+}
+
+.theme--light.v-text-field--outline>.v-input__control>.v-input__slot {
+  /*border: 1.2px solid rgba(0, 0, 0, .08) ! important;*/
+  border: 1px solid #fff;
+  border-radius: 8px ! important;
+  background-color: #f1f2f6 ! important;
+}
+
+
+.v-list--dense .v-list__tile:not(.v-list__tile--avatar) {
+  height: 50px ! important;
+  border-bottom: 1px solid rgba(0, 0, 0, .1) ! important
+}
+
+
 
 .btn-pri {
   background: linear-gradient(#aeb7ff, #5468ff);

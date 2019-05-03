@@ -45,11 +45,15 @@ const routerOptions = [{
     path: '/company/terms',
     meta: 'both',
     component: 'we/Terms'
+  },  {
+    path: '/company/privacy',
+    meta: 'both',
+    component: 'we/Politics'
   },
   {
     path: '/search/origen/:lugar_desde/destino/:lugar_destino/fsalida/:fecha_salida/' +
       'isvuelta/:isvuelta/fvuelta/:fecha_vuelta/adultos/:adultos/manana/:ismanana/tarde/:istarde/noche/:isnoche',
-    component: 'ResultadoBusqueda'
+    component: 'search/schedule/SearchSchedule'
   },
 
 

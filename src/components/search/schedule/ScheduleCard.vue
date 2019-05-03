@@ -6,25 +6,28 @@
           <v-card-title>
             <v-layout justify-center align-center row wrap>
               <!-- ********************** version web ******************** -->
-              <v-flex xs12 class="text-xs-left mt-1" style="margin-bottom:-20px;" hidden-xs-only>
+              <v-flex xs12 ma-y py-0 v-if="!isOneCompany">
+                <img height="28px" :src="horario.company.logo"></img>
+              </v-flex>
+              <v-flex xs12 class="text-xs-left" style="margin-bottom:-20px;" hidden-xs-only>
                 <v-layout row wrap>
                   <v-flex xs2>
-                    <span class="headline gris--text  font-weight-black caja-nombres-ciudad">{{ horario.departure }}</span><br />
-                    <span class="title font-weight-thin">{{horario.lugar_origen.county }}</span>
+                    <span class="headline textpres--text  font-weight-black caja-nombres-ciudad">{{ horario.departure }}</span><br />
+                    <span class="subheading font-weight-thin textpres--text">{{horario.lugar_origen.county }}</span>
                   </v-flex>
                   <v-flex xs1 text-xs-center>
-                    <v-icon color="grey">trending_flat</v-icon><br />
-                    <span class="body-2 texto-opaco">{{horario.duracion_horas}}h{{horario.duracion_minutos}}</span>
+                    <v-icon color="textpres3">trending_flat</v-icon><br />
+                    <span class="body-2 textpres3--text">{{horario.duracion_horas}}h{{horario.duracion_minutos}}</span>
                   </v-flex>
                   <v-flex xs3 text-xs-left pl-4>
-                    <span class="headline gris--text font-weight-black ">{{ getTimeArrived(horario.arrival_time) }}</span><br />
-                    <span class="title font-weight-thin">{{horario.lugar_destino.county }}</span><br />
+                    <span class="headline textpres--text font-weight-black ">{{ getTimeArrived(horario.arrival_time) }}</span><br />
+                    <span class="subheading font-weight-thin textpres--text">{{horario.lugar_destino.county }}</span><br />
                   </v-flex>
                   <v-flex xs6 class="text-xs-right">
-                    <span class="caption mr-1">Precio por {{adultos}} adulto</span>
-                    <v-icon size="20px">person</v-icon>
+                    <!-- <span class="caption mr-1">Precio por {{adultos}} adulto</span> -->
+                    <!-- <v-icon size="20px">person</v-icon> -->
                     <!-- <span class="body-1 ml-2 mr-1">$</span> -->
-                    <span class="headline font-weight-black negro--text">{{currency}} {{horario.prices.types[0].types.adult * adultos}}</span>
+                    <span class="headline font-weight-black textpres--text">{{currency}} {{horario.prices.types[0].types.adult * adultos}}</span>
                   </v-flex>
                 </v-layout>
               </v-flex>
@@ -43,18 +46,18 @@
                   <v-flex xs1 class="text-xs-right">
                   </v-flex>
                   <v-flex xs3 class="text-xs-right">
-                    <span class="title verde--text">{{ $n(horario.prices.types[0].types.adult * adultos, 'currency') }}</span>
+                    <span class="title textpres--text">{{ $n(horario.prices.types[0].types.adult * adultos, 'currency') }}</span>
                   </v-flex>
                 </v-layout>
               </v-flex>
               <!-- ********************** version web ******************** -->
               <v-flex xs12 class="text-xs-left mt-3" style="margin-bottom:-10px;" hidden-xs-only>
                 <v-layout row wrap>
-                  <v-flex xs6 mt-2>
-                    <span class="caption gris--text text-capitalize">Ruta: {{horario.tramo_corto}}</span>
+                  <v-flex xs10 mt>
+                    <span class="caption textpres--text text-capitalize">Ruta: {{horario.tramo_corto}}</span>
                   </v-flex>
-                  <v-flex xs6 mt-2 text-xs-right>
-                    <span class="subheading gris--text"><span class="strong font-weight-black">{{horario. amount_seats_unity - horario.amount_seats_booking}}</span> asientos <br/>disponibles</span>
+                  <v-flex xs2 text-xs-right>
+                    <span class="subheading textpres--text"><span class="strong font-weight-black">{{horario. amount_seats_unity - horario.amount_seats_booking}}</span> asientos <br/>disponibles</span>
                   </v-flex>
                   <v-flex xs12 v-if="String(horario.prices.types[1].active) == String('false')">
                     <v-layout row wrap>
@@ -98,7 +101,7 @@
               </v-flex>
             </v-layout>
           </v-card-title>
-          <v-card-actions class="hidden-xs-only">
+<!--           <v-card-actions class="hidden-xs-only">
             <v-flex xs12 class="ml-2 mr-2">
               <v-layout justify-center align-center row>              
                 <v-flex xs12 class="grey lighten-3 text-xs-center mr-1">
@@ -109,8 +112,8 @@
               </v-layout>
             </v-flex>
             <v-spacer></v-spacer>
-            <!-- 	<v-btn outline small color="primaryold" @click="goToBooking">Vender</v-btn> -->
-          </v-card-actions>
+             	<v-btn outline small color="primaryold" @click="goToBooking">Vender</v-btn> 
+          </v-card-actions> -->
         </v-card>
       </v-flex>
     </v-layout>
@@ -125,7 +128,7 @@ export default {
   components: {
 
   },
-  props: ['adultos', 'horario', 'fechaSalida', 'company'],
+  props: ['adultos', 'horario', 'fechaSalida', 'company', 'isOneCompany'],
   data() {
     return {
       isVisibleDetalles: false,
@@ -142,12 +145,14 @@ export default {
       if(String(this.horario.prices.types[1].active) == String("true")){
         const idTour = this.horario.idTour;
         const idTrack = this.horario.id;
-        this.$router.push(this.company.domain+`/booking/tour/${idTour}/track/${idTrack}`);
+        console.log(this.horario)
+        const domain = this.company ? this.company.domain : this.horario.company.domain;
+        this.$router.push(domain+`/booking/tour/${idTour}/track/${idTrack}`);
       }
     }
   },
   mounted() {
-    //console.log(this.company)
+    console.log(this.company)
     this.currency = this.horario.prices.currency.symbol;
     this.companyId = localStorage.getItem('companyId');
   },

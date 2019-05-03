@@ -1,57 +1,101 @@
 <template>
-  <div id="serachSchedule">
-    <Menu class="mb-3" color="primary--text"></Menu>
-    <!-- <v-container grid-list-md v-bind:style='[styleContainerSearch]'>    -->
-    <div class="container-xl mx-auto">
-      <v-container grid-list-md>
-         <v-layout row wrap align-center >        
-         <v-flex my-2>
-          <span class="display-1 font-weight-thin negro--text">{{companyData.name}}</span>
-         </v-flex>
-         <v-spacer>
-         </v-spacer>
-        <v-flex text-xs-right>
-            <img height="55px" :src="companyData.logo"></img>
-          </v-flex>
-
-         <v-flex xs12 mb-3>
-          <v-divider></v-divider>
-         </v-flex>
-        </v-layout>
-        <v-layout row wrap class="card-busqueda mb-2">
-          <v-flex xs12>
-            <v-card flat style='background-color:#fafbfc' class='pa-1 elevation-0'>
-              <v-layout row wrap>
-                <v-flex xs12 sm4 md4 lg4>
-                  <!--                   <el-autocomplete clearable popper-class="my-autocomplete" placeholder="Desde: Ciudad O Lugar" v-model="seleccionado_lugar_desde" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectOrigin" size='large' style="width:100%"></el-autocomplete> -->
-                  <el-select size='large' filterable style="width:100%" @change="handleSelectOrigin" v-model="seleccionado_lugar_desde" placeholder="Desde: Ciudad O Lugar">
-                    <el-option v-for="item in resultado_lugares" :key="item.value" :label="item.county" :value="item">
-                      <span style="float: left">{{ item.county }}</span>
-                      <span style="float: right; color: #8492a6; font-size: 13px">{{ item.nameStation }}</span>
-                    </el-option>
-                  </el-select>
+  <div id="serachSchedule" class="gris5">
+    <Menu color="primary--text" class="white"></Menu>
+    <v-divider></v-divider>
+    <v-layout mb-3 row wrap>
+      <v-flex xs12>
+        <v-card class="elevation-0">
+          <div class="container-xl mx-auto">
+            <v-container grid-list-md class="mb-0 pb-1 mt-0 pt-0">
+              <v-layout row wrap align-center v-if="isSearchForCompany" class="pt-2">
+                <v-flex my-2>
+                  <!-- <span class="display-1 font-weight-thin negro--text">{{companyData.name}}</span> -->
                 </v-flex>
-                <v-icon class="hidden-xs-only" @click="invertPlaces" color="primary">compare_arrows
-                </v-icon>
-                <v-flex xs12 sm4 md4 lg4>
-                  <!--                   <el-autocomplete clearable v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad O Lugar" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectFinish" style="width:100%"></el-autocomplete>
+                <v-spacer>
+                </v-spacer>
+                <v-flex text-xs-right>
+                  <img height="48px" :src="companyData.logo"></img>
+                </v-flex>
+              </v-layout>
+              <v-layout row wrap class="mb-2">
+                <v-flex xs12>
+                  <v-card flat class='pa-1 elevation-0'>
+                    <v-layout row wrap>
+                      <v-flex xs12 sm4 md4 lg4>
+                        <!--                   <el-autocomplete clearable popper-class="my-autocomplete" placeholder="Desde: Ciudad O Lugar" v-model="seleccionado_lugar_desde" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectOrigin" size='large' style="width:100%"></el-autocomplete> -->
+                        <!--                         <el-select size='large' filterable style="width:100%" @change="handleSelectOrigin" v-model="seleccionado_lugar_desde" placeholder="Desde: Ciudad O Lugar">
+                          <el-option v-for="item in resultado_lugares" :key="item._id" :label="item.name" :value="item">
+                            <span style="float: left">{{ item.county }}</span>
+                            <span style="float: right; color: #8492a6; font-size: 13px">{{ item.nameStation }}</span>
+                          </el-option>
+                        </el-select> -->
+                        <v-select prepend-inner-icon="trip_origin" @change="handleSelectOrigin" return-object outline single-line hide-details item-value="name" item-text="county" :items="resultado_lugares" v-model="seleccionado_lugar_desde" placeholder=" Desde: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
+                          <template slot="no-data">
+                            <v-list-tile>
+                              <v-list-tile-title>
+                                Sin resultados
+                              </v-list-tile-title>
+                            </v-list-tile>
+                          </template>
+                          <template slot="item" slot-scope="{ item, tile }">
+                            <v-list-tile-avatar class="headline font-weight-light white--text">
+                              <v-icon height="30" color="textpres2">{{item.type == 'city' ? 'fas fa-map-marker-alt' : item.type == 'Terminal Terrestre' ? 'fas fa-bus' : item.type == 'Aeropuerto' ? 'fas fa-plane' : item.type == 'Estacion' ?'fas fa-train' : item.type == 'Oficina' ? 'fas fa-store-alt' : item.type = 'Parada' ? 'fas fa-street-view' : ''}}</v-icon>
+                            </v-list-tile-avatar>
+                            <v-list-tile-content>
+                              <v-list-tile-title class="subheading textpres2--text" v-text="item.county"></v-list-tile-title>
+                            </v-list-tile-content>
+                            <v-list-tile-action>
+                              <small class="gris--text">{{item.country}}</small>
+                            </v-list-tile-action>
+                          </template>
+                        </v-select>
+                      </v-flex>
+                      <v-icon class="hidden-xs-only" @click="invertPlaces" color="primary">compare_arrows
+                      </v-icon>
+                      <v-flex xs12 sm4 md4 lg4>
+                        <!--                   <el-autocomplete clearable v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad O Lugar" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectFinish" style="width:100%"></el-autocomplete>
                  -->
-                  <el-select size='large' filterable @change="handleSelectFinish" style="width:100%" v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad O Lugar">
-                    <el-option v-for="item in resultado_lugares" :key="item.value" :label="item.county" :value="item">
-                      <span style="float: left">{{ item.county }}</span>
-                      <span style="float: right; color: #8492a6; font-size: 13px">{{ item.nameStation }}</span>
-                    </el-option>
-                  </el-select>
-                </v-flex>
-                <v-flex xs12 sm2 md2 lg2>
-                  <el-date-picker v-model="dateSalida" type="date" style='width:100%' placeholder="Ida" format="dddd dd MMM" value-format="dd-MM-yyyy" :picker-options="pickerOptionsSalida">
-                  </el-date-picker>
-                </v-flex>
-                <!--                 <v-flex xs12 sm2 md2 lg2>
+                        <!--                         <el-select size='large' filterable @change="handleSelectFinish" style="width:100%" v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad O Lugar">
+                          <el-option v-for="item in resultado_lugares" :key="item.value" :label="item.county" :value="item">
+                            <span style="float: left">{{ item.county }}</span>
+                            <span style="float: right; color: #8492a6; font-size: 13px">{{ item.nameStation }}</span>
+                          </el-option>
+                        </el-select> -->
+                        <v-select @change="handleSelectFinish" prepend-inner-icon="fas fa-map-marker-alt" return-object outline single-line hide-details item-value="name" item-text="county" :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder=" Hasta: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
+                          <template slot="no-data">
+                            <v-list-tile>
+                              <v-list-tile-title>
+                                Sin resultados
+                              </v-list-tile-title>
+                            </v-list-tile>
+                          </template>
+                          <template slot="item" slot-scope="{ item, tile }">
+                            <v-list-tile-avatar class="headline font-weight-light white--text">
+                              <v-icon height="30" color="textpres2">{{item.type == 'city' ? 'fas fa-map-marker-alt' : item.type == 'Terminal Terrestre' ? 'fas fa-bus' : item.type == 'Aeropuerto' ? 'fas fa-plane' : item.type == 'Estacion' ?'fas fa-train' : item.type == 'Oficina' ? 'fas fa-store-alt' : item.type = 'Parada' ? 'fas fa-street-view' : ''}}</v-icon>
+                            </v-list-tile-avatar>
+                            <v-list-tile-content>
+                              <v-list-tile-title class="subheading textpres2--text" v-text="item.county"></v-list-tile-title>
+                            </v-list-tile-content>
+                            <v-list-tile-action>
+                              <small class="gris--text">{{item.country}}</small>
+                            </v-list-tile-action>
+                          </template>
+                        </v-select>
+                      </v-flex>
+                      <v-flex xs12 sm2 md2 lg2>
+                        <!--                         <el-date-picker large v-model="dateSalida" type="date" style='width:100%' placeholder="Ida" format="dddd dd MMM" value-format="dd-MM-yyyy" :picker-options="pickerOptionsSalida"> -->
+                        <v-menu lazy :close-on-content-click="true" v-model="menuDateSalida" transition="scale-transition" offset-y full-width>
+                          <v-text-field outline single-line hide-details readonly slot="activator" label=" Salida" class="elevation-0" v-model="computedDateFormattedMomentjs" prepend-inner-icon="event"></v-text-field>
+                          <v-date-picker color="primary" :min="minDate" v-model="dateSalida" locale="es" no-title scrollable actions>
+                          </v-date-picker>
+                        </v-menu>
+                        <!-- </el-date-picker> -->
+                      </v-flex>
+                      <!--                 <v-flex xs12 sm2 md2 lg2>
                   <el-date-picker v-model="dateVuelta" type="date" style='width:100%' placeholder="Vuelta" format="dddd dd MMM" value-format="dd-MM-yyyy" :picker-options="pickerOptionsVuelta" @focus="fechaSalidaFocus">
                   </el-date-picker>
                 </v-flex> -->
-                <!--                 <v-flex>
+                      <!--                 <v-flex>
                   <v-menu offset-y :close-on-content-click="false" :nudge-width="200" style="width:100%">
                     <v-btn block slot="activator" dark class="mt-0 mb-0 elevation-0" style="height:40px; border:1px solid #dcdfe6; background-color:#fff">
                       <v-icon color='gris'>person</v-icon><span class='ml-2 gris--text body-2'>{{numeroPasajeros}}</span>
@@ -72,16 +116,26 @@
                     </v-card>
                   </v-menu>
                 </v-flex> -->
-                <v-flex>
-                  <v-layout align-start justify-center row fill-height px-2>
-                    <v-btn block @click="buscarToGo" class="button-primary" color="white--text">Buscar</v-btn>
-                  </v-layout>
-                  <!-- <el-button @click="buscarToGo" style='width:100%; height:38px' type="danger" class='body-2 pa-2'>Buscar</el-button> -->
+                      <v-flex>
+                        <v-layout align-start justify-center row fill-height px-2>
+                          <!-- <v-btn block @click="buscarToGo" class="button-primary" color="white--text">Buscar</v-btn> -->
+                          <v-btn large @click="buscarToGo" block dark style="height:52px;" class="btn-pri radius">Buscar</v-btn>
+                        </v-layout>
+                        <!-- <el-button @click="buscarToGo" style='width:100%; height:38px' type="danger" class='body-2 pa-2'>Buscar</el-button> -->
+                      </v-flex>
+                    </v-layout>
+                  </v-card>
                 </v-flex>
               </v-layout>
-            </v-card>
-          </v-flex>
-        </v-layout>
+            </v-container>
+          </div>
+        </v-card>
+      </v-flex>
+    </v-layout>
+    <!-- <v-container grid-list-md v-bind:style='[styleContainerSearch]'>    -->
+    <!-- <div class="container-xl mx-auto"> -->
+    <div class="container-xl mx-auto">
+      <v-container grid-list-md class="mt-0 pt-0">
         <!--         <v-flex my-4>
           <v-divider></v-divider>
         </v-flex> -->
@@ -141,7 +195,7 @@
             </v-card>
           </v-flex>
           <v-flex xs12 sm12 md8>
-            <ScheduleGroup :company="companyData" :adultos="numeroPasajeros" :horarios="horarios" :fechaSalida="$route.params.fecha_salida">
+            <ScheduleGroup :company="companyData" :adultos="numeroPasajeros" :horarios="horarios" :fechaSalida="$route.params.fecha_salida" :isOneCompany="isSearchForCompany">
             </ScheduleGroup>
             <v-layout v-if="horarios.length==0 && isBuscar && !isLoading" my-3 justify-center align-center row wrap class="box-no-result">
               <v-flex xs12 text-xs-center>
@@ -225,6 +279,7 @@ import NocheIcon from "../../../../static/img/icons/weather-night.vue"
 import moment from 'moment'
 import Vue from 'vue'
 import VueTimers from 'vue-timers/mixin'
+moment.locale("es");
 var _ = require('lodash');
 var mapSimple
 var myLayer
@@ -245,6 +300,7 @@ export default {
   data() {
     return {
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
+      isSearchForCompany: false,
       copiaHoraiosFiltrados: null,
       salidas: [],
       llegadas: [],
@@ -272,6 +328,10 @@ export default {
       origen: null,
       destino: null,
       dateSalida: null,
+      minDate: '2018-02-20',
+      menuDateSalida: false,
+      dateVueltaFormatted: null,
+      dateSalidaFormatted: null,
       dateVuelta: null,
       styleIcon: {
         "color": '#007D83',
@@ -292,6 +352,7 @@ export default {
       isTarde: true,
       isNoche: true,
       isLoading: false,
+      diasRangoInicial: 7,
       seleccionado_lugar_desde: "",
       seleccionado_lugar_hasta: "",
       seleccionado_lugar_desde_enviar: null,
@@ -324,9 +385,14 @@ export default {
       },
     }
   },
+  computed: {
+    computedDateFormattedMomentjs() {
+      return this.dateSalida ? moment(this.dateSalida).format('ddd D MMM') : ''
+    },
+  },
   watch: {
     $route(to, from) {
-      if (to.query.ocity)
+      if (to.query.departure)
         this.buscar();
       else
         this.clear();
@@ -340,16 +406,15 @@ export default {
     valorWidth(val) {
       //console.log("val")
       this.styleContainerSearch = { "max-width": val }
-    }
+    },
   },
   methods: {
     invertPlaces() {
       let aux = this.placeOriginSelected;
       this.placeOriginSelected = this.placeFinishSelected;
       this.placeFinishSelected = aux;
-      this.seleccionado_lugar_desde = this.placeOriginSelected.county;
-      this.seleccionado_lugar_hasta = this.placeFinishSelected.county;
-
+      this.seleccionado_lugar_desde = this.placeOriginSelected;
+      this.seleccionado_lugar_hasta = this.placeFinishSelected;
     },
     clear() {
       this.horarios = [];
@@ -445,10 +510,11 @@ export default {
       else if (widthWindows <= 400) this.valorWidth = "100%"
     },
     buscarToGo() {
+      console.log(this.placeOriginSelected)
       //if(this.seleccionado_lugar_desde!= "" && this.seleccionado_lugar_hasta!="")
       this.isLoading = true;
       if (this.placeOriginSelected && this.placeFinishSelected) {
-        this.$router.push(`?ocity=${this.placeOriginSelected.county}&ocountry=${this.placeOriginSelected.country}&dcity=${this.placeFinishSelected.county}&dcountry=${this.placeFinishSelected.country}&date=${moment(this.dateSalida, "DD-MM-YYYY").format("DD-MM-YYYY")}`)
+        this.$router.push(`?departure=${this.placeOriginSelected.county}&dcountry=${this.placeOriginSelected.country}&arrival=${this.placeFinishSelected.county}&acountry=${this.placeFinishSelected.country}&departure_date=${moment(this.dateSalida, "YYYY-MM-DD").format("DD-MM-YYYY")}`)
 
         this.buscar();
       } else {
@@ -456,68 +522,61 @@ export default {
         this.horarios = [];
       }
     },
-    buscar() {
-      axios.get(this.serviceTour.url + 'company/places/domain/' + this.domain, this.config)
-        .then(response => {
-          clearInterval(this.$options.interval)
-          this.$options.interval = setInterval(this.log, 60000)
-          this.resultado_lugares = response.data.places
-          this.isLoading = true;
-          this.timeDeparture = [0, 24]
-          this.seleccionado_lugar_desde = _.filter(this.resultado_lugares, lugar => {
-            return lugar.county == this.$route.query.ocity && lugar.country == this.$route.query.ocountry
-          });
+    buscarForCompany() {
+      console.log("buscando lugares de una company")
+      clearInterval(this.$options.interval)
+      this.$options.interval = setInterval(this.log, 60000)
+      this.isLoading = true;
+      this.timeDeparture = [0, 24]
+      this.seleccionado_lugar_desde = _.filter(this.resultado_lugares, lugar => {
+        return lugar.county == this.$route.query.departure && lugar.country == this.$route.query.dcountry
+      });
 
-          console.log(this.placeOriginSelected)
-          this.placeOriginSelected = this.seleccionado_lugar_desde[0];
-          this.seleccionado_lugar_desde = this.placeOriginSelected ? this.placeOriginSelected.county : '';
+      this.placeOriginSelected = this.seleccionado_lugar_desde[0];
+      this.seleccionado_lugar_desde = this.placeOriginSelected ? this.placeOriginSelected : '';
 
-          this.seleccionado_lugar_hasta = _.filter(this.resultado_lugares, lugar => {
-            return lugar.county == this.$route.query.dcity && lugar.country == this.$route.query.dcountry
-          });
-          this.placeFinishSelected = this.seleccionado_lugar_hasta[0];
-          this.seleccionado_lugar_hasta = this.placeFinishSelected ? this.placeFinishSelected.county : '';
+      this.seleccionado_lugar_hasta = _.filter(this.resultado_lugares, lugar => {
+        return lugar.county == this.$route.query.arrival && lugar.country == this.$route.query.acountry
+      });
+      this.placeFinishSelected = this.seleccionado_lugar_hasta[0];
+      this.seleccionado_lugar_hasta = this.placeFinishSelected ? this.placeFinishSelected : '';
 
-          localStorage.setItem('seleccionado_lugar_desde', JSON.stringify(this.placeOriginSelected));
-          localStorage.setItem('seleccionado_lugar_hasta', JSON.stringify(this.placeFinishSelected));
+      localStorage.setItem('seleccionado_lugar_desde', JSON.stringify(this.placeOriginSelected));
+      localStorage.setItem('seleccionado_lugar_hasta', JSON.stringify(this.placeFinishSelected));
 
-          try {
-            this.dateSalida = this.$route.query.date
-            let companyId = localStorage.getItem('companyId')
-            let fechaEnviar = moment(this.$route.query.date, "DD-MM-YYYY").format("DD-MM-YYYY")
+      try {
+        this.dateSalida = moment(this.$route.query.departure_date, "DD-MM-YYYY").format("YYYY-MM-DD");
+        let companyId = localStorage.getItem('companyId')
+        let fechaEnviar = moment(this.$route.query.departure_date, "DD-MM-YYYY").format("DD-MM-YYYY")
 
-            let data = {
-              salida: this.placeOriginSelected,
-              destino: this.placeFinishSelected,
-              companyId: this.companyData.id,
-              date_salida: fechaEnviar,
-              global: true,
-            }
-            console.log(data)
+        let data = {
+          salida: this.placeOriginSelected,
+          destino: this.placeFinishSelected,
+          companyId: this.companyData.id,
+          date_salida: fechaEnviar,
+          global: true,
+        }
+        console.log(data)
 
-            axios.post(this.serviceTour.url + 'schedule/find/', data, this.config)
-              .then(response => {
-                this.horarios = response.data
-                console.log(this.horarios)
-                this.horarioOriginal = this.horarios
-                this.agregarGeoemtriasMapa()
-                this.getPlacesForFilter()
-                this.isLoading = false;
-              })
-              .catch(e => {
-                console.log(e)
-                this.isLoading = false;
-              })
+        axios.post(this.serviceTour.url + 'schedule/find/', data, this.config)
+          .then(response => {
+            this.horarios = response.data
+            console.log(this.horarios)
+            this.horarioOriginal = this.horarios
+            this.agregarGeoemtriasMapa()
+            this.getPlacesForFilter()
+            this.isLoading = false;
+          })
+          .catch(e => {
+            console.log(e)
+            this.isLoading = false;
+          })
 
-          } catch (err) {
-            this.horarios = []
-          }
+      } catch (err) {
+        this.horarios = []
+      }
 
-          //console.log(this.seleccionado_lugar_hasta)
-        })
-        .catch(e => {
-          console.log(e)
-        })
+
 
 
 
@@ -529,6 +588,83 @@ export default {
       this.isBuscar = true
 
 
+
+    },
+    buscarAll() {
+      console.log("Buscar en todas las companies")
+      clearInterval(this.$options.interval)
+      this.$options.interval = setInterval(this.log, 60000)
+      this.isLoading = true;
+      this.timeDeparture = [0, 24]
+      this.seleccionado_lugar_desde = _.filter(this.resultado_lugares, lugar => {
+        return lugar.county == this.$route.query.departure && lugar.country == this.$route.query.dcountry
+      });
+      console.log(this.seleccionado_lugar_desde[0])
+
+      this.placeOriginSelected = this.seleccionado_lugar_desde[0];
+      this.seleccionado_lugar_desde = this.placeOriginSelected ? this.placeOriginSelected : '';
+
+      this.seleccionado_lugar_hasta = _.filter(this.resultado_lugares, lugar => {
+        return lugar.county == this.$route.query.arrival && lugar.country == this.$route.query.acountry
+      });
+      this.placeFinishSelected = this.seleccionado_lugar_hasta[0];
+      this.seleccionado_lugar_hasta = this.placeFinishSelected ? this.placeFinishSelected : '';
+
+      localStorage.setItem('seleccionado_lugar_desde', JSON.stringify(this.placeOriginSelected));
+      localStorage.setItem('seleccionado_lugar_hasta', JSON.stringify(this.placeFinishSelected));
+
+      try {
+        this.dateSalida = moment(this.$route.query.departure_date, "DD-MM-YYYY").format("YYYY-MM-DD");
+        let companyId = localStorage.getItem('companyId')
+        let fechaEnviar = moment(this.$route.query.departure_date, "DD-MM-YYYY").format("DD-MM-YYYY")
+
+        let data = {
+          salida: this.placeOriginSelected,
+          destino: this.placeFinishSelected,
+          date_salida: fechaEnviar,
+          global: true,
+        }
+        console.log(data)
+
+        axios.post(this.serviceTour.url + 'schedule/find/', data, this.config)
+          .then(response => {
+            this.horarios = response.data
+            console.log(this.horarios)
+            this.horarioOriginal = this.horarios
+            this.agregarGeoemtriasMapa()
+            this.getPlacesForFilter()
+            this.isLoading = false;
+          })
+          .catch(e => {
+            console.log(e)
+            this.isLoading = false;
+          })
+
+      } catch (err) {
+        this.horarios = []
+      }
+
+
+
+
+
+
+
+      //localStorage.setItem('seleccionado_lugar_desde', JSON.stringify(departure));
+      //localStorage.setItem('seleccionado_lugar_hasta', JSON.stringify(desti));
+
+      this.isBuscar = true
+
+
+
+
+
+    },
+    buscar() {
+      if (this.isSearchForCompany)
+        this.buscarForCompany();
+      else
+        this.buscarAll();
 
 
     },
@@ -547,7 +683,7 @@ export default {
 
     },
     handleSelectOrigin(item) {
-      //console.log(item)
+      console.log(item)
       this.placeOriginSelected = item
     },
     handleSelectFinish(item) {
@@ -644,19 +780,19 @@ export default {
           console.log(response)
           this.resultado_lugares = response.data.places;
           this.companyData = response.data.company;
-          console.log(this.companyData.private)
-          if(String(this.companyData.private) == String('false')){
+          console.log(this.companyData.private);
+          if (String(this.companyData.private) == String('false')) {
             if (localStorage.getItem('seleccionado_lugar_desde')) {
               let origenValue = this.placeOriginSelected = JSON.parse(localStorage.getItem('seleccionado_lugar_desde'));
-              this.seleccionado_lugar_desde = origenValue.county || ''
+              this.seleccionado_lugar_desde = origenValue || ''
             }
             if (localStorage.getItem('seleccionado_lugar_hasta')) {
               let destinoValue = this.placeFinishSelected = JSON.parse(localStorage.getItem('seleccionado_lugar_hasta'));
-              this.seleccionado_lugar_hasta = destinoValue.county || ''
+              this.seleccionado_lugar_hasta = destinoValue || ''
             }
 
             //console.log(localStorage.getItem('seleccionado_lugar_hasta'))
-            if (this.$route.query.ocity && this.$route.query.dcity) {
+            if (this.$route.query.departure && this.$route.query.arrival) {
               this.buscar();
             }
           }
@@ -665,27 +801,39 @@ export default {
           console.log(e)
         })
 
-      // HTTP.get('company/places/' + localStorage.getItem('companyId'))
-      //   .then(response => {
-      //     this.resultado_lugares = response.data
-      //   })
-      //   .catch(e => {
-      //     console.log(e)
-      //   })
+    },
+    loadDataAllComapies() {
+      axios.get(this.serviceTour.url + 'places', this.config)
+        .then(response => {
+          console.log(response)
+          this.resultado_lugares = response.data;
+          this.companyData = response.data.company;
+
+          if (this.$route.query.departure && this.$route.query.arrival) {
+            this.buscar();
+          }
+          // }
+        })
+        .catch(e => {
+          console.log(e)
+        })
 
     }
   },
   mounted() {
     mapSimple = L.mapbox.map('map_search', 'mapbox.streets').setView([0, 0], 1);
     mapSimple.scrollWheelZoom.disable();
-      this.serviceTour = SERVICE_TOURS[0]
-      this.config = {
-        headers: {
-          Authorization: 'Bearer ' + this.serviceTour.token
-        }
+    this.serviceTour = SERVICE_TOURS[0]
+    this.config = {
+      headers: {
+        Authorization: 'Bearer ' + this.serviceTour.token
       }
-
-    this.loadData();
+    }
+    if (this.isSearchForCompany) {
+      this.loadData();
+    } else {
+      this.loadDataAllComapies();
+    }
 
 
 
@@ -693,13 +841,21 @@ export default {
   created() {
     this.$options.interval = setInterval(this.log, 60000)
     L.mapbox.accessToken = MBOX_ACC_TOKEN;
-    //window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
     this.domain = this.$route.params.domain
-    //console.log(this.domain)
-    const ahora = moment().format("YYYY-MM-DD")
-    this.dateSalida = new Date()
+    let departure_date = this.$route.query.departure_date;
+    this.isSearchForCompany = this.domain == 'results' ? false : true;
 
-    //console.log("cargar"+ localStorage.getItem('companyId'))
+    // console.log(this.isSearchForCompany)
+    if (this.isSearchForCompany) {
+      this.dateSalida = moment().format("YYYY-MM-DD");
+      this.minDate = this.dateSalida;
+    } else {
+      this.dateSalida = departure_date;
+      this.minDate = moment().format("YYYY-MM-DD");
+    }
+    const ahora = moment().format("YYYY-MM-DD")
+
 
 
 
@@ -711,7 +867,44 @@ export default {
 };
 
 </script>
-<style scoped>
+<style>
+.theme--light.v-icon {
+  color: rgba(0, 0, 0, .34);
+}
+
+.v-menu__content {
+  z-index: 99999 ! important;
+}
+
+.theme--light.v-text-field--outline>.v-input__control>.v-input__slot {
+  /*border: 1.2px solid rgba(0, 0, 0, .08) ! important;*/
+  border: 1px solid #fff;
+  border-radius: 8px ! important;
+  background-color: #f1f2f6 ! important;
+}
+
+
+.v-list--dense .v-list__tile:not(.v-list__tile--avatar) {
+  height: 50px ! important;
+  border-bottom: 1px solid rgba(0, 0, 0, .1) ! important
+}
+
+.btn-pri {
+  background: linear-gradient(#aeb7ff, #5468ff);
+  box-shadow: 0 7px 13px -3px rgba(45, 35, 66, 0.3), 0 2px 4px 0 rgba(45, 35, 66, 0.4), inset 0 -2px 0 0 #4b58ba;
+  text-shadow: 0 1px 0 #4b5ef0;
+  text-transform: capitalize !important;
+  font-size: 15px ! important;
+  /*  border-radius:9999px;*/
+}
+
+
+
+
+.radius {
+  border-radius: 5px;
+}
+
 .section-gray-dark {
   background-color: #f8f8f8;
   background-image: linear-gradient(#fff, #f7f7f7);
@@ -775,7 +968,4 @@ export default {
 
 .slider__thumb--label {}
 
-.container{
-  padding-top: 0px ! important;
-}
 </style>

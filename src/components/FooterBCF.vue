@@ -19,7 +19,7 @@
               <li><a href="/company/about-us">Nosotros</a></li>
               <!-- <li><router-link to="/infocom">Empresas Asociadas</router-link></li>    -->
               <li><a href="/company/terms">Términos y condiciones</a></li>
-              <li><a href="/company/terms">Políticas y privacidad</a></li>
+              <li><a href="/company/privacy">Políticas de privacidad</a></li>
           </ul>
         </v-flex>
 
