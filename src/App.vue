@@ -1,8 +1,8 @@
 <template>
   <v-app class="white">
-      <router-view style="min-height:750px"/>
+      <router-view style="min-height:950px"/>
       <vue-progress-bar></vue-progress-bar>
-      <app_footer></app_footer>
+      <app_footer v-if="isVisible"></app_footer>
   </v-app>
 
 </template>
@@ -14,10 +14,14 @@ export default {
   name: 'app',
   data() {
     return {
+      isVisible: true,
 
     }
   },
   watch: {
+    "$route": function(val){
+      this.isVisible = val.name == 'booking' || val.name == 'search' ? false : true; 
+    }
 
   },
   methods: {

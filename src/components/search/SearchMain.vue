@@ -26,7 +26,7 @@
               </template>
               <template slot="item" slot-scope="{ item, tile }">
                 <v-list-tile-avatar class="headline font-weight-light white--text">
-                  <v-icon height="30" color="textpres2">{{item.type == 'city' ? 'fas fa-map-marker-alt' : item.type == 'Terminal Terrestre' ? 'fas fa-bus' : item.type == 'Aeropuerto' ? 'fas fa-plane' : item.type == 'Estacion' ?'fas fa-train' : item.type == 'Oficina' ? 'fas fa-store-alt' : item.type = 'Parada' ? 'fas fa-street-view' : ''}}</v-icon>
+                  <v-icon height="30" color="textpres2">{{item.type == 'city' ? 'fas fa-map-marker-alt' : item.type == 'Terminal Terrestre' ? 'fas fa-bus' : item.type == 'Aeropuerto' ? 'fas fa-plane' : item.type == 'Estacion' ?' fas fa-train' : item.type == 'Oficina' ? 'fas fa-store-alt' : item.type = 'Parada' ? 'fas fa-street-view' : ''}}</v-icon>
                 </v-list-tile-avatar>
                 <v-list-tile-content>
                   <v-list-tile-title class="subheading textpres2--text" v-text="item.name"></v-list-tile-title>
@@ -313,7 +313,7 @@ export default {
   },
   methods: {
     querySelectionsDesde(v) {
-      console.log(v)
+      // console.log(v)
       // this.lugares_desde = this.resultado_lugares.filter(e => {
       //   return (e || '').toLowerCase().indexOf((v.county || '').toLowerCase()) > -1;
       // });
@@ -341,7 +341,7 @@ export default {
       return moment(date).format('ddd D MMM');
     },
     buscarViajes() {
-      console.log(this.seleccionado_lugar_desde)
+      // console.log(this.seleccionado_lugar_desde)
       if (this.$refs.form.validate()) {
         localStorage.setItem(
           'seleccionado_lugar_desde',
@@ -384,7 +384,7 @@ export default {
 
     axios.get(this.serviceTour.url + 'places', this.config)
       .then(response => {
-        console.log(response)
+        // console.log(response)
 
         this.resultado_lugares = response.data;
 

@@ -29,34 +29,9 @@
                           </v-flex>
                           <v-flex xs12 mt-3 text-xs-left>
                             <!-- <span class="title gris--text">Asientos no generados. Selecciona una de las siguientes unidades que has ingresado</span> -->
-                            <el-alert :closable="false" title="Transporte no asignado" description="Elige una unidad de transporte de la lista." type="error">
+                            <el-alert :closable="false" title="Transporte aún no asignado" description="Pronto estara disponible" type="error">
                             </el-alert>
                           </v-flex>
-                          <v-flex xs12 mt-3>
-                            <v-autocomplete single-line outline :items="listUnitys" return-object v-model="unitySelected" item-text="number" label="">
-                              <template slot="no-data">
-                                <v-list-tile>
-                                  <v-list-tile-title>
-                                    Sin resultados
-                                  </v-list-tile-title>
-                                </v-list-tile>
-                              </template>
-                              <template slot="item" slot-scope="{ item, tile }">
-                                <v-list-tile-avatar :color="item.color" class="subheading font-weight-light white--text">
-                                  {{ item.number }}
-                                </v-list-tile-avatar>
-                                <v-list-tile-content>
-                                  <v-list-tile-title v-text="item.owner"></v-list-tile-title>
-                                </v-list-tile-content>
-                                <v-list-tile-action>
-                                  <v-icon>mdi-coin</v-icon>
-                                </v-list-tile-action>
-                              </template>
-                            </v-autocomplete>
-                          </v-flex>
-                          <!--                           <v-flex xs12 mt-3>
-                            <span class="gris--text">Si aún no has decidido que unidad de transporte es la que se asignará a este viaje, es buena idea seleccionar <router-link :to="COMPANY_DOMAIN+'/admin/units/list-unit'">(o crear si aún no lo has hecho)</router-link> un transporte temporal con un número de asientos discreto para evitar la sobre venta.</span>
-                          </v-flex> -->
                         </v-layout>
                       </v-flex>
                       <v-flex xs12>

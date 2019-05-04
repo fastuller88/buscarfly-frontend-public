@@ -169,8 +169,8 @@ export default {
   border-style: solid ! important;
   border-width: 1px ! important;
   border-color: rgba(0, 0, 0, .2) ! important;
-  border-radius: 5px ! important;
-  margin-top: 12px ! important;
+  border-radius: 10px ! important;
+  margin-top: 3px ! important;
 }
 
 .caja-hora {

@@ -24,12 +24,14 @@ const routerOptions = [{
   {
     path: '/:domain',
     meta: 'public',
-    component: 'search/schedule/SearchSchedule'
+    component: 'search/schedule/SearchSchedule',
+    name: 'search'
 
   },
   {
     path: '/:company/booking/tour/:idTour/track/:idTrack',
-    component: 'booking/Booking'
+    component: 'booking/Booking',
+    name: 'booking'
   },  
   {
     path: '/company/faq',
@@ -56,7 +58,12 @@ const routerOptions = [{
     component: 'search/schedule/SearchSchedule'
   },
 
-
+  {
+    path: '*',
+    meta: 'both',
+    name: '404',
+    component: 'NotFound'
+  },
 
 
 

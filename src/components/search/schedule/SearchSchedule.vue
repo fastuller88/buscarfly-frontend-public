@@ -1,21 +1,19 @@
 <template>
   <div id="serachSchedule" class="gris5">
     <Menu color="primary--text" class="white"></Menu>
-    <v-divider></v-divider>
+    <!-- <v-divider></v-divider> -->
     <v-layout mb-3 row wrap>
       <v-flex xs12>
         <v-card class="elevation-0">
           <div class="container-xl mx-auto">
             <v-container grid-list-md class="mb-0 pb-1 mt-0 pt-0">
-              <v-layout row wrap align-center v-if="isSearchForCompany" class="pt-2">
-                <v-flex my-2>
-                  <!-- <span class="display-1 font-weight-thin negro--text">{{companyData.name}}</span> -->
-                </v-flex>
-                <v-spacer>
-                </v-spacer>
-                <v-flex text-xs-right>
-                  <img height="48px" :src="companyData.logo"></img>
-                </v-flex>
+              <v-layout align-center justify-end row fill-height v-if="isSearchForCompany" class="pr-3">
+                <div>
+                  <img height="30px" :src="companyData.logo"></img>
+                </div>
+                <div class="ml-1">
+                  <!-- <span class="title font-weight-regular textpres2--text">{{companyData.name}}</span> -->
+                </div>
               </v-layout>
               <v-layout row wrap class="mb-2">
                 <v-flex xs12>
@@ -231,7 +229,7 @@
                 <v-flex hidden-xs-only xs12 sm3 class="text-xs-center">
                 </v-flex>
                 <v-flex xs12 sm4 text-xs-center mt-2>
-                  <a href="/admin" class="body-2">Ir al inicio</a>
+                  <a href="/" class="body-2">Ir al inicio</a>
                 </v-flex>
                 <v-flex xs12 sm5 text-xs-center px-5>
                   <v-btn block @click="$router.go()" color="buscar white--text mt-3">Volver a buscar</v-btn>
@@ -365,7 +363,7 @@ export default {
       search_hasta: null,
       numeroPasajeros: 1,
       serviceTour: '',
-      companyData: '',
+      companyData: {},
       config: '',
       styleContainerSearch: { 'max-width': '1012px' },
       pickerOptionsSalida: {
@@ -514,7 +512,7 @@ export default {
       //if(this.seleccionado_lugar_desde!= "" && this.seleccionado_lugar_hasta!="")
       this.isLoading = true;
       if (this.placeOriginSelected && this.placeFinishSelected) {
-        this.$router.push(`?departure=${this.placeOriginSelected.county}&dcountry=${this.placeOriginSelected.country}&arrival=${this.placeFinishSelected.county}&acountry=${this.placeFinishSelected.country}&departure_date=${moment(this.dateSalida, "YYYY-MM-DD").format("DD-MM-YYYY")}`)
+        this.$router.push(`?departure=${this.placeOriginSelected.name}&dcountry=${this.placeOriginSelected.country}&arrival=${this.placeFinishSelected.name}&acountry=${this.placeFinishSelected.country}&departure_date=${moment(this.dateSalida, "YYYY-MM-DD").format("DD-MM-YYYY")}`)
 
         this.buscar();
       } else {
@@ -529,14 +527,14 @@ export default {
       this.isLoading = true;
       this.timeDeparture = [0, 24]
       this.seleccionado_lugar_desde = _.filter(this.resultado_lugares, lugar => {
-        return lugar.county == this.$route.query.departure && lugar.country == this.$route.query.dcountry
+        return lugar.name == this.$route.query.departure && lugar.country == this.$route.query.dcountry
       });
 
       this.placeOriginSelected = this.seleccionado_lugar_desde[0];
       this.seleccionado_lugar_desde = this.placeOriginSelected ? this.placeOriginSelected : '';
 
       this.seleccionado_lugar_hasta = _.filter(this.resultado_lugares, lugar => {
-        return lugar.county == this.$route.query.arrival && lugar.country == this.$route.query.acountry
+        return lugar.name == this.$route.query.arrival && lugar.country == this.$route.query.acountry
       });
       this.placeFinishSelected = this.seleccionado_lugar_hasta[0];
       this.seleccionado_lugar_hasta = this.placeFinishSelected ? this.placeFinishSelected : '';
@@ -597,7 +595,7 @@ export default {
       this.isLoading = true;
       this.timeDeparture = [0, 24]
       this.seleccionado_lugar_desde = _.filter(this.resultado_lugares, lugar => {
-        return lugar.county == this.$route.query.departure && lugar.country == this.$route.query.dcountry
+        return lugar.name == this.$route.query.departure && lugar.country == this.$route.query.dcountry
       });
       console.log(this.seleccionado_lugar_desde[0])
 
@@ -605,7 +603,7 @@ export default {
       this.seleccionado_lugar_desde = this.placeOriginSelected ? this.placeOriginSelected : '';
 
       this.seleccionado_lugar_hasta = _.filter(this.resultado_lugares, lugar => {
-        return lugar.county == this.$route.query.arrival && lugar.country == this.$route.query.acountry
+        return lugar.name == this.$route.query.arrival && lugar.country == this.$route.query.acountry
       });
       this.placeFinishSelected = this.seleccionado_lugar_hasta[0];
       this.seleccionado_lugar_hasta = this.placeFinishSelected ? this.placeFinishSelected : '';
@@ -798,7 +796,8 @@ export default {
           }
         })
         .catch(e => {
-          console.log(e)
+          console.log(e);
+          this.$router.replace('/')
         })
 
     },

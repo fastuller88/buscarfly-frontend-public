@@ -29,7 +29,7 @@
       </div>
     </section>
     <section class='sub-header pa-5' style="z-index:1;">
-      <v-container class="pb-0 " grid-list-xl style="max-width:80%;">
+      <div class="container-xl mx-auto">
         <v-layout row wrap class="pt-4" justify-center>
           <v-flex xs12 lg4 md4 sm4>
             <v-card class="elevation-0 transparent">
@@ -48,7 +48,7 @@
             <v-card class="elevation-0 transparent">
               <v-card-title primary-title class="pt-0 layout justify-center ">
                 <div class="title textpres2--text text-xs-center">
-                  <v-icon large class="textpres2--text">fas fa-smile</v-icon> 
+                  <v-icon large class="textpres2--text">fas fa-smile</v-icon>
                   <span class="textpres2--text font-weight-black">Fácil</span>
                 </div>
               </v-card-title>
@@ -61,7 +61,7 @@
             <v-card class="elevation-0 transparent">
               <v-card-title primary-title class="pt-0 layout justify-center">
                 <div class="title textpres2--text text-xs-center ">
-                  <v-icon left large class="textpres2--text">fas fa-tachometer-alt</v-icon> 
+                  <v-icon left large class="textpres2--text">fas fa-tachometer-alt</v-icon>
                   <span class="textpres2--text font-weight-black">Rápido</span>
                 </div>
               </v-card-title>
@@ -71,17 +71,45 @@
             </v-card>
           </v-flex>
         </v-layout>
-      </v-container>
+      </div>
     </section>
-
+    <section class="py-5">
+      <div class="container-xl mx-auto py-3">
+        <v-layout row wrap justify-left align-center>
+          <v-flex xs12 pb-3>
+            <p class="text-xs-left mb-3 textpres--text headline highlighted">Siguientes salidas</p>
+          </v-flex>
+          <v-flex xs3 v-for="(item, index) in listNextTours">
+            <v-hover>
+              <v-card flat slot-scope="{ hover }" class="mx-auto card-resultado"  max-width="230">
+                <v-img aspect-ratio="2" contain :src="item.company.logo">
+                  <v-expand-transition>
+                    <div v-if="hover" class="d-flex transition-fast-in-fast-out primary darken-3 v-card--reveal display-2 white--text" style="height: 100%;">
+                      {{item.prices.currency.symbol}} {{item.prices.types[0].types.adult}}
+                    </div>
+                  </v-expand-transition>
+                </v-img>
+                <v-card-text class="grey lighten-4" style="position: relative;">
+                  <v-btn absolute @click="goToTour(item)" color="primary" class="white--text" fab right top>
+                    HOY
+                  </v-btn>
+                  <div class="font-weight-light textpres3--text subheading mb-2 mt-0 pt-0">{{item.departure}} <v-icon small color="textpres3">directions_bus</v-icon> {{ getTimeArrived(item.arrival_time) }}</div>
+                  <h3 class="title font-weight-light textpres2--text mb-2">{{item.tramo}}</h3>
+                  <el-button small class="my-0 py-0" @click="goToSearchCompany(item)" type="text">Ver más</el-button>
+                </v-card-text>
+              </v-card>
+            </v-hover>
+          </v-flex>
+        </v-layout>
+      </div>
+    </section>
     <section class="color-caja-infocom-public start">
-      <v-container class="container-xl mx-auto pa-5">
+      <div class="container-xl mx-auto">
         <v-layout row wrap align-center justify-center>
           <v-flex xs12 sm1 md1 lg1 xl1></v-flex>
           <v-flex xs12 sm8 md8 lg8 xl8>
             <p class="text-xs-center mt-4 white--text display-1 highlighted">
-
-            <Logo size="83px" fillColor="#5151c9"></Logo>
+              <Logo size="83px" fillColor="#5151c9"></Logo>
             </p>
             <p class="text-xs-center mt-4 white--text display-1 highlighted">¿Por qué Buscarfly?</p>
             <p class="white--text text-xs-center blockquote headline">
@@ -90,9 +118,20 @@
           </v-flex>
           <v-flex xs12 sm1 md1 lg1 xl1></v-flex>
         </v-layout>
-      </v-container>
+      </div>
     </section>
-
+    <section class="py-5">
+      <div class="container-xl mx-auto py-3">
+        <v-layout row wrap justify-left align-center>
+          <v-flex xs12 pb-3>
+            <p class="text-xs-left mb-3 textpres--text title highlighted">Empreas que confían en nosotros</p>
+          </v-flex>
+          <v-flex xs3 v-for="(item, index) in listValidCompanies">
+            <img height="62px" :src="item.logo"></img>
+          </v-flex>
+        </v-layout>
+      </div>
+    </section>
     <section class="my-3 pb-2">
       <v-container fluid grid-list-xl style="max-width:95%">
         <v-layout row wrap justify-center>
@@ -101,29 +140,25 @@
           </v-flex>
           <v-flex xs12 sm6 md3 v-for="(item, index) in popularCities">
             <a>
-          <v-card flat @click.native="cambiarDestino(item.ciudad)">
-            <v-card-media
-              class="white--text"
-              height="200px"
-              :src="urlCiudades + item.img"
-            >
-              <v-container fill-height fluid>
-                <v-layout fill-height>
-                </v-layout>
-              </v-container>
-            </v-card-media>
-            <v-card-title>
-              <div>
-                <span class="headline">{{item.nombre}}</span><br>
-              </div>
-            </v-card-title>
-          </v-card>
-        </a>
+              <v-card flat @click.native="cambiarDestino(item.ciudad)">
+                <v-card-media class="white--text" height="200px" :src="urlCiudades + item.img">
+                  <v-container fill-height fluid>
+                    <v-layout fill-height>
+                    </v-layout>
+                  </v-container>
+                </v-card-media>
+                <v-card-title>
+                  <div>
+                    <span class="headline textpres--text">{{item.nombre}}</span><br>
+                  </div>
+                </v-card-title>
+              </v-card>
+            </a>
           </v-flex>
         </v-layout>
       </v-container>
     </section>
-<!--       <section class="my-3 pb-2">
+    <!--       <section class="my-3 pb-2">
     <v-container fluid grid-list-xl style="max-width:95%" >
       <v-layout row wrap justify-center>
         <v-flex xs12>
@@ -158,24 +193,22 @@
       </v-layout>
     </v-container>
   </section>   -->
-
     <section class="section-tururuta">
-      <v-container class="container-xl mx-auto pa-5">
-        <v-layout  row wrap  justify-center align-center justify-space-between>
+      <div class="container-xl mx-auto">
+        <v-layout row wrap justify-center align-center justify-space-between>
           <v-flex xs12 sm6 md6 text-xs-center order-xs2>
             <span class="mt-4 title-head display-2 font-weight-regular">¿Quieres tu empresa de transporte en este sitio?</span>
             <br /><br />
- <span class="mt-4 title-head title font-weight-regular text-turi"><strong>Buscarfly</strong> se conecta automáticamente a <strong>Tururuta</strong> , plataforma para la administración de flotas de transporte de pasajeros.</span><br/>
-
-                <v-btn href="https://tururuta.com/"  round class="btn-pri" large dark style="height:50px; width:200px" color="white">Saber más</v-btn>
+            <span class="mt-4 title-head title font-weight-regular text-turi"><strong>Buscarfly</strong> se conecta automáticamente a <strong>Tururuta</strong> , plataforma para la administración de flotas de transporte de pasajeros.</span><br />
+            <v-btn href="https://tururuta.com/" round class="btn-pri" large dark style="height:50px; width:200px" color="white">Saber más</v-btn>
           </v-flex>
           <v-flex xs12 sm6 md6 class="text-xs-center" order-xs1>
             <img height="55%" width="55%" src="static/img/ilustraciones/undraw_content_creator_xeju.svg" />
-            </v-flex>
+          </v-flex>
         </v-layout>
-      </v-container>
+      </div>
     </section>
-<!-- 
+    <!-- 
     <section class="bluego">
       <v-container grid-list-gl style="min-height:500px" fluid fill-height>
         <v-layout row wrap align-center justify-center>
@@ -195,11 +228,10 @@
     </section> -->
   </div>
 </template>
-
 <script>
 import LeafletGeocoder from 'leaflet-control-geocoder';
 import axios from 'axios';
-import { HTTP } from '../app.config';
+import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS } from '../app.config';
 import { APIENDPOINT } from '../app.config';
 import moment from 'moment'
 import SearchMain from './search/SearchMain'
@@ -213,10 +245,16 @@ var list_background = ['background4.jpg', 'background10.jpg', 'background2.jpg',
 
 export default {
   components: {
-    SearchMain, Logo, app_menu
+    SearchMain,
+    Logo,
+    app_menu
   },
   data() {
     return {
+      listValidCompanies: '',
+      listNextTours: '',
+      serviceTour: '',
+      config: '',
       origen: '',
       destino: '',
       fechaSalida: '',
@@ -250,6 +288,22 @@ export default {
     }
   },
   methods: {
+    goToSearchCompany(tour){
+      let departureDate = moment(tour.shortdate, "YYYY-MM-DD").format("DD-MM-YYYY");
+      let link = `${tour.company.domain}?departure=${tour.lugar_origen.name}&dcountry=${tour.lugar_origen.country}&arrival=${tour.lugar_destino.name}&acountry=${tour.lugar_destino.country}&departure_date=${departureDate}`
+
+       //console.log(link);
+      this.$router.push(link);
+    },
+    goToTour(tour){
+     
+      let link = tour.company.domain+`/booking/tour/${tour.idTour}/track/${tour.id}`;
+      console.log(link);
+      this.$router.push(link);
+    },
+    getTimeArrived(val) {
+      return val.substring(0, 5)
+    },
     getRandomInt(min, max) {
       min = Math.ceil(min)
       max = Math.floor(max)
@@ -286,12 +340,38 @@ export default {
         });
       }
     },
+    getCompanies() {
+      axios.get(this.serviceTour.url + 'global/list/companies', this.config)
+        .then(res => {
+          //console.log(res)
+          this.listValidCompanies = res.data;
+        }).catch(err => {
+          console.log(err);
+        })
+    },
+    getNextTours() {
+
+      let data = {
+        global: true,
+        departure: moment().format('DD-MM-YYYY')
+      };
+
+      axios.post(this.serviceTour.url + 'global/list/tours', data, this.config)
+        .then(res => {
+          console.log(res)
+          this.listNextTours = res.data;
+        }).catch(err => {
+          console.log(err);
+        })
+
+
+    },
     obtenerDireccion(lat, lon) {
       L.Control.Geocoder.nominatim().reverse(L.latLng(lat, lon), 18, (street) => {
         var direccion = street[0].properties.address;
         var calle = direccion.road;
         this.ciudad = direccion.city + ", " + direccion.country;
-        console.log(this.ciudad)
+        // console.log(this.ciudad)
         this.canton = direccion.county
       });
     },
@@ -300,6 +380,12 @@ export default {
     this.getRandom()
     this.styleSearch["background-image"] = `url("./static/img/background/${this.randomBackground}")`
     this.styleSearch["height"] = window.innerHeight + 'px';
+    this.serviceTour = SERVICE_TOURS[0]
+    this.config = {
+      headers: {
+        Authorization: 'Bearer ' + this.serviceTour.token
+      }
+    }
 
   },
   mounted: function() {
@@ -308,7 +394,7 @@ export default {
     if ('geolocation' in navigator) {
       var gl = navigator.geolocation
       gl.getCurrentPosition(function(position) {
-        console.log(position)
+        // console.log(position)
         this.obtenerDireccion(position.coords.latitude, position.coords.longitude)
       }.bind(this)) // bind to `this` so it's the current component.
     }
@@ -321,13 +407,15 @@ export default {
         console.log(e)
       })
 
+    this.getCompanies();
+    this.getNextTours();
+
   }
 };
 
 </script>
-
 <style scoped>
-.text-turi{
+.text-turi {
   line-height: 10px ! important;
   letter-spacing: -0.8px !important;
 }
@@ -347,15 +435,15 @@ export default {
   background-image: url(/static/img/ilustraciones/hero-4dce6e5e.svg);
 }
 
-.start{
-  background-image:url(/static/img/ilustraciones/bg_shape.png);
+.start {
+  background-image: url(/static/img/ilustraciones/bg_shape.png);
   width: 100%;
   background-size: cover;
   background-repeat: no-repeat;
   background-position: right top;
 }
 
-.text-tit{
+.text-tit {
   line-height: 58px ! important;
 }
 
@@ -365,7 +453,7 @@ a {
 
 .header {
   margin-top: -75px;
-  padding:0px ! important;
+  padding: 0px ! important;
 }
 
 
@@ -414,8 +502,10 @@ a {
 }
 
 .sub-header {
-  background-color: white;
-  /*box-shadow: 0 -85px 50px rgba(0, 0, 0, 0.025);*/
+  margin-top: -1px;
+  padding-top: 0px;
+  background-color: #f1f2f6;
+  box-shadow: 0 -85px 50px rgba(0, 0, 0, 0.05);
   /*border-top: 1px solid #d3d3d3;*/
   /*border-bottom: 1px solid #d3d3d3;*/
 }
@@ -459,6 +549,15 @@ a {
   margin: 6px 0 0;
   color: #606266;
   text-align: justify;
+}
+
+.v-card--reveal {
+  align-items: center;
+  bottom: 0;
+  justify-content: center;
+  opacity: .5;
+  position: absolute;
+  width: 100%;
 }
 
 </style>
