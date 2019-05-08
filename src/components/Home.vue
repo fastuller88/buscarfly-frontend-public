@@ -77,11 +77,11 @@
       <div class="container-xl mx-auto py-3">
         <v-layout row wrap justify-left align-center>
           <v-flex xs12 pb-3>
-            <p class="text-xs-left mb-3 textpres--text headline highlighted">Siguientes salidas</p>
+            <p class="text-xs-left mb-3 textpres2--text title font-weight-black">Siguientes salidas</p>
           </v-flex>
           <v-flex xs3 v-for="(item, index) in listNextTours">
             <v-hover>
-              <v-card flat slot-scope="{ hover }" class="mx-auto card-resultado"  max-width="230">
+              <v-card flat slot-scope="{ hover }" class="mx-auto card-resultado" max-width="230">
                 <v-img aspect-ratio="2" contain :src="item.company.logo">
                   <v-expand-transition>
                     <div v-if="hover" class="d-flex transition-fast-in-fast-out primary darken-3 v-card--reveal display-2 white--text" style="height: 100%;">
@@ -124,7 +124,7 @@
       <div class="container-xl mx-auto py-3">
         <v-layout row wrap justify-left align-center>
           <v-flex xs12 pb-3>
-            <p class="text-xs-left mb-3 textpres--text title highlighted">Empreas que confían en nosotros</p>
+            <p class="text-xs-left mb-3 textpres2--text title highlighted">Empresas que confían en nosotros</p>
           </v-flex>
           <v-flex xs3 v-for="(item, index) in listValidCompanies">
             <img height="62px" :src="item.logo"></img>
@@ -136,7 +136,7 @@
       <v-container fluid grid-list-xl style="max-width:95%">
         <v-layout row wrap justify-center>
           <v-flex xs12>
-            <p class="text-xs-left mb-3 color-texto-titulos display-1 highlighted">Próximos destinos</p>
+            <p class="text-xs-left mb-3 textpres2--text display-1 highlighted">Próximos destinos</p>
           </v-flex>
           <v-flex xs12 sm6 md3 v-for="(item, index) in popularCities">
             <a>
@@ -149,7 +149,7 @@
                 </v-card-media>
                 <v-card-title>
                   <div>
-                    <span class="headline textpres--text">{{item.nombre}}</span><br>
+                    <span class="headline textpres3--text">{{item.nombre}}</span><br>
                   </div>
                 </v-card-title>
               </v-card>
@@ -231,7 +231,7 @@
 <script>
 import LeafletGeocoder from 'leaflet-control-geocoder';
 import axios from 'axios';
-import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS } from '../app.config';
+import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS, TOKEN_BCF } from '../app.config';
 import { APIENDPOINT } from '../app.config';
 import moment from 'moment'
 import SearchMain from './search/SearchMain'
@@ -251,6 +251,7 @@ export default {
   },
   data() {
     return {
+      listServiceTours: [],
       listValidCompanies: '',
       listNextTours: '',
       serviceTour: '',
@@ -288,16 +289,16 @@ export default {
     }
   },
   methods: {
-    goToSearchCompany(tour){
+    goToSearchCompany(tour) {
       let departureDate = moment(tour.shortdate, "YYYY-MM-DD").format("DD-MM-YYYY");
       let link = `${tour.company.domain}?departure=${tour.lugar_origen.name}&dcountry=${tour.lugar_origen.country}&arrival=${tour.lugar_destino.name}&acountry=${tour.lugar_destino.country}&departure_date=${departureDate}`
 
-       //console.log(link);
+      //console.log(link);
       this.$router.push(link);
     },
-    goToTour(tour){
-     
-      let link = tour.company.domain+`/booking/tour/${tour.idTour}/track/${tour.id}`;
+    goToTour(tour) {
+
+      let link = tour.company.domain + `/booking/tour/${tour.idTour}/track/${tour.id}`;
       console.log(link);
       this.$router.push(link);
     },
@@ -341,7 +342,7 @@ export default {
       }
     },
     getCompanies() {
-      axios.get(this.serviceTour.url + 'global/list/companies', this.config)
+      axios.get(this.serviceTour.url_service + 'global/list/companies', this.config)
         .then(res => {
           //console.log(res)
           this.listValidCompanies = res.data;
@@ -356,7 +357,7 @@ export default {
         departure: moment().format('DD-MM-YYYY')
       };
 
-      axios.post(this.serviceTour.url + 'global/list/tours', data, this.config)
+      axios.post(this.serviceTour.url_service + 'global/list/tours', data, this.config)
         .then(res => {
           console.log(res)
           this.listNextTours = res.data;
@@ -375,17 +376,47 @@ export default {
         this.canton = direccion.county
       });
     },
+    getHoliday() {
+      HTTP.get('holiday/next')
+        .then(response => {
+          this.fiestas = response.data
+        })
+        .catch(e => {
+          console.log(e)
+        })
+    },
+    getServiceTours() {
+      //obtiene todos los services tours. Tururuta es el primero
+      HTTP.get('buscarfly/services', {
+          headers: {
+            Authorization: 'Bearer ' + TOKEN_BCF
+          }
+        })
+        .then(res => {
+          this.listServiceTours = res.data;
+          // service tour TURURUTA
+          this.serviceTour = this.listServiceTours[0];
+          this.config = {
+            headers: {
+              Authorization: 'Bearer ' + this.serviceTour.token_service
+            }
+          }
+          this.getCompanies();
+          this.getNextTours();
+        })
+        .catch(e => {
+          console.log(e)
+        })
+    }
+
   },
   created() {
     this.getRandom()
     this.styleSearch["background-image"] = `url("./static/img/background/${this.randomBackground}")`
     this.styleSearch["height"] = window.innerHeight + 'px';
-    this.serviceTour = SERVICE_TOURS[0]
-    this.config = {
-      headers: {
-        Authorization: 'Bearer ' + this.serviceTour.token
-      }
-    }
+    this.getServiceTours();
+
+
 
   },
   mounted: function() {
@@ -399,16 +430,9 @@ export default {
       }.bind(this)) // bind to `this` so it's the current component.
     }
 
-    HTTP.get('holiday/next')
-      .then(response => {
-        this.fiestas = response.data
-      })
-      .catch(e => {
-        console.log(e)
-      })
 
-    this.getCompanies();
-    this.getNextTours();
+
+
 
   }
 };

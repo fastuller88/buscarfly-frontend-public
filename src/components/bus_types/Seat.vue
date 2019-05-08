@@ -33,14 +33,16 @@
 
 </style>
 <script>
-import { HTTP, SERVICE_TOURS } from '../../app.config';
+import { HTTP, SERVICE_TOURS, TOKEN_BCF } from '../../app.config';
 import axios from "axios";
 require('../../../static/css/style.css')
 export default {
   props: {
     // isOcupado: {default: false, type: Boolean},
     isCompleto: { default: false, type: Boolean },
-    data: { type: Object }
+    data: { type: Object },
+    serviceTour: { type: Object },
+    config: { type: Object },
   },
   data() {
     return {
@@ -54,8 +56,6 @@ export default {
       positionColor: 0,
       idBooking: '',
       userId: '',
-      serviceTour: '',
-      config: '',
     }
   },
   watch: {
@@ -98,7 +98,7 @@ export default {
             is_local_sale: false,
             is_payment: false,
             status: 'checking',
-            seller: this.serviceTour.id,
+            seller: this.serviceTour.user_id,
             code: this.data.code
           }]
         }
@@ -115,7 +115,7 @@ export default {
           // Marcar tramo en la base de datos
 
 
-          axios.post(this.serviceTour.url + 'admin/seat/booking', formData, this.config)
+          axios.post(this.serviceTour.url_service + 'admin/seat/booking', formData, this.config)
             .then(response => {
               //console.log(response.data.data.booking_tracks[0].id_ticket)
               formData.seat.id_ticket = response.data.data.booking_tracks[0].id_ticket;
@@ -154,7 +154,7 @@ export default {
 
 
 
-        axios.post(this.serviceTour.url + 'admin/seat/unbooking', formData, this.config)
+        axios.post(this.serviceTour.url_service + 'admin/seat/unbooking', formData, this.config)
           .then(response => {
             //console.log(response)
             let seatToSend = { isAdd: false, seat: formData.seat }
@@ -168,15 +168,9 @@ export default {
 
       }
 
-    }
+    },    
   },
   mounted() {
-    this.serviceTour = SERVICE_TOURS[0]
-    this.config = {
-      headers: {
-        Authorization: 'Bearer ' + this.serviceTour.token
-      }
-    }
     this.idBooking = this.$route.query.id;
     this.userId = localStorage.getItem('userId');
     //console.log("selecionado seat " + this.data.seleccionado)

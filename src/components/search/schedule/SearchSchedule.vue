@@ -266,7 +266,7 @@
 require('../../../../static/css/style.css')
 import store from '../../../store'
 import axios from 'axios';
-import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS } from '../../../app.config';
+import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS, TOKEN_BCF } from '../../../app.config';
 import ScheduleGroup from './ScheduleGroup'
 import ScheduleCard from './ScheduleCard'
 import Menu from '../../Menu'
@@ -297,6 +297,7 @@ export default {
   props: ["lugar_salida", "lugar_llegada"],
   data() {
     return {
+      listServiceTours: [],
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       isSearchForCompany: false,
       copiaHoraiosFiltrados: null,
@@ -508,7 +509,7 @@ export default {
       else if (widthWindows <= 400) this.valorWidth = "100%"
     },
     buscarToGo() {
-      console.log(this.placeOriginSelected)
+      //console.log(this.placeOriginSelected)
       //if(this.seleccionado_lugar_desde!= "" && this.seleccionado_lugar_hasta!="")
       this.isLoading = true;
       if (this.placeOriginSelected && this.placeFinishSelected) {
@@ -521,7 +522,7 @@ export default {
       }
     },
     buscarForCompany() {
-      console.log("buscando lugares de una company")
+      //console.log("buscando lugares de una company")
       clearInterval(this.$options.interval)
       this.$options.interval = setInterval(this.log, 60000)
       this.isLoading = true;
@@ -554,12 +555,12 @@ export default {
           date_salida: fechaEnviar,
           global: true,
         }
-        console.log(data)
+        //console.log(data)
 
-        axios.post(this.serviceTour.url + 'schedule/find/', data, this.config)
+        axios.post(this.serviceTour.url_service + 'schedule/find/', data, this.config)
           .then(response => {
             this.horarios = response.data
-            console.log(this.horarios)
+            //console.log(this.horarios)
             this.horarioOriginal = this.horarios
             this.agregarGeoemtriasMapa()
             this.getPlacesForFilter()
@@ -589,7 +590,7 @@ export default {
 
     },
     buscarAll() {
-      console.log("Buscar en todas las companies")
+      //console.log("Buscar en todas las companies")
       clearInterval(this.$options.interval)
       this.$options.interval = setInterval(this.log, 60000)
       this.isLoading = true;
@@ -597,7 +598,7 @@ export default {
       this.seleccionado_lugar_desde = _.filter(this.resultado_lugares, lugar => {
         return lugar.name == this.$route.query.departure && lugar.country == this.$route.query.dcountry
       });
-      console.log(this.seleccionado_lugar_desde[0])
+      //console.log(this.seleccionado_lugar_desde[0])
 
       this.placeOriginSelected = this.seleccionado_lugar_desde[0];
       this.seleccionado_lugar_desde = this.placeOriginSelected ? this.placeOriginSelected : '';
@@ -622,12 +623,12 @@ export default {
           date_salida: fechaEnviar,
           global: true,
         }
-        console.log(data)
+        //console.log(data)
 
-        axios.post(this.serviceTour.url + 'schedule/find/', data, this.config)
+        axios.post(this.serviceTour.url_service + 'schedule/find/', data, this.config)
           .then(response => {
             this.horarios = response.data
-            console.log(this.horarios)
+            //console.log(this.horarios)
             this.horarioOriginal = this.horarios
             this.agregarGeoemtriasMapa()
             this.getPlacesForFilter()
@@ -681,7 +682,7 @@ export default {
 
     },
     handleSelectOrigin(item) {
-      console.log(item)
+      //console.log(item)
       this.placeOriginSelected = item
     },
     handleSelectFinish(item) {
@@ -773,12 +774,12 @@ export default {
       }
     },
     loadData() {
-      axios.get(this.serviceTour.url + 'company/places/domain/' + this.domain, this.config)
+      axios.get(this.serviceTour.url_service + 'company/places/domain/' + this.domain, this.config)
         .then(response => {
-          console.log(response)
+          //console.log(response)
           this.resultado_lugares = response.data.places;
           this.companyData = response.data.company;
-          console.log(this.companyData.private);
+          //console.log(this.companyData.private);
           if (String(this.companyData.private) == String('false')) {
             if (localStorage.getItem('seleccionado_lugar_desde')) {
               let origenValue = this.placeOriginSelected = JSON.parse(localStorage.getItem('seleccionado_lugar_desde'));
@@ -802,9 +803,9 @@ export default {
 
     },
     loadDataAllComapies() {
-      axios.get(this.serviceTour.url + 'places', this.config)
+      axios.get(this.serviceTour.url_service + 'places', this.config)
         .then(response => {
-          console.log(response)
+          //console.log(response)
           this.resultado_lugares = response.data;
           this.companyData = response.data.company;
 
@@ -817,27 +818,45 @@ export default {
           console.log(e)
         })
 
+    },
+    getServiceTours() {
+      //obtiene todos los services tours. Tururuta es el primero
+      HTTP.get('buscarfly/services', {
+          headers: {
+            Authorization: 'Bearer ' + TOKEN_BCF
+          }
+        })
+        .then(res => {
+          this.listServiceTours = res.data;
+          // service tour TURURUTA
+          this.serviceTour = this.listServiceTours[0];
+          this.config = {
+            headers: {
+              Authorization: 'Bearer ' + this.serviceTour.token_service
+            }
+          }
+          this.loadSearches();
+        })
+        .catch(e => {
+          console.log(e)
+        })
+    },
+    loadSearches() {
+      if (this.isSearchForCompany) {
+        this.loadData();
+      } else {
+        this.loadDataAllComapies();
+      }
+
     }
   },
   mounted() {
     mapSimple = L.mapbox.map('map_search', 'mapbox.streets').setView([0, 0], 1);
     mapSimple.scrollWheelZoom.disable();
-    this.serviceTour = SERVICE_TOURS[0]
-    this.config = {
-      headers: {
-        Authorization: 'Bearer ' + this.serviceTour.token
-      }
-    }
-    if (this.isSearchForCompany) {
-      this.loadData();
-    } else {
-      this.loadDataAllComapies();
-    }
-
-
 
   },
   created() {
+    this.getServiceTours();
     this.$options.interval = setInterval(this.log, 60000)
     L.mapbox.accessToken = MBOX_ACC_TOKEN;
     window.scrollTo(0, 0);
@@ -867,6 +886,10 @@ export default {
 
 </script>
 <style>
+.theme--light.v-text-field--outline>.v-input__control>.v-input__slot:hover {
+  border: 1px solid #fff ! important;
+}
+
 .theme--light.v-icon {
   color: rgba(0, 0, 0, .34);
 }
@@ -880,6 +903,7 @@ export default {
   border: 1px solid #fff;
   border-radius: 8px ! important;
   background-color: #f1f2f6 ! important;
+
 }
 
 
@@ -887,6 +911,7 @@ export default {
   height: 50px ! important;
   border-bottom: 1px solid rgba(0, 0, 0, .1) ! important
 }
+
 
 .btn-pri {
   background: linear-gradient(#aeb7ff, #5468ff);

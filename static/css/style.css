@@ -270,7 +270,7 @@ section{
 
 }
 .logo-app {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Dosis', sans-serif;
   font-size: 31px;
   letter-spacing: -.04em;
   font-weight: 800;
@@ -280,10 +280,10 @@ section{
 }
 
 .logo-app-white {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Dosis', sans-serif;
   font-size: 31px;
   letter-spacing: -.04em;
-  font-weight:800;
+  font-weight:200;
   /*font-style: italic;*/
   color: #fff;
   text-decoration: none;
@@ -291,20 +291,20 @@ section{
 
 
 .logo-small {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Dosis', sans-serif;
   font-size: 30px;
   letter-spacing: -.07em;
   font-weight: bold;
-  font-style: italic;
+  /*font-style: italic;*/
   color: #5468FF;
 }
 
 .logonegativo {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 34px;
-  letter-spacing: -.07em;
-  font-weight: bold;
-  font-style: italic;
+  font-family: 'Dosis', sans-serif;
+  font-size: 32px ! important;
+  letter-spacing: -.02em;
+  /*font-weight: bold;*/
+  /*font-style: italic;*/
   color: #431195
 }
 
@@ -340,3 +340,9 @@ section{
     margin-top: -5px ! important ;
     padding-top: 5px ! important;
 }
+
+
+
+
+
+

@@ -29,7 +29,7 @@
                           </v-flex>
                           <v-flex xs12 mt-3 text-xs-left>
                             <!-- <span class="title gris--text">Asientos no generados. Selecciona una de las siguientes unidades que has ingresado</span> -->
-                            <el-alert :closable="false" title="Transporte aún no asignado" description="Pronto estara disponible" type="error">
+                            <el-alert :closable="false" title="Transporte aún no asignado" description="Pronto estará disponible" type="error">
                             </el-alert>
                           </v-flex>
                         </v-layout>
@@ -54,7 +54,7 @@
             <v-flex xs12 md5 text-xs-center v-show="paso == 1 && transporteAsigado">
               <v-slide-y-transition>
                 <div v-cloak>
-                  <BusType1 :key="idBusType" :selecteds="seatsSelected" @addOrRemoveSeat="updatePassangers($event)" @error="handlerReload($event)" :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="5" :tramo="tramo" :fechaSalida="horario.fecha_salida" :cities="tramoCities">
+                  <BusType1 :key="idBusType" :serviceTour="serviceTour" :config="config" :selecteds="seatsSelected" @addOrRemoveSeat="updatePassangers($event)" @error="handlerReload($event)" :horario="horario" :code="codeView" ref="bus" v-if="isVisbleBus" v-show="paso == 1" :seats="asientos" :maxSeatSelected="5" :tramo="tramo" :fechaSalida="horario.fecha_salida" :cities="tramoCities">
                   </BusType1>
                 </div>
               </v-slide-y-transition>
@@ -71,7 +71,7 @@
                       <v-card flat v-show="paso == 2" class="transparent">
                         <v-layout row wrap>
                           <v-flex xs10>
-                            <span class="subheading negrita">1. ASIENTOS Y PASAJEROS</span>
+                            <span class="subheading negrita textpres2--text">1. ASIENTOS Y PASAJEROS</span>
                           </v-flex>
                           <v-flex xs2 text-xs-center>
                             <!--                             <v-btn block flat color="transparent" style="padding:0px; margin:0" @click.stop="$router.go(-1)">
@@ -86,24 +86,24 @@
                               <v-flex xs12 sm8 md8 lg8 xl8>
                                 <v-layout row wrap>
                                   <v-flex xs12 sm12 md12 lg6 mt-2 v-for="pasajero, index in pasajeros" class="mb-2">
-                                    <v-icon small color="secondary">person</v-icon>
+                                    <v-icon small color="textpres2">person</v-icon>
                                     <span class="body-1">Pasajero {{ index + 1 }}</span><br />
-                                    <span style="margin-left:20px" class="body-2">{{ pasajero.nombre }}
+                                    <span style="margin-left:20px" class="body-2 textpres2--text">{{ pasajero.nombre }}
                                       {{ pasajero.apellido }}</span>
                                   </v-flex>
                                   <!--                                   <v-flex xs12 mt-2 class="mb-1">
-                                    <v-icon small color="secondary">email</v-icon>
+                                    <v-icon small color="textpres2">email</v-icon>
                                     <span class="body-1">Los boletos serán enviados a:</span><br />
                                     <span style="margin-left:20px" class="body-2">{{ pasajeros[0].email }}</span>
                                   </v-flex> -->
                                 </v-layout>
                               </v-flex>
                               <v-flex xs12 sm4 md4 lg4 xl4 mt-2>
-                                <span class="body-1">Asientos seleccionados:</span>
+                                <span class="body-1 textpres2--text">Asientos seleccionados:</span>
                                 <div class="mt-2">
                                   <div v-for="pasajero in pasajeros" class="mb-1">
-                                    <v-icon color="secondary">event_seat</v-icon>
-                                    <span class="body-2"> asiento {{ pasajero.seat }}</span>
+                                    <v-icon color="textpres2">event_seat</v-icon>
+                                    <span class="body-2 textpres2--text"> asiento {{ pasajero.seat }}</span>
                                   </div>
                                 </div>
                               </v-flex>
@@ -113,21 +113,16 @@
                       </v-card>
                     </v-flex>
                     <v-flex xs12 mt-4 mb-3>
-                      <span class="subheading negrita">2. SELECCIONE LA FORMA DE PAGO</span>
+                      <span class="subheading negrita textpres--text">2. SELECCIONE LA FORMA DE PAGO</span>
                     </v-flex>
                     <v-flex xs11 mb-3>
-                      <Payment ref="paycomp" :data="dataPayment"></Payment>
+                      <Payment :payments="payments" ref="paycomp" :data="dataPayment"></Payment>
                     </v-flex>
                     <v-flex xs1></v-flex>
                   </v-layout>
                 </v-card>
               </v-slide-y-transition>
             </v-flex>
-
-
-
-
-
             <v-flex d-flex xs12>
               <!-- ++++++++++++++++++++++++++++ PASO 3 +++++++++++++++++++++++++++++++++ -->
               <v-slide-y-transition>
@@ -136,21 +131,16 @@
                     <v-flex 12>
                       <v-card flat v-show="paso == 3" class="transparent">
                         <v-layout row wrap>
-            <v-flex xs12  text-xs-center mx-5>
-  <el-alert
-    title="PAGO EXITOSO. Tus boletos han sido enviados a tu correo electrónico."
-    :closable="false"
-    type="success">
-  </el-alert>              
-            </v-flex>                           
-            <v-flex x12 text-xs-center mt-3>
-              <span class="display-1 negro--text font-weight-black">Prepara tus maletas</span>
-            </v-flex>
-           
-            <v-flex xs12 mt-5  text-xs-center>
-               <img height="200" src="../../../static/img/ilustraciones/undraw_adventure_4hum.svg"></img>
-            </v-flex>                          
-
+                          <v-flex xs12 text-xs-center mx-5>
+                            <el-alert title="PAGO EXITOSO. Tus boletos han sido enviados a tu correo electrónico." :closable="false" type="success">
+                            </el-alert>
+                          </v-flex>
+                          <v-flex x12 text-xs-center mt-3>
+                            <span class="display-1 negro--text font-weight-black">Prepara tus maletas</span>
+                          </v-flex>
+                          <v-flex xs12 mt-5 text-xs-center>
+                            <img height="200" src="../../../static/img/ilustraciones/undraw_adventure_4hum.svg"></img>
+                          </v-flex>
                         </v-layout>
                       </v-card>
                     </v-flex>
@@ -158,35 +148,19 @@
                 </v-card>
               </v-slide-y-transition>
             </v-flex>
-
-
-
-
-
-
-
-
-
-
-
-
-
           </v-layout>
         </v-flex>
         <v-flex xs12 sm12 md12 lg4 xl4 order-xs1 class="mt-4 pt-3">
           <SummaryTrip method="debit" :currency="currency" :key="idSummaryTrip" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros"></SummaryTrip>
           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block @click.native="next" class="white--text button-primary hidden-md-and-down">CONTINUAR</v-btn>
           <v-layout row wrap v-if="paso != 1 && paso != 3">
-            <v-flex xs12 >
-              <span class="caption grey--text">Por hacer click en el botón pagar</span><br/>
-              <span class="caption grey--text">1. Yo acepto los <a>términos y condiciones</a> de Buscarfly</span><br/>
-              <span class="caption grey--text">2. Estoy de acuerdo con el procesamiento y uso de mis datos según las <a>políticas de privacidad</a> de Buscarfly</span><br/>
-
-            </v-flex>   
-          <v-btn :loading="isCompleted"  large block color="white--text" @click.native="preSubmit" class="button-completion hidden-md-and-down">PAGAR</v-btn>                     
+            <v-flex xs12>
+              <span class="caption grey--text">Por hacer click en el botón pagar</span><br />
+              <span class="caption grey--text">1. Yo acepto los <a @click="open('terms')">términos y condiciones</a> de Buscarfly</span><br />
+              <span class="caption grey--text">2. Estoy de acuerdo con el procesamiento y uso de mis datos según las <a @click="open('privacy')">políticas de privacidad</a> de Buscarfly</span><br />
+            </v-flex>
+            <v-btn :loading="isCompleted" large block color="white--text" @click.native="preSubmit" class="button-completion hidden-md-and-down">PAGAR</v-btn>
           </v-layout>
-
-
         </v-flex>
       </v-layout>
     </v-container>
@@ -223,7 +197,7 @@
 <script>
 require('../../../static/css/style.css');
 import io from 'socket.io-client';
-import { URLWEB, HTTP, SERVER_TURURUTA, SERVICE_TOURS } from "../../app.config";
+import { URLWEB, HTTP, SERVER_TURURUTA, SERVICE_TOURS, TOKEN_BCF } from "../../app.config";
 import PassBoard from "../ticket/PassBoard";
 import axios from "axios";
 import LoadingCard from "../cards/Loading";
@@ -250,7 +224,10 @@ export default {
   },
   data() {
     return {
-      dataPayment:{nombre: "", apellido:"", numeroTarjeta: "", expiracion: "", cvv: "", mes :"", anio:"", valid: false},
+      loadingData: false,
+      payments: [],
+      listServiceTours: [],
+      dataPayment: { nombre: "", apellido: "", numeroTarjeta: "", expiracion: "", cvv: "", mes: "", anio: "", valid: false },
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
       prices: {},
       dialogError: false,
@@ -312,6 +289,10 @@ export default {
     }
   },
   methods: {
+    open(val) {
+      window.open(`${URLWEB}company/${val}`, '_blank');
+
+    },
     handlerReload(val) {
       this.reloadSeats();
     },
@@ -358,7 +339,14 @@ export default {
 
     },
     next() {
-      if (this.pasajeros.length > 0 && this.pasajeros[0].valid) this.$router.push('?step=2');
+      let okPasajeros = _.filter(this.pasajeros, pasajero => {
+        return pasajero.valid == true;
+      });
+
+
+      console.log(okPasajeros.length)
+
+      if (this.pasajeros.length > 0 && okPasajeros.length == this.pasajeros.length) this.$router.push('?step=2');
       else {
         this.$notify({
           title: "Oops",
@@ -463,7 +451,7 @@ export default {
       //console.log(`admin/tour/reload/seats/${idTour}/${idTrack}/${idUser}/${this.globalSession.code}`)
       console.log("----------------------" + this.globalSession.code)
       if (idTour) {
-        axios.get(this.serviceTour.url + `admin/tour/reload/seats/${idTour}/${idTrack}/${idUser}/${this.globalSession.code}`, this.config)
+        axios.get(this.serviceTour.url_service + `admin/tour/reload/seats/${idTour}/${idTrack}/${idUser}/${this.globalSession.code}`, this.config)
           .then(response => {
             //this.$Progress.finish();
             this.asientos = response.data.seats;
@@ -484,19 +472,20 @@ export default {
     afterPayment() {
       this.$router.push("/")
     },
-    preSubmit(){
-      this.$refs.paycomp.validPayment().then(res =>{
-        if(res){
+    preSubmit() {
+      this.$refs.paycomp.validPayment().then(res => {
+        if (res) {
           this.submit();
-        }else{
-          this.$notify({
-            title: "Oops",
-            message: "La información del método de pago es incorrecta",
-            type: "warning"
-            // offset: 50,
-            // position: 'top-left'
-          });        
-        }      
+        } else {
+          
+          // this.$notify({
+          //   title: "Oops",
+          //   message: "La información del método de pago es incorrecta",
+          //   type: "warning"
+          //   // offset: 50,
+          //   // position: 'top-left'
+          // });
+        }
       });
 
     },
@@ -569,13 +558,13 @@ export default {
 
       console.log(formData)
 
-      axios.post(this.serviceTour.url + 'admin/seat/booking/pay', formData, this.config)
+      axios.post(this.serviceTour.url_service + 'admin/seat/booking/pay', formData, this.config)
         .then(response => {
           this.$Progress.finish();
           this.isCompleted = false;
           this.passangersAfterPaid = response.data.data;
           //this.$router.replace("/payment/after");
-           this.paso++;
+          this.paso++;
           //console.log(this.passangersAfterPaid)
 
         })
@@ -625,7 +614,7 @@ export default {
       //console.log(data)
       //se recupera los aientos, borrando todo lo que no este guardado por este agente
       console.log("código a borrar " + data.code);
-      axios.get(this.serviceTour.url + `admin/tour/seats/${data.idTour}/${data.idTrack}/${data.idUser}/${data.code}`, this.config)
+      axios.get(this.serviceTour.url_service + `admin/tour/seats/${data.idTour}/${data.idTrack}/${data.idUser}/${data.code}`, this.config)
         .then(response => {
           //luego de que se han borrado los aientos no comprados por este agente se avisa a los otros agentes o usuario
           //avisar a los otros clientes que he abandonado la página enviando en blaco los datos
@@ -691,74 +680,112 @@ export default {
         this.dialogTimeout = true;
       }
     },
-  },
-  mounted() {
-    this.serviceTour = SERVICE_TOURS[0]
-    this.config = {
-      headers: {
-        Authorization: 'Bearer ' + this.serviceTour.token
+    getPaymentMethods() {
+      //Obtiene de la empresa afiliada los metodos de pagop que permite
+      HTTP.get('buscarfly/find/affiliate/' + this.horario.company.domain, {
+          headers: {
+            Authorization: 'Bearer ' + TOKEN_BCF
+          }
+        })
+        .then(res => {
+          this.payments = res.data;
+        })
+        .catch(e => {
+          console.log(e)
+        })
+    },
+    getServiceTours() {
+      //obtiene todos los services tours. Tururuta es el primero
+      HTTP.get('buscarfly/services', {
+          headers: {
+            Authorization: 'Bearer ' + TOKEN_BCF
+          }
+        })
+        .then(res => {
+
+
+          this.listServiceTours = res.data;
+          // service tour TURURUTA
+          this.serviceTour = this.listServiceTours[0];
+          this.config = {
+            headers: {
+              Authorization: 'Bearer ' + this.serviceTour.token_service
+            }
+          }
+          this.loadBooking();
+        })
+        .catch(e => {
+          console.log(e)
+        })
+    },
+    loadBooking() {
+
+      this.totalSeats = 0;
+      //window.addEventListener('unload', this.beforeLoadPage());
+      this.startRealTime();
+      this.$Progress.start();
+      this.codeView = uuidv4();
+      console.log("código generado " + this.codeView);
+      this.idTour = this.$route.params.idTour;
+      this.idTrack = this.$route.params.idTrack;
+      this.idUser = localStorage.getItem('userId');
+
+      const idTour = this.$route.params.idTour;
+      const idTrack = this.$route.params.idTrack;
+      const idUser = localStorage.getItem('userId');
+
+      //console.log("Code view booking" + this.codeView);
+      axios.get(this.serviceTour.url_service + `admin/tour/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}`, this.config)
+        .then(response => {
+          console.log(response.data)
+          this.asientos = response.data.seats;
+          this.tramo = response.data.tramo;
+          this.horario = response.data.track;
+          this.tramoCities = response.data.tramo_cities;
+          this.currency = response.data.track.prices.currency.symbol;
+          //this.prices = response.data.prices;
+          this.horario.tourId = idTour;
+          if (this.horario.unity) {
+            this.transporteAsigado = true;
+            this.totalSeats = this.horario.unity.seats[0].number;
+            this.totalSeats = this.totalSeats - this.asientos.length;
+            //console.log("dddd" + this.totalSeats, this.horario.unity.seats[0].number, this.asientos.length)
+          } else {
+
+            this.transporteAsigado = false;
+            let minimalUnity = { seats: 20 }
+            this.horario.unity = minimalUnity;
+          }
+          this.getPaymentMethods();
+          this.showSummary = true;
+          this.isVisbleBus = true;
+          this.$Progress.finish();
+          //console.log(this.horario)
+
+        })
+        .catch(e => {
+          console.log(e);
+          this.$Progress.fail();
+          this.dialogTimeout = true;
+        });
+      let session = {
+        idTour: idTour,
+        idTrack: idTrack,
+        idUser: idUser,
+        code: this.codeView
+      };
+      this.globalSession = session;
+      document.addEventListener('beforeunload', this.beforeLoadPage(session));
+      //document.addEventListener('onbeforeunload',this.beforeLoadPage(session));
+      if (this.$route.query.step == 2) {
+        this.$router.replace("");
+        this.paso = 1;
       }
     }
+  },
+  mounted() {
 
-    this.totalSeats = 0;
-    //window.addEventListener('unload', this.beforeLoadPage());
-    this.startRealTime();
-    this.$Progress.start();
-    this.codeView = uuidv4();
-    console.log("código generado " + this.codeView);
-    this.idTour = this.$route.params.idTour;
-    this.idTrack = this.$route.params.idTrack;
-    this.idUser = localStorage.getItem('userId');
 
-    const idTour = this.$route.params.idTour;
-    const idTrack = this.$route.params.idTrack;
-    const idUser = localStorage.getItem('userId');
-
-    //console.log("Code view booking" + this.codeView);
-    axios.get(this.serviceTour.url + `admin/tour/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}`, this.config)
-      .then(response => {
-        this.asientos = response.data.seats;
-        this.tramo = response.data.tramo;
-        this.horario = response.data.track;
-        this.tramoCities = response.data.tramo_cities;
-        this.currency = response.data.track.prices.currency.symbol;
-        //this.prices = response.data.prices;
-        this.horario.tourId = idTour;
-        if (this.horario.unity) {
-          this.transporteAsigado = true;
-          this.totalSeats = this.horario.unity.seats[0].number;
-          this.totalSeats = this.totalSeats - this.asientos.length;
-          //console.log("dddd" + this.totalSeats, this.horario.unity.seats[0].number, this.asientos.length)
-        } else {
-
-          this.transporteAsigado = false;
-          let minimalUnity = { seats: 20 }
-          this.horario.unity = minimalUnity;
-        }
-        this.showSummary = true;
-        this.isVisbleBus = true;
-        this.$Progress.finish();
-        //console.log(this.horario)
-
-      })
-      .catch(e => {
-        console.log(e);
-        this.$Progress.fail();
-        this.dialogTimeout = true;
-      });
-    let session = {
-      idTour: idTour,
-      idTrack: idTrack,
-      idUser: idUser,
-      code: this.codeView
-    };
-    this.globalSession = session;
-    document.addEventListener('beforeunload', this.beforeLoadPage(session));
-    //document.addEventListener('onbeforeunload',this.beforeLoadPage(session));
-    if (this.$route.query.step == 2) {
-      this.$router.replace("");
-      this.paso = 1;
-    }
   },
   created() {
     // It looks OK for the first look
@@ -769,6 +796,8 @@ export default {
     //console.log(this.$options.interval !== null);
     // Still ok? So what about reusable timers?
     // New method for that? Rly?
+    this.getServiceTours();
+
 
   },
   beforeDestroy() {

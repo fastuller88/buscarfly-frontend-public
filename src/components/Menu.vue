@@ -221,11 +221,11 @@ a {
 }
 
   .logonegativo{
-    font-family: Montserrat,sans-serif;
-    font-size: 36px ! important;
-    letter-spacing: -.07em ! important;
-    font-weight: 700;
-    font-style: italic;
+    font-family: 'Dosis',sans-serif;
+    font-size: 45px ! important;
+    /*letter-spacing: -.07em ! important;*/
+    font-weight: 300;
+    /*font-style: italic;*/
     color: #fff;
     padding: 5px;
   }

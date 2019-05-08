@@ -13,11 +13,11 @@ if (process.env.NODE_ENV === 'production') {
 	server = 'https://buscarfly.com/'
 	serverTururuta = 'https://tururuta.com/'
 } else {
-	endpoint = 'http://localhost:3000/lomodeboa/'
+	endpoint = 'http://localhost:3001/lomodeboa/'
 	url = 'http://localhost:8081/'
-	server = 'http://localhost:3000'
+	server = 'http://localhost:3001'
 	//serverTururuta = 'https://tururuta.com'
-	serverTururuta = 'http://localhost:3000'
+	serverTururuta = 'http://localhost:3001'
 }
 
 export const URLWEB = url
@@ -58,14 +58,20 @@ export const PLACES_ALGOLIA_API_ID = 'plPDIG46ZYXW'
 export const KEY_TIMEZONEDB = 'EXAMPLE_VALUE_NOT_VALID'
 export const URL_TIMEZINEDB = 'https://api.timezonedb.com/'
 
+
+export const TOKEN_BCF = 'EXAMPLE_BCF_TOKEN_NOT_VALID'
+
 //const TOKEN_TURURUTA = 'EXAMPLE_BCF_TOKEN_NOT_VALID'
 
 //localhost
-const TOKEN_TURURUTA = 'EXAMPLE_BCF_TOKEN_NOT_VALID'
+// const TOKEN_TURURUTA = 'EXAMPLE_BCF_TOKEN_NOT_VALID'
 
-export const SERVICE_TOURS = [
+
+
+
+// export const SERVICE_TOURS = [
 //el id se refiere al id de usuario en tururuta
 	//{name: "tururuta", token: TOKEN_TURURUTA, url: "https://tururuta.com/api/", id:"5cae26eb201c6d7d7857e316"}
-	{name: "tururuta", token: TOKEN_TURURUTA, url: "http://localhost:3000/lomodeboa/", id: "5cbfd427e127fd901a9ba185"}
+	// {name: "tururuta", token: TOKEN_TURURUTA, url: "http://localhost:3000/lomodeboa/", id: "5cbfd427e127fd901a9ba185"}
 	
-]
+// ]

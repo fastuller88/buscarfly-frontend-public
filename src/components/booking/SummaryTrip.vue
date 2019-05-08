@@ -120,6 +120,7 @@ export default {
   },
   watch: {
     valorTotal:function(val){
+      //TODO: PASAR EL MOETODO Y TODOS LOS DATOS DE LAS OPCIONES DE PAGO POR PRAMETRO AL SUMMARY
       console.log(FEED_BANK[this.method])
       //////BANCOS//////////
       this.total_comision_banco = parseFloat(val) * parseFloat(FEED_BANK[this.method]);

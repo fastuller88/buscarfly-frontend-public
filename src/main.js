@@ -16,6 +16,7 @@ import VueProgressBar from 'vue-progressbar'
 import VueI18n from 'vue-i18n'
 
 import 'vuetify/dist/vuetify.min.css' // Ensure you are using css-loader
+import './stylus/main.styl'
 
 import '../static/theme-primary/index.css'
 import 'vue-material-design-icons/styles.css'
@@ -34,6 +35,17 @@ import 'chartist/dist/chartist.min.css'
 
 import { APIENDPOINT } from './app.config'
 import axios from 'axios'
+
+
+import Inputmask from 'inputmask'
+
+Vue.directive('mask', {
+    bind: function (el, binding) {
+        Inputmask(binding.value).mask(el.getElementsByTagName('INPUT')[0])
+    }
+})
+
+
 //Vue.use(abilitiesPlugin, ability)
 Vue.use(require('vue-chartist'))
 

@@ -219,7 +219,7 @@
 <script>
 require('../../../static/css/style.css')
 import axios from 'axios';
-import { HTTP, APIENDPOINT, SERVER_TURURUTA, SERVICE_TOURS } from '../../app.config';
+import { HTTP, APIENDPOINT, SERVER_TURURUTA, SERVICE_TOURS, TOKEN_BCF } from '../../app.config';
 import BusIcon from 'vue-material-design-icons/bus-school.vue';
 import AmanecerIcon from '../../../static/img/icons/weather-sunset-up.vue';
 import SunIcon from '../../../static/img/icons/weather-sunny.vue';
@@ -235,6 +235,7 @@ export default {
   props: ['origen', 'destino', 'fechaSalida'],
   data() {
     return {
+      listServiceTours: [],
       valid: false,
       seleccionado_lugar_desde: null,
       seleccionado_lugar_hasta: null,
@@ -361,16 +362,61 @@ export default {
     },
     functionEvents(date) {
       return date > this.dateSalida && date < this.dateVuelta;
+    },
+    getServiceTours() {
+      //obtiene todos los services tours. Tururuta es el primero
+      HTTP.get('buscarfly/services', {
+          headers: {
+            Authorization: 'Bearer ' + TOKEN_BCF
+          }
+        })
+        .then(res => {
+          this.listServiceTours = res.data;
+          // service tour TURURUTA
+          this.serviceTour = this.listServiceTours[0];
+          this.config = {
+            headers: {
+              Authorization: 'Bearer ' + this.serviceTour.token_service
+            }
+          }
+          this.loadPlaces();
+        })
+        .catch(e => {
+          console.log(e)
+        })
+    },
+    loadPlaces() {
+      axios.get(this.serviceTour.url_service + 'places', this.config)
+        .then(response => {
+          // console.log(response)
+
+          this.resultado_lugares = response.data;
+
+          if (localStorage.getItem('seleccionado_lugar_desde')) {
+            this.querySelectionsDesde(
+              localStorage.getItem('seleccionado_lugar_desde')
+            );
+            this.seleccionado_lugar_desde = localStorage.getItem(
+              'seleccionado_lugar_desde'
+            );
+          }
+
+          if (localStorage.getItem('seleccionado_lugar_hasta')) {
+            this.querySelectionsHasta(
+              localStorage.getItem('seleccionado_lugar_hata')
+            );
+            this.seleccionado_lugar_hasta = localStorage.getItem(
+              'seleccionado_lugar_hasta'
+            );
+          }
+        })
+        .catch(e => {
+          console.log(e);
+        });
     }
   },
   mounted: function() {
-    this.serviceTour = SERVICE_TOURS[0]
-    this.config = {
-      headers: {
-        Authorization: 'Bearer ' + this.serviceTour.token
-      }
-    }
-
+    this.getServiceTours();
     moment.locale(this.lenguaje);
     this.dateSalida = this.minDate = moment().format('YYYY-MM-DD');
     this.dateVuelta = moment()
@@ -382,33 +428,7 @@ export default {
       .add(this.diasRangoInicial, 'days')
       .format('ddd D MMM');
 
-    axios.get(this.serviceTour.url + 'places', this.config)
-      .then(response => {
-        // console.log(response)
 
-        this.resultado_lugares = response.data;
-
-        if (localStorage.getItem('seleccionado_lugar_desde')) {
-          this.querySelectionsDesde(
-            localStorage.getItem('seleccionado_lugar_desde')
-          );
-          this.seleccionado_lugar_desde = localStorage.getItem(
-            'seleccionado_lugar_desde'
-          );
-        }
-
-        if (localStorage.getItem('seleccionado_lugar_hasta')) {
-          this.querySelectionsHasta(
-            localStorage.getItem('seleccionado_lugar_hata')
-          );
-          this.seleccionado_lugar_hasta = localStorage.getItem(
-            'seleccionado_lugar_hasta'
-          );
-        }
-      })
-      .catch(e => {
-        console.log(e);
-      });
   }
 };
 
@@ -429,6 +449,9 @@ export default {
   background-color: #f1f2f6 ! important;
 }
 
+.theme--light.v-text-field--outline>.v-input__control>.v-input__slot:hover {
+  border: 1px solid #fff ! important;
+}
 
 .v-list--dense .v-list__tile:not(.v-list__tile--avatar) {
   height: 50px ! important;
@@ -451,11 +474,6 @@ export default {
 
 .radius {
   border-radius: 5px;
-}
-
-.v-list--dense .v-list__tile:not(.v-list__tile--avatar) {
-  height: 50px ! important;
-  border-bottom: 1px solid rgba(0, 0, 0, .1) ! important
 }
 
 </style>
