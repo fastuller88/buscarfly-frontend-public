@@ -105,7 +105,7 @@ const i18n = new VueI18n({
 
 Vue.use(Vuetify, {
 	theme: {
-		// primaryold: '#431195',
+		primaryold: '#431195',
 		primary: '#5151c9',
 		// primary: '#007eff',
 		//primary: '#5151c9',

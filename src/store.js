@@ -3,6 +3,7 @@ import Vuex from 'vuex'
 import axios from 'axios'
 import router from './router'
 import { HTTP } from './app.config'
+const uuidv4 = require('uuid/v4');
 
 Vue.use(Vuex)
 
@@ -13,9 +14,13 @@ export default new Vuex.Store({
 		companyId: null,
 		user: null,
 		domain: null,
-		role: null
+		role: null,
+		codeView: null,
 	},
 	mutations: {
+		codeView(state, codeView){
+			state.codeView = codeView
+		},
 		authUser (state, userData) {
 			state.idToken = userData.token
 			state.userId = userData.userId
@@ -37,9 +42,29 @@ export default new Vuex.Store({
 			state.domain = null
 			state.role = null
 			state.private = null
+			state.codeView = null
 		}
 	},
+	getters: {
+    codeView: state => {
+      return state.codeView
+    },
+		user (state) {
+			return state.user
+		},
+		isAuthenticated (state) {
+			return state.idToken !== null
+		},
+		domain (state) {
+			return state.domain
+		}
+	},	
 	actions: {
+		generateCodeView({ commit, dispatch }){
+			const codeView = uuidv4();
+			localStorage.setItem('view', codeView)
+			commit('codeView', codeView);
+		},
 		setLogoutTimer ({ commit }, expirationTime) {
 			setTimeout(() => {
 				// alert("expiro " + expirationTime)
@@ -323,15 +348,5 @@ export default new Vuex.Store({
 				.catch(error => console.log(error))
 		}
 	},
-	getters: {
-		user (state) {
-			return state.user
-		},
-		isAuthenticated (state) {
-			return state.idToken !== null
-		},
-		domain (state) {
-			return state.domain
-		}
-	}
+
 })

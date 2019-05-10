@@ -1,36 +1,29 @@
 <template>
   <div>
-    <v-expansion-panel class="elevation-0"  v-model="mehtodsPayment.active">
-      <v-expansion-panel-content v-for="item, index in mehtodsPayment">
+    <el-alert v-if="!choosePayment" :closable="false" title="Selecciona la forma de pago" type="error">
+    </el-alert>
+    <v-expansion-panel class="elevation-0" v-model="mehtodsPayment.active">
+      <v-expansion-panel-content v-if="showIfExistMethod('paymentezbcopacifico')">
         <template v-slot:actions>
           <v-icon color="teal"></v-icon>
         </template>
         <template v-slot:header>
           <v-layout row wrap align-center justify-left>
             <div class="pa-0 ma-0">
-              <v-checkbox  v-model="mehtodsPayment[index].active" color="primary" single-line hide-details class="ma-0 pa-0">
+              <v-checkbox v-model="mehtodsPayment[getIndexMehtod('paymentezbcopacifico')].active" color="primary" single-line hide-details class="ma-0 pa-0">
               </v-checkbox>
             </div>
-            <!-- ================ DEFAULT ===================================== -->            
-            <div v-if="item.is_default">
+            <!-- ================ DEFAULT ===================================== -->
+            <div>
               <img height="17px" src="../../../static/img/icons/visa.png"></img>
               <img height="20px" class="ml-2" src="../../../static/img/icons/mastercard.png"></img>
-            </div>            
-            <!-- ================ CACPEG ===================================== -->
-            <div class="title font-weight-bold" v-else-if="item.value == 'cacpeg'">
-              <img height="39px" class="ml-2" src="../../../static/img/icons/cacpeg.png"></img>
-            </div>
-            <!-- ================ JAZUAY ===================================== -->
-            <div class="title font-weight-bold" v-else-if="item.value == 'jazuay'">
-              <img height="41px" class="ml-2" src="../../../static/img/icons/jazuay.png"></img>
             </div>
           </v-layout>
         </template>
         <v-card class='px-3'>
-
           <!-- ================ DEFAULT ===================================== -->
-          <v-card-text v-if="item.is_default">
-            <el-form :model="data" :rules="rules" ref="ruleForm">
+          <v-card-text>
+            <el-form :model="data" :rules="rulesDefault" :ref="mehtodsPayment[getIndexMehtod('paymentezbcopacifico')].value">
               <v-layout row wrap>
                 <v-flex xs12 sm6 md6 lg6 pr-3 xl6>
                   <span class="body-1 textpres2--text">Nombres</span>
@@ -71,15 +64,33 @@
               </v-layout>
             </el-form>
           </v-card-text>
-
+        </v-card>
+      </v-expansion-panel-content>
+      <v-expansion-panel-content v-if="showIfExistMethod('cacpeg')">
+        <template v-slot:actions>
+          <v-icon color="teal"></v-icon>
+        </template>
+        <template v-slot:header>
+          <v-layout row wrap align-center justify-left>
+            <div class="pa-0 ma-0">
+              <v-checkbox v-model="mehtodsPayment[getIndexMehtod('cacpeg')].active" color="primary" single-line hide-details class="ma-0 pa-0">
+              </v-checkbox>
+            </div>
+            <!-- ================ CACPEG ===================================== -->
+            <div class="title font-weight-bold">
+              <img height="39px" class="ml-2" src="../../../static/img/icons/cacpeg.png"></img>
+            </div>
+          </v-layout>
+        </template>
+        <v-card class='px-3'>
           <!-- ================ CACPEG ===================================== -->
-          <v-card-text v-else-if="item.value == 'cacpeg'">
-            <el-form :model="dataCacpeg" :rules="rules" ref="ruleFormOther">
+          <v-card-text>
+            <el-form :model="dataCacpeg" :rules="rulesCacpeg" :ref="mehtodsPayment[getIndexMehtod('cacpeg')].value">
               <v-layout row wrap>
                 <v-flex xs12 sm6 md6 lg6 pr-3 xl6>
                   <span class="body-1 textpres2--text">Nombre</span>
                   <el-form-item prop="name">
-                    <el-input v-model.number="data.name" clearable>
+                    <el-input v-model="dataCacpeg.name" clearable>
                     </el-input>
                   </el-form-item>
                 </v-flex>
@@ -88,7 +99,7 @@
                   <v-layout row wrap>
                     <v-flex xs6 pr-2>
                       <el-form-item prop="code">
-                        <el-input placeholder="code" v-model.number="data.code">
+                        <el-input placeholder="code" v-model.number="dataCacpeg.code">
                         </el-input>
                       </el-form-item>
                     </v-flex>
@@ -97,16 +108,35 @@
               </v-layout>
             </el-form>
           </v-card-text>
+        </v-card>
+      </v-expansion-panel-content>
+      <v-expansion-panel-content v-if="showIfExistMethod('jazuay')">
+        <template v-slot:actions>
+          <v-icon color="teal"></v-icon>
+        </template>
+        <template v-slot:header>
+          <v-layout row wrap align-center justify-left>
+            <div class="pa-0 ma-0">
+              <v-checkbox v-model="mehtodsPayment[getIndexMehtod('jazuay')].active" color="primary" single-line hide-details class="ma-0 pa-0">
+              </v-checkbox>
+            </div>
+            <!-- ================ CACPEG ===================================== -->
+            <div class="title font-weight-bold">
+              <img height="39px" class="ml-2" src="../../../static/img/icons/jazuay.png"></img>
+            </div>
+          </v-layout>
+        </template>
+        <v-card class='px-3'>
           <!-- ================ JAZUAY ===================================== -->
-          <v-card-text v-else-if="item.value == 'jazuay'">
-            <el-form :model="dataJAzuay" :rules="rules" ref="jAzuay">
+          <v-card-text>
+            <el-form :model="dataJAzuay" :rules="rulesJAzuay" :ref="mehtodsPayment[getIndexMehtod('jazuay')].value">
               <v-layout row wrap>
                 <v-flex md3>
                   <span class="body-1 textpres2--text">Código</span>
                   <v-layout row wrap>
                     <v-flex xs6 pr-2>
                       <el-form-item prop="code">
-                        <el-input placeholder="code" v-model.number="data.code">
+                        <el-input placeholder="code" v-model.number="dataJAzuay.code">
                         </el-input>
                       </el-form-item>
                     </v-flex>
@@ -132,34 +162,52 @@ export default {
   },
   data() {
     return {
+      choosePayment : true,
+      activeMethod: null,
       mehtodsPayment: [],
       dataJAzuay: {
         code: '',
+      },
+      rulesJAzuay: {
+        code: [
+          { required: true, message: 'Requerido', trigger: ['blur', 'change'] },
+          { type: 'number', message: 'Ingrese números' }
+        ],
       },
       dataCacpeg: {
         name: '',
         code: '',
       },
+      rulesCacpeg: {
+        name: [
+          { required: true, message: 'Requerido', trigger: ['blur', 'change'] },
+          { min: 3, max: 50, message: 'Tamaño máximo 50 caracteres', trigger: ['blur', 'change'] }
+        ],
+        code: [
+          { required: true, message: 'Requerido', trigger: ['blur', 'change'] },
+          { type: 'number', message: 'Ingrese números' }
+        ],
+      },
       isComponentValid: false,
-      rules: {
+      rulesDefault: {
         nombre: [
-          { required: true, message: 'Requerido', trigger: 'blur' },
-          { min: 3, max: 50, message: 'Tamaño máximo 50 caracteres', trigger: 'blur' }
+          { required: true, message: 'Requerido', trigger: ['blur', 'change'] },
+          { min: 3, max: 50, message: 'Tamaño máximo 50 caracteres', trigger: ['blur', 'change'] }
         ],
         apellido: [
-          { required: true, message: 'Requerido', trigger: 'blur' },
-          { min: 3, max: 50, message: 'Tamaño máximo 50 caracteres', trigger: 'blur' }
+          { required: true, message: 'Requerido', trigger: ['blur', 'change'] },
+          { min: 3, max: 50, message: 'Tamaño máximo 50 caracteres', trigger: ['blur', 'change'] }
         ],
         numeroTarjeta: [
-          { required: true, message: 'Requerido', trigger: 'blur' },
+          { required: true, message: 'Requerido', trigger: ['blur', 'change'] },
           { type: 'number', message: 'Ingrese números' }
         ],
         date: [
-          { required: true, message: 'Requerido', trigger: 'blur' },
+          { required: true, message: 'Requerido', trigger: ['blur', 'change'] },
           { type: 'number', message: 'Ingrese números' },
         ],
         cvv: [
-          { required: true, message: 'Requerido', trigger: 'blur' },
+          { required: true, message: 'Requerido', trigger: ['blur', 'change'] },
           { type: 'number', message: 'Ingrese números' },
         ],
       },
@@ -167,61 +215,53 @@ export default {
   },
   watch: {
     "mehtodsPayment.active": function(val) {
-      _.each(this.mehtodsPayment, (p, index)=>{
-        if(index != val)
+      this.activeMethod  = null;
+      _.each(this.mehtodsPayment, (p, index) => {
+        if (index != val)
           p.active = false;
-        else
+        else {
           p.active = true;
+          this.activeMethod = index;
+          this.choosePayment = true;
+          this.$emit("changeMethod", p);
+
+        }
 
       })
     },
-    "data.nombre": function(val) {
-      this.submitForm();
-      this.data.valid = this.isComponentValid
-
-    },
-    "data.apellido": function(val) {
-      this.submitForm();
-      this.data.valid = this.isComponentValid
-    },
-    "data.numeroTarjeta": function(val) {
-      this.submitForm();
-      this.data.valid = this.isComponentValid
-    },
-    "data.mes": function(val) {
-      this.submitForm();
-      this.data.valid = this.isComponentValid
-    },
-    "data.anio": function(val) {
-      this.submitForm();
-      this.data.valid = this.isComponentValid
-    },
-    "data.anio": function(val) {
-      this.submitForm();
-      this.data.valid = this.isComponentValid
-    },
   },
   methods: {
-    hanlderChangeChk(item){
-      console.log(item)
-    },
-    submitForm() {
-      this.$refs.ruleForm.validate((valid) => {
-        if (valid) {
-          console.log("válido")
-
-          return true;
-        } else {
-          this.isComponentValid = false;
-          return false;
-        }
+    getIndexMehtod(val) {
+      let methodFounded = _.filter(this.mehtodsPayment, method => {
+        return method.value == val;
       });
+      return methodFounded[0].index;
+    },
+    showIfExistMethod(val) {
+      let methodFounded = _.filter(this.mehtodsPayment, method => {
+        return method.value == val;
+      });
+      return methodFounded.length == 1;
+    },
+    hanlderChangeChk(item) {
+      //console.log(item)
     },
     validPayment() {
+      let whatForm = this.activeMethod !== null ? this.mehtodsPayment[this.activeMethod].value : null;
+      console.log(this.activeMethod )
       return new Promise((resolve, reject) => {
-        this.$refs.ruleForm.validate((valid) => {
-          resolve(valid);
-        });
+        if (whatForm) {
+          this.$refs[whatForm].validate((valid) => {
+            resolve(valid);
+          });
+          this.choosePayment = true;
+
+        } else {
+          this.choosePayment = false;
+          resolve(false);
+
+        }
+
       });
 
     }

@@ -30,6 +30,7 @@ export default {
   created() {
 
 
+
   },
   mounted(){
     //setTimeout(function(){this.stopWait = true }, 500);

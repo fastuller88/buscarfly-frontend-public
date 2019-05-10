@@ -54,8 +54,6 @@ export default {
       colorBussy: "gris4",
       colorIsWatching: "applecore2",
       positionColor: 0,
-      idBooking: '',
-      userId: '',
     }
   },
   watch: {
@@ -104,11 +102,13 @@ export default {
         }
       };
 
+      // console.log(formData)
+
       if (!this.data.isOcupado && !this.data.seleccionado) {
 
 
 
-        console.log(this.$parent.$data)
+        // console.log(this.$parent.$data)
         if (this.$parent.$data.countSeatSelected < 5) {
           this.data.seleccionado = true;
           this.$emit("loading", true);
@@ -171,9 +171,8 @@ export default {
     },    
   },
   mounted() {
-    this.idBooking = this.$route.query.id;
-    this.userId = localStorage.getItem('userId');
     //console.log("selecionado seat " + this.data.seleccionado)
+    // console.log(this.data.seleccionado)
     if (this.data.seleccionado)
       this.color = this.colorsTransition[1];
   }

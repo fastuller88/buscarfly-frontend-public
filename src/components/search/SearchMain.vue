@@ -209,7 +209,7 @@
             <!--             <v-btn large block color="buscar" height=30 dark @click="buscarViajes" class="round">
               Buscar
             </v-btn> -->
-            <v-btn large @click="buscarViajes" block dark style="height:50px;" class="btn-pri radius">Buscar</v-btn>
+            <v-btn large @click="buscarViajes" block dark style="height:50px;" class="btn-pri">Buscar</v-btn>
           </v-flex>
         </v-layout>
       </v-container>
@@ -284,19 +284,11 @@ export default {
   },
 
   watch: {
-    search_desde(val) {
-      val && this.querySelectionsDesde(val);
-    },
-    search_hasta(val) {
-      val && this.querySelectionsHasta(val);
-    },
     origen(val) {
-      this.querySelectionsDesde(val);
-      this.seleccionado_lugar_desde = val;
+      //this.seleccionado_lugar_desde = val;
     },
     destino(val) {
-      this.querySelectionsHasta(val);
-      this.seleccionado_lugar_hasta = val;
+      //this.seleccionado_lugar_hasta = val;
     },
     fechaSalida(val) {
       this.dateSalida = this.minDate = moment(val, 'DD-MM-YYYY').format(
@@ -314,7 +306,8 @@ export default {
   },
   methods: {
     querySelectionsDesde(v) {
-      // console.log(v)
+
+      console.log(v)
       // this.lugares_desde = this.resultado_lugares.filter(e => {
       //   return (e || '').toLowerCase().indexOf((v.county || '').toLowerCase()) > -1;
       // });
@@ -388,26 +381,15 @@ export default {
     loadPlaces() {
       axios.get(this.serviceTour.url_service + 'places', this.config)
         .then(response => {
-          // console.log(response)
+          // console.log(localStorage.getItem('seleccionado_lugar_hasta'))
 
           this.resultado_lugares = response.data;
 
           if (localStorage.getItem('seleccionado_lugar_desde')) {
-            this.querySelectionsDesde(
-              localStorage.getItem('seleccionado_lugar_desde')
-            );
-            this.seleccionado_lugar_desde = localStorage.getItem(
-              'seleccionado_lugar_desde'
-            );
+              this.seleccionado_lugar_desde =  JSON.parse(localStorage.getItem('seleccionado_lugar_desde'));
           }
-
           if (localStorage.getItem('seleccionado_lugar_hasta')) {
-            this.querySelectionsHasta(
-              localStorage.getItem('seleccionado_lugar_hata')
-            );
-            this.seleccionado_lugar_hasta = localStorage.getItem(
-              'seleccionado_lugar_hasta'
-            );
+            this.seleccionado_lugar_hasta =  JSON.parse(localStorage.getItem('seleccionado_lugar_hasta'));
           }
         })
         .catch(e => {
@@ -460,14 +442,7 @@ export default {
 
 
 
-.btn-pri {
-  background: linear-gradient(#aeb7ff, #5468ff);
-  box-shadow: 0 7px 13px -3px rgba(45, 35, 66, 0.3), 0 2px 4px 0 rgba(45, 35, 66, 0.4), inset 0 -2px 0 0 #4b58ba;
-  text-shadow: 0 1px 0 #4b5ef0;
-  text-transform: capitalize !important;
-  font-size: 15px ! important;
-  /*  border-radius:9999px;*/
-}
+
 
 
 

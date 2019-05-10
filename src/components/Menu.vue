@@ -14,7 +14,7 @@
               </v-list-tile-content>
             </v-list-tile>
           </v-flex>
-<!--           <v-flex xs12 text-xs-center>
+          <!--           <v-flex xs12 text-xs-center>
             <v-list-tile @click="$router.push('/features')">
               <v-list-tile-content>
                 <v-list-tile-title class="title white--text text-xs-center">SABER MÁS</v-list-tile-title>
@@ -49,10 +49,8 @@
             <v-flex style="margin:auto" pr-3>
               <router-link to="/" class="caja-logo2 pr-3">
                 <v-layout row wrap>
-         
-                    <!-- <Logo size="33px" fillColor="#431195"></Logo> -->
-                    <span :class="'logonegativo font-weight-black ' +color">{{APP_NAME}}</span>
-
+                  <!-- <Logo size="33px" fillColor="#431195"></Logo> -->
+                  <span :class="'logonegativo font-weight-black ' +color">{{APP_NAME}}</span>
                 </v-layout>
               </router-link>
             </v-flex>
@@ -65,19 +63,21 @@
         <v-flex hidden-sm-and-up class="text-xs-right">
           <v-toolbar-side-icon color="white" @click.stop="drawer = !drawer"></v-toolbar-side-icon>
         </v-flex>
-        <v-flex hidden-xs-only class="text-xs-right" v-if="$route.path != '/account/login'
-        && $route.path != '/account/reset-password'
-        && $route.path != '/account/reset'
-        ">
-          <v-toolbar color="transparent" flat>
-            <v-spacer></v-spacer>
-            <v-toolbar-items>
-<!--               <v-btn @click="$router.push('/features')" class="textpres--text" flat>Saber más</v-btn> -->
-              <!--               <v-btn @click="$router.push('/doc')" class="textpres--text" flat>Documentación</v-btn> -->
-<!--               <v-btn @click="$router.push('/account/signup')" class="textpres--text" flat>CREAR UNA CUENTA</v-btn>
-              <v-btn @click="$router.push('/account/login')" class="textpres--text" flat>Iniciar sesión</v-btn> -->
-            </v-toolbar-items>
-          </v-toolbar>
+        <div hidden-xs-only class="text-xs-right" style="max-width='250px">
+          <v-spacer></v-spacer>
+          <v-layout column wrap v-show="logoPartner && logoPartner!='none'" align-center justify-center>
+            <v-flex xs12>
+              <small class="gris--text">Asociado con</small>
+            </v-flex>
+            <v-flex xs12>
+              <img height="45px" :src="logoPartner"></img>
+            </v-flex>
+          </v-layout>
+        </div>
+
+
+
+
           <!--            <el-dropdown class="ml-3">
               <a href="/account/login">
                 <span class="el-dropdown-link">Iniciar sesión
@@ -116,12 +116,14 @@
                 <el-dropdown-item :command="idioma[2].nombre">{{idioma[2].nombre}}</el-dropdown-item>
               </el-dropdown-menu>
             </el-dropdown> -->
-        </v-flex>
+
+
+
+
       </v-toolbar>
     </div>
   </div v-if="$route.path == '/admin'">
 </template>
-
 <script>
 require('../../static/css/style.css')
 import Logo from "../../static/img/icons/tururuta.vue"
@@ -132,6 +134,7 @@ export default {
   props: {
     // isOcupado: {default: false, type: Boolean},
     color: { default: 'white--text', type: String },
+    logoPartner: { default: 'none', type: String },
   },
   components: {
     Logo,
@@ -169,7 +172,6 @@ export default {
 };
 
 </script>
-
 <style scoped>
 .color-fondo {
   background: linear-gradient(302deg, #060f2c, #3e3a6b) ! important;
@@ -220,15 +222,14 @@ a {
   height: 100px;
 }
 
-  .logonegativo{
-    font-family: 'Dosis',sans-serif;
-    font-size: 45px ! important;
-    /*letter-spacing: -.07em ! important;*/
-    font-weight: 300;
-    /*font-style: italic;*/
-    color: #fff;
-    padding: 5px;
-  }
-
+.logonegativo {
+  font-family: 'Dosis', sans-serif;
+  font-size: 45px ! important;
+  /*letter-spacing: -.07em ! important;*/
+  font-weight: 300;
+  /*font-style: italic;*/
+  color: #fff;
+  padding: 5px;
+}
 
 </style>

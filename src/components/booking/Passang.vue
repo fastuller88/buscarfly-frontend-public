@@ -1,58 +1,55 @@
 <template>
-  <el-form :model="data" :rules="rules" ref="ruleForm">
-    <v-layout row wrap>
-      <v-flex xs12 mb-3>
-        <v-icon color="textpres">event_seat</v-icon><span class="title"> {{data.seat}}</span>
-        <br />
-        <span class="body-2 textpres2--text" v-if="!isMain"> <v-icon small color="textpres2">person</v-icon> Pasajero </span>
-        <span class="body-2 textpres2--text" v-if="isMain"> <v-icon small color="textpres2">person</v-icon> Pasajero Principal</span>
-      </v-flex>
-      <v-flex xs12 md6 pr-3>
-        <span class="body-1 textpres2--text">Nombres</span>     
-<!--         <v-text-field
-          outline
-          :rules="[rules2.required]"
-          name="name"
-          placeholder=""
-          single-line
-          id="id"
-        ></v-text-field> -->
-        <el-form-item prop="nombre">
-          <el-input v-model="data.nombre" clearable>
-          </el-input>
-        </el-form-item>
-      </v-flex>
-      <v-flex xs12 md6 pr-3>
-        <span class="body-1 textpres2--text">Apellidos</span>
-        <el-form-item prop="apellido">
-          <el-input v-model="data.apellido" clearable>
-          </el-input>
-        </el-form-item>
-      </v-flex>
-      <v-flex xs12 md6 pr-3>
-        <span class="body-1 textpres2--text">Tipo identificación</span>
-        <el-form-item prop="tipo_identificacion">
-          <el-select v-model="data.tipo_identificacion" placeholder="" style="width:100%; margin-top:2px">
-            <el-option v-for="item in options" :key="item.alpha3Code" :label="item.label" :value="item.value">
-            </el-option>
-          </el-select>
-        </el-form-item>
-      </v-flex>
-      <v-flex xs12 md6 pr-3>
-        <v-flex xs12><span class="body-1 textpres2--text">Número identificación</span></v-flex>
-        <el-form-item prop="identifiacion">
-          <el-input v-model="data.identifiacion" clearable>
-          </el-input>
-        </el-form-item>
-      </v-flex>
-      <v-flex xs12 md6 pr-3 >
-        <v-flex xs12><span class="body-1 textpres2--text">Email</span></v-flex>
-        <el-form-item prop="email">
-          <el-input v-model="data.email" clearable>
-          </el-input>
-        </el-form-item>
-      </v-flex>
-<!--       <v-flex xs12 md6 pr-3>
+  <div>
+    <el-form :model="data" :rules="rulesMain" ref="passMain" v-if="isMain">
+      <v-layout row wrap>
+        <v-flex xs12 mb-3>
+          <v-icon color="textpres">event_seat</v-icon><span class="title"> {{data.seat}}</span>
+          <br />
+          <span class="body-2 textpres2--text" v-if="!isMain">
+            <v-icon small color="textpres2">person</v-icon> Pasajero
+          </span>
+          <span class="body-2 textpres2--text" v-if="isMain">
+            <v-icon small color="textpres2">person</v-icon> Pasajero Principal
+          </span>
+        </v-flex>
+        <v-flex xs12 md6 pr-3>
+          <span class="body-1 textpres2--text">Nombres</span>
+          <el-form-item prop="nombre">
+            <el-input v-model="data.nombre" clearable>
+            </el-input>
+          </el-form-item>
+        </v-flex>
+        <v-flex xs12 md6 pr-3>
+          <span class="body-1 textpres2--text">Apellidos</span>
+          <el-form-item prop="apellido">
+            <el-input v-model="data.apellido" clearable>
+            </el-input>
+          </el-form-item>
+        </v-flex>
+        <v-flex xs12 md6 pr-3>
+          <span class="body-1 textpres2--text">Tipo identificación</span>
+          <el-form-item prop="tipo_identificacion">
+            <el-select v-model="data.tipo_identificacion" placeholder="" style="width:100%; margin-top:2px">
+              <el-option v-for="item in options" :key="item.alpha3Code" :label="item.label" :value="item.value">
+              </el-option>
+            </el-select>
+          </el-form-item>
+        </v-flex>
+        <v-flex xs12 md6 pr-3>
+          <v-flex xs12><span class="body-1 textpres2--text">Número identificación</span></v-flex>
+          <el-form-item prop="identifiacion">
+            <el-input v-model="data.identifiacion" clearable>
+            </el-input>
+          </el-form-item>
+        </v-flex>
+        <v-flex xs12 md6 pr-3>
+          <v-flex xs12><span class="body-1 textpres2--text">Email</span></v-flex>
+          <el-form-item prop="email">
+            <el-input v-model="data.email" clearable>
+            </el-input>
+          </el-form-item>
+        </v-flex>
+        <!--       <v-flex xs12 md6 pr-3>
         <span class="body-1 textpres2--text">Tipo pasajero</span>
         <el-form-item prop="types_passenger">
           <el-select v-model="data.tipo_pasajero" placeholder="" style="width:100%; margin-top:2px">
@@ -61,17 +58,70 @@
           </el-select>
         </el-form-item>
       </v-flex> -->
-    </v-layout>
-  </el-form>
+      </v-layout>
+    </el-form>
+    <el-form :model="data" :rules="rulesOther" ref="passOther" v-else>
+      <v-layout row wrap>
+        <v-flex xs12 mb-3>
+          <v-icon color="textpres">event_seat</v-icon><span class="title"> {{data.seat}}</span>
+          <br />
+          <span class="body-2 textpres2--text" v-if="!isMain">
+            <v-icon small color="textpres2">person</v-icon> Pasajero
+          </span>
+          <span class="body-2 textpres2--text" v-if="isMain">
+            <v-icon small color="textpres2">person</v-icon> Pasajero Principal
+          </span>
+        </v-flex>
+        <v-flex xs12 md6 pr-3>
+          <span class="body-1 textpres2--text">Nombres</span>
+          <el-form-item prop="nombre">
+            <el-input v-model="data.nombre" clearable>
+            </el-input>
+          </el-form-item>
+        </v-flex>
+        <v-flex xs12 md6 pr-3>
+          <span class="body-1 textpres2--text">Apellidos</span>
+          <el-form-item prop="apellido">
+            <el-input v-model="data.apellido" clearable>
+            </el-input>
+          </el-form-item>
+        </v-flex>
+        <v-flex xs12 md6 pr-3>
+          <span class="body-1 textpres2--text">Tipo identificación</span>
+          <el-form-item prop="tipo_identificacion">
+            <el-select v-model="data.tipo_identificacion" placeholder="" style="width:100%; margin-top:2px">
+              <el-option v-for="item in options" :key="item.alpha3Code" :label="item.label" :value="item.value">
+              </el-option>
+            </el-select>
+          </el-form-item>
+        </v-flex>
+        <v-flex xs12 md6 pr-3>
+          <v-flex xs12><span class="body-1 textpres2--text">Número identificación</span></v-flex>
+          <el-form-item prop="identifiacion">
+            <el-input v-model="data.identifiacion" clearable>
+            </el-input>
+          </el-form-item>
+        </v-flex>
+        <!--       <v-flex xs12 md6 pr-3>
+        <span class="body-1 textpres2--text">Tipo pasajero</span>
+        <el-form-item prop="types_passenger">
+          <el-select v-model="data.tipo_pasajero" placeholder="" style="width:100%; margin-top:2px">
+            <el-option v-for="item in types_passenger" :key="item.alpha3Code" :label="item.label" :value="item.value">
+            </el-option>
+          </el-select>
+        </el-form-item>
+      </v-flex> -->
+      </v-layout>
+    </el-form>
+  </div>
 </template>
 <script>
 //import axios from 'axios';
 
 export default {
   props: {
-    // isOcupado: {default: false, type: Boolean},
     isMain: { default: false, type: Boolean },
-    data: { type: Object }
+    data: { type: Object },
   },
   data() {
     return {
@@ -84,24 +134,44 @@ export default {
         }
       },
 
-      rules: {
+      rulesMain: {
         nombre: [
-          { required: true, message: 'Requerido', trigger: ['blur', 'change']},
+          { required: true, message: 'Requerido', trigger: ['blur', 'change'] },
           { min: 3, max: 50, message: 'Tamaño máximo 50 caracteres', trigger: ['blur', 'change'] }
         ],
         apellido: [
-          { required: true, message: 'Requerido', trigger: ['blur', 'change']},
-          { min: 3, max: 50, message: 'Tamaño máximo 50 caracteres', trigger:  ['blur', 'change']}
+          { required: true, message: 'Requerido', trigger: ['blur', 'change'] },
+          { min: 3, max: 50, message: 'Tamaño máximo 50 caracteres', trigger: ['blur', 'change'] }
         ],
         email: [
-           { required: true, message: 'Requerido', trigger: ['blur', 'change']},
-           { type: 'email', message: 'Formato incorrecto', trigger: ['blur', 'change'] }
+          { required: true, message: 'Requerido', trigger: ['blur', 'change'] },
+          { type: 'email', message: 'Formato incorrecto', trigger: ['blur', 'change'] }
         ],
         pais: [
           // { required: true, message: 'Requerido', trigger: 'blur, change' }
         ],
         identifiacion: [
-          { required: true, message: 'Requerido', trigger: ['blur', 'change']}
+          { required: true, message: 'Requerido', trigger: ['blur', 'change'] }
+        ],
+        tipo_identificacion: [
+          { required: true, message: 'Requerido', trigger: ['blur, change'] }
+        ],
+
+      },
+      rulesOther: {
+        nombre: [
+          { required: true, message: 'Requerido', trigger: ['blur', 'change'] },
+          { min: 3, max: 50, message: 'Tamaño máximo 50 caracteres', trigger: ['blur', 'change'] }
+        ],
+        apellido: [
+          { required: true, message: 'Requerido', trigger: ['blur', 'change'] },
+          { min: 3, max: 50, message: 'Tamaño máximo 50 caracteres', trigger: ['blur', 'change'] }
+        ],
+        pais: [
+          // { required: true, message: 'Requerido', trigger: 'blur, change' }
+        ],
+        identifiacion: [
+          { required: true, message: 'Requerido', trigger: ['blur', 'change'] }
         ],
         tipo_identificacion: [
           { required: true, message: 'Requerido', trigger: ['blur, change'] }
@@ -127,7 +197,7 @@ export default {
       }, {
         value: 'senior',
         label: 'Tercera edad'
-      },{
+      }, {
         value: 'special',
         label: 'Discapacitado'
       }],
@@ -136,41 +206,38 @@ export default {
       loading: false,
     }
   },
-  watch: {
-    "data.nombre": function(val) {
-      this.submitForm();
-      this.data.valid = this.isComponentValid
+  // watch: {
+  //   "data.nombre": function(val) {
+  //     this.submitForm();
+  //     this.data.valid = this.isComponentValid
 
-    },
-    "data.apellido": function(val) {
-      this.submitForm();
-      this.data.valid = this.isComponentValid
-    },
-    "data.email": function(val) {
-      this.submitForm();
-      this.data.valid = this.isComponentValid
-    },
-    "data.tipo_identificacion": function(val){
-      this.submitForm();
-      this.data.valid = this.isComponentValid
-    },    
-    "data.tipo_pasajero": function(val){
-      this.submitForm();
-      this.data.valid = this.isComponentValid
-      this.$emit("updatePassanger", true);
-    }
+  //   },
+  //   "data.apellido": function(val) {
+  //     this.submitForm();
+  //     this.data.valid = this.isComponentValid
+  //   },
+  //   "data.email": function(val) {
+  //     this.submitForm();
+  //     this.data.valid = this.isComponentValid
+  //   },
+  //   "data.tipo_identificacion": function(val) {
+  //     this.submitForm();
+  //     this.data.valid = this.isComponentValid
+  //   },
+  //   "data.tipo_pasajero": function(val) {
+  //     this.submitForm();
+  //     this.data.valid = this.isComponentValid
+  //     this.$emit("updatePassanger", true);
+  //   }
 
-  },
+  // },
   methods: {
-    submitForm() {
-      this.$refs.ruleForm.validate((valid) => {
-        if (valid) {
-          this.isComponentValid = true;
-          return true;
-        } else {
-          this.isComponentValid = false;
-          return false;
-        }
+    valid() {
+      return new Promise((resolve, reject) => {
+        let whatForm = this.isMain ? 'passMain' : 'passOther';
+        this.$refs[whatForm].validate((valid) => {
+          resolve(valid);
+        });
       });
     },
     remoteMethod(query) {
@@ -216,19 +283,32 @@ export default {
 .el-input__inner {
   border: 1px solid #fff;
   border-radius: 8px ! important;
-  background-color: #f1f2f6 ! important;  
-}
-.el-form-item.is-success .el-input__inner, .el-form-item.is-success .el-input__inner:focus, .el-form-item.is-success .el-textarea__inner, .el-form-item.is-success .el-textarea__inner:focus {
-    border: 1px solid #fff;
-}
-el-form-item.is-success .el-input__inner, .el-form-item.is-success .el-input__inner:focus, .el-form-item.is-success .el-textarea__inner, .el-form-item.is-success .el-textarea__inner:focus {
-    border-color: #425486  ! important;
+  background-color: #f1f2f6 ! important;
 }
 
-.el-form-item.is-error .el-input__inner, .el-form-item.is-error .el-input__inner:focus, .el-form-item.is-error .el-textarea__inner, .el-form-item.is-error .el-textarea__inner:focus, .el-message-box__input input.invalid, .el-message-box__input input.invalid:focus {
-    border-color: #df1b0a ! important;
-    background-color: #fff2f1 ! important;
-    color: #425486 ! important;
+.el-form-item.is-success .el-input__inner,
+.el-form-item.is-success .el-input__inner:focus,
+.el-form-item.is-success .el-textarea__inner,
+.el-form-item.is-success .el-textarea__inner:focus {
+  border: 1px solid #fff;
+}
+
+el-form-item.is-success .el-input__inner,
+.el-form-item.is-success .el-input__inner:focus,
+.el-form-item.is-success .el-textarea__inner,
+.el-form-item.is-success .el-textarea__inner:focus {
+  border-color: #425486 ! important;
+}
+
+.el-form-item.is-error .el-input__inner,
+.el-form-item.is-error .el-input__inner:focus,
+.el-form-item.is-error .el-textarea__inner,
+.el-form-item.is-error .el-textarea__inner:focus,
+.el-message-box__input input.invalid,
+.el-message-box__input input.invalid:focus {
+  border-color: #df1b0a ! important;
+  background-color: #fff2f1 ! important;
+  color: #425486 ! important;
 }
 
 </style>

@@ -1,102 +1,100 @@
 <template>
-  <v-card class="elevation-0 card-resumen-summary">
-    <v-card-title primary-title>
-      <div>
-        <div class="subheading">Detalles del Viaje</div>
-        <span class="headline">{{horario.lugar_origen.county}}</span>
-        <v-icon color="grey">trending_flat</v-icon><span class="ml-2 headline">{{horario.lugar_destino.county}}</span><br />
-        <small>{{horario.tramo_corto}}</small><br />
-        <span class="title mt-1"> {{passangers.length}} </span>
-        <v-icon color="secondary">person</v-icon>
+  <div>
+    <v-card class="card-resumen-summary" color="#fff">
+      <v-card-title primary-title>
+        <div>
+          <div class="subheading">Detalles del Viaje</div>
+          <span class="subheading">{{horario.lugar_origen.county}}</span>
+          <v-icon color="grey">trending_flat</v-icon><span class="ml-2 subheading">{{horario.lugar_destino.county}}</span><br />
+          <small>{{horario.tramo_corto}}</small><br />
+          <!--         <span class="title mt-1"> {{passangers.length}} </span>
+        <v-icon color="secondary">person</v-icon> -->
+        </div>
+      </v-card-title>
+      <div class="card-resumen-summary-inside">
+        <v-layout row wrap>
+          <v-flex d-felx xs6 text-xs-left>
+            <img v-show="horario.company.logo" height="22px" :src="horario.company.logo"></img><br />
+          </v-flex>
+          <v-flex d-felx xs6 text-xs-right>
+            <span class="subheading font-weight-bold">{{horario.company.name}}</span>
+          </v-flex>
+          <v-flex xs12 text-xs-right>
+            <span v-if="horario.unity.number" class="subheading">Unidad N° {{horario.unity.number}}</span>
+            <el-alert :closable="false" v-else title="Transporte no asignado" type="error">
+            </el-alert>
+          </v-flex>
+          <v-flex xs12>
+            <span class="subheading">{{fechaSalidaConvert}}</span>
+          </v-flex>
+          <v-flex xs12>
+            <span class="title">{{horario.departure}} - </span><span class="title">{{arrivalTime}}</span>
+          </v-flex>
+        </v-layout>
       </div>
-    </v-card-title>
-    <div class="card-resumen-summary-inside">
-      <v-layout row wrap>
-        <v-flex d-felx xs6 text-xs-left>
-          <img v-show="horario.company.logo" height="45px" :src="horario.company.logo"></img><br />
-        </v-flex>
-        <v-flex d-felx xs6 text-xs-right>
-          <span class="subheading">{{horario.company.name}}</span>
-        </v-flex>
-        <v-flex d-felx xs12 text-xs-right>
-          <span v-if="horario.unity.number" class="headline">N° {{horario.unity.number}}</span>
-          <el-alert :closable="false" v-else title="Transporte no asignado" type="error">
-          </el-alert>
-        </v-flex>
-        <v-flex xs12 mt-2>
-          <span class="subheading">{{fechaSalidaConvert}}</span>
-        </v-flex>
-        <v-flex xs12 mt-3>
-          <span class="title">{{horario.departure}} - </span><span class="title">{{arrivalTime}}</span>
-        </v-flex>
-      </v-layout>
-    </div>
-    <div class="card-resumen-summary-inside">
-      <v-layout row wrap>
-        <!--         <v-flex xs9 class="caja-valores">
+    </v-card>
+    <v-card class="card-resumen-summary mt-3 mb-2" color="#fff">
+      <v-card-title primary-title>
+          <!--         <v-flex xs9 class="caja-valores">
           <span class="caption">Pasajes ({{passangers.length}})</span><br /><br />
         </v-flex> -->
-        <!--         <v-flex xs3 class="text-xs-right caja-valores">
+          <!--         <v-flex xs3 class="text-xs-right caja-valores">
           <span class="caption">{{$n(valorTotal, 'currency') }}</span><br /><br />
         </v-flex> -->
-        <!--         <v-flex xs9 class="caja-valores">
+          <!--         <v-flex xs9 class="caja-valores">
           <span class="caption">Servicio</span><br /><br />
         </v-flex>
 
  -->
-        <v-flex xs8>
-          <span class="subheading">Boletos: {{textTypesPassanger}}
-            <!-- <span class="caption">(incluido impuestos)</span> -->
-          </span>
-        </v-flex>
-        <v-flex xs4 class="text-xs-right caja-valores">
-          <span class="title">{{currency}} {{valorTotal}}</span>
-        </v-flex>
-        <v-flex xs8>
-          <span class="subheading">Impuestos:
-            <!-- <span class="caption">(incluido impuestos)</span> -->
-          </span>
-        </v-flex>
-        <v-flex xs4 class="text-xs-right caja-valores">
-          <span class="title">{{currency}} {{feed}}</span>
-        </v-flex>
-      </v-layout>
-    </div>
-    <div class="card-resumen-summary-inside">
-      <v-layout row wrap>
-        <v-flex xs8>
-          <span class="subheading negrita">Total:
-            <!-- <span class="caption">(incluido impuestos)</span> -->
-          </span>
-        </v-flex>
-        <v-flex xs4 class="text-xs-right caja-valores">
-          <span class="title negrita">{{currency}} {{valorPagar}}</span>
-        </v-flex>
-      </v-layout>
-    </div>
-
-  </v-card>
+          <v-flex xs8>
+            <span class="subheading">Boletos: {{textTypesPassanger}}
+              <!-- <span class="caption">(incluido impuestos)</span> -->
+            </span>
+          </v-flex>
+          <v-flex xs4 class="text-xs-right caja-valores">
+            <span class="title">{{currency}} {{valorTotal}}</span>
+          </v-flex>
+          <v-flex xs8>
+            <span class="subheading">Impuestos:
+              <!-- <span class="caption">(incluido impuestos)</span> -->
+            </span>
+          </v-flex>
+          <v-flex xs4 class="text-xs-right caja-valores">
+            <span class="title">{{currency}} {{fee}}</span>
+          </v-flex>
+          <v-flex xs8>
+            <span class="subheading negrita">Total:
+              <!-- <span class="caption">(incluido impuestos)</span> -->
+            </span>
+          </v-flex>
+          <v-flex xs4 class="text-xs-right caja-valores">
+            <span class="title negrita">{{currency}} {{valorPagar}}</span>
+          </v-flex>
+        </v-layout>
+      </v-card-title>
+    </v-card>
+  </div>
 </template>
 <script>
 import moment from 'moment'
-import { URLWEB, FEED_BANK, FEED_PASA, IVA, FEED_BCF } from '../../app.config';
+import { URLWEB, TOKEN_BCF, HTTP } from '../../app.config';
 import { _ } from 'underscore';
 
 export default {
   components: {
 
   },
-  props: ['horario', 'passangers', 'currency', 'method'],
+  props: ['horario', 'passangers', 'currency', 'method', 'modal'],
   data() {
     return {
+      settings: null,
       lenguaje: 'es',
       url: 'https://tururuta.com/upload/',
-      feed: 0,
+      fee: 0,
+      FEED_BCF: 0,
+      IVA: 0,
+      feesMethod: null,
       valorTotal: 0,
-      total_transaccion_banco: 0,
-      total_comision_pasarela: 0,
-      total_comision_banco: 0,
-      total_servicio_bcf:0,
       listPrices: [],
       textTypesPassanger: '',
       typesPassenger: [{
@@ -119,29 +117,21 @@ export default {
     }
   },
   watch: {
-    valorTotal:function(val){
-      //TODO: PASAR EL MOETODO Y TODOS LOS DATOS DE LAS OPCIONES DE PAGO POR PRAMETRO AL SUMMARY
-      console.log(FEED_BANK[this.method])
-      //////BANCOS//////////
-      this.total_comision_banco = parseFloat(val) * parseFloat(FEED_BANK[this.method]);
-      this.total_transaccion_banco = parseFloat(val) + parseFloat(this.total_comision_banco);
-      console.log("bancos " + this.total_comision_banco);
+    method: function(val) {
+      //console.log(val)
+      let method = _.filter(val.modal_payment, mpy => {
+        return mpy.modal == this.modal;
+      })
+      this.feesMethod = method[0].fees;
 
-      ////PASARELA/////////
-      this.total_comision_pasarela = (this.total_transaccion_banco * FEED_PASA[this.method]) +
-      ((this.total_transaccion_banco * FEED_PASA[this.method]) * IVA);
-      console.log("total pasarela" + this.total_comision_pasarela)
-
-      ///TURURUTA/////////////////
-      this.total_servicio_bcf = (FEED_BCF * val) + ((FEED_BCF * val)*IVA);
-      console.log("BCF " + this.total_servicio_bcf);
-
-      //*******************
-      let total_por_servicios = this.total_comision_banco + this.total_comision_pasarela + this.total_servicio_bcf;
-      let valor_boleto_internet = val + total_por_servicios;
+      //console.log(this.feesMethod)
+      this.calculateTotalValue(this.valorTotal);
 
 
-      this.feed = total_por_servicios.toFixed(2);
+    },
+    valorTotal: function(val) {
+      this.calculateTotalValue(val);
+
     },
     passangers: function() {
       this.reviewPrices();
@@ -153,7 +143,7 @@ export default {
     },
     valorPagar: function() {
       // `this` points to the vm instance
-      let valor = parseFloat(this.valorTotal) + parseFloat(this.feed);
+      let valor = parseFloat(this.valorTotal) + parseFloat(this.fee);
       return valor.toFixed(2);
     },
     fechaSalidaConvert: function() {
@@ -166,6 +156,38 @@ export default {
     }
   },
   methods: {
+    getTotal(){
+      return this.valorPagar;
+    },
+    calculateTotalValue(val) {
+      let totalFeeMethod = 0;
+
+      let setting = [];
+
+      _.each(this.feesMethod, feeM => {
+        if (feeM.more) {
+          setting = _.filter(this.settings, setting => {
+            return setting.name == feeM.more
+          });
+        } else {
+          setting = [];
+        }
+
+        let more = setting.length == 1 && feeM.more ? setting[0].value : '0';
+        totalFeeMethod = totalFeeMethod + (feeM.value * val + (feeM.value * val * more));
+
+      });
+
+      //console.log("total", totalFeeMethod)
+      //console.log(this.FEED_BCF , this.FEED_BCF, this.IVA);
+
+      let totalServicieBcf = (this.FEED_BCF * val) + ((this.FEED_BCF * val) * this.IVA);
+      //console.log(totalServicieBcf);
+
+      this.fee = (totalServicieBcf + totalFeeMethod).toFixed(2);
+      this.$emit("updateTotalToPay", this.valorPagar);
+      //console.log(this.method)      
+    },
     reviewPrices() {
       this.textTypesPassanger = '',
         this.listPrices = [];
@@ -207,19 +229,46 @@ export default {
       //console.log(this.textTypesPassanger)
 
     },
+    loadSettings() {
+      HTTP.get('buscarfly/settings', {
+          headers: {
+            Authorization: 'Bearer ' + TOKEN_BCF
+          }
+        })
+        .then(res => {
+          this.settings = res.data;
+          let ivaEcuador = _.filter(this.settings, setting => {
+            return setting.name == 'iva_ecuador'
+          });
+          this.IVA = ivaEcuador[0].value;
+          let feeBCF = _.filter(this.settings, setting => {
+            return setting.name == 'fee_bcf'
+          });
+          this.FEED_BCF = feeBCF[0].value;
+        })
+        .catch(e => {
+          console.log(e)
+        })
+
+
+    }
   },
   mounted: function() {
-    moment.locale(this.lenguaje);
     this.reviewPrices()
+
+  },
+  created: function() {
+    this.loadSettings();
+    moment.locale(this.lenguaje);
   }
 };
 
 </script>
 <style scoped>
 .card-resumen-summary {
-  background-color: #f2f2f2 ! important;
-  border-radius: 6px ! important;
-  padding-bottom: 10px ! important;
+  border-radius: 12px ! important;
+  padding-bottom: 1px ! important;
+  color: #3a416f;
 }
 
 .card-resumen-summary-inside {

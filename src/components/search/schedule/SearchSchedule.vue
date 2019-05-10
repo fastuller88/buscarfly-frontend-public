@@ -20,13 +20,6 @@
                   <v-card flat class='pa-1 elevation-0'>
                     <v-layout row wrap>
                       <v-flex xs12 sm4 md4 lg4>
-                        <!--                   <el-autocomplete clearable popper-class="my-autocomplete" placeholder="Desde: Ciudad O Lugar" v-model="seleccionado_lugar_desde" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectOrigin" size='large' style="width:100%"></el-autocomplete> -->
-                        <!--                         <el-select size='large' filterable style="width:100%" @change="handleSelectOrigin" v-model="seleccionado_lugar_desde" placeholder="Desde: Ciudad O Lugar">
-                          <el-option v-for="item in resultado_lugares" :key="item._id" :label="item.name" :value="item">
-                            <span style="float: left">{{ item.county }}</span>
-                            <span style="float: right; color: #8492a6; font-size: 13px">{{ item.nameStation }}</span>
-                          </el-option>
-                        </el-select> -->
                         <v-select prepend-inner-icon="trip_origin" @change="handleSelectOrigin" return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_desde" placeholder=" Desde: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
                           <template slot="no-data">
                             <v-list-tile>
@@ -51,14 +44,6 @@
                       <v-icon class="hidden-xs-only" @click="invertPlaces" color="primary">compare_arrows
                       </v-icon>
                       <v-flex xs12 sm4 md4 lg4>
-                        <!--                   <el-autocomplete clearable v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad O Lugar" :fetch-suggestions="querySearch" :trigger-on-focus="false" @select="handleSelectFinish" style="width:100%"></el-autocomplete>
-                 -->
-                        <!--                         <el-select size='large' filterable @change="handleSelectFinish" style="width:100%" v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad O Lugar">
-                          <el-option v-for="item in resultado_lugares" :key="item.value" :label="item.county" :value="item">
-                            <span style="float: left">{{ item.county }}</span>
-                            <span style="float: right; color: #8492a6; font-size: 13px">{{ item.nameStation }}</span>
-                          </el-option>
-                        </el-select> -->
                         <v-select @change="handleSelectFinish" prepend-inner-icon="fas fa-map-marker-alt" return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder=" Hasta: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
                           <template slot="no-data">
                             <v-list-tile>
@@ -81,7 +66,6 @@
                         </v-select>
                       </v-flex>
                       <v-flex xs12 sm2 md2 lg2>
-                        <!--                         <el-date-picker large v-model="dateSalida" type="date" style='width:100%' placeholder="Ida" format="dddd dd MMM" value-format="dd-MM-yyyy" :picker-options="pickerOptionsSalida"> -->
                         <v-menu lazy :close-on-content-click="true" v-model="menuDateSalida" transition="scale-transition" offset-y full-width>
                           <v-text-field outline single-line hide-details readonly slot="activator" label=" Salida" class="elevation-0" v-model="computedDateFormattedMomentjs" prepend-inner-icon="event"></v-text-field>
                           <v-date-picker color="primary" :min="minDate" v-model="dateSalida" locale="es" no-title scrollable actions>
@@ -886,6 +870,7 @@ export default {
 
 </script>
 <style>
+
 .theme--light.v-text-field--outline>.v-input__control>.v-input__slot:hover {
   border: 1px solid #fff ! important;
 }

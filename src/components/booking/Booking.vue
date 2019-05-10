@@ -1,6 +1,23 @@
 <template>
   <div id="booking">
-    <Menu color="primary--text"></Menu>
+    <Menu color="primary--text" :logoPartner="horario.company ? horario.company.logo : 'none'"></Menu>
+    <v-layout row wrap class="steps-booking" align-center>
+      <v-container grid-list-xs style="max-width:85%;">
+        <v-layout row wrap align-center>
+          <v-flex xs12 sm2>
+            <span :class="paso>=1 ? 'title white--text font-weight-black' : 'title gris--text font-weight-thin'">Asientos y pasajeros</span>
+          </v-flex>
+          <v-flex xs1 text-xs-center>
+            <v-layout row wrap align-center text-xs-center justify-center>
+              <v-icon small color="white">fas fa-chevron-right</v-icon>
+            </v-layout>
+          </v-flex>
+          <v-flex xs12 sm2>
+            <span :class="paso>=2 ? 'title white--text font-weight-black' : 'title gris--text font-weight-thin'">Revisión y pago</span>
+          </v-flex>
+        </v-layout>
+      </v-container>
+    </v-layout>
     <v-container grid-list-xs style="max-width:85%;">
       <v-layout row wrap>
         <!--         <v-flex xs12 mb-2>
@@ -20,7 +37,7 @@
                   <v-form ref="formPassanger" lazy-validation>
                     <v-layout row wrap>
                       <v-flex xs12 mb-4>
-                        <span class="subheading negrita">1. ASIENTOS Y PASAJEROS</span>
+                        <!-- <span class="subheading negrita">1. ASIENTOS Y PASAJEROS</span> -->
                       </v-flex>
                       <v-flex xs12 v-if="!transporteAsigado" text-xs-center>
                         <v-layout wrap>
@@ -36,13 +53,15 @@
                       </v-flex>
                       <v-flex xs12>
                         <!-- <h2 class="violetalg--text">Seleccione al menos un asiento</h2> -->
-                        <el-alert v-if=" pasajeros.length==0 && transporteAsigado" title="Seleccione al menos un asiento" type="warning">
+                        <el-alert v-if=" pasajeros.length==0 && transporteAsigado" :closable="false" title="Selecciona al menos un asiento" type="info">
                         </el-alert>
                         <!--  <LoadingCard> </LoadingCard> -->
                       </v-flex>
-                      <v-flex xs12 v-if="pasajeros.length > 0" v-for="passanger, index in pasajeros">
-                        <Passang :ref="'p'+index" :isMain="index == 0" :data="passanger" @updatePassanger="updateTypePassaanger($event)"></Passang>
-                      </v-flex>
+                      <Passang ref="p0" v-if="pasajeros.length >= 1" :isMain="true" :data="pasajeros[0]" @updatePassanger="updateTypePassaanger($event)"></Passang>
+                      <Passang ref="p1" v-if="pasajeros.length >= 2" :isMain="false" :data="pasajeros[1]" @updatePassanger="updateTypePassaanger($event)"></Passang>
+                      <Passang ref="p2" v-if="pasajeros.length >= 3" :isMain="false" :data="pasajeros[2]" @updatePassanger="updateTypePassaanger($event)"></Passang>
+                      <Passang ref="p3" v-if="pasajeros.length >= 4" :isMain="false" :data="pasajeros[3]" @updatePassanger="updateTypePassaanger($event)"></Passang>
+                      <Passang ref="p4" v-if="pasajeros.length >= 5" :isMain="false" :data="pasajeros[4]" @updatePassanger="updateTypePassaanger($event)"></Passang>
                       <v-flex xs6 mt-3 pb-5 hidden-sm-and-down>
                         <!-- <v-btn large block color="fly white--text" @click.native="siguiente">Continuar</v-btn> -->
                       </v-flex>
@@ -60,7 +79,8 @@
               </v-slide-y-transition>
             </v-flex>
             <v-flex xs12 mt-3 pb-5 hidden-md-and-up>
-              <v-btn large block v-show="paso == 1" class="button-primary" color="white--text" @click.native="siguiente">Continuar</v-btn>
+              <!-- <v-btn large block v-show="paso == 1" class="button-primary" color="white--text" @click.native="siguiente">Continuar</v-btn> -->
+              <v-btn large v-show="paso == 1" @click.native="siguiente" block dark style="height:50px;" class="btn-pri">Continuar</v-btn>
             </v-flex>
             <v-flex d-flex xs12>
               <!-- ++++++++++++++++++++++++++++ PASO 2 +++++++++++++++++++++++++++++++++ -->
@@ -107,16 +127,20 @@
                                   </div>
                                 </div>
                               </v-flex>
+                              <v-flex xs12 xs12 sm4 md11 class="font-weight-regular subheading">
+                                <el-alert :title="'Tus boletos serán eviados a: '+pasajeros[0].email" type="info" :closable="false">
+                                </el-alert>
+                              </v-flex>
                             </v-layout>
                           </v-flex>
                         </v-layout>
                       </v-card>
                     </v-flex>
                     <v-flex xs12 mt-4 mb-3>
-                      <span class="subheading negrita textpres--text">2. SELECCIONE LA FORMA DE PAGO</span>
+                      <span class="subheading negrita textpres2--text">2. SELECCIONE LA FORMA DE PAGO</span>
                     </v-flex>
                     <v-flex xs11 mb-3>
-                      <Payment :payments="payments" ref="paycomp" :data="dataPayment"></Payment>
+                      <Payment :payments="payments" ref="paycomp" :data="dataPayment" @changeMethod="handlerChangeMethod($event)"></Payment>
                     </v-flex>
                     <v-flex xs1></v-flex>
                   </v-layout>
@@ -151,16 +175,24 @@
           </v-layout>
         </v-flex>
         <v-flex xs12 sm12 md12 lg4 xl4 order-xs1 class="mt-4 pt-3">
-          <SummaryTrip method="debit" :currency="currency" :key="idSummaryTrip" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros"></SummaryTrip>
-          <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block @click.native="next" class="white--text button-primary hidden-md-and-down">CONTINUAR</v-btn>
-          <v-layout row wrap v-if="paso != 1 && paso != 3">
-            <v-flex xs12>
-              <span class="caption grey--text">Por hacer click en el botón pagar</span><br />
-              <span class="caption grey--text">1. Yo acepto los <a @click="open('terms')">términos y condiciones</a> de Buscarfly</span><br />
-              <span class="caption grey--text">2. Estoy de acuerdo con el procesamiento y uso de mis datos según las <a @click="open('privacy')">políticas de privacidad</a> de Buscarfly</span><br />
-            </v-flex>
-            <v-btn :loading="isCompleted" large block color="white--text" @click.native="preSubmit" class="button-completion hidden-md-and-down">PAGAR</v-btn>
-          </v-layout>
+          <v-sheet class="v-sheet--offset mx-auto">
+            <SummaryTrip :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros"></SummaryTrip>
+            <!--           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block @click.native="next" class="white--text button-primary hidden-md-and-down">CONTINUAR</v-btn> -->
+            <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:50px;" class="btn-pri hidden-md-and-down mt-3">Revisar detalles</v-btn>
+            <v-layout row wrap v-if="paso != 1 && paso != 3">
+              <v-flex xs12>
+                <span class="caption grey--text">Por hacer click en el botón pagar</span><br />
+                <span class="caption grey--text">1. Yo acepto los <a @click="open('terms')">términos y condiciones</a> de Buscarfly</span><br />
+                <span class="caption grey--text">2. Estoy de acuerdo con el procesamiento y uso de mis datos según las <a @click="open('privacy')">políticas de privacidad</a> de Buscarfly</span><br />
+              </v-flex>
+              <v-flex xs12 mt-1>
+                <v-btn :loading="isCompleted" large block @click.native="preSubmit" style="height:50px;" dark class="btn-pri hidden-md-and-down">
+                  <v-icon small class="mr-2">fas fa-lock</v-icon>
+                  Pagar ahora {{currency}}{{totalToPay}}
+                </v-btn>
+              </v-flex>
+            </v-layout>
+          </v-sheet>
         </v-flex>
       </v-layout>
     </v-container>
@@ -172,22 +204,22 @@
           </v-flex>
           <v-flex xs12 ml-2 class="text-xs-center px-5">
             <span class="title grey--tex">El tiempo de espera ha terminado o es posible que este horario ya no este diponible</span>
-            <v-btn large @click="afterPayment" block color="buscar white--text mt-3">Refrescar</v-btn>
-            <v-btn mt-2 large flat @click="$router.replace('/')" block color="buscar white--text mt-3">Regresar</v-btn>
+            <v-btn large @click="afterPayment" block color="primary white--text mt-3">Refrescar</v-btn>
+            <v-btn mt-2 large flat @click="$router.replace('/')" block color="primary white--text mt-3">Regresar</v-btn>
           </v-flex>
         </v-layout>
       </v-card>
     </v-dialog>
-    <v-dialog v-model="dialogError" max-width="380" persistent>
-      <v-card flat class="pa-4">
+    <v-dialog v-model="dialogError" max-width="320" persistent>
+      <v-card flat class="pa-4 radius">
         <v-layout row wrap align-center justify-center>
           <v-flex xs12 text-xs-center mb-4>
             <v-icon color="gray" size="130px">access_time</v-icon>
           </v-flex>
           <v-flex xs12 ml-2 class="text-xs-center px-5">
             <span class="title grey--tex">Tiempo de espera terminado. Es posible que los asientos ya no estén disponibles</span>
-            <v-btn large @click="afterPayment" block color="buscar white--text mt-3">Refrescar</v-btn>
-            <v-btn mt-2 large flat @click="$router.replace('/')" block color="buscar white--text mt-3">Regresar</v-btn>
+            <v-btn large @click="afterPayment" block color="primary white--text mt-3">Refrescar</v-btn>
+            <v-btn mt-2 large flat @click="$router.replace('/')" block color="primary white--text mt-3">Regresar</v-btn>
           </v-flex>
         </v-layout>
       </v-card>
@@ -209,7 +241,8 @@ import VueTimers from "vue-timers/mixin";
 import Menu from '../Menu'
 const uuidv4 = require('uuid/v4');
 import { _ } from 'underscore';
-const socket = io(SERVER_TURURUTA);
+import moment from 'moment';
+let socket = '';
 
 export default {
   components: {
@@ -224,6 +257,9 @@ export default {
   },
   data() {
     return {
+      selectMethod: null,
+      language: "es",
+      valueToPay: 0.00,
       loadingData: false,
       payments: [],
       listServiceTours: [],
@@ -289,6 +325,9 @@ export default {
     }
   },
   methods: {
+    handlerChangeMethod(val) {
+      this.selectMethod = val;
+    },
     open(val) {
       window.open(`${URLWEB}company/${val}`, '_blank');
 
@@ -334,26 +373,34 @@ export default {
       });
     },
     updateTotalToPay(value) {
-      //console.log("total a pagar ++++ " + value);
+      console.log("total a pagar ++++ " + value);
       this.totalToPay = value;
 
     },
     next() {
-      let okPasajeros = _.filter(this.pasajeros, pasajero => {
-        return pasajero.valid == true;
+      let countOkPass = 0;
+      _.each(this.pasajeros, (pasajero, index) => {
+        let element = String('p' + index);
+        console.log(element)
+        this.$refs[element].valid().then(res => {
+          pasajero.valid = res;
+          if (res == true)
+            countOkPass++;
+          if (this.pasajeros.indexOf(pasajero) + 1 == this.pasajeros.length) {
+            if (this.pasajeros.length > 0 && countOkPass == this.pasajeros.length) this.$router.push('?step=2');
+
+          }
+        });
       });
 
+      // let okPasajeros = _.filter(this.pasajeros, pasajero => {
+      //   return pasajero.valid == true;
+      // });
 
-      console.log(okPasajeros.length)
+      // console.log(countOkPass, this.pasajeros.length)
 
-      if (this.pasajeros.length > 0 && okPasajeros.length == this.pasajeros.length) this.$router.push('?step=2');
-      else {
-        this.$notify({
-          title: "Oops",
-          message: "Selecciona los asientos y completa la información de los pasajeros",
-          type: "warning"
-        });
-      }
+
+
     },
 
     updateTypePassaanger() {
@@ -387,7 +434,7 @@ export default {
       return isBooking;
     },
     startRealTime() {
-      //console.log("inicio real time")
+      // console.log("inicio real time")
       this.totalSeats = 0;
       let idTour = this.$route.params.idTour
 
@@ -429,6 +476,7 @@ export default {
           //FIXME: porque tiene ser diferente el usuario?????
           //if(data.booking_tracks[0].code!=this.codeView && isTrackPartOfPath){
           if (isTrackPartOfPath) {
+
             this.asientos.push(data);
             this.totalSeats = this.horario.unity.seats[0].number - this.asientos.length;
             this.idBusType++;
@@ -477,7 +525,8 @@ export default {
         if (res) {
           this.submit();
         } else {
-          
+
+
           // this.$notify({
           //   title: "Oops",
           //   message: "La información del método de pago es incorrecta",
@@ -598,7 +647,7 @@ export default {
 
     },
     newPassanger(seat) {
-      let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat.seat.number, valid: false, tipo_identificacion: "", identifiacion: "", tipo_pasajero: "adult", value: 0, id_ticket: seat.seat.id_ticket };
+      let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat.seat.number, valid: false, tipo_identificacion: "CI", identifiacion: "", tipo_pasajero: "adult", value: 0, id_ticket: seat.seat.id_ticket };
       //console.log("nuevo pasajeros")
       //console.log(seat)
       this.pasajeros.push(newPassanger);
@@ -609,11 +658,11 @@ export default {
 
     },
     beforeLoadPage(data) {
-      //alert("apaga y vamos")
       //console.log("--------- destruid tdo ----------------")
       //console.log(data)
       //se recupera los aientos, borrando todo lo que no este guardado por este agente
       console.log("código a borrar " + data.code);
+      // alert("apaga y vamos")
       axios.get(this.serviceTour.url_service + `admin/tour/seats/${data.idTour}/${data.idTrack}/${data.idUser}/${data.code}`, this.config)
         .then(response => {
           //luego de que se han borrado los aientos no comprados por este agente se avisa a los otros agentes o usuario
@@ -667,7 +716,7 @@ export default {
       if (this.contadorMin == minutosEspera) {
         const idTour = this.$route.params.idTour;
         const idTrack = this.$route.params.idTrack;
-        const idUser = localStorage.getItem('userId');
+        const idUser = this.serviceTour.user_id;
         let session = {
           idTour: this.idTour,
           idTrack: this.idTrack,
@@ -703,6 +752,7 @@ export default {
         })
         .then(res => {
 
+          console.log(res)
 
           this.listServiceTours = res.data;
           // service tour TURURUTA
@@ -722,17 +772,35 @@ export default {
 
       this.totalSeats = 0;
       //window.addEventListener('unload', this.beforeLoadPage());
+      if (this.serviceTour.name == 'tururuta') {
+        let urlRealtime = this.serviceTour.url_service;
+        urlRealtime = urlRealtime.replace("/lomodeboa/", "");
+        socket = io(urlRealtime);
+      }
+
       this.startRealTime();
       this.$Progress.start();
-      this.codeView = uuidv4();
+
+      if (!localStorage.getItem('view'))
+        this.$store.dispatch('generateCodeView');
+
+      this.codeView = localStorage.getItem('view') || this.$store.state.codeView;
+
+
       console.log("código generado " + this.codeView);
       this.idTour = this.$route.params.idTour;
       this.idTrack = this.$route.params.idTrack;
-      this.idUser = localStorage.getItem('userId');
+      this.idUser = this.serviceTour.user_id;
+
+      let storeBk = this.$store.state.codeView;
+      console.log(storeBk)
+
+
+
 
       const idTour = this.$route.params.idTour;
       const idTrack = this.$route.params.idTrack;
-      const idUser = localStorage.getItem('userId');
+      const idUser = this.serviceTour.user_id;
 
       //console.log("Code view booking" + this.codeView);
       axios.get(this.serviceTour.url_service + `admin/tour/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}`, this.config)
@@ -788,6 +856,7 @@ export default {
 
   },
   created() {
+    moment.locale(this.lenguaje);
     // It looks OK for the first look
     // But imagine that you have more than one timer
     this.$options.interval = setInterval(this.log, 60000);
@@ -800,31 +869,31 @@ export default {
 
 
   },
-  beforeDestroy() {
-    clearInterval(this.$options.interval);
-    const idTour = this.$route.params.idTour;
-    const idTrack = this.$route.params.idTrack;
-    const idUser = localStorage.getItem('userId');
-    let session = {
-      idTour: this.idTour,
-      idTrack: this.idTrack,
-      idUser: this.idUser,
-      code: this.codeView
-    };
-    //console.log("beferodesroy")
-    this.beforeLoadPage(session);
-    // borrar asientos reservados no comprados
-    //alert(this.codeView);
+  // beforeDestroy() {
+  //   clearInterval(this.$options.interval);
+  //   const idTour = this.$route.params.idTour;
+  //   const idTrack = this.$route.params.idTrack;
+  //   const idUser = localStorage.getItem('userId');
+  //   let session = {
+  //     idTour: this.idTour,
+  //     idTrack: this.idTrack,
+  //     idUser: this.idUser,
+  //     code: this.codeView
+  //   };
+  //   this.beforeLoadPage(session);
+
+  // },
+
+  beforeRouteLeave(to, from, next) {
+    console.log("antes de salir se borran las reservas");
+    console.log(this.globalSession);
+    this.beforeLoadPage(this.globalSession);
+    next();
 
   },
-  // beforeRouteLeave (to, from, next) {
-  //   const answer = window.confirm('Do you really want to leave? you have unsaved changes!')
-  //   if (answer) {
-  //     next()
-  //   } else {
-  //     next(false)
-  //   }
-  // }
+  beforeDestroy(to, from, next) {
+    console.log("before destroy")
+  }
   // beforeRouteLeave (to, from, next) {
   //   console.log(to)
   //   //next();
@@ -832,7 +901,7 @@ export default {
 };
 
 </script>
-<style scoped>
+<style>
 .stepper__content {
   border-left: none !important;
 }
@@ -844,7 +913,7 @@ export default {
 
 .card-resumen {
   background-color: #f2f2f2;
-  border-radius: 6px;
+  border-radius: 12px;
   padding-bottom: 10px;
 }
 
@@ -879,4 +948,36 @@ export default {
   border-radius: 35px;
 }
 
+.steps-booking {
+  height: 75px;
+  background: linear-gradient(302deg, #060f2c, #3e3a6b) ! important;
+
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+.v-sheet--offset {
+  top: -110px;
+  position: relative;
+  border-radius: 12px;
+}
+
+.el-alert--info {
+  color: #3366a2;
+  background-color: #f5f9fd;
+  padding: 12px 12px 12px;
+  border: 1px solid #5e90cc;
+}
+
+.el-alert--error {
+  color: #df1b0a;
+  background-color: #fff2f1;
+  padding: 12px 12px 12px;
+  border: 1px solid #f53727;
+}
+.el-alert__title {
+  font-size: 15px ! important;
+}
 </style>

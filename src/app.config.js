@@ -60,18 +60,3 @@ export const URL_TIMEZINEDB = 'https://api.timezonedb.com/'
 
 
 export const TOKEN_BCF = 'EXAMPLE_BCF_TOKEN_NOT_VALID'
-
-//const TOKEN_TURURUTA = 'EXAMPLE_BCF_TOKEN_NOT_VALID'
-
-//localhost
-// const TOKEN_TURURUTA = 'EXAMPLE_BCF_TOKEN_NOT_VALID'
-
-
-
-
-// export const SERVICE_TOURS = [
-//el id se refiere al id de usuario en tururuta
-	//{name: "tururuta", token: TOKEN_TURURUTA, url: "https://tururuta.com/api/", id:"5cae26eb201c6d7d7857e316"}
-	// {name: "tururuta", token: TOKEN_TURURUTA, url: "http://localhost:3000/lomodeboa/", id: "5cbfd427e127fd901a9ba185"}
-	
-// ]
