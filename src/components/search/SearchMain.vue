@@ -424,10 +424,10 @@ export default {
   border: 1px solid #fff ! important;
 }
 
-.theme--light.v-icon {
+/*.theme--light.v-icon {
   color: rgba(0, 0, 0, .34) ! important;
 }
-
+*/
 .v-menu__content {
   z-index: 99999 ! important;
 }
