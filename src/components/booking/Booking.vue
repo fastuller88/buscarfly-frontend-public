@@ -772,7 +772,7 @@ export default {
       //window.addEventListener('unload', this.beforeLoadPage());
       if (this.serviceTour.name == 'tururuta') {
         let urlRealtime = this.serviceTour.url_service;
-        urlRealtime = urlRealtime.replace("/lomodeboa/", "");
+        urlRealtime = process.env.NODE_ENV === 'production' ? urlRealtime.replace("/api/", "") : urlRealtime.replace("/lomodeboa/", "");
         socket = io(urlRealtime);
       }
 
