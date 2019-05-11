@@ -216,7 +216,7 @@
     </v-form>
   </v-card>
 </template>
-<script>
+<script scoped>
 require('../../../static/css/style.css')
 import axios from 'axios';
 import { HTTP, APIENDPOINT, SERVER_TURURUTA, SERVICE_TOURS, TOKEN_BCF } from '../../app.config';

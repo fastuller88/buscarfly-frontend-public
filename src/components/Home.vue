@@ -228,7 +228,7 @@
     </section> -->
   </div>
 </template>
-<script>
+<script scoped>
 import LeafletGeocoder from 'leaflet-control-geocoder';
 import axios from 'axios';
 import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS, TOKEN_BCF } from '../app.config';
