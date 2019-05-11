@@ -173,24 +173,22 @@
           </v-layout>
         </v-flex>
         <v-flex xs12 sm12 md12 lg4 xl4 order-xs1 class="mt-4 pt-3">
-          <v-sheet class="v-sheet--offset mx-auto">
-            <SummaryTrip :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros"></SummaryTrip>
+            <SummaryTrip :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset"></SummaryTrip>
             <!--           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block @click.native="next" class="white--text button-primary hidden-md-and-down">CONTINUAR</v-btn> -->
-            <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:50px;" class="btn-pri hidden-md-and-down mt-3">Revisar detalles</v-btn>
+            <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:50px;" class="btn-pri hidden-md-and-down mt-3 v-sheet--offset">Revisar detalles</v-btn>
             <v-layout row wrap v-if="paso != 1 && paso != 3">
-              <v-flex xs12>
+              <v-flex xs12 class="v-sheet--offset">
                 <span class="caption grey--text">Por hacer click en el botón pagar</span><br />
                 <span class="caption grey--text">1. Yo acepto los <a @click="open('terms')">términos y condiciones</a> de Buscarfly</span><br />
                 <span class="caption grey--text">2. Estoy de acuerdo con el procesamiento y uso de mis datos según las <a @click="open('privacy')">políticas de privacidad</a> de Buscarfly</span><br />
               </v-flex>
               <v-flex xs12 mt-1>
-                <v-btn :loading="isCompleted" large block @click.native="preSubmit" style="height:50px;" dark class="btn-pri hidden-md-and-down">
+                <v-btn :loading="isCompleted" large block @click.native="preSubmit" style="height:50px;" dark class="btn-pri hidden-md-and-down v-sheet--offset">
                   <v-icon small class="mr-2">fas fa-lock</v-icon>
                   Pagar ahora {{currency}}{{totalToPay}}
                 </v-btn>
               </v-flex>
             </v-layout>
-          </v-sheet>
         </v-flex>
       </v-layout>
     </v-container>
@@ -956,9 +954,9 @@ export default {
 }
 
 .v-sheet--offset {
-  top: -110px;
+  top: -100px;
   position: relative;
-  border-radius: 12px;
+  /*border-radius: 12px ! important;*/
 }
 
 .el-alert--info {

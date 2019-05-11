@@ -1,6 +1,6 @@
 <template>
   <div>
-    <v-card class="card-resumen-summary" color="#fff">
+    <v-card class="card-resumen-summary" >
       <v-card-title primary-title>
         <div>
           <div class="subheading">Detalles del Viaje</div>
@@ -268,12 +268,12 @@ export default {
 .card-resumen-summary {
   border-radius: 12px ! important;
   padding-bottom: 1px ! important;
-  color: #3a416f;
+  color: #3a416f ! important;
 }
 
 .card-resumen-summary-inside {
   background-color: #fff ! important;
-  border-radius: 6px ! important;
+  border-radius: 12px ! important;
   margin-left: 20px ! important;
   margin-right: 20px ! important;
   padding: 10px ! important;
