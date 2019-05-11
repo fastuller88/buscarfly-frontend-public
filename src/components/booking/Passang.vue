@@ -270,18 +270,18 @@ export default {
 .el-scrollbar__view {
   font-family: 'Roboto', sans-serif !important;
   font-size: 14px !important;
-  font-weight: 400;
+  font-weight: 400  ! important;;
 }
 
 .el-select-dropdown__empty {
   font-family: 'Roboto', sans-serif !important;
   font-size: 14px !important;
-  font-weight: 400;
+  font-weight: 400  ! important;;
 }
 
 
 .el-input__inner {
-  border: 1px solid #fff;
+  border: 1px solid #fff  ! important;;
   border-radius: 8px ! important;
   background-color: #f1f2f6 ! important;
 }
@@ -290,7 +290,7 @@ export default {
 .el-form-item.is-success .el-input__inner:focus,
 .el-form-item.is-success .el-textarea__inner,
 .el-form-item.is-success .el-textarea__inner:focus {
-  border: 1px solid #fff;
+  border: 1px solid #fff  ! important;;
 }
 
 el-form-item.is-success .el-input__inner,

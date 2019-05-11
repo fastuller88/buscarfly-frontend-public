@@ -264,7 +264,7 @@ export default {
 };
 
 </script>
-<style scoped>
+<style>
 .card-resumen-summary {
   border-radius: 12px ! important;
   padding-bottom: 1px ! important;

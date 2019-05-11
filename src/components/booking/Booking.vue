@@ -45,14 +45,12 @@
                             <img src="../../../static/img/ilustraciones/undraw_instant_support_elxh.svg" height="150px" />
                           </v-flex>
                           <v-flex xs12 mt-3 text-xs-left>
-                            <!-- <span class="title gris--text">Asientos no generados. Selecciona una de las siguientes unidades que has ingresado</span> -->
                             <el-alert :closable="false" title="Transporte aún no asignado" description="Pronto estará disponible" type="error">
                             </el-alert>
                           </v-flex>
                         </v-layout>
                       </v-flex>
                       <v-flex xs12>
-                        <!-- <h2 class="violetalg--text">Seleccione al menos un asiento</h2> -->
                         <el-alert v-if=" pasajeros.length==0 && transporteAsigado" :closable="false" title="Selecciona al menos un asiento" type="info">
                         </el-alert>
                         <!--  <LoadingCard> </LoadingCard> -->
@@ -951,7 +949,6 @@ export default {
 .steps-booking {
   height: 75px;
   background: linear-gradient(302deg, #060f2c, #3e3a6b) ! important;
-
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
@@ -965,17 +962,17 @@ export default {
 }
 
 .el-alert--info {
-  color: #3366a2;
-  background-color: #f5f9fd;
-  padding: 12px 12px 12px;
-  border: 1px solid #5e90cc;
+  color: #3366a2 ! important;
+  background-color: #f5f9fd ! important;
+  padding: 12px 12px 12px ! important;
+  border: 1px solid #5e90cc ! important;
 }
 
 .el-alert--error {
-  color: #df1b0a;
-  background-color: #fff2f1;
-  padding: 12px 12px 12px;
-  border: 1px solid #f53727;
+  color: #df1b0a ! important;
+  background-color: #fff2f1 ! important;
+  padding: 12px 12px 12px ! important;
+  border: 1px solid #f53727 ! important;
 }
 .el-alert__title {
   font-size: 15px ! important;
