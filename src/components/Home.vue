@@ -357,7 +357,7 @@ export default {
         departure: moment().format('DD-MM-YYYY')
       };
 
-      axios.get(this.serviceTour.url_service + 'global/list/tours', data, this.config)
+      axios.post(this.serviceTour.url_service + 'global/list/tours', data, this.config)
         .then(res => {
           console.log(res)
           this.listNextTours = res.data;

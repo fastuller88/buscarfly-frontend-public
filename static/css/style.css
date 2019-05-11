@@ -356,3 +356,34 @@ section{
   font-size: 18px ! important;
   font-weight: 600 ! important
 }
+
+
+.theme--light.v-text-field--outline>.v-input__control>.v-input__slot:hover {
+  border: 1px solid #fff ! important;
+}
+
+.theme--light.v-icon {
+  color: rgba(0, 0, 0, .34);
+}
+
+.v-menu__content {
+  z-index: 99999 ! important;
+}
+
+.theme--light.v-text-field--outline>.v-input__control>.v-input__slot {
+  /*border: 1.2px solid rgba(0, 0, 0, .08) ! important;*/
+  border: 1px solid #fff;
+  border-radius: 8px ! important;
+  background-color: #f1f2f6 ! important;
+}
+
+
+.v-list--dense .v-list__tile:not(.v-list__tile--avatar) {
+  height: 50px ! important;
+  border-bottom: 1px solid rgba(0, 0, 0, .1) ! important
+}
+
+
+.radius {
+  border-radius: 5px;
+}
