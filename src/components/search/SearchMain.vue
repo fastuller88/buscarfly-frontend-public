@@ -416,6 +416,10 @@ export default {
 
 </script>
 <style>
+.theme--light.v-text-field--outline>.v-input__control>.v-input__slot:hover {
+  border: 1px solid #fff ! important;
+}
+
 .theme--light.v-icon {
   color: rgba(0, 0, 0, .34);
 }
@@ -431,20 +435,11 @@ export default {
   background-color: #f1f2f6 ! important;
 }
 
-.theme--light.v-text-field--outline>.v-input__control>.v-input__slot:hover {
-  border: 1px solid #fff ! important;
-}
 
 .v-list--dense .v-list__tile:not(.v-list__tile--avatar) {
   height: 50px ! important;
   border-bottom: 1px solid rgba(0, 0, 0, .1) ! important
 }
-
-
-
-
-
-
 
 
 .radius {
