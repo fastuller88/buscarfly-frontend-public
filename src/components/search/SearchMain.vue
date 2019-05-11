@@ -415,7 +415,7 @@ export default {
 };
 
 </script>
-<style>
+<style scoped>
 .theme--light.v-text-field--outline>.v-input__control>.v-input__slot:hover {
   border: 1px solid #fff ! important;
 }
