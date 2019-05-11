@@ -357,6 +357,9 @@ export default {
         departure: moment().format('DD-MM-YYYY')
       };
 
+      console.log(data);
+      console.log(this.config);
+
       axios.post(this.serviceTour.url_service + 'global/all/tours', data, this.config)
         .then(res => {
           console.log(res)
@@ -385,7 +388,7 @@ export default {
           console.log(e)
         })
     },
-    getServiceTours() {
+    getServiceTours() {      
       //obtiene todos los services tours. Tururuta es el primero
       HTTP.get('buscarfly/services', {
           headers: {
@@ -393,6 +396,7 @@ export default {
           }
         })
         .then(res => {
+          console.log(res)
           this.listServiceTours = res.data;
           // service tour TURURUTA
           this.serviceTour = this.listServiceTours[0];

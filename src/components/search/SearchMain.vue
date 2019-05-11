@@ -379,6 +379,10 @@ export default {
         })
     },
     loadPlaces() {
+      console.log("places");
+      console.log(this.serviceTour.url_service + 'places')
+      console.log(this.config)
+
       axios.get(this.serviceTour.url_service + 'places', this.config)
         .then(response => {
           // console.log(localStorage.getItem('seleccionado_lugar_hasta'))
