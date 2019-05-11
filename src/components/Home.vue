@@ -228,7 +228,7 @@
     </section> -->
   </div>
 </template>
-<script scoped>
+<script>
 import LeafletGeocoder from 'leaflet-control-geocoder';
 import axios from 'axios';
 import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS, TOKEN_BCF } from '../app.config';
@@ -396,7 +396,7 @@ export default {
           }
         })
         .then(res => {
-          console.log(res)
+          //console.log(res)
           this.listServiceTours = res.data;
           // service tour TURURUTA
           this.serviceTour = this.listServiceTours[0];

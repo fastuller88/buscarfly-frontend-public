@@ -419,13 +419,13 @@ export default {
 };
 
 </script>
-<style scoped>
+<style>
 .theme--light.v-text-field--outline>.v-input__control>.v-input__slot:hover {
   border: 1px solid #fff ! important;
 }
 
 .theme--light.v-icon {
-  color: rgba(0, 0, 0, .34);
+  color: rgba(0, 0, 0, .34) ! important;
 }
 
 .v-menu__content {
@@ -434,7 +434,7 @@ export default {
 
 .theme--light.v-text-field--outline>.v-input__control>.v-input__slot {
   /*border: 1.2px solid rgba(0, 0, 0, .08) ! important;*/
-  border: 1px solid #fff;
+  border: 1px solid #fff ! important;
   border-radius: 8px ! important;
   background-color: #f1f2f6 ! important;
 }
