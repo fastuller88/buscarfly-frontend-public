@@ -20,7 +20,7 @@
                   <v-card flat class='pa-1 elevation-0'>
                     <v-layout row wrap>
                       <v-flex xs12 sm4 md4 lg4>
-                        <v-select prepend-inner-icon="trip_origin" :loading="isLoadingPlaces"  @change="handleSelectOrigin" return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_desde" placeholder=" Desde: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
+                        <v-select prepend-inner-icon="trip_origin" :loading="isLoadingPlaces" @change="handleSelectOrigin" return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_desde" placeholder=" Desde: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
                           <template slot="no-data">
                             <v-list-tile>
                               <v-list-tile-title>
@@ -44,7 +44,7 @@
                       <v-icon class="hidden-xs-only" @click="invertPlaces" color="primary">compare_arrows
                       </v-icon>
                       <v-flex xs12 sm4 md4 lg4>
-                        <v-select @change="handleSelectFinish" :loading="isLoadingPlaces"  prepend-inner-icon="fas fa-map-marker-alt" return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder=" Hasta: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
+                        <v-select @change="handleSelectFinish" :loading="isLoadingPlaces" prepend-inner-icon="fas fa-map-marker-alt" return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder=" Hasta: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
                           <template slot="no-data">
                             <v-list-tile>
                               <v-list-tile-title>
@@ -189,23 +189,16 @@
               </v-flex>
             </v-layout>
             <v-layout v-if="isLoading" justify-center align-center row wrap>
-<!--               <v-flex xs12 text-xs-center> -->
-                <!-- <img src="../../../../static/img/ilustraciones/undraw_outer_space_3v6n.svg" height="150px"></img> -->
-<!--                 <v-progress-circular indeterminate color="grey"></v-progress-circular>
+              <!--               <v-flex xs12 text-xs-center> -->
+              <!-- <img src="../../../../static/img/ilustraciones/undraw_outer_space_3v6n.svg" height="150px"></img> -->
+              <!--                 <v-progress-circular indeterminate color="grey"></v-progress-circular>
               </v-flex>
               <v-flex xs6 text-xs-center>
                 <span class="title gris--text">Cargando...</span>
               </v-flex> -->
-
-          <v-flex xs12>
-            <v-layout row wrap>
               <v-flex xs12 v-for="(item, index) in 4" px-2>
-                <LoadingCard class="mx-auto card-resultado"></LoadingCard>
+                <LoadingCard class="mx-auto"></LoadingCard>
               </v-flex>
-            </v-layout>
-            <v-flex xs3 v-for="item in 4" px-2>
-            </v-flex>
-          </v-flex>              
             </v-layout>
           </v-flex>
         </v-layout>
@@ -805,7 +798,7 @@ export default {
       axios.get(this.serviceTour.url_service + 'places', this.config)
         .then(response => {
           //console.log(response)
-                    this.isLoadingPlaces = false;
+          this.isLoadingPlaces = false;
           this.resultado_lugares = response.data;
           this.companyData = response.data.company;
 

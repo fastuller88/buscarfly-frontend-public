@@ -82,7 +82,7 @@
           <v-flex xs12 v-if="isLoadingNextTours">
             <v-layout row wrap>
               <v-flex xs3 v-for="(item, index) in 4" px-2>
-                <LoadingCard class="mx-auto card-resultado"></LoadingCard>
+                <LoadingCard class="mx-auto"></LoadingCard>
               </v-flex>
             </v-layout>
             <v-flex xs3 v-for="item in 4" px-2>
@@ -142,7 +142,7 @@
           <v-flex xs12 v-if="isLoadingAffiliates">
             <v-layout row wrap>
               <v-flex xs3 v-for="(item, index) in 4" px-2>
-                <LoadingCard class="mx-auto card-resultado"></LoadingCard>
+                <LoadingCard class="mx-auto"></LoadingCard>
               </v-flex>
             </v-layout>
             <v-flex xs3 v-for="item in 4" px-2>
