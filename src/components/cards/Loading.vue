@@ -1,5 +1,5 @@
 <template>
-	<v-card>
+	<v-card flat>
 	<div class="FB-Loading-Card">
 		<div></div>
 		<div></div>
@@ -36,7 +36,7 @@
   background-color: #CCC;
   height: 6px;
   animation-name: shine; 
-  animation-duration: 8s; 
+  animation-duration: 3s; 
   animation-iteration-count: infinite;
   animation-timing-function: linear;
 }

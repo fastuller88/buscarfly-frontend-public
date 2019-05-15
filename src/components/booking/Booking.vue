@@ -183,7 +183,7 @@
                 <span class="caption grey--text">2. Estoy de acuerdo con el procesamiento y uso de mis datos según las <a @click="open('privacy')">políticas de privacidad</a> de Buscarfly</span><br />
               </v-flex>
               <v-flex xs12 mt-1>
-                <v-btn :loading="isCompleted" large block @click.native="preSubmit" style="height:50px;" dark class="btn-pri hidden-md-and-down v-sheet--offset">
+                <v-btn :disabled="true" :loading="isCompleted" large block @click.native="preSubmit" style="height:50px;" dark class="btn-pri hidden-md-and-down v-sheet--offset">
                   <v-icon small class="mr-2">fas fa-lock</v-icon>
                   Pagar ahora {{currency}}{{totalToPay}}
                 </v-btn>
@@ -377,7 +377,7 @@ export default {
       let countOkPass = 0;
       _.each(this.pasajeros, (pasajero, index) => {
         let element = String('p' + index);
-        console.log(element)
+        //console.log(element)
         this.$refs[element].valid().then(res => {
           pasajero.valid = res;
           if (res == true)

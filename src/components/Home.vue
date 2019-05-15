@@ -79,26 +79,39 @@
           <v-flex xs12 pb-3>
             <p class="text-xs-left mb-3 textpres2--text title font-weight-black">Siguientes salidas</p>
           </v-flex>
-          <v-flex xs3 v-for="(item, index) in listNextTours">
-            <v-hover>
-              <v-card flat slot-scope="{ hover }" class="mx-auto card-resultado" max-width="230">
-                <v-img aspect-ratio="2" contain :src="item.company.logo">
-                  <v-expand-transition>
-                    <div v-if="hover" class="d-flex transition-fast-in-fast-out primary darken-3 v-card--reveal display-2 white--text" style="height: 100%;">
-                      {{item.prices.currency.symbol}} {{item.prices.types[0].types.adult}}
-                    </div>
-                  </v-expand-transition>
-                </v-img>
-                <v-card-text class="grey lighten-4" style="position: relative;">
-                  <v-btn absolute @click="goToTour(item)" color="primary" class="white--text" fab right top>
-                    HOY
-                  </v-btn>
-                  <div class="font-weight-light textpres3--text subheading mb-2 mt-0 pt-0">{{item.departure}} <v-icon small color="textpres3">directions_bus</v-icon> {{ getTimeArrived(item.arrival_time) }}</div>
-                  <h3 class="title font-weight-light textpres2--text mb-2">{{item.tramo}}</h3>
-                  <el-button small class="my-0 py-0" @click="goToSearchCompany(item)" type="text">Ver más</el-button>
-                </v-card-text>
-              </v-card>
-            </v-hover>
+          <v-flex xs12 v-if="isLoadingNextTours">
+            <v-layout row wrap>
+              <v-flex xs3 v-for="(item, index) in 4" px-2>
+                <LoadingCard class="mx-auto card-resultado"></LoadingCard>
+              </v-flex>
+            </v-layout>
+            <v-flex xs3 v-for="item in 4" px-2>
+            </v-flex>
+          </v-flex>
+          <v-flex xs12 v-else>
+            <v-layout row wrap>
+              <v-flex xs3 v-for="(item, index) in listNextTours">
+                <v-hover>
+                  <v-card flat slot-scope="{ hover }" class="mx-auto card-resultado" max-width="230">
+                    <v-img aspect-ratio="2" contain :src="item.company.logo">
+                      <v-expand-transition>
+                        <div v-if="hover" class="d-flex transition-fast-in-fast-out primary darken-3 v-card--reveal display-2 white--text" style="height: 100%;">
+                          {{item.prices.currency.symbol}} {{item.prices.types[0].types.adult}}
+                        </div>
+                      </v-expand-transition>
+                    </v-img>
+                    <v-card-text class="grey lighten-4" style="position: relative;">
+                      <v-btn absolute @click="goToTour(item)" color="primary" class="white--text" fab right top>
+                        HOY
+                      </v-btn>
+                      <div class="font-weight-light textpres3--text subheading mb-2 mt-0 pt-0">{{item.departure}} <v-icon small color="textpres3">directions_bus</v-icon> {{ getTimeArrived(item.arrival_time) }}</div>
+                      <h3 class="title font-weight-light textpres2--text mb-2">{{item.tramo}}</h3>
+                      <el-button small class="my-0 py-0" @click="goToSearchCompany(item)" type="text">Ver más</el-button>
+                    </v-card-text>
+                  </v-card>
+                </v-hover>
+              </v-flex>
+            </v-layout>
           </v-flex>
         </v-layout>
       </div>
@@ -126,8 +139,23 @@
           <v-flex xs12 pb-3>
             <p class="text-xs-left mb-3 textpres2--text title highlighted">Empresas que confían en nosotros</p>
           </v-flex>
-          <v-flex xs3 v-for="(item, index) in listValidCompanies">
-            <img height="62px" :src="item.logo"></img>
+          <v-flex xs12 v-if="isLoadingAffiliates">
+            <v-layout row wrap>
+              <v-flex xs3 v-for="(item, index) in 4" px-2>
+                <LoadingCard class="mx-auto card-resultado"></LoadingCard>
+              </v-flex>
+            </v-layout>
+            <v-flex xs3 v-for="item in 4" px-2>
+            </v-flex>
+          </v-flex>
+          <v-flex xs12 v-else>
+            <v-layout row wrap>
+              <v-flex xs3 v-for="(item, index) in listValidCompanies">
+                <a>
+                  <img height="62px" :src="item.logo" @click="gotoCompanySearch(item)"></img>
+                </a>
+              </v-flex>
+            </v-layout>
           </v-flex>
         </v-layout>
       </div>
@@ -235,6 +263,7 @@ import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS, TOKEN_BCF } from '../app.config';
 import { APIENDPOINT } from '../app.config';
 import moment from 'moment'
 import SearchMain from './search/SearchMain'
+import LoadingCard from './cards/Loading'
 import Logo from "../../static/img/icons/tururuta.vue"
 import app_menu from './Menu';
 require('../../static/css/style.css')
@@ -247,10 +276,13 @@ export default {
   components: {
     SearchMain,
     Logo,
-    app_menu
+    app_menu,
+    LoadingCard
   },
   data() {
     return {
+      isLoadingAffiliates: false,
+      isLoadingNextTours: false,
       listServiceTours: [],
       listValidCompanies: '',
       listNextTours: '',
@@ -289,6 +321,11 @@ export default {
     }
   },
   methods: {
+    gotoCompanySearch(item) {
+      let link = item.domain;
+      this.$router.push(link);
+
+    },
     goToSearchCompany(tour) {
       let departureDate = moment(tour.shortdate, "YYYY-MM-DD").format("DD-MM-YYYY");
       let link = `${tour.company.domain}?departure=${tour.lugar_origen.name}&dcountry=${tour.lugar_origen.country}&arrival=${tour.lugar_destino.name}&acountry=${tour.lugar_destino.country}&departure_date=${departureDate}`
@@ -342,15 +379,18 @@ export default {
       }
     },
     getCompanies() {
+      this.isLoadingAffiliates = true;
       axios.get(this.serviceTour.url_service + 'global/list/companies', this.config)
         .then(res => {
           //console.log(res)
+          this.isLoadingAffiliates = false;
           this.listValidCompanies = res.data;
         }).catch(err => {
           console.log(err);
         })
     },
     getNextTours() {
+      this.isLoadingNextTours = true;
 
       let data = {
         global: true,
@@ -363,6 +403,7 @@ export default {
       axios.post(this.serviceTour.url_service + 'global/all/tours', data, this.config)
         .then(res => {
           console.log(res)
+          this.isLoadingNextTours = false;
           this.listNextTours = res.data;
         }).catch(err => {
           console.log(err);
@@ -388,7 +429,7 @@ export default {
           console.log(e)
         })
     },
-    getServiceTours() {      
+    getServiceTours() {
       //obtiene todos los services tours. Tururuta es el primero
       HTTP.get('buscarfly/services', {
           headers: {

@@ -16,7 +16,7 @@
             </v-btn> -->
           </v-flex>
           <v-flex xs12 sm12 md12 lg12 class="mt-2">
-            <v-select prepend-inner-icon="trip_origin" return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_desde" placeholder=" Desde: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
+            <v-select prepend-inner-icon="trip_origin" :loading="isLoadingPlaces"  return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_desde" placeholder=" Desde: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
               <template slot="no-data">
                 <v-list-tile>
                   <v-list-tile-title>
@@ -38,7 +38,7 @@
             </v-select>
           </v-flex>
           <v-flex xs12 sm12 md12 lg12 class="mt-2">
-            <v-select prepend-inner-icon="fas fa-map-marker-alt" return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder=" Hasta: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
+            <v-select prepend-inner-icon="fas fa-map-marker-alt" :loading="isLoadingPlaces"  return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder=" Hasta: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
               <template slot="no-data">
                 <v-list-tile>
                   <v-list-tile-title>
@@ -65,7 +65,7 @@
           <v-flex xs12 sm12 md12 lg12 v-if="isVuelta" mt-2>
             <v-layout row wrap>
               <v-flex xs12 sm6 pr-1>
-                <v-menu lazy :close-on-content-click="true" v-model="menuDateSalida" transition="scale-transition" offset-y full-width :nudge-right="40" max-width="290px" min-width="290px">
+                <v-menu lazy :close-on-content-click="true"  v-model="menuDateSalida" transition="scale-transition" offset-y full-width :nudge-right="40" max-width="290px" min-width="290px">
                   <v-text-field outline single-line hide-details readonly slot="activator" class="elevation-0" v-model="dateSalidaFormatted" append-icon="event"></v-text-field>
                   <v-date-picker color="primary" :min="minDate" v-model="dateSalida" locale="es" @input="dateSalidaFormatted = formatDate($event)" no-title scrollable actions>
                   </v-date-picker>
@@ -235,6 +235,7 @@ export default {
   props: ['origen', 'destino', 'fechaSalida'],
   data() {
     return {
+      isLoadingPlaces:false,
       listServiceTours: [],
       valid: false,
       seleccionado_lugar_desde: null,
@@ -379,12 +380,14 @@ export default {
         })
     },
     loadPlaces() {
+      this.isLoadingPlaces = true;
       console.log("places");
       console.log(this.serviceTour.url_service + 'places')
       console.log(this.config)
 
       axios.get(this.serviceTour.url_service + 'places', this.config)
         .then(response => {
+          this.isLoadingPlaces = false;
           // console.log(localStorage.getItem('seleccionado_lugar_hasta'))
 
           this.resultado_lugares = response.data;

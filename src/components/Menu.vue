@@ -4,8 +4,8 @@
       <v-navigation-drawer fixed v-model="drawer" app disable-resize-watcher class="color-fondo">
         <v-layout wrap justify-space-between align-center pa-3>
           <v-flex class="caja-logo-navigation" text-xs-center my-auto>
-            <!-- <Logo size="32px" fillColor="#fff" ></Logo> -->
-            <span class="logo-app white--text">{{APP_NAME}}</span>
+            <Logo size="32px" fillColor="#fff" ></Logo>
+            <!-- <span class="logo-app white--text">{{APP_NAME}}</span> -->
           </v-flex>
           <v-flex xs12 text-xs-center>
             <v-list-tile @click="$router.push('/')">
@@ -47,10 +47,10 @@
               <span class="logo-small">{{APP_NAME}}</span></a>
             </v-flex> -->
             <v-flex style="margin:auto" pr-3>
-              <router-link to="/" class="caja-logo2 pr-3">
+              <router-link to="/" class="pr-3">
                 <v-layout row wrap>
-                  <!-- <Logo size="33px" fillColor="#431195"></Logo> -->
-                  <span :class="'logonegativo font-weight-black ' +color">{{APP_NAME}}</span>
+                  <Logo size="40px" :fillColor="color=='primary--text' ? '#5151c9' : color"></Logo>
+<!--                   <span :class="'logonegativo font-weight-black ' +color">{{APP_NAME}}</span> -->
                 </v-layout>
               </router-link>
             </v-flex>
@@ -126,14 +126,14 @@
 </template>
 <script>
 require('../../static/css/style.css')
-import Logo from "../../static/img/icons/tururuta.vue"
+import Logo from "../../static/img/icons/buscarfly.vue"
 import { URLWEB, APP_NAME } from '../app.config';
 import store from '../store'
 
 export default {
   props: {
     // isOcupado: {default: false, type: Boolean},
-    color: { default: 'white--text', type: String },
+    color: { default: '#fff', type: String },
     logoPartner: { default: 'none', type: String },
   },
   components: {
