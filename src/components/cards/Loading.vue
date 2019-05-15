@@ -14,10 +14,9 @@
 <style>
 
 .FB-Loading-Card{
-
-  height: 150px;
-  width: 100%;
-  padding: 12px;
+  height: 150px ! important;
+  width: 100% ! important;
+  padding: 12px ! important;
 }
 
 
@@ -32,13 +31,13 @@
 .FB-Loading-Card > div:nth-child(3), 
 /* FB Loading - Fifth Row */
 .FB-Loading-Card > div:nth-child(4){
-  position:relative;
-  background-color: #CCC;
-  height: 6px;
-  animation-name: shine; 
-  animation-duration: 3s; 
-  animation-iteration-count: infinite;
-  animation-timing-function: linear;
+  position:relative ! important;
+  background-color: #CCC ! important;
+  height: 6px ! important;
+  animation-name: shine ! important;
+  animation-duration: 3s ! important;
+  animation-iteration-count: infinite ! important;
+  animation-timing-function: linear ! important;
 }
 @keyframes shine {
     from {transition:none;}
@@ -49,28 +48,28 @@
 
 /* FB Loading - Third Row */
 .FB-Loading-Card > div:nth-child(2){
-  left:0px;
-  top:0px;
-  border-radius: 3px;
-  height: 30px;
-  width: 80%;
+  left:0px ! important;
+  top:0px ! important;
+  border-radius: 3px ! important;
+  height: 30px ! important;
+  width: 80% ! important;
 }
 
 /* FB Loading - Fourth Row */
 .FB-Loading-Card > div:nth-child(3){
-  left:0px;
-  top:15px;
-  border-radius: 3px;
-  height: 30px;
-  width: 90%;
+  left:0px ! important;
+  top:15px ! important;
+  border-radius: 3px ! important;
+  height: 30px ! important;
+  width: 90% ! important;
 }
 
 /* FB Loading - Fifth Row */
 .FB-Loading-Card > div:nth-child(4){
-  left:0px;
-  top:30px;
-  border-radius: 3px;
-  height: 30px;
-  width: 50%;
+  left:0px ! important;
+  top:30px ! important;
+  border-radius: 3px ! important;
+  height: 30px ! important;
+  width: 50% ! important;
 }
 </style>
