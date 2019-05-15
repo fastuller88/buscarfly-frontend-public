@@ -1,22 +1,21 @@
 <template>
-	<v-card flat>
-	<div class="FB-Loading-Card">
+	<div class="FB-Loading-Card white">
 		<div></div>
 		<div></div>
 		<div></div>
 		<div></div>
 	</div>
-</v-card>
 </template>
 <script>
 
 </script>
-<style>
+<style scoped>
 
 .FB-Loading-Card{
   height: 150px ! important;
   width: 100% ! important;
   padding: 12px ! important;
+  border-radius: 8px ! important;
 }
 
 
