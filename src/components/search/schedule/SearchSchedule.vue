@@ -188,7 +188,7 @@
                 <span class="title gris--text">Lo sentimos, no se han encontrado viajes para los datos ingresados</span>
               </v-flex>
             </v-layout>
-            <v-layout v-if="isLoading" justify-center align-center row wrap>
+            <v-layout  justify-center align-center row wrap>
               <!--               <v-flex xs12 text-xs-center> -->
               <!-- <img src="../../../../static/img/ilustraciones/undraw_outer_space_3v6n.svg" height="150px"></img> -->
               <!--                 <v-progress-circular indeterminate color="grey"></v-progress-circular>
