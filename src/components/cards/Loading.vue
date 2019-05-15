@@ -1,7 +1,6 @@
 <template>
 	<div class="FB-Loading-Card white">
-		<div></div>
-		<div></div>
+    <div></div>    
 		<div></div>
 		<div></div>
 	</div>
@@ -21,15 +20,15 @@
 
 
 /* FB Loading - First Row */
-.FB-Loading-Card > div > div:nth-child(2), 
+.FB-Loading-Card > div > div:nth-child(1), 
 /* FB Loading - Second Row */
-.FB-Loading-Card > div > div:nth-child(3), 
+.FB-Loading-Card > div > div:nth-child(2), 
 /* FB Loading - Third Row */
-.FB-Loading-Card > div:nth-child(2), 
+.FB-Loading-Card > div:nth-child(1), 
 /* FB Loading - Fourth Row */
-.FB-Loading-Card > div:nth-child(3), 
+.FB-Loading-Card > div:nth-child(2), 
 /* FB Loading - Fifth Row */
-.FB-Loading-Card > div:nth-child(4){
+.FB-Loading-Card > div:nth-child(3){
   position:relative ! important;
   background-color: #CCC ! important;
   height: 6px ! important;
@@ -46,7 +45,7 @@
 
 
 /* FB Loading - Third Row */
-.FB-Loading-Card > div:nth-child(2){
+.FB-Loading-Card > div:nth-child(1){
   left:0px ! important;
   top:0px ! important;
   border-radius: 3px ! important;
@@ -55,7 +54,7 @@
 }
 
 /* FB Loading - Fourth Row */
-.FB-Loading-Card > div:nth-child(3){
+.FB-Loading-Card > div:nth-child(2){
   left:0px ! important;
   top:15px ! important;
   border-radius: 3px ! important;
@@ -64,7 +63,7 @@
 }
 
 /* FB Loading - Fifth Row */
-.FB-Loading-Card > div:nth-child(4){
+.FB-Loading-Card > div:nth-child(3){
   left:0px ! important;
   top:30px ! important;
   border-radius: 3px ! important;
