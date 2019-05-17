@@ -49,7 +49,7 @@
             <v-flex style="margin:auto" pr-3>
               <router-link to="/" class="pr-3">
                 <v-layout row wrap>
-                  <Logo size="40px" :fillColor="color=='primary--text' ? '#5151c9' : color"></Logo>
+                  <Logo size="40px" :fillColor="color=='primary--text' ? '#132968' : color"></Logo>
 <!--                   <span :class="'logonegativo font-weight-black ' +color">{{APP_NAME}}</span> -->
                 </v-layout>
               </router-link>

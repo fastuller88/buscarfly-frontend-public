@@ -1,6 +1,6 @@
 <template>
   <div id="home">
-    <app_menu></app_menu>
+    <app_menu color="primary--text"></app_menu>
     <section class="header">
       <div id="fondo" v-bind:style="[styleSearch]" class="hidden-xs-only">
         <v-layout justify-center row wrap class="pt-5">
@@ -11,8 +11,8 @@
             <SearchMain class="mt-5 ml-4" :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
           </v-flex>
           <v-flex xs12 sm6 lg8 md7 xl8 hidden-xs-only mt-5 pt-5 pl-2 pr-3 text-xs-center>
-            <div class="display-3 white--text text-xs-center font-weight-black mt-5 pt-3 text-tit">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</div>
-            <span class="display-1 white--text text-xs-center font-weight-black">Recorre Ecuador de cabo a rabo</span>
+            <div class="display-3 bluego--text dosis text-xs-center font-weight-regular mt-5 pt-3 text-tit">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</div>
+            <span class="display-1 dosis bluego--text text-xs-center font-weight-thin">Recorre <strong>Ecuador</strong> de cabo a rabo</span>
           </v-flex>
           <v-flex xs12 lg1></v-flex>
         </v-layout>
@@ -152,7 +152,7 @@
             <v-layout row wrap>
               <v-flex xs3 v-for="(item, index) in listValidCompanies">
                 <a>
-                  <img height="62px" :src="item.logo" @click="gotoCompanySearch(item)"></img>
+                  <img height="34px" max-width="90px":src="item.logo" @click="gotoCompanySearch(item)"></img>
                 </a>
               </v-flex>
             </v-layout>
@@ -222,16 +222,16 @@
     </v-container>
   </section>   -->
     <section class="section-tururuta">
-      <div class="container-xl mx-auto">
+      <div class="container-xl mx-auto my-auto">
         <v-layout row wrap justify-center align-center justify-space-between>
           <v-flex xs12 sm6 md6 text-xs-center order-xs2>
-            <span class="mt-4 title-head display-2 font-weight-regular">¿Quieres tu empresa de transporte en este sitio?</span>
+            <span class="title-head display-2 font-weight-regular dosis white--text">¿Quieres tu empresa de transporte en este sitio?</span>
             <br /><br />
-            <span class="mt-4 title-head title font-weight-regular text-turi"><strong>Buscarfly</strong> se conecta automáticamente a <strong>Tururuta</strong> , plataforma para la administración de flotas de transporte de pasajeros.</span><br />
+            <span class="mt-4 title-head dosis headline font-weight-regular text-turi white--text"><strong>Buscarfly</strong> se conecta automáticamente a <strong>Tururuta</strong> , plataforma para la administración de flotas de transporte de pasajeros.</span><br />
             <v-btn href="https://tururuta.com/" round class="btn-pri" large dark style="height:50px; width:200px" color="white">Saber más</v-btn>
           </v-flex>
           <v-flex xs12 sm6 md6 class="text-xs-center" order-xs1>
-            <img height="55%" width="55%" src="static/img/ilustraciones/undraw_content_creator_xeju.svg" />
+            
           </v-flex>
         </v-layout>
       </div>
@@ -268,9 +268,13 @@ import Logo from "../../static/img/icons/tururuta.vue"
 import app_menu from './Menu';
 require('../../static/css/style.css')
 
-var list_background = ['background4.jpg', 'background10.jpg', 'background2.jpg',
-  'background12.jpg', 'background13.jpg', 'background14.jpg', 'background2.jpg', 'background21.jpg'
-]
+// var list_background = ['background4.jpg', 'background10.jpg', 'background2.jpg',
+//   'background12.jpg', 'background13.jpg', 'background14.jpg', 'background2.jpg', 'background21.jpg'
+// ]
+
+
+var list_background = ['banner_bf_2-min.jpg', 'banner_2-min.jpg']
+
 
 export default {
   components: {
@@ -348,7 +352,7 @@ export default {
       return Math.floor(Math.random() * (max - min + 1)) + min
     },
     getRandom() {
-      this.randomBackground = list_background[this.getRandomInt(0, 7)]
+      this.randomBackground = list_background[this.getRandomInt(0, list_background.length - 1)]
     },
     cambiarDestino(destino) {
       this.origen = this.ciudad
@@ -494,14 +498,12 @@ export default {
   background-size: 100%;
   padding-top: 100px;
   padding-bottom: 100px;
-  min-height: 500px;
+  min-height: 450px;
   background-position: left top;
   background-repeat: no-repeat;
   background-position: center;
-  /*font-weight: bold;*/
   line-height: 42px !important;
-  letter-spacing: -0.8px !important;
-  background-image: url(/static/img/ilustraciones/hero-4dce6e5e.svg);
+  background-image: url(/static/img/ilustraciones/banner_tr-min.jpg);
 }
 
 .start {
@@ -628,5 +630,7 @@ a {
   position: absolute;
   width: 100%;
 }
-
+.dosis{
+  font-family: 'Dosis',Arial,sans-serif ! important;
+}
 </style>
