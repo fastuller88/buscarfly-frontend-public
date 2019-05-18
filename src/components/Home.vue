@@ -1,7 +1,7 @@
 <template>
   <div id="home">
     <app_menu color="primary--text"></app_menu>
-    <section class="header">
+    <section class="header-bcf-primary">
       <div id="fondo" v-bind:style="[styleSearch]" class="hidden-xs-only">
         <v-layout justify-center row wrap class="pt-5">
           <v-flex xs12 hidden-sm-and-up style="margin-top:-10px; margin-bottom:-95px">
@@ -17,12 +17,16 @@
           <v-flex xs12 lg1></v-flex>
         </v-layout>
       </div>
-      <div class="hidden-sm-and-up pt-3 primary" style="margin-top:-75px">
-        <v-layout justify-center row wrap style="padding-top:75px">
-          <v-flex xs12 mb-4>
-            <div class="headline white--text text-xs-center font-weight-black pb-0 pl-2 pr-2">{{ $t('Explorador de horarios de transporte', { locale: 'en' }) }}</div>
+      <div class="hidden-sm-and-up pt-3 primary color-search-phone" v-bind:style="[styleSearchPhone]">
+        <v-layout justify-center row wrap>
+          <v-flex xs12 px-2 mt-5 pt-4>
+            <div class="display-1 dosis white--text text-xs-left font-weight-bold">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</div>
           </v-flex>
-          <v-flex>
+        </v-layout>
+      </div>
+      <div class="hidden-sm-and-up v-sheet--offset">
+        <v-layout justify-center row wrap>
+          <v-flex px-3>
             <SearchMain :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
           </v-flex>
         </v-layout>
@@ -90,7 +94,7 @@
           </v-flex>
           <v-flex xs12 v-else>
             <v-layout row wrap>
-              <v-flex xs3 v-for="(item, index) in listNextTours">
+              <v-flex xs6 md3 v-for="(item, index) in listNextTours">
                 <v-hover>
                   <v-card flat slot-scope="{ hover }" class="mx-auto card-resultado" max-width="230">
                     <v-img aspect-ratio="2" contain :src="item.company.logo">
@@ -150,9 +154,9 @@
           </v-flex>
           <v-flex xs12 v-else>
             <v-layout row wrap>
-              <v-flex xs3 v-for="(item, index) in listValidCompanies">
+              <v-flex xs6 md3 v-for="(item, index) in listValidCompanies" text-xs-center>
                 <a>
-                  <img height="34px" max-width="90px":src="item.logo" @click="gotoCompanySearch(item)"></img>
+                  <img height="34px" max-width="90px" :src="item.logo" @click="gotoCompanySearch(item)"></img>
                 </a>
               </v-flex>
             </v-layout>
@@ -160,7 +164,7 @@
         </v-layout>
       </div>
     </section>
-    <section class="my-3 pb-2">
+<!--     <section class="my-3 pb-2">
       <v-container fluid grid-list-xl style="max-width:95%">
         <v-layout row wrap justify-center>
           <v-flex xs12>
@@ -185,7 +189,7 @@
           </v-flex>
         </v-layout>
       </v-container>
-    </section>
+    </section> -->
     <!--       <section class="my-3 pb-2">
     <v-container fluid grid-list-xl style="max-width:95%" >
       <v-layout row wrap justify-center>
@@ -231,7 +235,6 @@
             <v-btn href="https://tururuta.com/" round class="btn-pri" large dark style="height:50px; width:200px" color="white">Saber más</v-btn>
           </v-flex>
           <v-flex xs12 sm6 md6 class="text-xs-center" order-xs1>
-            
           </v-flex>
         </v-layout>
       </div>
@@ -254,6 +257,7 @@
         </v-layout>
       </v-container>
     </section> -->
+  
   </div>
 </template>
 <script>
@@ -285,6 +289,7 @@ export default {
   },
   data() {
     return {
+
       isLoadingAffiliates: false,
       isLoadingNextTours: false,
       listServiceTours: [],
@@ -311,15 +316,26 @@ export default {
         'margin-top': '-75px',
         'min-height': '655px',
       },
+      styleSearchPhone: {
+        "color": 'white',
+        "background-image": "",
+        "background-repeat": "no-repeat",
+        "height": '216px',
+        'z-index': '2',
+        'background-size': 'cover',
+        'background-position': 'center',
+        'margin-top': '-75px',
+        'min-height': '216px',
+      },
       popularCities: [
-        { nombre: "Cuenca", img: 'cuenca2.jpg', ciudad: "Cuenca, Ecuador" },
+        // { nombre: "Cuenca", img: 'cuenca2.jpg', ciudad: "Cuenca, Ecuador" },
         { nombre: "Quito", img: 'quito4.jpg', ciudad: "Quito, Ecuador" },
         { nombre: "Guayaquil", img: 'guayaquil2.jpg', ciudad: "Guayaquil, Ecuador" },
         { nombre: "Baños", img: 'banos2.jpg', ciudad: "Baños, Ecuador" },
         { nombre: "Ingapirca", img: 'ingapirca.jpg', ciudad: "Ingapirca, Ecuador" },
         { nombre: "Otavalo", img: 'otavalo.jpg', ciudad: "Otavalo, Ecuador" },
         { nombre: "Loja", img: 'loja.jpg', ciudad: "Loja, Ecuador" },
-        { nombre: "Gualaquiza", img: 'gualaquiza.jpg', ciudad: "Gualaquiza, Ecuador" },
+        // { nombre: "Gualaquiza", img: 'gualaquiza.jpg', ciudad: "Gualaquiza, Ecuador" },
       ],
       fiestas: []
     }
@@ -463,6 +479,8 @@ export default {
     this.getRandom()
     this.styleSearch["background-image"] = `url("./static/img/background/${this.randomBackground}")`
     this.styleSearch["height"] = window.innerHeight + 'px';
+    this.styleSearchPhone["background-image"] = `url("./static/img/background/${this.randomBackground}")`
+    this.styleSearch["height"] = 216 + 'px';
     this.getServiceTours();
 
 
@@ -522,7 +540,7 @@ a {
   text-decoration-line: none;
 }
 
-.header {
+.header-bcf-primary {
   margin-top: -75px;
   padding: 0px ! important;
 }
@@ -630,7 +648,17 @@ a {
   position: absolute;
   width: 100%;
 }
-.dosis{
-  font-family: 'Dosis',Arial,sans-serif ! important;
+
+.dosis {
+  font-family: 'Dosis', Arial, sans-serif ! important;
+}
+
+.v-sheet--offset {
+  top: -50px;
+  position: relative;
+  /*border-radius: 12px ! important;*/
+}
+.color-search-phone{
+    background-color: #f1f2f6 ! important
 }
 </style>

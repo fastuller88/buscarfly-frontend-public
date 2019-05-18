@@ -1,4 +1,5 @@
 <template>
+  <div>
   <v-card style="background-color:white; margin:auto" class="pa-1 radius">
     <v-form v-model="valid" ref="form" lazy-validation>
       <v-container fluid grid-list-xs>
@@ -16,7 +17,7 @@
             </v-btn> -->
           </v-flex>
           <v-flex xs12 sm12 md12 lg12 class="mt-2">
-            <v-select prepend-inner-icon="trip_origin" :loading="isLoadingPlaces"  return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_desde" placeholder=" Desde: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
+            <v-select  full-width prepend-inner-icon="trip_origin" :loading="isLoadingPlaces"  return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_desde" placeholder=" Desde: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
               <template slot="no-data">
                 <v-list-tile>
                   <v-list-tile-title>
@@ -215,6 +216,36 @@
       </v-container>
     </v-form>
   </v-card>
+  <v-dialog v-model="dialogDeparture" fullscreen hide-overlay transition="dialog-left-transition">
+      <v-card>
+        <v-toolbar dark color="primary">
+          <v-btn icon dark @click="dialog = false">
+            <v-icon>close</v-icon>
+          </v-btn>
+          <v-toolbar-title>Settings</v-toolbar-title>
+          <v-spacer></v-spacer>
+          <v-toolbar-items>
+            <v-btn dark flat @click="dialog = false">Save</v-btn>
+          </v-toolbar-items>
+        </v-toolbar>
+        <v-list three-line subheader>
+          <v-subheader>User Controls</v-subheader>
+          <v-list-tile avatar>
+            <v-list-tile-content>
+              <v-list-tile-title>Content filtering</v-list-tile-title>
+              <v-list-tile-sub-title>Set the content filtering level to restrict apps that can be downloaded</v-list-tile-sub-title>
+            </v-list-tile-content>
+          </v-list-tile>
+          <v-list-tile avatar>
+            <v-list-tile-content>
+              <v-list-tile-title>Password</v-list-tile-title>
+              <v-list-tile-sub-title>Require password for purchase or use password to restrict purchase</v-list-tile-sub-title>
+            </v-list-tile-content>
+          </v-list-tile>
+        </v-list>
+      </v-card>
+    </v-dialog>    
+  </div>
 </template>
 <script scoped>
 require('../../../static/css/style.css')
@@ -235,6 +266,7 @@ export default {
   props: ['origen', 'destino', 'fechaSalida'],
   data() {
     return {
+      dialogDeparture: false,
       isLoadingPlaces:false,
       listServiceTours: [],
       valid: false,
