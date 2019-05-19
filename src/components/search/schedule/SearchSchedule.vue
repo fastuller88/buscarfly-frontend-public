@@ -1,69 +1,52 @@
 <template>
   <div id="serachSchedule" class="gris5">
-    <Menu color="primary--text" class="white"></Menu>
+    <div v-if="$vuetify.breakpoint.xsOnly" class="white">
+      <v-toolbar height="55px" class="elevation-0 white--text" color="bluego">
+         <v-icon color="grey lighten-1" @click="$router.go(-1)">arrow_back_ios</v-icon>
+        <v-flex xs12 text-xs-center>
+          <span class="font-weight-black subheading">{{seleccionado_lugar_desde.name}} - {{seleccionado_lugar_hasta.name}}</span><br/>
+          <span>{{dateSalida}}</span>
+        </v-flex>
+        <v-spacer></v-spacer>
+        <v-icon color="grey lighten-1" @click="showSearch=!showSearch">search</v-icon>
+      </v-toolbar>
+    </div>
+    <div v-else>
+      <Menu color="primary--text" class="white"></Menu>
+    </div>
     <!-- <v-divider></v-divider> -->
-    <v-layout mb-3 row wrap>
+    <v-layout row wrap v-if="isSearchForCompany">
       <v-flex xs12>
         <v-card class="elevation-0">
           <div class="container-xl mx-auto">
             <v-container grid-list-md class="mb-0 pb-1 mt-0 pt-0">
               <v-layout align-center justify-end row fill-height v-if="isSearchForCompany" class="pr-3">
-                <div>
+                <div class="my-1">
                   <img height="30px" :src="companyData.logo"></img>
                 </div>
-                <div class="ml-1">
-                  <!-- <span class="title font-weight-regular textpres2--text">{{companyData.name}}</span> -->
-                </div>
               </v-layout>
-              <v-layout row wrap class="mb-2">
+            </v-container>
+          </div>
+        </v-card>
+      </v-flex>
+    </v-layout>
+    <v-layout  row wrap v-show="showSearch || !$vuetify.breakpoint.xsOnly">
+      <v-flex xs12>
+        <v-card class="elevation-0">
+          <div class="container-xl mx-auto">
+            <v-container grid-list-md class="mb-0 pb-1 mt-0 pt-0">
+              <v-layout row wrap class="mb-2" >
                 <v-flex xs12>
                   <v-card flat class='pa-1 elevation-0'>
                     <v-layout row wrap>
                       <v-flex xs12 sm4 md4 lg4>
-                        <v-select prepend-inner-icon="trip_origin" :loading="isLoadingPlaces" @change="handleSelectOrigin" return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_desde" placeholder=" Desde: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
-                          <template slot="no-data">
-                            <v-list-tile>
-                              <v-list-tile-title>
-                                Sin resultados
-                              </v-list-tile-title>
-                            </v-list-tile>
-                          </template>
-                          <template slot="item" slot-scope="{ item, tile }">
-                            <v-list-tile-avatar class="headline font-weight-light white--text">
-                              <v-icon height="30" color="textpres2">{{item.type == 'city' ? 'fas fa-map-marker-alt' : item.type == 'Terminal Terrestre' ? 'fas fa-bus' : item.type == 'Aeropuerto' ? 'fas fa-plane' : item.type == 'Estacion' ?'fas fa-train' : item.type == 'Oficina' ? 'fas fa-store-alt' : item.type = 'Parada' ? 'fas fa-street-view' : ''}}</v-icon>
-                            </v-list-tile-avatar>
-                            <v-list-tile-content>
-                              <v-list-tile-title class="subheading textpres2--text" v-text="item.name"></v-list-tile-title>
-                            </v-list-tile-content>
-                            <v-list-tile-action>
-                              <small class="gris--text">{{item.country}}</small>
-                            </v-list-tile-action>
-                          </template>
-                        </v-select>
+                        <SelectForPhones :data="resultado_lugares" :loading="isLoadingPlaces" @change="handleSelectOrigin" v-model="seleccionado_lugar_desde" prepend="trip_origin" placeholder=" Desde: Ciudad, lugar ó terminal"></SelectForPhones>
                       </v-flex>
                       <v-icon class="hidden-xs-only" @click="invertPlaces" color="primary">compare_arrows
                       </v-icon>
                       <v-flex xs12 sm4 md4 lg4>
-                        <v-select @change="handleSelectFinish" :loading="isLoadingPlaces" prepend-inner-icon="fas fa-map-marker-alt" return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder=" Hasta: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
-                          <template slot="no-data">
-                            <v-list-tile>
-                              <v-list-tile-title>
-                                Sin resultados
-                              </v-list-tile-title>
-                            </v-list-tile>
-                          </template>
-                          <template slot="item" slot-scope="{ item, tile }">
-                            <v-list-tile-avatar class="headline font-weight-light white--text">
-                              <v-icon height="30" color="textpres2">{{item.type == 'city' ? 'fas fa-map-marker-alt' : item.type == 'Terminal Terrestre' ? 'fas fa-bus' : item.type == 'Aeropuerto' ? 'fas fa-plane' : item.type == 'Estacion' ?'fas fa-train' : item.type == 'Oficina' ? 'fas fa-store-alt' : item.type = 'Parada' ? 'fas fa-street-view' : ''}}</v-icon>
-                            </v-list-tile-avatar>
-                            <v-list-tile-content>
-                              <v-list-tile-title class="subheading textpres2--text" v-text="item.name"></v-list-tile-title>
-                            </v-list-tile-content>
-                            <v-list-tile-action>
-                              <small class="gris--text">{{item.country}}</small>
-                            </v-list-tile-action>
-                          </template>
-                        </v-select>
+                        <SelectForPhones :data="resultado_lugares" :loading="isLoadingPlaces" @change="handleSelectFinish" v-model="seleccionado_lugar_hasta" prepend="fas fa-map-marker-alt" placeholder=" Hasta: Ciudad, lugar ó terminal"></SelectForPhones>
+
                       </v-flex>
                       <v-flex xs12 sm2 md2 lg2>
                         <v-menu lazy :close-on-content-click="true" v-model="menuDateSalida" transition="scale-transition" offset-y full-width>
@@ -71,33 +54,7 @@
                           <v-date-picker color="primary" :min="minDate" v-model="dateSalida" locale="es" no-title scrollable actions>
                           </v-date-picker>
                         </v-menu>
-                        <!-- </el-date-picker> -->
                       </v-flex>
-                      <!--                 <v-flex xs12 sm2 md2 lg2>
-                  <el-date-picker v-model="dateVuelta" type="date" style='width:100%' placeholder="Vuelta" format="dddd dd MMM" value-format="dd-MM-yyyy" :picker-options="pickerOptionsVuelta" @focus="fechaSalidaFocus">
-                  </el-date-picker>
-                </v-flex> -->
-                      <!--                 <v-flex>
-                  <v-menu offset-y :close-on-content-click="false" :nudge-width="200" style="width:100%">
-                    <v-btn block slot="activator" dark class="mt-0 mb-0 elevation-0" style="height:40px; border:1px solid #dcdfe6; background-color:#fff">
-                      <v-icon color='gris'>person</v-icon><span class='ml-2 gris--text body-2'>{{numeroPasajeros}}</span>
-                    </v-btn>
-                    <v-card>
-                      <v-card-title primary-title class="subheading highlighted layout justify-center">
-                        Pasajeros
-                      </v-card-title>
-                      <v-divider></v-divider>
-                      <v-list>
-                        <v-list-tile>
-                          <v-list-tile-title>Adultos</v-list-tile-title>
-                          <v-list-tile-action>
-                            <el-input-number v-model="numeroPasajeros" controls-position="right" :min="1" :max="4"></el-input-number>
-                          </v-list-tile-action>
-                        </v-list-tile>
-                      </v-list>
-                    </v-card>
-                  </v-menu>
-                </v-flex> -->
                       <v-flex>
                         <v-layout align-start justify-center row fill-height px-2>
                           <!-- <v-btn block @click="buscarToGo" class="button-primary" color="white--text">Buscar</v-btn> -->
@@ -116,7 +73,7 @@
     </v-layout>
     <!-- <v-container grid-list-md v-bind:style='[styleContainerSearch]'>    -->
     <!-- <div class="container-xl mx-auto"> -->
-    <div class="container-xl mx-auto">
+    <div class="container-xl mx-auto mt-3">
       <v-container grid-list-md class="mt-0 pt-0">
         <!--         <v-flex my-4>
           <v-divider></v-divider>
@@ -254,6 +211,7 @@ require('../../../../static/css/style.css')
 import LoadingCard from '../../cards/Loading'
 import store from '../../../store'
 import axios from 'axios';
+import SelectForPhones from '../../myComponents/SelectForPhones'
 import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS, TOKEN_BCF } from '../../../app.config';
 import ScheduleGroup from './ScheduleGroup'
 import ScheduleCard from './ScheduleCard'
@@ -280,12 +238,14 @@ export default {
     ScheduleCard,
     mixins: [VueTimers],
     Menu,
-    LoadingCard
+    LoadingCard,
+    SelectForPhones
 
   },
   props: ["lugar_salida", "lugar_llegada"],
   data() {
     return {
+      showSearch:false,
       isLoadingPlaces: false,
       listServiceTours: [],
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),

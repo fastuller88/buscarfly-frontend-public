@@ -8,7 +8,7 @@
             <div class="headline white--text text-xs-center font-weight-black mt-5 pt-1 pb-0 pl-2 pr-2">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</div>
           </v-flex>
           <v-flex xs12 sm6 lg4 md5 xl4 mt-5 pa-3 pl-4 pr-4>
-            <SearchMain class="mt-5 ml-4" :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
+            <SearchMain key="searchWeb" class="mt-5 ml-4" :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
           </v-flex>
           <v-flex xs12 sm6 lg8 md7 xl8 hidden-xs-only mt-5 pt-5 pl-2 pr-3 text-xs-center>
             <div class="display-3 bluego--text dosis text-xs-center font-weight-regular mt-5 pt-3 text-tit">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</div>
@@ -27,7 +27,7 @@
       <div class="hidden-sm-and-up v-sheet--offset">
         <v-layout justify-center row wrap>
           <v-flex px-3>
-            <SearchMain :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
+            <SearchMain key="searchPhone" :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
           </v-flex>
         </v-layout>
       </div>
@@ -480,7 +480,7 @@ export default {
     this.styleSearch["background-image"] = `url("./static/img/background/${this.randomBackground}")`
     this.styleSearch["height"] = window.innerHeight + 'px';
     this.styleSearchPhone["background-image"] = `url("./static/img/background/${this.randomBackground}")`
-    this.styleSearch["height"] = 216 + 'px';
+    this.styleSearchPhone["height"] = 216 + 'px';
     this.getServiceTours();
 
 

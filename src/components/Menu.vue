@@ -1,13 +1,15 @@
 <template>
   <div id="menu">
     <div class="head">
-      <v-navigation-drawer fixed v-model="drawer" app disable-resize-watcher class="color-fondo">
+      <v-navigation-drawer :ref="idMenu" right fixed v-model="drawer" app class="color-fondo" :style="[styleNaigation]">
         <v-layout wrap justify-space-between align-center pa-3>
-          <v-flex class="caja-logo-navigation" text-xs-center my-auto>
-            <Logo size="32px" fillColor="#fff" ></Logo>
+          <v-flex text-xs-left my-auto>
+            <Logo size="40px" fillColor="#fff"></Logo>
             <!-- <span class="logo-app white--text">{{APP_NAME}}</span> -->
           </v-flex>
-          <v-flex xs12 text-xs-center>
+          <v-spacer></v-spacer>
+          <v-icon color="white" @click="changeView">close</v-icon>
+          <v-flex xs12 text-xs-center mt-5>
             <v-list-tile @click="$router.push('/')">
               <v-list-tile-content class="text-xs-center">
                 <v-list-tile-title class="title white--text text-xs-center">INICIO</v-list-tile-title>
@@ -37,7 +39,7 @@
           </v-flex> -->
         </v-layout>
       </v-navigation-drawer>
-      <v-toolbar height="75px" style="margin:auto; background-color:transparent" class="elevation-0 pr-2" v-if="$route.path != '/account/login' && $route.path != '/account/reset-password'
+      <v-toolbar height="75px" style="margin:auto; background-color:transparent" class="elevation-0" v-if="$route.path != '/account/login' && $route.path != '/account/reset-password'
       && $route.path != '/account/reset'
       ">
         <v-toolbar-title>
@@ -47,10 +49,10 @@
               <span class="logo-small">{{APP_NAME}}</span></a>
             </v-flex> -->
             <v-flex style="margin:auto" pr-3>
-              <router-link to="/" class="pr-3">
+              <router-link to="/">
                 <v-layout row wrap>
                   <Logo size="40px" :fillColor="color=='primary--text' ? '#132968' : color"></Logo>
-<!--                   <span :class="'logonegativo font-weight-black ' +color">{{APP_NAME}}</span> -->
+                  <!--                   <span :class="'logonegativo font-weight-black ' +color">{{APP_NAME}}</span> -->
                 </v-layout>
               </router-link>
             </v-flex>
@@ -61,7 +63,7 @@
         </v-toolbar-title>
         <v-spacer></v-spacer>
         <v-flex hidden-sm-and-up class="text-xs-right">
-          <v-toolbar-side-icon color="white" @click.stop="drawer = !drawer"></v-toolbar-side-icon>
+          <v-icon @click.stop="changeView" color="white">menu</v-icon>
         </v-flex>
         <div hidden-xs-only class="text-xs-right" style="max-width='250px">
           <v-spacer></v-spacer>
@@ -74,16 +76,12 @@
             </v-flex>
           </v-layout>
         </div>
-
-
-
-
-          <!--            <el-dropdown class="ml-3">
+        <!--            <el-dropdown class="ml-3">
               <a href="/account/login">
                 <span class="el-dropdown-link">Iniciar sesión
                 </span>
               </a>  -->
-          <!--               <el-dropdown-menu slot="dropdown" class="my-4">
+        <!--               <el-dropdown-menu slot="dropdown" class="my-4">
                 <el-dropdown-item class="py-3">
                   <v-layout row wrap>
                     <a href="/infocom">
@@ -103,7 +101,7 @@
                  </el-dropdown-item>
                </a>
               </el-dropdown-menu> -->
-          <!--             </el-dropdown>
+        <!--             </el-dropdown>
             <el-dropdown class="ml-3 mr-3" @command="cambiarIdioma" v-if="$route.path != '/admin'
                 && $route.path != '/admin/routes/new'
                 && $route.path != '/admin/schedule/search'
@@ -116,10 +114,6 @@
                 <el-dropdown-item :command="idioma[2].nombre">{{idioma[2].nombre}}</el-dropdown-item>
               </el-dropdown-menu>
             </el-dropdown> -->
-
-
-
-
       </v-toolbar>
     </div>
   </div v-if="$route.path == '/admin'">
@@ -141,10 +135,16 @@ export default {
   },
   data() {
     return {
+      idMenu: 1,
+      wid: '',
       url: URLWEB,
       APP_NAME: APP_NAME,
       drawer: false,
       idiomaSeleccionado: "Español",
+      styleNaigation: {
+        'width': '300px',
+        'transform': "translateX(300px)"
+      },
       session: false,
       idioma: [
         { nombre: "Español", valor: "es" },
@@ -154,6 +154,13 @@ export default {
     }
   },
   methods: {
+    changeView(wid="0px"){
+      this.drawer = !this.drawer
+      if(this.drawer)
+        this.styleNaigation["transform"] = 'translateX(0px)'
+      else
+        this.styleNaigation["transform"] = `translateX(${this.wid})`
+    },
     cambiarIdioma(command) {
       this.idiomaSeleccionado = command
     },
@@ -167,6 +174,13 @@ export default {
   created() {
     console.log(this.$store.getters.isAuthenticated)
     this.session = this.$store.getters.isAuthenticated
+
+  },
+  mounted() {
+    this.wid = window.innerWidth + 'px';
+    this.styleNaigation["width"] = this.wid;
+    this.styleNaigation["transform"] = `translateX(${this.wid})`
+    console.log(this.styleNaigation)
 
   }
 };
@@ -230,6 +244,10 @@ a {
   /*font-style: italic;*/
   color: #fff;
   padding: 5px;
+}
+
+.navigation-drawer {
+  width: 100% !
 }
 
 </style>

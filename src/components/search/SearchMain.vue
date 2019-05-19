@@ -17,6 +17,7 @@
             </v-btn> -->
           </v-flex>
           <v-flex xs12 sm12 md12 lg12 class="mt-2">
+<!-- 
             <v-select  full-width prepend-inner-icon="trip_origin" :loading="isLoadingPlaces"  return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_desde" placeholder=" Desde: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
               <template slot="no-data">
                 <v-list-tile>
@@ -37,9 +38,14 @@
                 </v-list-tile-action>
               </template>
             </v-select>
+ -->
+          <SelectForPhones :data="resultado_lugares" :loading="isLoadingPlaces"  v-model="seleccionado_lugar_desde" prepend="trip_origin" placeholder=" Desde: Ciudad, lugar ó terminal" ></SelectForPhones>
           </v-flex>
           <v-flex xs12 sm12 md12 lg12 class="mt-2">
-            <v-select prepend-inner-icon="fas fa-map-marker-alt" :loading="isLoadingPlaces"  return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder=" Hasta: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
+
+          <SelectForPhones :data="resultado_lugares" :loading="isLoadingPlaces"  v-model="seleccionado_lugar_hasta" prepend="fas fa-map-marker-alt" placeholder=" Hasta: Ciudad, lugar ó terminal" ></SelectForPhones>            
+
+<!--             <v-select prepend-inner-icon="fas fa-map-marker-alt" :loading="isLoadingPlaces"  return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder=" Hasta: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
               <template slot="no-data">
                 <v-list-tile>
                   <v-list-tile-title>
@@ -58,7 +64,8 @@
                   <small class="gris--text">{{item.country}}</small>
                 </v-list-tile-action>
               </template>
-            </v-select>
+            </v-select> -->
+
           </v-flex>
           <!--           <v-flex xs12 sm12 md12 lg12 mt-2>
             <v-select outline single-line item-text="city" hide-details :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad, lugar ó terminal" no-data-text="Sin resultados" append-icon="" max-height="155" dense autocomplete :search-input.sync="search_hasta"></v-select>
@@ -216,38 +223,10 @@
       </v-container>
     </v-form>
   </v-card>
-  <v-dialog v-model="dialogDeparture" fullscreen hide-overlay transition="dialog-left-transition">
-      <v-card>
-        <v-toolbar dark color="primary">
-          <v-btn icon dark @click="dialog = false">
-            <v-icon>close</v-icon>
-          </v-btn>
-          <v-toolbar-title>Settings</v-toolbar-title>
-          <v-spacer></v-spacer>
-          <v-toolbar-items>
-            <v-btn dark flat @click="dialog = false">Save</v-btn>
-          </v-toolbar-items>
-        </v-toolbar>
-        <v-list three-line subheader>
-          <v-subheader>User Controls</v-subheader>
-          <v-list-tile avatar>
-            <v-list-tile-content>
-              <v-list-tile-title>Content filtering</v-list-tile-title>
-              <v-list-tile-sub-title>Set the content filtering level to restrict apps that can be downloaded</v-list-tile-sub-title>
-            </v-list-tile-content>
-          </v-list-tile>
-          <v-list-tile avatar>
-            <v-list-tile-content>
-              <v-list-tile-title>Password</v-list-tile-title>
-              <v-list-tile-sub-title>Require password for purchase or use password to restrict purchase</v-list-tile-sub-title>
-            </v-list-tile-content>
-          </v-list-tile>
-        </v-list>
-      </v-card>
-    </v-dialog>    
+   
   </div>
 </template>
-<script scoped>
+<script>
 require('../../../static/css/style.css')
 import axios from 'axios';
 import { HTTP, APIENDPOINT, SERVER_TURURUTA, SERVICE_TOURS, TOKEN_BCF } from '../../app.config';
@@ -255,13 +234,15 @@ import BusIcon from 'vue-material-design-icons/bus-school.vue';
 import AmanecerIcon from '../../../static/img/icons/weather-sunset-up.vue';
 import SunIcon from '../../../static/img/icons/weather-sunny.vue';
 import NocheIcon from '../../../static/img/icons/weather-night.vue';
+import SelectForPhones from '../myComponents/SelectForPhones'
 import moment from 'moment';
 
 export default {
   components: {
     AmanecerIcon,
     SunIcon,
-    NocheIcon
+    NocheIcon,
+    SelectForPhones
   },
   props: ['origen', 'destino', 'fechaSalida'],
   data() {
@@ -317,6 +298,10 @@ export default {
   },
 
   watch: {
+    seleccionado_lugar_desde(val){
+      "cambia en el padre"
+      console.log(val)
+    },
     origen(val) {
       //this.seleccionado_lugar_desde = val;
     },
