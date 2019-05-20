@@ -9,21 +9,61 @@
               <v-flex xs12 ma-y py-0 v-if="!isOneCompany">
                 <img height="28px" :src="horario.company.logo"></img>
               </v-flex>
-              <v-flex xs12 class="text-xs-left" style="margin-bottom:-20px;" hidden-xs-only>
-                <v-layout row wrap>
-                  <v-flex xs2>
-                    <span class="headline textpres--text  font-weight-black caja-nombres-ciudad">{{ horario.departure }}</span><br />
-                    <span class="subheading font-weight-thin textpres--text">{{horario.lugar_origen.county }}</span>
+              <v-flex xs12 class="text-xs-left" style="margin-bottom:-20px;" hidden-md-and-down>
+                <v-layout row wrap class="pb-2">
+                  <v-flex xs6 text-xs-center d-flex align-center py-0>
+                    <span class="headline textpres--text  font-weight-black">{{ horario.departure }}</span>
+                    <span class="duration">
+                      <span class="separator-duration"></span>
+                        {{horario.duracion_horas}}h{{horario.duracion_minutos}}
+                        <span class="separator-duration"></span>
+                      </span>
+                    </span>
                   </v-flex>
-                  <v-flex xs1 text-xs-center>
-                    <v-icon color="textpres3">trending_flat</v-icon><br />
-                    <span class="body-2 textpres3--text">{{horario.duracion_horas}}h{{horario.duracion_minutos}}</span>
+                  <v-flex xs4 align-center py-0 align-center>
+                    <span class="headline textpres--text font-weight-black ">{{ getTimeArrived(horario.arrival_time) }}</span>
+                    <!-- <span class="subheading font-weight-thin textpres--text">{{horario.lugar_destino.county }}</span><br /> -->
                   </v-flex>
-                  <v-flex xs3 text-xs-left pl-4>
-                    <span class="headline textpres--text font-weight-black ">{{ getTimeArrived(horario.arrival_time) }}</span><br />
-                    <span class="subheading font-weight-thin textpres--text">{{horario.lugar_destino.county }}</span><br />
+                  <v-flex xs2 class="headline text-xs-right" py-0 align-center>
+                    <!-- <span class="caption mr-1">Precio por {{adultos}} adulto</span> -->
+                    <!-- <v-icon size="20px">person</v-icon> -->
+                    <!-- <span class="body-1 ml-2 mr-1">$</span> -->
+                    <span class="headline font-weight-black textpres--text">{{currency}} {{horario.prices.types[0].types.adult * adultos}}</span>
+                  </v-flex>                  
+                  <v-flex xs6 py-0 align-center>
+                     <span class="subheading font-weight-thin textpres--text">{{horario.lugar_origen.county }}</span>
                   </v-flex>
-                  <v-flex xs6 class="text-xs-right">
+                  <v-flex xs4 py-0 align-center>
+                    <span class="subheading font-weight-thin textpres--text">{{horario.lugar_destino.county }}</span>
+                  </v-flex>                  
+
+
+                </v-layout>
+              </v-flex>
+              <!-- ********************** version phone ******************** -->
+              <v-flex xs12 class="text-xs-left" style="margin-bottom:-20px;" hidden-lg-and-up>
+                <v-layout row wrap class="pb-2">
+                  <v-flex xs6 text-xs-center d-flex align-center py-0>
+                    <span class="title textpres--text  font-weight-black">{{ horario.departure }}</span>
+                    <span class="duration">
+                      <span class="separator-duration"></span>
+                        {{horario.duracion_horas}}h{{horario.duracion_minutos}}
+                        <span class="separator-duration"></span>
+                      </span>
+                    </span>
+                  </v-flex>
+                  <v-flex xs6 align-center py-0 align-center>
+                    <span class="title textpres--text font-weight-black ">{{ getTimeArrived(horario.arrival_time) }}</span>
+                    <!-- <span class="subheading font-weight-thin textpres--text">{{horario.lugar_destino.county }}</span><br /> -->
+                  </v-flex>
+                  <v-flex xs6 py-0 align-center>
+                     <span class="subheading font-weight-thin textpres--text">{{horario.lugar_origen.county }}</span>
+                  </v-flex>
+                  <v-flex xs4 py-0 align-center>
+                    <span class="subheading font-weight-thin textpres--text">{{horario.lugar_destino.county }}</span>
+                  </v-flex>                  
+
+                  <v-flex xs2 class="text-xs-right" py-0 align-center>
                     <!-- <span class="caption mr-1">Precio por {{adultos}} adulto</span> -->
                     <!-- <v-icon size="20px">person</v-icon> -->
                     <!-- <span class="body-1 ml-2 mr-1">$</span> -->
@@ -32,76 +72,50 @@
                 </v-layout>
               </v-flex>
               <!-- ********************** version phone ******************** -->
-              <v-flex xs12 class="text-xs-left" style="margin-bottom:-20px;" hidden-sm-and-up>
+              <v-flex xs12 class="text-xs-left mt-3" style="margin-bottom:-10px;" hidden-lg-and-up>
                 <v-layout row wrap>
-                  <v-flex xs3 text-xs-left>
-                    <span class="title caja-nombres-ciudad font-weight-thin">{{ horario.departure }}</span>
+                  <v-flex xs6 mt>
+                    <span class="caption textpres--text text-capitalize">Ruta: {{horario.tramo_corto}}</span>
                   </v-flex>
-                  <v-flex xs2 text-xs-left>
-                    <v-icon small color="grey">directions_bus</v-icon>
+                  <v-flex xs6 text-xs-right>
+                    <span class="textpres--text"><span class="strong font-weight-black">{{horario. amount_seats_unity - horario.amount_seats_booking}}</span> asientos <br />disponibles</span>
                   </v-flex>
-                  <v-flex xs3 text-xs-left>
-                    <span class="title">{{ getTimeArrived(horario.arrival_time) }}</span>
-                  </v-flex>
-                  <v-flex xs1 class="text-xs-right">
-                  </v-flex>
-                  <v-flex xs3 class="text-xs-right">
-                    <span class="title textpres--text">{{ $n(horario.prices.types[0].types.adult * adultos, 'currency') }}</span>
+                  <v-flex xs12 v-if="String(horario.prices.types[1].active) == String('false')">
+                    <v-layout row wrap>
+                      <v-flex xs12 md6>
+                      </v-flex>
+                      <v-flex xs12 md6>
+                        <el-alert title="Este tramo solo se vende en ventanilla" type="warning" :closable="false">
+                        </el-alert>
+                      </v-flex>
+                    </v-layout>
                   </v-flex>
                 </v-layout>
-              </v-flex>
+              </v-flex>              
               <!-- ********************** version web ******************** -->
-              <v-flex xs12 class="text-xs-left mt-3" style="margin-bottom:-10px;" hidden-xs-only>
+              <v-flex xs12 class="text-xs-left mt-3" style="margin-bottom:-10px;" hidden-md-and-down>
                 <v-layout row wrap>
                   <v-flex xs10 mt>
                     <span class="caption textpres--text text-capitalize">Ruta: {{horario.tramo_corto}}</span>
                   </v-flex>
                   <v-flex xs2 text-xs-right>
-                    <span class="subheading textpres--text"><span class="strong font-weight-black">{{horario. amount_seats_unity - horario.amount_seats_booking}}</span> asientos <br/>disponibles</span>
+                    <span class="subheading textpres--text"><span class="strong font-weight-black">{{horario. amount_seats_unity - horario.amount_seats_booking}}</span> asientos <br />disponibles</span>
                   </v-flex>
                   <v-flex xs12 v-if="String(horario.prices.types[1].active) == String('false')">
                     <v-layout row wrap>
-                       <v-flex xs12 md6>
-                       </v-flex>
                       <v-flex xs12 md6>
-                        <el-alert
-                          title="Este tramo solo se vende en ventanilla"
-                          type="warning"
-                          :closable="false"
-                          >
-                        </el-alert>                    
                       </v-flex>
-                  </v-layout>
-                </v-flex>
-                </v-layout>
-              </v-flex>
-              <!-- ********************** version phone ******************** -->
-              <v-flex xs12 class="text-xs-left mt-3" style="margin-bottom:-10px;" hidden-sm-and-up>
-                <v-layout row wrap>
-                  <v-flex xs3>
-                    <span class="body-1">{{ horario.lugar_origen.county  === 'Ciudad' ? horario.ciudad_origen.county : horario.lugar_origen.county }}</span>
-                  </v-flex>
-                  <v-flex xs2>
-                  </v-flex>
-                  <v-flex xs2>
-                    <span class="body-1">{{ horario.lugar_destino.county === 'Ciudad' ? horario.ciudad_destino.county : horario.lugar_destino.county }}</span>
-                  </v-flex>
-                  <v-flex xs2>
-                  </v-flex>
-                  <v-flex xs2>
-                  </v-flex>
-                  <v-flex xs5 text-xs-left>
-                    <img v-show="horario.logo" height="22px" style="max-width:80px" :src="url+horario.logo"></img>
-                    <span v-show="!horario.logo" class="negrita caption gris--text mb-0">{{ horario.cooperativa }}</span>
-                  </v-flex>
-                  <v-flex xs7 text-xs-left>
-                    <span class="body-2">{{horario.duracion_horas}}h{{horario.duracion_minutos}}</span>
+                      <v-flex xs12 md6>
+                        <el-alert title="Este tramo solo se vende en ventanilla" type="warning" :closable="false">
+                        </el-alert>
+                      </v-flex>
+                    </v-layout>
                   </v-flex>
                 </v-layout>
               </v-flex>
             </v-layout>
           </v-card-title>
-<!--           <v-card-actions class="hidden-xs-only">
+          <!--           <v-card-actions class="hidden-xs-only">
             <v-flex xs12 class="ml-2 mr-2">
               <v-layout justify-center align-center row>              
                 <v-flex xs12 class="grey lighten-3 text-xs-center mr-1">
@@ -112,7 +126,7 @@
               </v-layout>
             </v-flex>
             <v-spacer></v-spacer>
-             	<v-btn outline small color="primaryold" @click="goToBooking">Vender</v-btn> 
+              <v-btn outline small color="primaryold" @click="goToBooking">Vender</v-btn> 
           </v-card-actions> -->
         </v-card>
       </v-flex>
@@ -142,12 +156,12 @@ export default {
       return val.substring(0, 5)
     },
     goToBooking() {
-      if(String(this.horario.prices.types[1].active) == String("true")){
+      if (String(this.horario.prices.types[1].active) == String("true")) {
         const idTour = this.horario.idTour;
         const idTrack = this.horario.id;
         console.log(this.horario)
         const domain = this.company ? this.company.domain : this.horario.company.domain;
-        this.$router.push(domain+`/booking/tour/${idTour}/track/${idTrack}`);
+        this.$router.push(domain + `/booking/tour/${idTour}/track/${idTrack}`);
       }
     }
   },
@@ -187,6 +201,30 @@ export default {
 
 a {
   text-decoration: none
+}
+
+.duration {
+  color: #a1a9c3;
+  font-size: 14px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.separator-duration {
+  background-color: #a1a9c3;
+  -webkit-box-flex: 2;
+  -ms-flex-positive: 2;
+  flex-grow: 2;
+  height: 1px;
+  margin: auto 4px;
+  border-radius: 1px;
+  opacity: .45;
 }
 
 </style>

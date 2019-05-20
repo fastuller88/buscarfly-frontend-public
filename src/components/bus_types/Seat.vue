@@ -1,6 +1,6 @@
 <template>
   <div class="seat" v-if="data.visible" :key="">
-    <v-icon :color="getColor()" x-large @click.stop="change">event_seat</v-icon>
+    <v-icon :color="getColor()" size="40" @click.stop="change">event_seat</v-icon>
     <div style="margin-top: -13px">
       <small :class="getColor()+'--text'">{{data.numero}}</small>
     </div>

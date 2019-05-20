@@ -1,7 +1,7 @@
 <template>
   <div id="serachSchedule" class="gris5">
     <div v-if="$vuetify.breakpoint.mdAndDown" class="white">
-      <v-toolbar height="55px" class="elevation-0 white--text" color="bluego">
+      <v-toolbar height="55px" class="elevation-0 white--text menu-phones" >
         <v-icon color="grey lighten-1" @click="$router.go(-1)">arrow_back_ios</v-icon>
         <v-flex xs12 text-xs-center>
           <span class="font-weight-black subheading">{{seleccionado_lugar_desde.name}} - {{seleccionado_lugar_hasta.name}}</span><br />

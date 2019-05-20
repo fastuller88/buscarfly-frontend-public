@@ -1,76 +1,33 @@
 <template>
   <div>
-    <v-card class="card-resumen-summary" >
-      <v-card-title primary-title>
+    <v-card class="card-resumen-summary" transition="slide-y-transition">
+      <v-card-title primary-title class="py-3">
         <div>
-          <div class="subheading">Detalles del Viaje</div>
-          <span class="subheading">{{horario.lugar_origen.county}}</span>
-          <v-icon color="grey">trending_flat</v-icon><span class="ml-2 subheading">{{horario.lugar_destino.county}}</span><br />
-          <small>{{horario.tramo_corto}}</small><br />
+          <div class="subheading mb-2" v-if="$vuetify.breakpoint.lgAndUp">Detalles del Viaje</div>
+          <v-flex xs12>
+            <span class="title font-weight-black mr-3">{{fechaSalidaConvert}} </span><span class="title font-weight-black"> {{horario.departure}} - </span><span class="title font-weight-black">{{arrivalTime}}</span>
+          </v-flex>
+          <div class="mt-1">
+            <span class="subheading">{{horario.lugar_origen.county}} -</span>
+            <span class="subheading"> {{horario.lugar_destino.county}}</span>
+          </div>
+          <span class="textpres3--text">{{horario.tramo_corto}}</span><br />
+          <v-layout row wrap class="mt-2">
+            <v-flex d-felx xs6 text-xs-left>
+              <img v-show="horario.company.logo" height="22px" :src="horario.company.logo"></img><br />
+            </v-flex>
+            <!--             <v-flex d-felx xs6 text-xs-right>
+              <span class="subheading font-weight-bold">{{horario.company.name}}</span>
+            </v-flex> -->
+            <v-flex xs6 text-xs-right>
+              <span v-if="horario.unity.number" class="subheading textpres3--text">Unidad N° {{horario.unity.number}}</span>
+              <el-alert :closable="false" v-else title="Transporte no asignado" type="error">
+              </el-alert>
+            </v-flex>
+          </v-layout>
           <!--         <span class="title mt-1"> {{passangers.length}} </span>
         <v-icon color="secondary">person</v-icon> -->
         </div>
-      </v-card-title>
-      <div class="card-resumen-summary-inside">
-        <v-layout row wrap>
-          <v-flex d-felx xs6 text-xs-left>
-            <img v-show="horario.company.logo" height="22px" :src="horario.company.logo"></img><br />
-          </v-flex>
-          <v-flex d-felx xs6 text-xs-right>
-            <span class="subheading font-weight-bold">{{horario.company.name}}</span>
-          </v-flex>
-          <v-flex xs12 text-xs-right>
-            <span v-if="horario.unity.number" class="subheading">Unidad N° {{horario.unity.number}}</span>
-            <el-alert :closable="false" v-else title="Transporte no asignado" type="error">
-            </el-alert>
-          </v-flex>
-          <v-flex xs12>
-            <span class="subheading">{{fechaSalidaConvert}}</span>
-          </v-flex>
-          <v-flex xs12>
-            <span class="title">{{horario.departure}} - </span><span class="title">{{arrivalTime}}</span>
-          </v-flex>
-        </v-layout>
-      </div>
-    </v-card>
-    <v-card class="card-resumen-summary mt-3 mb-2" color="#fff">
-      <v-card-title primary-title>
-          <!--         <v-flex xs9 class="caja-valores">
-          <span class="caption">Pasajes ({{passangers.length}})</span><br /><br />
-        </v-flex> -->
-          <!--         <v-flex xs3 class="text-xs-right caja-valores">
-          <span class="caption">{{$n(valorTotal, 'currency') }}</span><br /><br />
-        </v-flex> -->
-          <!--         <v-flex xs9 class="caja-valores">
-          <span class="caption">Servicio</span><br /><br />
-        </v-flex>
-
- -->
-          <v-flex xs8>
-            <span class="subheading">Boletos: {{textTypesPassanger}}
-              <!-- <span class="caption">(incluido impuestos)</span> -->
-            </span>
-          </v-flex>
-          <v-flex xs4 class="text-xs-right caja-valores">
-            <span class="title">{{currency}} {{valorTotal}}</span>
-          </v-flex>
-          <v-flex xs8>
-            <span class="subheading">Impuestos:
-              <!-- <span class="caption">(incluido impuestos)</span> -->
-            </span>
-          </v-flex>
-          <v-flex xs4 class="text-xs-right caja-valores">
-            <span class="title">{{currency}} {{fee}}</span>
-          </v-flex>
-          <v-flex xs8>
-            <span class="subheading negrita">Total:
-              <!-- <span class="caption">(incluido impuestos)</span> -->
-            </span>
-          </v-flex>
-          <v-flex xs4 class="text-xs-right caja-valores">
-            <span class="title negrita">{{currency}} {{valorPagar}}</span>
-          </v-flex>
-        </v-layout>
       </v-card-title>
     </v-card>
   </div>
@@ -79,6 +36,7 @@
 import moment from 'moment'
 import { URLWEB, TOKEN_BCF, HTTP } from '../../app.config';
 import { _ } from 'underscore';
+require('../../../static/css/style.css');
 
 export default {
   components: {
@@ -156,7 +114,7 @@ export default {
     }
   },
   methods: {
-    getTotal(){
+    getTotal() {
       return this.valorPagar;
     },
     calculateTotalValue(val) {
@@ -267,7 +225,7 @@ export default {
 <style>
 .card-resumen-summary {
   border-radius: 12px ! important;
-  padding-bottom: 1px ! important;
+  /*padding-bottom: 5px ! important;*/
   color: #3a416f ! important;
 }
 

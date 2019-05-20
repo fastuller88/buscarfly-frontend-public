@@ -164,7 +164,7 @@
         </v-layout>
       </div>
     </section>
-<!--     <section class="my-3 pb-2">
+    <!--     <section class="my-3 pb-2">
       <v-container fluid grid-list-xl style="max-width:95%">
         <v-layout row wrap justify-center>
           <v-flex xs12>
@@ -257,7 +257,6 @@
         </v-layout>
       </v-container>
     </section> -->
-  
   </div>
 </template>
 <script>
@@ -517,7 +516,7 @@ export default {
   padding-bottom: 100px;
   min-height: 450px;
   background-size: cover;
-  background-position: center;  
+  background-position: center;
   background-repeat: no-repeat;
   background-position: center;
   line-height: 42px !important;
@@ -648,16 +647,19 @@ a {
   width: 100%;
 }
 
-.dosis {
-  font-family: 'Dosis', Arial, sans-serif ! important;
-}
 
 .v-sheet--offset {
   top: -50px;
   position: relative;
   /*border-radius: 12px ! important;*/
 }
-.color-search-phone{
-    background-color: #f1f2f6 ! important
+
+.color-search-phone {
+  background-color: #f1f2f6 ! important
 }
+
+.dosis {
+  font-family: 'Dosis', Arial, sans-serif ! important;
+}
+
 </style>

@@ -20,15 +20,15 @@
             </div>
           </v-layout>
         </template>
-        <v-card class='px-3'>
+        <v-card>
           <!-- ================ DEFAULT ===================================== -->
-          <v-card-text>
+          <div>
             <el-form :model="data" :rules="rulesDefault" :ref="mehtodsPayment[getIndexMehtod('paymentezbcopacifico')].value">
               <v-layout row wrap>
                 <v-flex xs12 sm6 md6 lg6 pr-3 xl6>
                   <span class="body-1 textpres2--text">Nombres</span>
                   <el-form-item prop="nombre">
-                    <el-input v-model="data.nombre" clearable>
+                    <el-input v-model="data.nombre" style="width=100%" clearable>
                     </el-input>
                   </el-form-item>
                 </v-flex>
@@ -63,7 +63,7 @@
                 <v-flex xs6></v-flex>
               </v-layout>
             </el-form>
-          </v-card-text>
+          </div>
         </v-card>
       </v-expansion-panel-content>
       <v-expansion-panel-content v-if="showIfExistMethod('cacpeg')">
@@ -82,9 +82,9 @@
             </div>
           </v-layout>
         </template>
-        <v-card class='px-3'>
+        <v-card>
           <!-- ================ CACPEG ===================================== -->
-          <v-card-text>
+          <div>
             <el-form :model="dataCacpeg" :rules="rulesCacpeg" :ref="mehtodsPayment[getIndexMehtod('cacpeg')].value">
               <v-layout row wrap>
                 <v-flex xs12 sm6 md6 lg6 pr-3 xl6>
@@ -107,7 +107,7 @@
                 </v-flex>
               </v-layout>
             </el-form>
-          </v-card-text>
+          </div>
         </v-card>
       </v-expansion-panel-content>
       <v-expansion-panel-content v-if="showIfExistMethod('jazuay')">
@@ -126,9 +126,9 @@
             </div>
           </v-layout>
         </template>
-        <v-card class='px-3'>
+        <v-card>
           <!-- ================ JAZUAY ===================================== -->
-          <v-card-text>
+          <div>
             <el-form :model="dataJAzuay" :rules="rulesJAzuay" :ref="mehtodsPayment[getIndexMehtod('jazuay')].value">
               <v-layout row wrap>
                 <v-flex md3>
@@ -144,7 +144,7 @@
                 </v-flex>
               </v-layout>
             </el-form>
-          </v-card-text>
+          </div>
         </v-card>
       </v-expansion-panel-content>
     </v-expansion-panel>
