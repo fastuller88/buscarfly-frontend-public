@@ -1,10 +1,10 @@
 <template>
   <div>
-    <div v-if="$vuetify.breakpoint.xsOnly">
-      <v-text-field @focus="openSelectPhone" :loading="loading" v-model="name" :prepend-inner-icon="prepend" outline single-line hide-details></v-text-field>
+    <div v-if="$vuetify.breakpoint.mdAndDown">
+      <v-text-field @focus="openSelectPhone" @click:append="hanlderAppend" :loading="loading" :append-icon="append" v-model="name" :placeholder="placeholder" :prepend-inner-icon="prepend" outline single-line hide-details ></v-text-field>
     </div>
     <div v-else>
-      <v-select full-width :prepend-inner-icon="prepend" :loading="loading" return-object outline single-line hide-details item-value="name" item-text="name" :items="data" v-model="newValue" :placeholder="placeholder" autocomplete no-data-text="Sin resultados" append-icon="" dense>
+      <v-select full-width :prepend-inner-icon="prepend"  :loading="loading" return-object outline single-line hide-details item-value="name" item-text="name" :items="data" v-model="newValue" :placeholder="placeholder" autocomplete no-data-text="Sin resultados" :append-icon="append" dense>
         <template slot="no-data">
           <v-list-tile>
             <v-list-tile-title>
@@ -25,7 +25,7 @@
         </template>
       </v-select>
     </div>
-    <v-dialog v-model="dialogSelect" v-if="$vuetify.breakpoint.xsOnly" fullscreen hide-overlay transition="dialog-left-transition">
+    <v-dialog v-model="dialogSelect" v-if="$vuetify.breakpoint.mdAndDown" fullscreen hide-overlay transition="slide-x-reverse-transition">
       <v-card>
         <div class="elevation-2">
           <v-text-field ref="phoneFlied" @click:prepend-inner="dialogSelect = !dialogSelect" prepend-inner-icon="arrow_back_ios" class="textbox-phone" v-model="searchInput" block outline single-line hide-details></v-text-field>
@@ -50,7 +50,7 @@
 <script>
 import { _ } from 'underscore';
 export default {
-  props: ['data', 'value', 'prepend', 'placeholder', 'loading'],
+  props: ['data', 'value', 'prepend', 'placeholder', 'loading', 'append'],
   data() {
     return {
       dialogSelect: false,
@@ -81,6 +81,11 @@ export default {
     },
   },
   methods: {
+    hanlderAppend(){
+      console.log("inicio cambios")
+      this.$emit("appendEvent", false);
+    },
+  
     handlerSelectedItem(item) {
       this.newValue = item;
       this.name = item.name;
@@ -88,7 +93,7 @@ export default {
     },
     openSelectPhone() {
       console.log(this.value)
-      this.searchInput = this.value.name;
+      this.searchInput = this.value ? this.value.name : '';
       this.$refs.phoneFlied.focus()
       this.dialogSelect = true;      
     },

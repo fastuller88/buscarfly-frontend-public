@@ -2,10 +2,10 @@
   <div id="home">
     <app_menu color="primary--text"></app_menu>
     <section class="header-bcf-primary">
-      <div id="fondo" v-bind:style="[styleSearch]" class="hidden-xs-only">
+      <div id="fondo" v-bind:style="[styleSearch]" class="hidden-sm-and-down">
         <v-layout justify-center row wrap class="pt-5">
           <v-flex xs12 hidden-sm-and-up style="margin-top:-10px; margin-bottom:-95px">
-            <div class="headline white--text text-xs-center font-weight-black mt-5 pt-1 pb-0 pl-2 pr-2">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</div>
+            <div class="white--text text-xs-center font-weight-black mt-5 pt-1 pb-0 pl-2 pr-2">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</div>
           </v-flex>
           <v-flex xs12 sm6 lg4 md5 xl4 mt-5 pa-3 pl-4 pr-4>
             <SearchMain key="searchWeb" class="mt-5 ml-4" :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
@@ -17,14 +17,14 @@
           <v-flex xs12 lg1></v-flex>
         </v-layout>
       </div>
-      <div class="hidden-sm-and-up pt-3 primary color-search-phone" v-bind:style="[styleSearchPhone]">
+      <div class="hidden-md-and-up pt-3 primary color-search-phone" v-bind:style="[styleSearchPhone]">
         <v-layout justify-center row wrap>
-          <v-flex xs12 px-2 mt-5 pt-4>
-            <div class="display-1 dosis white--text text-xs-left font-weight-bold">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</div>
+          <v-flex xs12 px-2 mt-5 pt-5>
+            <div class="headline  white--text text-xs-left font-weight-bold">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</div>
           </v-flex>
         </v-layout>
       </div>
-      <div class="hidden-sm-and-up v-sheet--offset">
+      <div class="hidden-md-and-up v-sheet--offset">
         <v-layout justify-center row wrap>
           <v-flex px-3>
             <SearchMain key="searchPhone" :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
@@ -34,7 +34,7 @@
     </section>
     <section class='sub-header pa-5' style="z-index:1;">
       <div class="container-xl mx-auto">
-        <v-layout row wrap class="pt-4" justify-center>
+        <v-layout row wrap class="py-4" justify-center>
           <v-flex xs12 lg4 md4 sm4>
             <v-card class="elevation-0 transparent">
               <v-card-title primary-title class="pt-0 layout justify-center">
@@ -94,9 +94,9 @@
           </v-flex>
           <v-flex xs12 v-else>
             <v-layout row wrap>
-              <v-flex xs6 md3 v-for="(item, index) in listNextTours">
+              <v-flex xs12 md3 v-for="(item, index) in listNextTours">
                 <v-hover>
-                  <v-card flat slot-scope="{ hover }" class="mx-auto card-resultado" max-width="230">
+                  <v-card flat slot-scope="{ hover }" class="mx-auto card-resultado" max-width="330">
                     <v-img aspect-ratio="2" contain :src="item.company.logo">
                       <v-expand-transition>
                         <div v-if="hover" class="d-flex transition-fast-in-fast-out primary darken-3 v-card--reveal display-2 white--text" style="height: 100%;">
@@ -513,11 +513,11 @@ export default {
 
 .section-tururuta {
   color: #484848 !important;
-  background-size: 100%;
   padding-top: 100px;
   padding-bottom: 100px;
   min-height: 450px;
-  background-position: left top;
+  background-size: cover;
+  background-position: center;  
   background-repeat: no-repeat;
   background-position: center;
   line-height: 42px !important;
@@ -541,7 +541,6 @@ a {
 }
 
 .header-bcf-primary {
-  margin-top: -75px;
   padding: 0px ! important;
 }
 

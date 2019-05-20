@@ -1,12 +1,12 @@
 <template>
   <div>
-  <v-card style="background-color:white; margin:auto" class="pa-1 radius">
-    <v-form v-model="valid" ref="form" lazy-validation>
-      <v-container fluid grid-list-xs>
-        <v-layout pa-2 row wrap justify-space-between>
-          <v-flex xs12 class="mb-2">
+    <v-card style="background-color:white; margin:auto" class="pa-1 radius">
+      <v-form v-model="valid" ref="form" lazy-validation>
+        <v-container fluid grid-list-xs class="pa-0">
+          <v-layout pa-2 row wrap justify-space-between>
+            <!--           <v-flex xs12 class="mb-2">
             <v-btn style="width:100px" small class="highlighted ml-0 mr-0" v-bind:style="[isVuelta ? styleUnSelect : '']" @click="isVuelta = false">Ida
-            </v-btn>
+            </v-btn> -->
             <!--             <v-btn
               style="width:100px"
               small
@@ -15,9 +15,9 @@
               @click="isVuelta = true"
               >Ida y Vuelta
             </v-btn> -->
-          </v-flex>
-          <v-flex xs12 sm12 md12 lg12 class="mt-2">
-<!-- 
+            <!--           </v-flex> -->
+            <v-flex xs12 sm12 md12 lg12 class="mt-2">
+              <!-- 
             <v-select  full-width prepend-inner-icon="trip_origin" :loading="isLoadingPlaces"  return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_desde" placeholder=" Desde: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
               <template slot="no-data">
                 <v-list-tile>
@@ -39,13 +39,11 @@
               </template>
             </v-select>
  -->
-          <SelectForPhones :data="resultado_lugares" :loading="isLoadingPlaces"  v-model="seleccionado_lugar_desde" prepend="trip_origin" placeholder=" Desde: Ciudad, lugar ó terminal" ></SelectForPhones>
-          </v-flex>
-          <v-flex xs12 sm12 md12 lg12 class="mt-2">
-
-          <SelectForPhones :data="resultado_lugares" :loading="isLoadingPlaces"  v-model="seleccionado_lugar_hasta" prepend="fas fa-map-marker-alt" placeholder=" Hasta: Ciudad, lugar ó terminal" ></SelectForPhones>            
-
-<!--             <v-select prepend-inner-icon="fas fa-map-marker-alt" :loading="isLoadingPlaces"  return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder=" Hasta: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
+              <SelectForPhones :data="resultado_lugares" @appendEvent="handlerAppendEvent($event)" :loading="isLoadingPlaces" v-model="seleccionado_lugar_desde" prepend="trip_origin" append="swap_vert" placeholder=" Desde: Ciudad, lugar ó terminal"></SelectForPhones>
+            </v-flex>
+            <v-flex xs12 sm12 md12 lg12 class="mt-2">
+              <SelectForPhones :data="resultado_lugares" :loading="isLoadingPlaces" v-model="seleccionado_lugar_hasta" prepend="fas fa-map-marker-alt" placeholder=" Hasta: Ciudad, lugar ó terminal"></SelectForPhones>
+              <!--             <v-select prepend-inner-icon="fas fa-map-marker-alt" :loading="isLoadingPlaces"  return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder=" Hasta: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
               <template slot="no-data">
                 <v-list-tile>
                   <v-list-tile-title>
@@ -65,37 +63,37 @@
                 </v-list-tile-action>
               </template>
             </v-select> -->
-
-          </v-flex>
-          <!--           <v-flex xs12 sm12 md12 lg12 mt-2>
+            </v-flex>
+            <!--           <v-flex xs12 sm12 md12 lg12 mt-2>
             <v-select outline single-line item-text="city" hide-details :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder="Hasta: Ciudad, lugar ó terminal" no-data-text="Sin resultados" append-icon="" max-height="155" dense autocomplete :search-input.sync="search_hasta"></v-select>
           </v-flex> -->
-          <v-flex xs12 sm12 md12 lg12 v-if="isVuelta" mt-2>
-            <v-layout row wrap>
-              <v-flex xs12 sm6 pr-1>
-                <v-menu lazy :close-on-content-click="true"  v-model="menuDateSalida" transition="scale-transition" offset-y full-width :nudge-right="40" max-width="290px" min-width="290px">
-                  <v-text-field outline single-line hide-details readonly slot="activator" class="elevation-0" v-model="dateSalidaFormatted" append-icon="event"></v-text-field>
-                  <v-date-picker color="primary" :min="minDate" v-model="dateSalida" locale="es" @input="dateSalidaFormatted = formatDate($event)" no-title scrollable actions>
-                  </v-date-picker>
-                </v-menu>
-              </v-flex>
-              <v-flex xs12 sm6 pl-1 mt-2>
-                <v-menu lazy :close-on-content-click="true" v-model="menuDateVuelta" transition="scale-transition" offset-y full-width :nudge-right="40" max-width="290px" min-width="290px">
-                  <v-text-field outline hide-details readonly slot="activator" label="Vuelta" class="elevation-0" v-model="dateVueltaFormatted" append-icon="event"></v-text-field>
-                  <v-date-picker color="primary" :min="minDateVuelta" v-model="dateVuelta" locale="es" @input="dateVueltaFormatted = formatDate($event)" no-title scrollable :show-current="minDateVuelta" :events="functionEvents" event-color="primary" actions>
-                  </v-date-picker>
-                </v-menu>
-              </v-flex>
-            </v-layout>
-          </v-flex>
-          <v-flex xs12 sm12 md12 lg12 v-if="!isVuelta" mt-2>
-            <v-menu lazy :close-on-content-click="true" v-model="menuDateSalida" transition="scale-transition" offset-y full-width :nudge-right="40" max-width="290px" min-width="290px">
+            <v-flex xs12 sm12 md12 lg12 v-if="isVuelta" mt-2>
+              <v-layout row wrap>
+                <v-flex xs12 sm6 pr-1>
+                  <v-menu lazy :close-on-content-click="true" v-model="menuDateSalida" transition="scale-transition" offset-y full-width :nudge-right="40" max-width="290px" min-width="290px">
+                    <v-text-field outline single-line hide-details readonly slot="activator" class="elevation-0" v-model="dateSalidaFormatted" append-icon="event"></v-text-field>
+                    <v-date-picker color="primary" :min="minDate" v-model="dateSalida" locale="es" @input="dateSalidaFormatted = formatDate($event)" no-title scrollable actions>
+                    </v-date-picker>
+                  </v-menu>
+                </v-flex>
+                <v-flex xs12 sm6 pl-1 mt-2>
+                  <v-menu lazy :close-on-content-click="true" v-model="menuDateVuelta" transition="scale-transition" offset-y full-width :nudge-right="40" max-width="290px" min-width="290px">
+                    <v-text-field outline hide-details readonly slot="activator" label="Vuelta" class="elevation-0" v-model="dateVueltaFormatted" append-icon="event"></v-text-field>
+                    <v-date-picker color="primary" :min="minDateVuelta" v-model="dateVuelta" locale="es" @input="dateVueltaFormatted = formatDate($event)" no-title scrollable :show-current="minDateVuelta" :events="functionEvents" event-color="primary" actions>
+                    </v-date-picker>
+                  </v-menu>
+                </v-flex>
+              </v-layout>
+            </v-flex>
+            <v-flex xs12 sm12 md12 lg12 v-if="!isVuelta" mt-2>
+              <CalendarForPhones prepend="event" placeholder="Salida" v-model="dateSalida"></CalendarForPhones>
+              <!--             <v-menu lazy :close-on-content-click="true" v-model="menuDateSalida" transition="scale-transition" offset-y full-width :nudge-right="40" max-width="290px" min-width="290px">
               <v-text-field outline single-line hide-details readonly slot="activator" label=" Salida" class="elevation-0" v-model="dateSalidaFormatted" prepend-inner-icon="event"></v-text-field>
               <v-date-picker color="primary" :min="minDate" v-model="dateSalida" locale="es" @input="dateSalidaFormatted = formatDate($event)" no-title scrollable actions>
               </v-date-picker>
-            </v-menu>
-          </v-flex>
-          <!-- 
+            </v-menu> -->
+            </v-flex>
+            <!-- 
           <v-flex xs6 class="pr-1">
             <v-menu
               offset-y
@@ -213,28 +211,29 @@
               </v-card>
             </v-menu>
           </v-flex> -->
-          <v-flex xs12 mt-1>
-            <!--             <v-btn large block color="buscar" height=30 dark @click="buscarViajes" class="round">
+            <v-flex xs12 mt-1>
+              <!--             <v-btn large block color="buscar" height=30 dark @click="buscarViajes" class="round">
               Buscar
             </v-btn> -->
-            <v-btn large @click="buscarViajes" block dark style="height:50px;" class="btn-pri">Buscar</v-btn>
-          </v-flex>
-        </v-layout>
-      </v-container>
-    </v-form>
-  </v-card>
-   
+              <v-btn large @click="buscarViajes" block dark style="height:50px;" class="btn-pri">Buscar</v-btn>
+            </v-flex>
+          </v-layout>
+        </v-container>
+      </v-form>
+    </v-card>
   </div>
 </template>
 <script>
 require('../../../static/css/style.css')
 import axios from 'axios';
 import { HTTP, APIENDPOINT, SERVER_TURURUTA, SERVICE_TOURS, TOKEN_BCF } from '../../app.config';
+import Logo from "../../../static/img/icons/buscarfly.vue"
 import BusIcon from 'vue-material-design-icons/bus-school.vue';
 import AmanecerIcon from '../../../static/img/icons/weather-sunset-up.vue';
 import SunIcon from '../../../static/img/icons/weather-sunny.vue';
 import NocheIcon from '../../../static/img/icons/weather-night.vue';
 import SelectForPhones from '../myComponents/SelectForPhones'
+import CalendarForPhones from '../myComponents/CalendarForPhones'
 import moment from 'moment';
 
 export default {
@@ -242,13 +241,15 @@ export default {
     AmanecerIcon,
     SunIcon,
     NocheIcon,
-    SelectForPhones
+    SelectForPhones,
+    CalendarForPhones,
+    Logo
   },
   props: ['origen', 'destino', 'fechaSalida'],
   data() {
     return {
       dialogDeparture: false,
-      isLoadingPlaces:false,
+      isLoadingPlaces: false,
       listServiceTours: [],
       valid: false,
       seleccionado_lugar_desde: null,
@@ -298,7 +299,7 @@ export default {
   },
 
   watch: {
-    seleccionado_lugar_desde(val){
+    seleccionado_lugar_desde(val) {
       "cambia en el padre"
       console.log(val)
     },
@@ -323,6 +324,14 @@ export default {
     }
   },
   methods: {
+    handlerAppendEvent(val) {
+      this.invertPlaces();
+    },
+    invertPlaces() {
+      let aux = this.seleccionado_lugar_desde;
+      this.seleccionado_lugar_desde = this.seleccionado_lugar_hasta;
+      this.seleccionado_lugar_hasta = aux;
+    },      
     querySelectionsDesde(v) {
 
       console.log(v)
@@ -410,10 +419,10 @@ export default {
           this.resultado_lugares = response.data;
 
           if (localStorage.getItem('seleccionado_lugar_desde')) {
-              this.seleccionado_lugar_desde =  JSON.parse(localStorage.getItem('seleccionado_lugar_desde'));
+            this.seleccionado_lugar_desde = JSON.parse(localStorage.getItem('seleccionado_lugar_desde'));
           }
           if (localStorage.getItem('seleccionado_lugar_hasta')) {
-            this.seleccionado_lugar_hasta =  JSON.parse(localStorage.getItem('seleccionado_lugar_hasta'));
+            this.seleccionado_lugar_hasta = JSON.parse(localStorage.getItem('seleccionado_lugar_hasta'));
           }
         })
         .catch(e => {
@@ -467,7 +476,7 @@ export default {
 
 
 .radius {
-  border-radius: 5px;
+  border-radius: 8px;
 }
 
 </style>

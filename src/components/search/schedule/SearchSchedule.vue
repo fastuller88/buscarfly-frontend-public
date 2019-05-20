@@ -1,10 +1,10 @@
 <template>
   <div id="serachSchedule" class="gris5">
-    <div v-if="$vuetify.breakpoint.xsOnly" class="white">
+    <div v-if="$vuetify.breakpoint.mdAndDown" class="white">
       <v-toolbar height="55px" class="elevation-0 white--text" color="bluego">
-         <v-icon color="grey lighten-1" @click="$router.go(-1)">arrow_back_ios</v-icon>
+        <v-icon color="grey lighten-1" @click="$router.go(-1)">arrow_back_ios</v-icon>
         <v-flex xs12 text-xs-center>
-          <span class="font-weight-black subheading">{{seleccionado_lugar_desde.name}} - {{seleccionado_lugar_hasta.name}}</span><br/>
+          <span class="font-weight-black subheading">{{seleccionado_lugar_desde.name}} - {{seleccionado_lugar_hasta.name}}</span><br />
           <span>{{dateSalida}}</span>
         </v-flex>
         <v-spacer></v-spacer>
@@ -30,30 +30,29 @@
         </v-card>
       </v-flex>
     </v-layout>
-    <v-layout  row wrap v-show="showSearch || !$vuetify.breakpoint.xsOnly">
+    <v-layout row wrap v-show="$vuetify.breakpoint.lgAndUp">
       <v-flex xs12>
         <v-card class="elevation-0">
           <div class="container-xl mx-auto">
             <v-container grid-list-md class="mb-0 pb-1 mt-0 pt-0">
-              <v-layout row wrap class="mb-2" >
+              <v-layout row wrap class="mb-2">
                 <v-flex xs12>
                   <v-card flat class='pa-1 elevation-0'>
                     <v-layout row wrap>
-                      <v-flex xs12 sm4 md4 lg4>
-                        <SelectForPhones :data="resultado_lugares" :loading="isLoadingPlaces" @change="handleSelectOrigin" v-model="seleccionado_lugar_desde" prepend="trip_origin" placeholder=" Desde: Ciudad, lugar ó terminal"></SelectForPhones>
+                      <v-flex xs12 lg4>
+                        <SelectForPhones append="swap_vert" @appendEvent="handlerAppendEvent($event)" :data="resultado_lugares" :loading="isLoadingPlaces" @change="handleSelectOrigin" v-model="seleccionado_lugar_desde" prepend="trip_origin" placeholder=" Desde: Ciudad, lugar ó terminal"></SelectForPhones>
+                        </v-icon>
                       </v-flex>
-                      <v-icon class="hidden-xs-only" @click="invertPlaces" color="primary">compare_arrows
-                      </v-icon>
-                      <v-flex xs12 sm4 md4 lg4>
+                      <v-flex xs12 lg4>
                         <SelectForPhones :data="resultado_lugares" :loading="isLoadingPlaces" @change="handleSelectFinish" v-model="seleccionado_lugar_hasta" prepend="fas fa-map-marker-alt" placeholder=" Hasta: Ciudad, lugar ó terminal"></SelectForPhones>
-
                       </v-flex>
-                      <v-flex xs12 sm2 md2 lg2>
-                        <v-menu lazy :close-on-content-click="true" v-model="menuDateSalida" transition="scale-transition" offset-y full-width>
+                      <v-flex xs12 lg2>
+                        <CalendarForPhones prepend="event" placeholder="Salida" v-model="dateSalida"></CalendarForPhones>
+                        <!--                         <v-menu lazy :close-on-content-click="true" v-model="menuDateSalida" transition="scale-transition" offset-y full-width>
                           <v-text-field outline single-line hide-details readonly slot="activator" label=" Salida" class="elevation-0" v-model="computedDateFormattedMomentjs" prepend-inner-icon="event"></v-text-field>
                           <v-date-picker color="primary" :min="minDate" v-model="dateSalida" locale="es" no-title scrollable actions>
                           </v-date-picker>
-                        </v-menu>
+                        </v-menu> -->
                       </v-flex>
                       <v-flex>
                         <v-layout align-start justify-center row fill-height px-2>
@@ -204,14 +203,72 @@
         </v-layout>
       </v-container>
     </div>
+    <v-dialog v-model="showSearch" scrollable fullscreen persistent :overlay="false" transition="slide-y-transition">
+      <v-layout row wrap v-show="showSearch">
+        <v-flex xs12>
+          <v-card class="elevation-0 white">
+            <v-toolbar flat height="55px" class="textpres--text py-2" color="white">
+              <v-flex style="margin:auto" pr-3>
+                <router-link to="/">
+                  <v-layout row wrap>
+                    <Logo size="30px" fillColor="#132968"></Logo>
+                    <!--                   <span :class="'logonegativo font-weight-black ' +color">{{APP_NAME}}</span> -->
+                  </v-layout>
+                </router-link>
+              </v-flex>
+              <v-spacer></v-spacer>
+              <v-flex xs12 text-xs-right>
+                 <v-icon color="grey lighten-1" @click="showSearch=!showSearch">close</v-icon>
+              </v-flex>
+            </v-toolbar>
+            <div class="container-xl mx-auto mt-3">
+              <v-container grid-list-md class="mb-0 pb-1 mt-0 pt-0">
+                <v-layout row wrap class="mb-2">
+                  <v-flex xs12>
+                    <v-card flat class='pa-1 elevation-0'>
+                      <v-layout row wrap>
+                        <v-flex xs12 lg4>
+                          <SelectForPhones append="swap_vert" @appendEvent="handlerAppendEvent($event)" :data="resultado_lugares" :loading="isLoadingPlaces" @change="handleSelectOrigin" v-model="seleccionado_lugar_desde" prepend="trip_origin" placeholder=" Desde: Ciudad, lugar ó terminal"></SelectForPhones>
+                          </v-icon>
+                        </v-flex>
+                        <v-flex xs12 lg4>
+                          <SelectForPhones :data="resultado_lugares" :loading="isLoadingPlaces" @change="handleSelectFinish" v-model="seleccionado_lugar_hasta" prepend="fas fa-map-marker-alt" placeholder=" Hasta: Ciudad, lugar ó terminal"></SelectForPhones>
+                        </v-flex>
+                        <v-flex xs12 lg2>
+                          <CalendarForPhones prepend="event" placeholder="Salida" v-model="dateSalida"></CalendarForPhones>
+                          <!--                         <v-menu lazy :close-on-content-click="true" v-model="menuDateSalida" transition="scale-transition" offset-y full-width>
+                          <v-text-field outline single-line hide-details readonly slot="activator" label=" Salida" class="elevation-0" v-model="computedDateFormattedMomentjs" prepend-inner-icon="event"></v-text-field>
+                          <v-date-picker color="primary" :min="minDate" v-model="dateSalida" locale="es" no-title scrollable actions>
+                          </v-date-picker>
+                        </v-menu> -->
+                        </v-flex>
+                        <v-flex>
+                          <v-layout align-start justify-center row fill-height px-2>
+                            <!-- <v-btn block @click="buscarToGo" class="button-primary" color="white--text">Buscar</v-btn> -->
+                            <v-btn large @click="buscarToGo" block dark style="height:52px;" class="btn-pri radius">Buscar</v-btn>
+                          </v-layout>
+                          <!-- <el-button @click="buscarToGo" style='width:100%; height:38px' type="danger" class='body-2 pa-2'>Buscar</el-button> -->
+                        </v-flex>
+                      </v-layout>
+                    </v-card>
+                  </v-flex>
+                </v-layout>
+              </v-container>
+            </div>
+          </v-card>
+        </v-flex>
+      </v-layout>
+    </v-dialog>
   </div>
 </template>
 <script>
 require('../../../../static/css/style.css')
+import Logo from "../../../../static/img/icons/buscarfly.vue"
 import LoadingCard from '../../cards/Loading'
 import store from '../../../store'
 import axios from 'axios';
 import SelectForPhones from '../../myComponents/SelectForPhones'
+import CalendarForPhones from '../../myComponents/CalendarForPhones'
 import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS, TOKEN_BCF } from '../../../app.config';
 import ScheduleGroup from './ScheduleGroup'
 import ScheduleCard from './ScheduleCard'
@@ -239,13 +296,15 @@ export default {
     mixins: [VueTimers],
     Menu,
     LoadingCard,
-    SelectForPhones
+    SelectForPhones,
+    CalendarForPhones,
+    Logo
 
   },
   props: ["lugar_salida", "lugar_llegada"],
   data() {
     return {
-      showSearch:false,
+      showSearch: false,
       isLoadingPlaces: false,
       listServiceTours: [],
       COMPANY_DOMAIN: '/' + localStorage.getItem('domain'),
@@ -358,6 +417,9 @@ export default {
     },
   },
   methods: {
+    handlerAppendEvent() {
+      this.invertPlaces();
+    },
     invertPlaces() {
       let aux = this.placeOriginSelected;
       this.placeOriginSelected = this.placeFinishSelected;
@@ -459,6 +521,7 @@ export default {
       else if (widthWindows <= 400) this.valorWidth = "100%"
     },
     buscarToGo() {
+      this.showSearch = false;
       //console.log(this.placeOriginSelected)
       //if(this.seleccionado_lugar_desde!= "" && this.seleccionado_lugar_hasta!="")
       this.horarios = [];
@@ -823,7 +886,8 @@ export default {
       this.dateSalida = moment().format("YYYY-MM-DD");
       this.minDate = this.dateSalida;
     } else {
-      this.dateSalida = departure_date;
+      this.dateSalida = moment(departure_date, "DD-MM-YYYY").format("YYYY-MM-DD");
+      // console.log(this.dateSalida)
       this.minDate = moment().format("YYYY-MM-DD");
     }
     const ahora = moment().format("YYYY-MM-DD")
