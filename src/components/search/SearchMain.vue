@@ -42,7 +42,7 @@
               <SelectForPhones :data="resultado_lugares" @appendEvent="handlerAppendEvent($event)" :loading="isLoadingPlaces" v-model="seleccionado_lugar_desde" prepend="trip_origin" append="swap_vert" placeholder=" Desde: Ciudad, lugar ó terminal"></SelectForPhones>
             </v-flex>
             <v-flex xs12 sm12 md12 lg12 class="mt-2">
-              <SelectForPhones :data="resultado_lugares" :loading="isLoadingPlaces" v-model="seleccionado_lugar_hasta" prepend="fas fa-map-marker-alt" placeholder=" Hasta: Ciudad, lugar ó terminal"></SelectForPhones>
+              <SelectForPhones :data="resultado_lugares" :loading="isLoadingPlaces" v-model="seleccionado_lugar_hasta" prepend="fas fa-map-marker-alt" placeholder=" Hasta: Ciudad, lugar ó terminal" append=""></SelectForPhones>
               <!--             <v-select prepend-inner-icon="fas fa-map-marker-alt" :loading="isLoadingPlaces"  return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder=" Hasta: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
               <template slot="no-data">
                 <v-list-tile>
@@ -479,4 +479,7 @@ export default {
   border-radius: 8px;
 }
 
+.v-icon {
+  -webkit-transition: none ! important;
+}
 </style>

@@ -4,7 +4,7 @@
       <v-text-field @focus="openSelectPhone" @click:append="hanlderAppend" :loading="loading" :append-icon="append" v-model="name" :placeholder="placeholder" :prepend-inner-icon="prepend" outline single-line hide-details ></v-text-field>
     </div>
     <div v-else>
-      <v-select full-width :prepend-inner-icon="prepend"  :loading="loading" return-object outline single-line hide-details item-value="name" item-text="name" :items="data" v-model="newValue" :placeholder="placeholder" autocomplete no-data-text="Sin resultados" :append-icon="append" dense>
+      <v-select full-width @click:append="hanlderAppend"   :loading="loading" return-object outline single-line hide-details item-value="name" item-text="name" :items="data" v-model="newValue" :placeholder="placeholder" autocomplete no-data-text="Sin resultados" :append-icon="append" dense>
         <template slot="no-data">
           <v-list-tile>
             <v-list-tile-title>
@@ -85,7 +85,7 @@ export default {
       console.log("inicio cambios")
       this.$emit("appendEvent", false);
     },
-  
+
     handlerSelectedItem(item) {
       this.newValue = item;
       this.name = item.name;

@@ -24,7 +24,7 @@
                     <span class="headline textpres--text font-weight-black ">{{ getTimeArrived(horario.arrival_time) }}</span>
                     <!-- <span class="subheading font-weight-thin textpres--text">{{horario.lugar_destino.county }}</span><br /> -->
                   </v-flex>
-                  <v-flex xs2 class="headline text-xs-right" py-0 align-center>
+                  <v-flex xs2 class="text-xs-right" py-0 align-center>
                     <!-- <span class="caption mr-1">Precio por {{adultos}} adulto</span> -->
                     <!-- <v-icon size="20px">person</v-icon> -->
                     <!-- <span class="body-1 ml-2 mr-1">$</span> -->

@@ -1,7 +1,7 @@
 <template>
   <div id="serachSchedule" class="gris5">
     <div v-if="$vuetify.breakpoint.mdAndDown" class="white">
-      <v-toolbar height="55px" class="elevation-0 white--text menu-phones" >
+      <v-toolbar height="55px" class="elevation-0 white--text menu-phones">
         <v-icon color="grey lighten-1" @click="$router.go(-1)">arrow_back_ios</v-icon>
         <v-flex xs12 text-xs-center>
           <span class="font-weight-black subheading">{{seleccionado_lugar_desde.name}} - {{seleccionado_lugar_hasta.name}}</span><br />
@@ -40,7 +40,7 @@
                   <v-card flat class='pa-1 elevation-0'>
                     <v-layout row wrap>
                       <v-flex xs12 lg4>
-                        <SelectForPhones append="swap_vert" @appendEvent="handlerAppendEvent($event)" :data="resultado_lugares" :loading="isLoadingPlaces" @change="handleSelectOrigin" v-model="seleccionado_lugar_desde" prepend="trip_origin" placeholder=" Desde: Ciudad, lugar ó terminal"></SelectForPhones>
+                        <SelectForPhones :append="$vuetify.breakpoint.mdAndDown ? 'swap_vert' : 'swap_horiz'" @appendEvent="handlerAppendEvent($event)" :data="resultado_lugares" :loading="isLoadingPlaces" @change="handleSelectOrigin" v-model="seleccionado_lugar_desde" prepend="trip_origin" placeholder=" Desde: Ciudad, lugar ó terminal"></SelectForPhones>
                         </v-icon>
                       </v-flex>
                       <v-flex xs12 lg4>
@@ -218,7 +218,7 @@
               </v-flex>
               <v-spacer></v-spacer>
               <v-flex xs12 text-xs-right>
-                 <v-icon color="grey lighten-1" @click="showSearch=!showSearch">close</v-icon>
+                <v-icon color="grey lighten-1" @click="showSearch=!showSearch">close</v-icon>
               </v-flex>
             </v-toolbar>
             <div class="container-xl mx-auto mt-3">
@@ -521,6 +521,8 @@ export default {
       else if (widthWindows <= 400) this.valorWidth = "100%"
     },
     buscarToGo() {
+      this.placeOriginSelected = this.seleccionado_lugar_desde;
+      this.placeFinishSelected = this.seleccionado_lugar_hasta;
       this.showSearch = false;
       //console.log(this.placeOriginSelected)
       //if(this.seleccionado_lugar_desde!= "" && this.seleccionado_lugar_hasta!="")
@@ -696,7 +698,6 @@ export default {
 
     },
     handleSelectOrigin(item) {
-      //console.log(item)
       this.placeOriginSelected = item
     },
     handleSelectFinish(item) {
@@ -765,14 +766,35 @@ export default {
       // result. A variation of this technique could be applied to zooming
       // to the bounds of multiple Points or Polygon geomteries - it just
       // requires wrapping all the coordinates with the extend method.
+      // var bounds = coordinates.reduce(function(bounds, coord) {
+      //   return bounds.extend(coord);
+      // }, new mapboxgl.LngLatBounds(coordinates[0], coordinates[0]));
+      // mapSimple.fitBounds([
+      //   [bounds._ne],
+      //   [bounds._sw]
+      // ]);
+
+
       var bounds = coordinates.reduce(function(bounds, coord) {
         return bounds.extend(coord);
-      }, new mapboxgl.LngLatBounds(coordinates[0], coordinates[0]));
+      }, new L.latLngBounds(coordinates[0], coordinates[0]));
+
+      let lat = bounds._northEast.lat
+      bounds._northEast.lat = bounds._northEast.lng
+      bounds._northEast.lng = lat
+
+      lat = bounds._southWest.lat
+      bounds._southWest.lat = bounds._southWest.lng
+      bounds._southWest.lng = lat
+
 
       mapSimple.fitBounds([
-        [bounds._ne],
-        [bounds._sw]
+        [bounds._northEast],
+        [bounds._southWest]
       ]);
+
+
+
 
       mapSimple.setZoom(mapSimple.getZoom());
 

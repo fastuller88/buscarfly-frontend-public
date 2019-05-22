@@ -260,7 +260,7 @@
   </div>
 </template>
 <script>
-import LeafletGeocoder from 'leaflet-control-geocoder';
+// import LeafletGeocoder from 'leaflet-control-geocoder';
 import axios from 'axios';
 import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS, TOKEN_BCF } from '../app.config';
 import { APIENDPOINT } from '../app.config';
@@ -430,15 +430,15 @@ export default {
 
 
     },
-    obtenerDireccion(lat, lon) {
-      L.Control.Geocoder.nominatim().reverse(L.latLng(lat, lon), 18, (street) => {
-        var direccion = street[0].properties.address;
-        var calle = direccion.road;
-        this.ciudad = direccion.city + ", " + direccion.country;
-        // console.log(this.ciudad)
-        this.canton = direccion.county
-      });
-    },
+    // obtenerDireccion(lat, lon) {
+    //   L.Control.Geocoder.nominatim().reverse(L.latLng(lat, lon), 18, (street) => {
+    //     var direccion = street[0].properties.address;
+    //     var calle = direccion.road;
+    //     this.ciudad = direccion.city + ", " + direccion.country;
+    //     // console.log(this.ciudad)
+    //     this.canton = direccion.county
+    //   });
+    // },
     getHoliday() {
       HTTP.get('holiday/next')
         .then(response => {
@@ -488,13 +488,13 @@ export default {
   mounted: function() {
 
 
-    if ('geolocation' in navigator) {
-      var gl = navigator.geolocation
-      gl.getCurrentPosition(function(position) {
-        // console.log(position)
-        this.obtenerDireccion(position.coords.latitude, position.coords.longitude)
-      }.bind(this)) // bind to `this` so it's the current component.
-    }
+    // if ('geolocation' in navigator) {
+    //   var gl = navigator.geolocation
+    //   gl.getCurrentPosition(function(position) {
+    //     // console.log(position)
+    //     //this.obtenerDireccion(position.coords.latitude, position.coords.longitude)
+    //   }.bind(this)) // bind to `this` so it's the current component.
+    // }
 
 
 

@@ -201,14 +201,22 @@
           <!--           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block @click.native="next" class="white--text button-primary hidden-md-and-down">CONTINUAR</v-btn> -->
           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:56px;" class="btn-pri hidden-md-and-down mt-3 v-sheet--offset">Revisar detalles</v-btn>
           <v-layout row wrap v-if="paso != 1 && paso != 3">
-            <v-flex xs12 class="v-sheet--offset">
-              <span class="caption grey--text">Por hacer click en el botón pagar</span><br />
-              <span class="caption grey--text">1. Yo acepto los <a @click="open('terms')">términos y condiciones</a> de Buscarfly</span><br />
-              <span class="caption grey--text">2. Estoy de acuerdo con el procesamiento y uso de mis datos según las <a @click="open('privacy')">políticas de privacidad</a> de Buscarfly</span><br />
+            <v-flex xs12 class="v-sheet--offset" d-flex my-1>
+              <div>
+                <v-form ref="formTerms" v-model="validFormTerms" lazy-validation>
+                  <v-checkbox :rules="[rules.required]" v-model="doIAgree" color="primary" single-line hide-details class="ma-0 pa-0"></v-checkbox>
+                </v-form>
+              </div>
+              <div>
+                <span class="grey--text">
+                  Acepto los <a @click="open('terms')">términos y condiciones</a> y estoy de acuerdo con las <a @click="open('privacy')">políticas de privacidad</a> de Buscarfly
+                </span>
+              </div>
+              <br />
             </v-flex>
             <v-flex xs12 mt-1>
-              <v-btn :disabled="true" :loading="isCompleted" large block @click.native="preSubmit" style="height:56px;" dark class="btn-pri hidden-md-and-down v-sheet--offset">
-                <v-icon small class="mr-2">fas fa-lock</v-icon>
+              <v-btn :loading="isCompleted" large block @click.native="preSubmit" style="height:56px;" dark class="btn-pri hidden-md-and-down v-sheet--offset">
+                <v-icon small class="mr-2">{{ doIAgree ? 'fas fa-unlock' : 'fas fa-lock'}}</v-icon>
                 Pagar ahora {{currency}}{{totalToPay}}
               </v-btn>
             </v-flex>
@@ -223,14 +231,22 @@
           <SummaryPricesTrip :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset-phone"></SummaryPricesTrip>
           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:56px;" class="btn-pri mt-3 v-sheet--offset-phone">Revisar detalles</v-btn>
           <v-layout row wrap v-if="paso != 1 && paso != 3">
-            <v-flex xs12 class="v-sheet--offset">
-              <span class="caption grey--text">Por hacer click en el botón pagar</span><br />
-              <span class="caption grey--text">1. Yo acepto los <a @click="open('terms')">términos y condiciones</a> de Buscarfly</span><br />
-              <span class="caption grey--text">2. Estoy de acuerdo con el procesamiento y uso de mis datos según las <a @click="open('privacy')">políticas de privacidad</a> de Buscarfly</span><br />
+            <v-flex xs12 class="v-sheet--offset" d-flex>
+              <div>
+                <v-form ref="formTerms" v-model="validFormTerms" lazy-validation>
+                  <v-checkbox :rules="[rules.required]" v-model="doIAgree" color="primary" single-line hide-details class="ma-0 pa-0"></v-checkbox>
+                </v-form>
+              </div>
+              <div>
+                <span class="grey--text">
+                  Acepto los <a @click="open('terms')">términos y condiciones</a> y estoy de acuerdo con las <a @click="open('privacy')">políticas de privacidad</a> de Buscarfly
+                </span>
+              </div>
+              <br />
             </v-flex>
             <v-flex xs12 mt-1>
               <v-btn :disabled="true" :loading="isCompleted" large block @click.native="preSubmit" style="height:56px;" dark class="btn-pri v-sheet--offset">
-                <v-icon small class="mr-2">fas fa-lock</v-icon>
+                <v-icon small class="mr-2">{{ doIAgree ? 'fas fa-unlock' : 'fas fa-lock'}}</v-icon>
                 Pagar ahora {{currency}}{{totalToPay}}
               </v-btn>
             </v-flex>
@@ -301,6 +317,13 @@ export default {
   },
   data() {
     return {
+      rules: {
+        required: value => !!value || 'Acepta los términos y políticas',
+      },
+      validFormTerms: true,
+      defaultValuesPassanger: {},
+      wasAddedDefaultValues: false,
+      doIAgree: false,
       selectMethod: null,
       language: "es",
       valueToPay: 0.00,
@@ -350,6 +373,12 @@ export default {
     };
   },
   watch: {
+    'doIAgree': function(val) {
+      if (this.isValid && val) {
+        console.log(true)
+      }
+
+    },
     '$route'(to, from) {
       let step = to.query.step;
       if (step == "2") {
@@ -421,6 +450,19 @@ export default {
       this.totalToPay = value;
 
     },
+    setGlobalMainPasajnger(passanger) {
+      let parsePassanger = {
+        name: passanger.nombre,
+        last_name: passanger.apellido,
+        type: passanger.tipo,
+        country: passanger.pais,
+        identity_type: passanger.tipo_identificacion,
+        identity_number: passanger.identifiacion,
+        type_passanger: passanger.tipo_pasajero,
+        email: passanger.email
+      }
+      localStorage.setItem("passanger", JSON.stringify(parsePassanger));
+    },
     next() {
       let countOkPass = 0;
       _.each(this.pasajeros, (pasajero, index) => {
@@ -431,6 +473,7 @@ export default {
           if (res == true)
             countOkPass++;
           if (this.pasajeros.indexOf(pasajero) + 1 == this.pasajeros.length) {
+            this.setGlobalMainPasajnger(this.pasajeros[0]);
             if (this.pasajeros.length > 0 && countOkPass == this.pasajeros.length) this.$router.push('?step=2');
 
           }
@@ -567,7 +610,13 @@ export default {
     preSubmit() {
       this.$refs.paycomp.validPayment().then(res => {
         if (res) {
-          this.submit();
+          if (this.$refs.formTerms.validate()) {
+            this.submit();
+          }
+          // if (this.doIAgree) {
+          // this.submit();
+          // }
+
         } else {
 
 
@@ -692,6 +741,16 @@ export default {
     },
     newPassanger(seat) {
       let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat.seat.number, valid: false, tipo_identificacion: "CI", identifiacion: "", tipo_pasajero: "adult", value: 0, id_ticket: seat.seat.id_ticket };
+      if (this.pasajeros.length == 0 && !this.wasAddedDefaultValues) {
+        this.wasAddedDefaultValues = true;
+        newPassanger.nombre = this.defaultValuesPassanger.name;
+        newPassanger.apellido = this.defaultValuesPassanger.last_name;
+        newPassanger.tipo = this.defaultValuesPassanger.type;
+        newPassanger.pais = this.defaultValuesPassanger.country;
+        newPassanger.tipo_identificacion = this.defaultValuesPassanger.identity_type;
+        newPassanger.identifiacion = this.defaultValuesPassanger.identity_number;
+        newPassanger.email = this.defaultValuesPassanger.email;
+      }
       //console.log("nuevo pasajeros")
       //console.log(seat)
       this.pasajeros.push(newPassanger);
@@ -896,7 +955,8 @@ export default {
     }
   },
   mounted() {
-
+    this.defaultValuesPassanger = JSON.parse(localStorage.getItem("passanger"));
+    console.log(this.defaultValuesPassanger)
 
   },
   created() {

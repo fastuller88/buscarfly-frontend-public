@@ -72,7 +72,7 @@
               <small class="gris--text">Asociado con</small>
             </v-flex>
             <v-flex xs12>
-              <img height="45px" :src="logoPartner"></img>
+              <img height="28px" :src="logoPartner"></img>
             </v-flex>
           </v-layout>
         </div>
