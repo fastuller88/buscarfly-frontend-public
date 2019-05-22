@@ -38,7 +38,7 @@ export default {
 };
 </script>
 <style>
-[v-cloak] { display: none; }
+/*[v-cloak] { display: none; }*/
 /*@import url("https://fonts.googleapis.com/css?family=Questrial:400,400i,500,500i,700,700i,900,900i");*/
 /*@import url("https://fonts.googleapis.com/css?family=Hind|Poppins:400,500,600,700,800,900");*/
 /*@import url("https://fonts.googleapis.com/css?family=Rubik:400,400i,500,500i,700,700i,900,900i");*/

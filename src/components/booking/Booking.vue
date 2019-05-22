@@ -171,7 +171,7 @@
                             </div>
                           </v-flex>
                           <v-flex xs12 xs12 sm4 md11 class="font-weight-regular subheading">
-                            <el-alert :title="'Tus boletos serán eviados a: '+pasajeros[0].email" type="info" :closable="false">
+                            <el-alert :title="'Tus boletos serán enviados a: '+pasajeros[0].email" type="info" :closable="false">
                             </el-alert>
                           </v-flex>
                         </v-layout>
