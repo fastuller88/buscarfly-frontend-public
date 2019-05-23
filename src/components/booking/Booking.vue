@@ -215,7 +215,7 @@
               <br />
             </v-flex>
             <v-flex xs12 mt-1>
-              <v-btn :loading="isCompleted" large block @click.native="preSubmit" style="height:56px;" dark class="btn-pri hidden-md-and-down v-sheet--offset">
+              <v-btn large block @click.native="preSubmit" style="height:56px;" dark class="btn-pri hidden-md-and-down v-sheet--offset">
                 <v-icon small class="mr-2">{{ doIAgree ? 'fas fa-unlock' : 'fas fa-lock'}}</v-icon>
                 Pagar ahora {{currency}}{{totalToPay}}
               </v-btn>
@@ -696,19 +696,31 @@ export default {
         trackCities: this.tramoCities,
         passangers: passangers,
         payment: payment,
+        methodPayment: this.selectMethod,
+        serviceTour: this.serviceTour,
+        tour: this.horario,
+        total: this.totalToPay,
+        link: ''
       };
 
       console.log(formData)
 
-      axios.post(this.serviceTour.url_service + 'admin/seat/booking/pay', formData, this.config)
-        .then(response => {
+
+
+
+      HTTP.post('buscarfly/booking', formData, {
+          headers: {
+            Authorization: 'Bearer ' + TOKEN_BCF
+          }
+        })
+        .then(res => {
+          console.log(res)
           this.$Progress.finish();
           this.isCompleted = false;
-          this.passangersAfterPaid = response.data.data;
+          this.passangersAfterPaid = res.data.data;
           //this.$router.replace("/payment/after");
           this.paso++;
-          //console.log(this.passangersAfterPaid)
-
+          //console.log(this.passangersAfterPaid)          
         })
         .catch(e => {
           console.log(e)
@@ -716,6 +728,30 @@ export default {
           this.isCompleted = false;
           this.dialogError = true;
         })
+
+
+
+
+      // axios.post(this.serviceTour.url_service + 'admin/seat/booking/pay', formData, this.config)
+      //   .then(response => {
+      //     this.$Progress.finish();
+      //     this.isCompleted = false;
+      //     this.passangersAfterPaid = response.data.data;
+      //     //this.$router.replace("/payment/after");
+      //     this.paso++;
+      //     //console.log(this.passangersAfterPaid)
+
+      //   })
+      //   .catch(e => {
+      //     console.log(e)
+      //     this.$Progress.fail();
+      //     this.isCompleted = false;
+      //     this.dialogError = true;
+      //   })
+
+
+
+
 
 
     },
