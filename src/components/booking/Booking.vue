@@ -215,7 +215,7 @@
               <br />
             </v-flex>
             <v-flex xs12 mt-1>
-              <v-btn large block @click.native="preSubmit" style="height:56px;" dark class="btn-pri hidden-md-and-down v-sheet--offset">
+              <v-btn :loading="isCompleted" large block @click.native="preSubmit" style="height:56px;" dark class="btn-pri hidden-md-and-down v-sheet--offset">
                 <v-icon small class="mr-2">{{ doIAgree ? 'fas fa-unlock' : 'fas fa-lock'}}</v-icon>
                 Pagar ahora {{currency}}{{totalToPay}}
               </v-btn>
@@ -245,7 +245,7 @@
               <br />
             </v-flex>
             <v-flex xs12 mt-1>
-              <v-btn :disabled="true" :loading="isCompleted" large block @click.native="preSubmit" style="height:56px;" dark class="btn-pri v-sheet--offset">
+              <v-btn :loading="isCompleted" large block @click.native="preSubmit" style="height:56px;" dark class="btn-pri v-sheet--offset">
                 <v-icon small class="mr-2">{{ doIAgree ? 'fas fa-unlock' : 'fas fa-lock'}}</v-icon>
                 Pagar ahora {{currency}}{{totalToPay}}
               </v-btn>
