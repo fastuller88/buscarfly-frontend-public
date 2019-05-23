@@ -276,7 +276,7 @@ require('../../static/css/style.css')
 // ]
 
 
-var list_background = ['banner_bf_2-min.jpg', 'banner_2-min.jpg']
+var list_background = ['baner10-min.jpg', 'baner11-min.jpg']
 
 
 export default {
