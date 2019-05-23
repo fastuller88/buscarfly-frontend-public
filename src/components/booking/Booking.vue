@@ -777,7 +777,7 @@ export default {
     },
     newPassanger(seat) {
       let newPassanger = { nombre: "", apellido: "", email: "", pais: "", tipo: "", numero: "", seat: seat.seat.number, valid: false, tipo_identificacion: "CI", identifiacion: "", tipo_pasajero: "adult", value: 0, id_ticket: seat.seat.id_ticket };
-      if (this.pasajeros.length == 0 && !this.wasAddedDefaultValues) {
+      if (this.pasajeros.length == 0 && !this.wasAddedDefaultValues && this.defaultValuesPassanger) {
         this.wasAddedDefaultValues = true;
         newPassanger.nombre = this.defaultValuesPassanger.name;
         newPassanger.apellido = this.defaultValuesPassanger.last_name;
