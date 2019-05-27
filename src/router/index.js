@@ -32,7 +32,7 @@ const routerOptions = [{
     path: '/:company/booking/tour/:idTour/track/:idTrack',
     component: 'booking/Booking',
     name: 'booking'
-  },  
+  },
   {
     path: '/company/faq',
     meta: 'both',
@@ -47,7 +47,7 @@ const routerOptions = [{
     path: '/company/terms',
     meta: 'both',
     component: 'we/Terms'
-  },  {
+  }, {
     path: '/company/privacy',
     meta: 'both',
     component: 'we/Politics'
@@ -56,6 +56,11 @@ const routerOptions = [{
     path: '/search/origen/:lugar_desde/destino/:lugar_destino/fsalida/:fecha_salida/' +
       'isvuelta/:isvuelta/fvuelta/:fecha_vuelta/adultos/:adultos/manana/:ismanana/tarde/:istarde/noche/:isnoche',
     component: 'search/schedule/SearchSchedule'
+  },
+  {
+    path: '/booking/find',
+    component: 'ticket/Tickets',
+    name: 'ticket'
   },
 
   {

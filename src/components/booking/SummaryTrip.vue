@@ -53,6 +53,7 @@ export default {
       IVA: 0,
       feesMethod: null,
       valorTotal: 0,
+      allValues:{},
       listPrices: [],
       textTypesPassanger: '',
       typesPassenger: [{
@@ -97,7 +98,7 @@ export default {
   },
   computed: {
     arrivalTime() {
-      return this.horario.arrival_time.substring(0, 5);
+      return this.horario.arrival_time ? this.horario.arrival_time.substring(0, 5) : '';
     },
     valorPagar: function() {
       // `this` points to the vm instance
@@ -142,8 +143,17 @@ export default {
       let totalServicieBcf = (this.FEED_BCF * val) + ((this.FEED_BCF * val) * this.IVA);
       //console.log(totalServicieBcf);
 
-      this.fee = (totalServicieBcf + totalFeeMethod).toFixed(2);
-      this.$emit("updateTotalToPay", this.valorPagar);
+      this.fee = parseFloat(totalServicieBcf.toFixed(2)) + parseFloat(totalFeeMethod.toFixed(2));
+
+      this.allVlues = {
+        subTotal: this.valorPagar - this.fee, 
+        ownFee: parseFloat(totalServicieBcf.toFixed(2)), 
+        methodFee: parseFloat(totalFeeMethod.toFixed(2)),
+        taxes: this.fee,
+        total: this.valorPagar
+      }
+
+      this.$emit("updateTotalToPay", this.allVlues);
       //console.log(this.method)      
     },
     reviewPrices() {
@@ -172,7 +182,7 @@ export default {
 
       this.valorTotal = this.valorTotal.toFixed(2)
 
-      this.$emit("updateTotalToPay", this.valorTotal);
+      this.$emit("updateTotalToPay", this.allValues);
 
       this.textTypesPassanger = _.reduce(this.listPrices, (memo, item, idx) => {
 

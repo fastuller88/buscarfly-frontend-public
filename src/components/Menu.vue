@@ -4,7 +4,7 @@
       <v-navigation-drawer :ref="idMenu" right fixed v-model="drawer" app class="color-fondo" :style="[styleNaigation]">
         <v-layout wrap justify-space-between align-center pa-3>
           <v-flex text-xs-left my-auto>
-            <Logo size="40px" fillColor="#fff"></Logo>
+            <Logo size="28px" fillColor="#fff"></Logo>
             <!-- <span class="logo-app white--text">{{APP_NAME}}</span> -->
           </v-flex>
           <v-spacer></v-spacer>
@@ -51,7 +51,8 @@
             <v-flex style="margin:auto" pr-3>
               <router-link to="/">
                 <v-layout row wrap>
-                  <Logo size="40px" :fillColor="color=='primary--text' ? '#132968' : color"></Logo>
+                  <Logo size="28px" v-if="$vuetify.breakpoint.mdAndDown" :fillColor="color=='primary--text' ? '#132968' : color"></Logo>
+                  <Logo size="40px" v-else :fillColor="color=='primary--text' ? '#132968' : color"></Logo>
                   <!--                   <span :class="'logonegativo font-weight-black ' +color">{{APP_NAME}}</span> -->
                 </v-layout>
               </router-link>
@@ -63,7 +64,7 @@
         </v-toolbar-title>
         <v-spacer></v-spacer>
         <v-flex hidden-sm-and-up class="text-xs-right">
-          <v-icon @click.stop="changeView" color="white">menu</v-icon>
+          <v-icon @click.stop="changeView" color="primary">menu</v-icon>
         </v-flex>
         <div hidden-xs-only class="text-xs-right" style="max-width='250px">
           <v-spacer></v-spacer>

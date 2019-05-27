@@ -405,6 +405,11 @@
     border-radius: 5px;
   }
 
+  .radius-12 {
+    border-radius: 12px ! important;
+  }
+
+
   .menu-phones {
     background: linear-gradient(302deg, #060f2c, #3e3a6b) ! important;
     background-repeat: no-repeat;
@@ -412,3 +417,5 @@
     background-position: center;
     -webkit-font-smoothing: antialiased;
   }
+
+   

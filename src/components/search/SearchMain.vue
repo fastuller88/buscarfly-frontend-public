@@ -476,7 +476,7 @@ export default {
 
 
 .radius {
-  border-radius: 8px;
+  border-radius: 8px ! important;
 }
 
 .v-icon {

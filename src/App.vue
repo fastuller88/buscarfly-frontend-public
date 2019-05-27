@@ -20,7 +20,7 @@ export default {
   },
   watch: {
     "$route": function(val){
-      this.isVisible = val.name == 'booking' || val.name == 'search' ? false : true; 
+      this.isVisible = val.name == 'booking' || val.name == 'search' || val.name == 'ticket' ? false : true; 
     }
 
   },

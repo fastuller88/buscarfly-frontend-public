@@ -2,7 +2,7 @@
   <div id="home">
     <app_menu color="primary--text"></app_menu>
     <section class="header-bcf-primary">
-      <div id="fondo" v-bind:style="[styleSearch]" class="hidden-sm-and-down">
+      <div id="fondo" v-bind:style="[styleSearch]" class="hidden-sm-and-down lazy">
         <v-layout justify-center row wrap class="pt-5">
           <v-flex xs12 hidden-sm-and-up style="margin-top:-10px; margin-bottom:-95px">
             <div class="white--text text-xs-center font-weight-black mt-5 pt-1 pb-0 pl-2 pr-2">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</div>
@@ -12,7 +12,7 @@
           </v-flex>
           <v-flex xs12 sm6 lg8 md7 xl8 hidden-xs-only mt-5 pt-5 pl-2 pr-3 text-xs-center>
             <div class="display-3 bluego--text dosis text-xs-center font-weight-regular mt-5 pt-3 text-tit">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</div>
-            <span class="display-1 dosis bluego--text text-xs-center font-weight-thin">Recorre <strong>Ecuador</strong> de cabo a rabo</span>
+            <span class="display-1 dosis bluego--text text-xs-center font-weight-thin">Recorre <strong>Ecuador</strong> de punta a punta</span>
           </v-flex>
           <v-flex xs12 lg1></v-flex>
         </v-layout>
@@ -39,8 +39,8 @@
             <v-card class="elevation-0 transparent">
               <v-card-title primary-title class="pt-0 layout justify-center">
                 <div class="text-ico-head title text-xs-center">
-                  <v-icon large class="textpres2--text" color="primary">fas fa-couch</v-icon>
-                  <span class="textpres2--text font-weight-black">Cómodo</span>
+                  <v-icon large class="textpres3--text" color="primary">fas fa-couch</v-icon>
+                  <span class="textpres3--text font-weight-black">Cómodo</span>
                 </div>
               </v-card-title>
               <v-card-text class="pt-0 textpres3--text text-xs-center subheading">
@@ -51,9 +51,9 @@
           <v-flex xs12 lg4 md4 sm4>
             <v-card class="elevation-0 transparent">
               <v-card-title primary-title class="pt-0 layout justify-center ">
-                <div class="title textpres2--text text-xs-center">
-                  <v-icon large class="textpres2--text">fas fa-smile</v-icon>
-                  <span class="textpres2--text font-weight-black">Fácil</span>
+                <div class="title textpres3--text text-xs-center">
+                  <v-icon large class="textpres3--text">fas fa-smile</v-icon>
+                  <span class="textpres3--text font-weight-black">Fácil</span>
                 </div>
               </v-card-title>
               <v-card-text class="pt-0 textpres3--text text-xs-center subheading">
@@ -64,12 +64,12 @@
           <v-flex xs12 lg4 md4 sm4>
             <v-card class="elevation-0 transparent">
               <v-card-title primary-title class="pt-0 layout justify-center">
-                <div class="title textpres2--text text-xs-center ">
-                  <v-icon left large class="textpres2--text">fas fa-tachometer-alt</v-icon>
-                  <span class="textpres2--text font-weight-black">Rápido</span>
+                <div class="title textpres3--text text-xs-center ">
+                  <v-icon left large class="textpres3--text">fas fa-tachometer-alt</v-icon>
+                  <span class="textpres3--text font-weight-black">Rápido</span>
                 </div>
               </v-card-title>
-              <v-card-text class="pt-0 textpres2--text text-xs-center subheading">
+              <v-card-text class="pt-0 textpres3--text text-xs-center subheading">
                 Compara y llega a tu destino con la mejor opción para ti
               </v-card-text>
             </v-card>
@@ -77,7 +77,34 @@
         </v-layout>
       </div>
     </section>
-    <section class="py-5">
+    <section class="affiliates py-5">
+      <div class="container-xl mx-auto ">
+        <v-layout row wrap justify-left align-center>
+          <v-flex xs12 md4 pb-3>
+            <p class="text-xs-left mb-3 textpres2--text title highlighted font-weight-black">Empresas que confían en nosotros</p>
+          </v-flex>
+          <v-flex xs12 v-if="isLoadingAffiliates">
+            <v-layout row wrap>
+              <v-flex xs3 v-for="(item, index) in 4" px-2>
+                <LoadingCard class="mx-auto"></LoadingCard>
+              </v-flex>
+            </v-layout>
+            <v-flex xs3 v-for="item in 4" px-2>
+            </v-flex>
+          </v-flex>
+          <v-flex xs12 md7 v-else>
+            <v-layout row wrap>
+              <v-flex xs6 md3 v-for="(item, index) in listValidCompanies" text-xs-center px-4>
+                <a>
+                  <img height="34px" max-width="90px" :src="item.logo" :lazy-src="`https://picsum.photos/10/6?image=5`" @click="gotoCompanySearch(item)"></img>
+                </a>
+              </v-flex>
+            </v-layout>
+          </v-flex>
+        </v-layout>
+      </div>
+    </section>
+    <section class="py-5 gris5">
       <div class="container-xl mx-auto py-3">
         <v-layout row wrap justify-left align-center>
           <v-flex xs12 pb-3>
@@ -96,19 +123,19 @@
             <v-layout row wrap>
               <v-flex xs12 md3 v-for="(item, index) in listNextTours">
                 <v-hover>
-                  <v-card flat slot-scope="{ hover }" class="mx-auto card-resultado" max-width="330">
-                    <v-img aspect-ratio="2" contain :src="item.company.logo">
+                  <v-card flat slot-scope="{ hover }" class="mx-auto card-tour" max-width="330">
+                    <v-img aspect-ratio="2" contain height="120" :src="item.company.logo+'?lazy'">
                       <v-expand-transition>
-                        <div v-if="hover" class="d-flex transition-fast-in-fast-out primary darken-3 v-card--reveal display-2 white--text" style="height: 100%;">
+                        <div v-if="hover" class="d-flex transition-fast-in-fast-out textpres2 darken-3 v-card--reveal display-2 white--text" style="height: 100%;">
                           {{item.prices.currency.symbol}} {{item.prices.types[0].types.adult}}
                         </div>
                       </v-expand-transition>
                     </v-img>
-                    <v-card-text class="grey lighten-4" style="position: relative;">
-                      <v-btn absolute @click="goToTour(item)" color="primary" class="white--text" fab right top>
+                    <v-card-text class="detail-tour" style="position: relative;">
+                      <v-btn absolute @click="goToTour(item)" color="gris5" class="textpres3--text" fab right top>
                         HOY
                       </v-btn>
-                      <div class="font-weight-light textpres3--text subheading mb-2 mt-0 pt-0">{{item.departure}} <v-icon small color="textpres3">directions_bus</v-icon> {{ getTimeArrived(item.arrival_time) }}</div>
+                      <div class="font-weight-light textpres2--text subheading mb-2 mt-0 pt-0">{{item.departure}} <v-icon small color="textpres2">directions_bus</v-icon> {{ getTimeArrived(item.arrival_time) }}</div>
                       <h3 class="title font-weight-light textpres2--text mb-2">{{item.tramo}}</h3>
                       <el-button small class="my-0 py-0" @click="goToSearchCompany(item)" type="text">Ver más</el-button>
                     </v-card-text>
@@ -120,49 +147,22 @@
         </v-layout>
       </div>
     </section>
-    <section class="color-caja-infocom-public start">
-      <div class="container-xl mx-auto">
-        <v-layout row wrap align-center justify-center>
-          <v-flex xs12 sm1 md1 lg1 xl1></v-flex>
+    <section class="start color-caja-infocom-public">
+      <v-container fluid>
+        <v-layout row wrap align-center justify-center fill-heigh>
           <v-flex xs12 sm8 md8 lg8 xl8>
-            <p class="text-xs-center mt-4 white--text display-1 highlighted">
-              <Logo size="83px" fillColor="#5151c9"></Logo>
-            </p>
-            <p class="text-xs-center mt-4 white--text display-1 highlighted">¿Por qué Buscarfly?</p>
-            <p class="white--text text-xs-center blockquote headline">
-              Hoy en día es posible recorrer Ecuador de cabo a rabo, pero no siempre es fácil y accesible. Desde Buscarfly queremos hacer que puedas viajar por Ecuador de la manera más cómoda, fácil y rápida.
-            </p>
-          </v-flex>
-          <v-flex xs12 sm1 md1 lg1 xl1></v-flex>
-        </v-layout>
-      </div>
-    </section>
-    <section class="py-5">
-      <div class="container-xl mx-auto py-3">
-        <v-layout row wrap justify-left align-center>
-          <v-flex xs12 pb-3>
-            <p class="text-xs-left mb-3 textpres2--text title highlighted">Empresas que confían en nosotros</p>
-          </v-flex>
-          <v-flex xs12 v-if="isLoadingAffiliates">
-            <v-layout row wrap>
-              <v-flex xs3 v-for="(item, index) in 4" px-2>
-                <LoadingCard class="mx-auto"></LoadingCard>
-              </v-flex>
-            </v-layout>
-            <v-flex xs3 v-for="item in 4" px-2>
-            </v-flex>
-          </v-flex>
-          <v-flex xs12 v-else>
-            <v-layout row wrap>
-              <v-flex xs6 md3 v-for="(item, index) in listValidCompanies" text-xs-center>
-                <a>
-                  <img height="34px" max-width="90px" :src="item.logo" @click="gotoCompanySearch(item)"></img>
-                </a>
-              </v-flex>
+            <v-layout row wrap align-center justify-center fill-heigh>
+              <p class="text-xs-center mt-4 white--text display-1 highlighted">
+                <Logo size="45px" fillColor="#fff"></Logo>
+              </p>
+              <!-- <p class="text-xs-center mt-4 white--text display-1 highlighted">¿Por qué Buscarfly?</p> -->
+              <p class="white--text text-xs-center blockquote headline">
+                Hoy en día es posible recorrer Ecuador de punta a punta, pero no siempre es fácil y accesible. Desde Buscarfly queremos hacer que puedas viajar por Ecuador de la manera más cómoda, fácil y rápida.
+              </p>
             </v-layout>
           </v-flex>
         </v-layout>
-      </div>
+      </v-container>
     </section>
     <!--     <section class="my-3 pb-2">
       <v-container fluid grid-list-xl style="max-width:95%">
@@ -228,13 +228,18 @@
     <section class="section-tururuta">
       <div class="container-xl mx-auto my-auto">
         <v-layout row wrap justify-center align-center justify-space-between>
-          <v-flex xs12 sm6 md6 text-xs-center order-xs2>
-            <span class="title-head display-2 font-weight-regular dosis white--text">¿Quieres tu empresa de transporte en este sitio?</span>
+          <v-flex xs12 sm6 md6 text-xs-center order-xs2 mt-5>
+            <span class="title-head display-2 font-weight-regular dosis textpres2--text">¿Quieres
+              tu empresa de transporte en este sitio?</span>
             <br /><br />
-            <span class="mt-4 title-head dosis headline font-weight-regular text-turi white--text"><strong>Buscarfly</strong> se conecta automáticamente a <strong>Tururuta</strong> , plataforma para la administración de flotas de transporte de pasajeros.</span><br />
+            <span class="mt-4 title-head dosis headline font-weight-regular text-turi textpres3--text"><strong>Buscarfly</strong> se conecta automáticamente a <strong>Tururuta</strong> , plataforma para la administración de flotas de transporte de pasajeros.</span><br />
             <v-btn href="https://tururuta.com/" round class="btn-pri" large dark style="height:50px; width:200px" color="white">Saber más</v-btn>
           </v-flex>
           <v-flex xs12 sm6 md6 class="text-xs-center" order-xs1>
+            <v-icon x-large color="textpres3" class="px-3">fas fa-bus</v-icon>
+            <v-icon x-large color="textpres3" class="px-3">fas fa-plane</v-icon>
+            <v-icon x-large color="textpres3" class="px-3">fas fa-train</v-icon>
+            <v-icon x-large color="textpres3" class="px-3">fas fa-ship</v-icon>
           </v-flex>
         </v-layout>
       </div>
@@ -267,16 +272,17 @@ import { APIENDPOINT } from '../app.config';
 import moment from 'moment'
 import SearchMain from './search/SearchMain'
 import LoadingCard from './cards/Loading'
-import Logo from "../../static/img/icons/tururuta.vue"
+import Logo from "../../static/img/icons/buscarfly.vue"
 import app_menu from './Menu';
 require('../../static/css/style.css')
+
 
 // var list_background = ['background4.jpg', 'background10.jpg', 'background2.jpg',
 //   'background12.jpg', 'background13.jpg', 'background14.jpg', 'background2.jpg', 'background21.jpg'
 // ]
 
 
-var list_background = ['baner10-min.jpg', 'baner11-min.jpg']
+var list_background = ['image-min.png', 'image2-min.jpg']
 
 
 export default {
@@ -321,6 +327,7 @@ export default {
         "background-repeat": "no-repeat",
         "height": '216px',
         'z-index': '2',
+        "transition": "background 300ms ease-in 200ms",
         'background-size': 'cover',
         'background-position': 'center',
         'margin-top': '-75px',
@@ -520,15 +527,21 @@ export default {
   background-repeat: no-repeat;
   background-position: center;
   line-height: 42px !important;
-  background-image: url(/static/img/ilustraciones/banner_tr-min.jpg);
+  /*background-image: url(/static/img/ilustraciones/hero-bc63908f.svg);*/
+  /*background-image: url(/static/img/ilustraciones/banner_tr-min.jpg);*/
+  /*background-image:url(/static/img/ilustraciones/hero-4dce6e5e.svg);*/
+  background-image: url(/static/img/ilustraciones/swoosh-background.svg);
 }
 
 .start {
-  background-image: url(/static/img/ilustraciones/bg_shape.png);
+  /*background-image:url(/static/img/ilustraciones/hero-4dce6e5e.svg);*/
+  background-image: url(/static/img/ilustraciones/hero-circles-a5159d5b.svg);
+  /*background-image: url(/static/img/ilustraciones/bg_shape.png);*/
   width: 100%;
   background-size: cover;
   background-repeat: no-repeat;
   background-position: right top;
+  /*min-height: 500px*/
 }
 
 .text-tit {
@@ -621,6 +634,7 @@ a {
 
 .color-caja-infocom-public {
   background-color: #5151c9 !important;
+
 }
 
 .el-notification__title {
@@ -660,6 +674,28 @@ a {
 
 .dosis {
   font-family: 'Dosis', Arial, sans-serif ! important;
+}
+
+.affiliates {
+  /*min-height: 400px ! important;*/
+  /*background-image:url(/static/img/ilustraciones/swoosh-background.svg);*/
+  width: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: left top;
+}
+
+.card-tour {
+  /*padding: 5px;*/
+  border-style: solid ! important;
+  border-width: 1px ! important;
+  border-color: rgba(0, 0, 0, .2) ! important;
+  border-radius: 12px ! important;
+}
+
+.detail-tour {
+  /*background:  linear-gradient(top to right bottom,#5468ff,#aeb7ff); */
+  /*box-shadow: 0 7px 13px -3px rgba(45, 35, 66, 0.3), 0 2px 4px 0 rgba(45, 35, 66, 0.4), inset 0 -2px 0 0 #4b58ba;  */
 }
 
 </style>

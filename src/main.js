@@ -15,6 +15,15 @@ import VueProgressBar from 'vue-progressbar'
 
 import VueI18n from 'vue-i18n'
 
+//imagenes
+import VueProgressiveImage from 'vue-progressive-image'
+Vue.use(VueProgressiveImage)
+
+
+// import VueHtml2Canvas from 'vue-html2canvas'; 
+// Vue.use(VueHtml2Canvas);
+
+
 import 'vuetify/dist/vuetify.min.css' // Ensure you are using css-loader
 import './stylus/main.styl'
 

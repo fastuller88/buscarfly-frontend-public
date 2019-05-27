@@ -98,31 +98,6 @@
                 </div>
               </v-slide-y-transition>
             </v-flex>
-            <v-flex d-flex xs12>
-              <!-- ++++++++++++++++++++++++++++ PASO 3 +++++++++++++++++++++++++++++++++ -->
-              <v-slide-y-transition>
-                <v-card flat v-show="paso == 3" class="transparent">
-                  <v-layout row wrap>
-                    <v-flex 12>
-                      <v-card flat v-show="paso == 3" class="transparent">
-                        <v-layout row wrap>
-                          <v-flex xs12 text-xs-center mx-5>
-                            <el-alert title="PAGO EXITOSO. Tus boletos han sido enviados a tu correo electrónico." :closable="false" type="success">
-                            </el-alert>
-                          </v-flex>
-                          <v-flex x12 text-xs-center mt-3>
-                            <span class="display-1 negro--text font-weight-black">Prepara tus maletas</span>
-                          </v-flex>
-                          <v-flex xs12 mt-5 text-xs-center>
-                            <img height="200" src="../../../static/img/ilustraciones/undraw_adventure_4hum.svg"></img>
-                          </v-flex>
-                        </v-layout>
-                      </v-card>
-                    </v-flex>
-                  </v-layout>
-                </v-card>
-              </v-slide-y-transition>
-            </v-flex>
           </v-layout>
         </v-flex>
         <v-flex d-flex xs12 lg8 order-xs2 order-lg1 v-if="paso == 2" :class="$vuetify.breakpoint.lgAndUp ? '' : 'v-sheet--offset-phone mt-3'">
@@ -197,7 +172,7 @@
         </v-flex>
         <v-flex xs12 sm12 md12 lg4 xl4 order-xs1 order-lg2 class="mt-4 pt-3" v-if="$vuetify.breakpoint.lgAndUp">
           <SummaryTrip :method="selectMethod" modal="debit" :currency="currency" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset"></SummaryTrip>
-          <SummaryPricesTrip :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset"></SummaryPricesTrip>
+          <SummaryPricesTrip :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip"  v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset"></SummaryPricesTrip>
           <!--           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block @click.native="next" class="white--text button-primary hidden-md-and-down">CONTINUAR</v-btn> -->
           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:56px;" class="btn-pri hidden-md-and-down mt-3 v-sheet--offset">Revisar detalles</v-btn>
           <v-layout row wrap v-if="paso != 1 && paso != 3">
@@ -228,7 +203,7 @@
         </v-flex>
         <!-- /////////////////////////////VERSION PHONE/////////////////////////////////////// -->
         <v-flex xs12 sm12 md12 lg4 xl4 order-xs5 class="mt-4 pt-3" v-if="!$vuetify.breakpoint.lgAndUp">
-          <SummaryPricesTrip :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset-phone"></SummaryPricesTrip>
+          <SummaryPricesTrip :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip"  v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset-phone"></SummaryPricesTrip>
           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:56px;" class="btn-pri mt-3 v-sheet--offset-phone">Revisar detalles</v-btn>
           <v-layout row wrap v-if="paso != 1 && paso != 3">
             <v-flex xs12 class="v-sheet--offset" d-flex>
@@ -288,7 +263,6 @@
 require('../../../static/css/style.css');
 import io from 'socket.io-client';
 import { URLWEB, HTTP, SERVER_TURURUTA, SERVICE_TOURS, TOKEN_BCF } from "../../app.config";
-import PassBoard from "../ticket/PassBoard";
 import axios from "axios";
 import LoadingCard from "../cards/Loading";
 import BusType1 from "../bus_types/BusType1";
@@ -313,13 +287,17 @@ export default {
     mixins: [VueTimers],
     Menu,
     LoadingCard,
-    PassBoard
   },
   data() {
     return {
       rules: {
         required: value => !!value || 'Acepta los términos y políticas',
       },
+      affiliate:{},
+      methodFee: 0,
+      ownFee: 0,
+      taxes: 0,
+      subTotal: 0,
       validFormTerms: true,
       defaultValuesPassanger: {},
       wasAddedDefaultValues: false,
@@ -414,7 +392,7 @@ export default {
         this.afterPayment();
     },
     print() {
-      this.$refs.passboard.print();
+      //this.$refs.passboard.print();
       //this.afterPayment();
       // let datePrint = moment().format("LLLL");
       // let dataToPrint = "";
@@ -446,8 +424,14 @@ export default {
       });
     },
     updateTotalToPay(value) {
-      console.log("total a pagar ++++ " + value);
-      this.totalToPay = value;
+      console.log(value);
+      this.taxes = value.taxes;
+      this.subTotal = value.subTotal;
+      this.totalToPay = value.total;
+      this.ownFee = value.ownFee;
+      this.methodFee = value.methodFee;
+
+      console.log("////////////////fer " + this.methodFee)
 
     },
     setGlobalMainPasajnger(passanger) {
@@ -679,14 +663,24 @@ export default {
       });
 
 
+
+      console.log("affiliate///////////////" )
+      console.log(this.payments)
+
       const payer = passangers[0];
       const payment = {
-        total: this.totalToPay,
+        subTotal: this.subTotal,
+        ownFee: this.ownFee,
+        methodFee: this.methodFee,
+        taxes: this.taxes, 
+        total: this.subTotal,
+        ownTotal: this.totalToPay,
         payer: payer,
         agent: this.serviceTour.id,
         channel: 'internet'
       };
 
+      console.log(payment)
 
       const formData = {
         tourId: this.idTour,
@@ -700,10 +694,11 @@ export default {
         serviceTour: this.serviceTour,
         tour: this.horario,
         total: this.totalToPay,
-        link: ''
+        link: '',
+        affiliate: this.affiliate
       };
 
-      console.log(formData)
+      //console.log(formData)
 
 
 
@@ -717,9 +712,9 @@ export default {
           console.log(res)
           this.$Progress.finish();
           this.isCompleted = false;
+          const idBooking = res.data.data[0].id_booking;
           this.passangersAfterPaid = res.data.data;
-          //this.$router.replace("/payment/after");
-          this.paso++;
+          this.$router.replace("/booking/find?id="+idBooking);
           //console.log(this.passangersAfterPaid)          
         })
         .catch(e => {
@@ -876,7 +871,9 @@ export default {
           }
         })
         .then(res => {
-          this.payments = res.data;
+          console.log(res)
+          this.payments = res.data.payments;
+          this.affiliate = res.data.affiliate;
         })
         .catch(e => {
           console.log(e)
