@@ -15,28 +15,12 @@
                 <v-list-tile-title class="title white--text text-xs-center">INICIO</v-list-tile-title>
               </v-list-tile-content>
             </v-list-tile>
-          </v-flex>
-          <!--           <v-flex xs12 text-xs-center>
-            <v-list-tile @click="$router.push('/features')">
-              <v-list-tile-content>
-                <v-list-tile-title class="title white--text text-xs-center">SABER MÁS</v-list-tile-title>
+            <v-list-tile @click="$router.push('/booking/find')">
+              <v-list-tile-content class="text-xs-center">
+                <v-list-tile-title class="title white--text text-xs-center">IMPRIMIR BOLETOS</v-list-tile-title>
               </v-list-tile-content>
             </v-list-tile>
           </v-flex>
-          <v-flex xs12 text-xs-center>
-            <v-list-tile @click="$router.push('/account/signup')">
-              <v-list-tile-content>
-                <v-list-tile-title class="title white--text text-xs-center">REGISTRARME</v-list-tile-title>
-              </v-list-tile-content>
-            </v-list-tile>
-          </v-flex>
-          <v-flex xs12 text-xs-center>
-            <v-list-tile @click="$router.push('/account/login')">
-              <v-list-tile-content>
-                <v-list-tile-title class="title white--text text-xs-center">INICIAR SESIÓN</v-list-tile-title>
-              </v-list-tile-content>
-            </v-list-tile>
-          </v-flex> -->
         </v-layout>
       </v-navigation-drawer>
       <v-toolbar height="75px" style="margin:auto; background-color:transparent" class="elevation-0" v-if="$route.path != '/account/login' && $route.path != '/account/reset-password'
@@ -63,7 +47,7 @@
           </v-layout>
         </v-toolbar-title>
         <v-spacer></v-spacer>
-        <v-flex hidden-sm-and-up class="text-xs-right">
+        <v-flex hidden-md-and-up class="text-xs-right">
           <v-icon @click.stop="changeView" color="primary">menu</v-icon>
         </v-flex>
         <div hidden-xs-only class="text-xs-right" style="max-width='250px">
@@ -77,44 +61,25 @@
             </v-flex>
           </v-layout>
         </div>
-        <!--            <el-dropdown class="ml-3">
-              <a href="/account/login">
-                <span class="el-dropdown-link">Iniciar sesión
-                </span>
-              </a>  -->
-        <!--               <el-dropdown-menu slot="dropdown" class="my-4">
-                <el-dropdown-item class="py-3">
-                  <v-layout row wrap>
-                    <a href="/infocom">
-                       <v-flex xs10 style="line-height: normal !important">
-                          <span class="body-2 highlighted">Vende boletos</span> <br/>
-                          <br/><span class="caption">Administra tu flota de transporte <br/> y empieza a vender boletos por internet</span>
-                       </v-flex>
-                     </a>
-                    <v-flex xs2 class="text-xs-center"> <a href="/infocom">
-                         <img height="70px" :src="url+'static/img/ilustraciones/undraw_make_it_rain.svg'"></img></a>
-                    </v-flex>
-                  </v-layout>
-                </el-dropdown-item>
-                <a href="/account/login">
-                <el-dropdown-item>
-                  <span class="body-2 highlighted">Iniciar sesión como transportista</span>
-                 </el-dropdown-item>
-               </a>
-              </el-dropdown-menu> -->
-        <!--             </el-dropdown>
-            <el-dropdown class="ml-3 mr-3" @command="cambiarIdioma" v-if="$route.path != '/admin'
+        <div class="menu hidden-sm-and-down" v-show="!logoPartner || logoPartner=='none'" >
+          <router-link to="/booking/find" class="ml-3">
+            <span class="el-dropdown-link subheading font-weight-bold textpres--text">
+              Imprimir boletos
+            </span>
+          </router-link>
+          <el-dropdown class="ml-3 mr-3" @command="cambiarIdioma" v-if="$route.path != '/admin'
                 && $route.path != '/admin/routes/new'
                 && $route.path != '/admin/schedule/search'
               ">
-              <span class="el-dropdown-link">{{idiomaSeleccionado}}
-              </span>
-              <el-dropdown-menu slot="dropdown" class="my-4">
-                <el-dropdown-item :command="idioma[0].nombre">{{idioma[0].nombre}}</el-dropdown-item>
-                <el-dropdown-item :command="idioma[1].nombre">{{idioma[1].nombre}}</el-dropdown-item>
-                <el-dropdown-item :command="idioma[2].nombre">{{idioma[2].nombre}}</el-dropdown-item>
-              </el-dropdown-menu>
-            </el-dropdown> -->
+            <span class="el-dropdown-link subheading font-weight-bold textpres--text">{{idiomaSeleccionado}}
+            </span>
+            <el-dropdown-menu slot="dropdown" class="my-4">
+              <el-dropdown-item :command="idioma[0].nombre">{{idioma[0].nombre}}</el-dropdown-item>
+              <el-dropdown-item :command="idioma[1].nombre">{{idioma[1].nombre}}</el-dropdown-item>
+              <el-dropdown-item :command="idioma[2].nombre">{{idioma[2].nombre}}</el-dropdown-item>
+            </el-dropdown-menu>
+          </el-dropdown>
+        </div>
       </v-toolbar>
     </div>
   </div v-if="$route.path == '/admin'">
@@ -155,9 +120,9 @@ export default {
     }
   },
   methods: {
-    changeView(wid="0px"){
+    changeView(wid = "0px") {
       this.drawer = !this.drawer
-      if(this.drawer)
+      if (this.drawer)
         this.styleNaigation["transform"] = 'translateX(0px)'
       else
         this.styleNaigation["transform"] = `translateX(${this.wid})`
@@ -205,16 +170,16 @@ a {
 
 
 .menu {
-  border-radius: 4px 4px 4px 4px ! important;
+  border-radius: 8px 8px 8px 8px ! important;
   margin: 0 auto ! important;
   line-height: 1 ! important;
   font-weight: 500 ! important;
   text-align: right ! important;
   font-size: 14px ! important;
   background-color: #fff !important;
-  height: 40px;
-  padding-top: 14px;
-  padding-bottom: 14px;
+  height: 50px;
+  padding-top: 16px;
+  padding-bottom: 16px;
 
 }
 

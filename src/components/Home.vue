@@ -1,7 +1,7 @@
 <template>
   <div id="home">
     <app_menu color="primary--text"></app_menu>
-    <section class="header-bcf-primary">
+    <section class="header-bcf-primary color-header-bcf-primary">
       <div id="fondo" v-bind:style="[styleSearch]" class="hidden-sm-and-down lazy">
         <v-layout justify-center row wrap class="pt-5">
           <v-flex xs12 hidden-sm-and-up style="margin-top:-10px; margin-bottom:-95px">
@@ -11,8 +11,10 @@
             <SearchMain key="searchWeb" class="mt-5 ml-4" :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
           </v-flex>
           <v-flex xs12 sm6 lg8 md7 xl8 hidden-xs-only mt-5 pt-5 pl-2 pr-3 text-xs-center>
-            <div class="display-3 bluego--text dosis text-xs-center font-weight-regular mt-5 pt-3 text-tit">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</div>
-            <span class="display-1 dosis bluego--text text-xs-center font-weight-thin">Recorre <strong>Ecuador</strong> de punta a punta</span>
+            <div class="mt-5 pt-5 radius">
+              <span class="display-3 white--text  text-xs-center font-weight-bold text-tit">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</span>
+            </div>
+            <span class="display-1 dosis white--text text-xs-center font-weight-thin">Recorre <strong>Ecuador</strong> de punta a punta</span>
           </v-flex>
           <v-flex xs12 lg1></v-flex>
         </v-layout>
@@ -105,47 +107,54 @@
       </div>
     </section>
     <section class="py-5 gris5">
-      <div class="container-xl mx-auto py-3">
-        <v-layout row wrap justify-left align-center>
-          <v-flex xs12 pb-3>
-            <p class="text-xs-left mb-3 textpres2--text title font-weight-black">Siguientes salidas</p>
-          </v-flex>
-          <v-flex xs12 v-if="isLoadingNextTours">
-            <v-layout row wrap>
-              <v-flex xs3 v-for="(item, index) in 4" px-2>
-                <LoadingCard class="mx-auto"></LoadingCard>
-              </v-flex>
-            </v-layout>
-            <v-flex xs3 v-for="item in 4" px-2>
+      <v-container grid-list-lg>
+        <div class="container-xl mx-auto py-3">
+          <v-layout row wrap justify-left align-center>
+            <v-flex xs12 pb-3>
+              <p class="text-xs-left mb-3 textpres2--text title font-weight-black">Siguientes salidas</p>
             </v-flex>
-          </v-flex>
-          <v-flex xs12 v-else>
-            <v-layout row wrap>
-              <v-flex xs12 md3 v-for="(item, index) in listNextTours">
-                <v-hover>
-                  <v-card flat slot-scope="{ hover }" class="mx-auto card-tour" max-width="330">
-                    <v-img aspect-ratio="2" contain height="120" :src="item.company.logo+'?lazy'">
-                      <v-expand-transition>
-                        <div v-if="hover" class="d-flex transition-fast-in-fast-out textpres2 darken-3 v-card--reveal display-2 white--text" style="height: 100%;">
-                          {{item.prices.currency.symbol}} {{item.prices.types[0].types.adult}}
-                        </div>
-                      </v-expand-transition>
-                    </v-img>
-                    <v-card-text class="detail-tour" style="position: relative;">
-                      <v-btn absolute @click="goToTour(item)" color="gris5" class="textpres3--text" fab right top>
-                        HOY
-                      </v-btn>
-                      <div class="font-weight-light textpres2--text subheading mb-2 mt-0 pt-0">{{item.departure}} <v-icon small color="textpres2">directions_bus</v-icon> {{ getTimeArrived(item.arrival_time) }}</div>
-                      <h3 class="title font-weight-light textpres2--text mb-2">{{item.tramo}}</h3>
-                      <el-button small class="my-0 py-0" @click="goToSearchCompany(item)" type="text">Ver más</el-button>
-                    </v-card-text>
-                  </v-card>
-                </v-hover>
+            <v-flex xs12 v-if="isLoadingNextTours">
+              <v-layout row wrap>
+                <v-flex xs3 v-for="(item, index) in 4" px-2>
+                  <LoadingCard class="mx-auto"></LoadingCard>
+                </v-flex>
+              </v-layout>
+              <v-flex xs3 v-for="item in 4" px-2>
               </v-flex>
-            </v-layout>
-          </v-flex>
-        </v-layout>
-      </div>
+            </v-flex>
+            <v-flex xs12 v-else>
+              <v-layout row wrap>
+                <v-flex xs12 md3 v-for="(item, index) in listNextTours">
+                  <v-hover>
+                    <v-card flat slot-scope="{ hover }" class="mx-auto card-tour" max-width="330">
+                      <v-img aspect-ratio="2" contain height="120" :src="item.company.logo+'?lazy'">
+                        <v-expand-transition>
+                          <div v-if="hover" class="d-flex transition-fast-in-fast-out textpres2 darken-3 v-card--reveal display-2 white--text" style="height: 100%;">
+                            {{item.prices.currency.symbol}} {{item.prices.types[0].types.adult}}
+                          </div>
+                        </v-expand-transition>
+                      </v-img>
+                      <v-card-text class="detail-tour" style="position: relative;">
+                        <v-btn absolute @click="goToTour(item)" color="gris5" class="textpres3--text" fab right top>
+                          HOY
+                        </v-btn>
+                        <div>
+                          <span :class="item.isActiveSaleInternet && !item.hasUnity ? 'buscar--text' : !item.isActiveSaleInternet ? 'fly--text' : 'greengit--text'">
+                            {{item.isActiveSaleInternet && !item.hasUnity ? 'Aún no disponible' : !item.isActiveSaleInternet ? 'Venta solo en ventanilla' : 'Disponible'}}
+                          </span>
+                        </div>
+                        <div class="font-weight-light textpres2--text subheading mb-2 mt-0 pt-0">{{item.departure}}<v-icon small color="textpres2">directions_bus</v-icon> {{ getTimeArrived(item.arrival_time) }}</div>
+                        <h3 class="title font-weight-light textpres2--text mb-2">{{item.tramo}}</h3>
+                        <el-button small class="my-0 py-0" @click="goToSearchCompany(item)" type="text">Ver más</el-button>
+                      </v-card-text>
+                    </v-card>
+                  </v-hover>
+                </v-flex>
+              </v-layout>
+            </v-flex>
+          </v-layout>
+        </div>
+      </v-container>
     </section>
     <section class="start color-caja-infocom-public">
       <v-container fluid>
@@ -282,7 +291,7 @@ require('../../static/css/style.css')
 // ]
 
 
-var list_background = ['image-min.png', 'image2-min.jpg']
+var list_background = ['1062-min.jpg', '1063-min.jpg', '1083-min.jpg', '925-min.jpg', '729-min.jpg','1086-min.jpg']
 
 
 export default {
@@ -329,7 +338,7 @@ export default {
         'z-index': '2',
         "transition": "background 300ms ease-in 200ms",
         'background-size': 'cover',
-        'background-position': 'center',
+        'background-position': 'bottom',
         'margin-top': '-75px',
         'min-height': '216px',
       },
@@ -360,10 +369,12 @@ export default {
       this.$router.push(link);
     },
     goToTour(tour) {
+      if (tour.isActiveSaleInternet && tour.hasUnity) {
+        let link = tour.company.domain + `/booking/tour/${tour.idTour}/track/${tour.id}`;
+        console.log(link);
+        this.$router.push(link);
+      }
 
-      let link = tour.company.domain + `/booking/tour/${tour.idTour}/track/${tour.id}`;
-      console.log(link);
-      this.$router.push(link);
     },
     getTimeArrived(val) {
       return val.substring(0, 5)
@@ -552,8 +563,17 @@ a {
   text-decoration-line: none;
 }
 
+.color-header-bcf-primary {
+  /*background-color: linear-gradient(302deg, #060f2c, #3e3a6b) ! important;*/
+}
+
+
 .header-bcf-primary {
   padding: 0px ! important;
+  /*background-image: url(/static/img/ilustraciones/hero-circles-a5159d5b.svg);*/
+  /*background-color: blue;*/
+  /*background-image: url(/static/img/ilustraciones/undraw_adventure_4hum.svg);*/
+
 }
 
 

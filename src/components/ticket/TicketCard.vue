@@ -104,7 +104,7 @@ export default {
         var heightLeft = imgHeight;
 
         const contentDataURL = canvas.toDataURL('image/png')
-        console.log(contentDataURL)
+        // console.log(contentDataURL)
         let pdf = new jsPDF('p', 'mm', 'a4'); // A4 size page of PDF  
         var position = 0;
         pdf.addImage(contentDataURL, 'JPEG', 0, position, imgWidth, imgHeight)
@@ -146,6 +146,19 @@ export default {
       getImageFromUrl('/static/img/background/image2-min.jpg', createPDF);
 
     },
+    toDataUrl(url, callback) {
+      var xhr = new XMLHttpRequest();
+      xhr.onload = function() {
+        var reader = new FileReader();
+        reader.onloadend = function() {
+          callback(reader.result);
+        }
+        reader.readAsDataURL(xhr.response);
+      };
+      xhr.open('GET', url);
+      xhr.responseType = 'blob';
+      xhr.send();
+    },
 
     getTicket() {
       let ticket = this.ticket;
@@ -159,14 +172,16 @@ export default {
       const to = String(this.ticket.company_affiliate.tour.track.arrival.county);
       const company = String(this.ticket.company_affiliate.name);
       const date = String(moment(this.ticket.company_affiliate.tour.date_departure, "YYYY-MM-DD").format("DMMM"));
-      const urlLogo = String(this.ticket.company_affiliate.url_logo);
+      // const urlLogo = String(this.ticket.company_affiliate.url_logo);
+      let urlLogo = String(this.ticket.company_affiliate.local_logo || 'default.png');
+      urlLogo = URLWEB+'static/img/affiliates/'+urlLogo;
+      const detail = String(this.ticket.company_affiliate.stops[0].description);
 
 
 
 
 
-
-      console.log(ticket.pasasnger_seat_number)
+      // console.log(ticket.pasasnger_seat_number)
       let logo_url = this.ticket.company_affiliate.url_logo;
       let options = {
         orientation: 'p',
@@ -248,16 +263,30 @@ export default {
 
       doc.setFontSize(10)
       doc.setFontStyle("normal");
-      doc.text(15, 75, 'DETALLES/ DETAILS');
-      doc.setFontSize(9)
-      doc.text(15, 79, company);
+      doc.text(15, 75, 'DETALLES SALIDA/ DEPARTURE DETAILS');
+      doc.setFontSize(11)
+      doc.setFontStyle("bold");
+      doc.text(15, 79, detail);
+
+      // this.toDataUrl(urlLogo, function(myBase64) {
+      //   console.log(myBase64); // myBase64 is the base64 string
+      // })
+
+      // var can = document.getElementById("imgCanvas");
+      // var img = document.getElementById("imageid");
+      // var ctx = can.getContext("2d");
+      // ctx.drawImage(img, 10, 10);
+      // var encodedBase = can.toDataURL();
+
 
 
       var img = new Image();
-      img.src = urlLogo
-      doc.addImage(img, 'JPEG', 170, 17, 15, 0)
+      img.src = urlLogo;
+      doc.addImage(img, 'JPEG', 160, 19, 42, 0)
+
 
       doc.save(ticket.code_ticket)
+      // doc.output()
 
     },
     getTimeArrived(val) {

@@ -1,7 +1,7 @@
 <template>
   <div id="tickets" class="gris5">
-    <Menu color="primary--text" class="white"></Menu>
-    <v-layout row wrap>
+    <Menu v-if="$vuetify.breakpoint.lgAndUp" color="primary--text" class="white"></Menu>
+    <v-layout row wrap v-if="$vuetify.breakpoint.lgAndUp">
       <v-flex xs12>
         <v-card class="elevation-0">
           <div class="container-xl mx-auto">
@@ -26,23 +26,78 @@
         </v-card>
       </v-flex>
     </v-layout>
-    <div class="container-xl" v-if="show" ref="content">
+    <v-layout row wrap class="steps-booking-phone menu-phones" align-center v-else pb-5>
+      <v-toolbar height="55px" class="elevation-0 " color="transparent">
+        <v-icon color="grey lighten-1" @click="$router.push('/')">arrow_back_ios</v-icon>
+        <v-flex xs12 text-xs-center>
+          <span class="font-weight-black headline white--text pr-5">Mis reservas</span><br />
+        </v-flex>
+      </v-toolbar>
+      <v-container grid-list-xs>
+        <v-layout row wrap align-center pb-5 mt-3 pl-2>
+          <v-flex xs12 sm2>
+            <span class="title white--text font-weight-black">Número de reserva</span>
+          </v-flex>
+          <v-flex xs12 lg7>
+          </v-flex>
+          <v-flex xs12 lg2>
+            <v-form ref="form" v-model="valid" lazy-validation>
+              <v-text-field clearable v-model="idBooking" :rules="[rules.required]" single-line outline label="" id="id"></v-text-field>
+            </v-form>
+          </v-flex>
+          <v-flex xs12 lg3>
+            <v-layout align-start justify-center row fill-height>
+              <v-btn large @click="findBooking" block dark style="height:62px;" class="btn-pri radius">Buscar</v-btn>
+            </v-layout>
+          </v-flex>
+        </v-layout>
+      </v-container>
+    </v-layout>
+    <!--     {{tickets.length}}
+    {{!isLoading}}
+    {{pathWithValue}} -->
+    <div class="container-xl" v-if="tickets.length == 0 && !isLoading && pathWithValue">
       <v-container fluid grid-list-md>
         <v-layout row wrap>
           <v-flex xs12>
-            <span class="headline textpres2--text font-weight-black">Mi compra</span>
+            <v-layout my-3 justify-center align-center row wrap class="box-no-result">
+              <v-flex xs12 text-xs-center>
+                <v-icon size='40'> sentiment_very_dissatisfied</v-icon>
+              </v-flex>
+              <v-flex xs6 text-xs-center>
+                <span class="title gris--text">Lo sentimos, no se han encontrado reservas para los datos ingresados</span>
+              </v-flex>
+            </v-layout>
           </v-flex>
-          <v-flex xs12 pb-3>
+        </v-layout>
+      </v-container>
+    </div>
+    <div class="container-xl" v-if="isLoading">
+      <v-container fluid grid-list-md>
+        <v-layout v-if="isLoading" justify-center align-center row wrap>
+          <v-flex xs12 v-for="(item, index) in 1" px-2>
+            <LoadingCard class="mx-auto"></LoadingCard>
+          </v-flex>
+        </v-layout>
+      </v-container>
+    </div>
+    <div class="container-xl" v-if="show" ref="content">
+      <v-container fluid grid-list-md>
+        <v-layout row wrap>
+          <v-flex xs12 v-if="$vuetify.breakpoint.lgAndUp">
+            <span class="headline textpres2--text font-weight-black">Mi reserva</span>
+          </v-flex>
+          <v-flex xs12 pb-3 v-if="$vuetify.breakpoint.lgAndUp">
             <v-divider></v-divider>
           </v-flex>
           <v-flex xs12 md7 order-xs2 order-sm2 order-md1 order-lg1>
             <v-layout row wrap>
-              <v-flex xs12 md10>
+              <v-flex xs12 md10 v-if="tickets.length > 0" :class="$vuetify.breakpoint.lgAndUp ? '' : 'v-sheet--offset-phone'">
                 <TicketCard class="mb-1" v-for="ticket in tickets" :ticket="ticket"></TicketCard>
               </v-flex>
             </v-layout>
           </v-flex>
-          <v-flex xs12 md5 order-xs1 order-sm1 order-md2 order-lg2>
+          <v-flex xs12 md5 order-xs1 order-sm1 order-md2 order-lg2 :class="$vuetify.breakpoint.lgAndUp ? '' : 'v-sheet--offset-phone'">
             <v-layout row wrap>
               <v-flex xs12>
                 <v-card class="radius-12 textpres2--text">
@@ -120,15 +175,19 @@ import { HTTP, TOKEN_BCF } from "../../app.config";
 import Menu from '../Menu'
 import TicketCard from './TicketCard'
 import moment from 'moment'
+import LoadingCard from '../cards/Loading'
 // import SummaryTrip from "../booking/SummaryTrip";
 
 export default {
   components: {
     Menu,
     TicketCard,
+    LoadingCard
   },
   data() {
     return {
+      pathWithValue: false,
+      isLoading: false,
       show: true,
       valid: true,
       booking: {},
@@ -144,11 +203,12 @@ export default {
     }
   },
   watch: {
-   '$route'(to, from) {
-    console.log("cambiando path")
+    '$route'(to, from) {
+      // console.log("cambiar")
+      this.pathWithValue = true;
       this.idBooking = to.query.id
       this.findBooking();
-   }
+    }
 
   },
   computed: {
@@ -163,36 +223,49 @@ export default {
       return moment(val, 'YYYY-MM-DD').format('ddd D MMM');
     },
     findBooking() {
-      this.$router.push("?id="+this.idBooking);
-      HTTP.get('buscarfly/booking/find/' + this.idBooking, {
-          headers: {
-            Authorization: 'Bearer ' + TOKEN_BCF
-          }
-        })
-        .then(res => {
-          //console.log(res)
-          this.booking = res.data;
-          if (this.booking) {
-            this.show = true;
-            this.client = this.booking.client;
-            this.tickets = this.booking.tickets;
-            this.company = this.tickets[0].company_affiliate;
-            this.tour = this.tickets[0].company_affiliate.tour;
-          } else {
-            this.show = false;
-          }
+      this.tickets = [];
+      if (this.idBooking) {
+        this.isLoading = true;
+        this.$router.push("?id=" + this.idBooking);
+        HTTP.get('buscarfly/booking/find/' + this.idBooking, {
+            headers: {
+              Authorization: 'Bearer ' + TOKEN_BCF
+            }
+          })
+          .then(res => {
+            this.isLoading = false;
+            //console.log(res)
+            this.booking = res.data;
+            if (this.booking) {
+              this.show = true;
+              this.client = this.booking.client;
+              this.tickets = this.booking.tickets;
+              this.company = this.tickets[0].company_affiliate;
+              this.tour = this.tickets[0].company_affiliate.tour;
+            } else {
+              this.show = false;
+            }
 
-          // console.log(this.tickets)
-        })
-        .catch(e => {
-          console.log(e)
-        })
+            // console.log(this.tickets)
+          })
+          .catch(e => {
+            console.log(e)
+          })
+      } else {
+        this.tickets = [];
+        this.isLoading = false;
+      }
     },
   },
   mounted() {
     this.idBooking = this.$route.query.id;
     if (this.idBooking) {
+      this.pathWithValue = true;
       this.findBooking();
+      this.show = true;
+    } {
+      this.show = false;
+      this.pathWithValue = false;
     }
 
   },
@@ -235,6 +308,11 @@ theme--light.v-text-field--outline>.v-input__control>.v-input__slot:hover {
 
 .v-icon {
   -webkit-transition: none ! important;
+}
+.v-sheet--offset-phone {
+  top: -90px;
+  position: relative;
+  /*border-radius: 12px ! important;*/
 }
 
 </style>

@@ -172,7 +172,7 @@
         </v-flex>
         <v-flex xs12 sm12 md12 lg4 xl4 order-xs1 order-lg2 class="mt-4 pt-3" v-if="$vuetify.breakpoint.lgAndUp">
           <SummaryTrip :method="selectMethod" modal="debit" :currency="currency" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset"></SummaryTrip>
-          <SummaryPricesTrip :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip"  v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset"></SummaryPricesTrip>
+          <SummaryPricesTrip :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip" v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset"></SummaryPricesTrip>
           <!--           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block @click.native="next" class="white--text button-primary hidden-md-and-down">CONTINUAR</v-btn> -->
           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:56px;" class="btn-pri hidden-md-and-down mt-3 v-sheet--offset">Revisar detalles</v-btn>
           <v-layout row wrap v-if="paso != 1 && paso != 3">
@@ -203,7 +203,7 @@
         </v-flex>
         <!-- /////////////////////////////VERSION PHONE/////////////////////////////////////// -->
         <v-flex xs12 sm12 md12 lg4 xl4 order-xs5 class="mt-4 pt-3" v-if="!$vuetify.breakpoint.lgAndUp">
-          <SummaryPricesTrip :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip"  v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset-phone"></SummaryPricesTrip>
+          <SummaryPricesTrip :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip" v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset-phone"></SummaryPricesTrip>
           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:56px;" class="btn-pri mt-3 v-sheet--offset-phone">Revisar detalles</v-btn>
           <v-layout row wrap v-if="paso != 1 && paso != 3">
             <v-flex xs12 class="v-sheet--offset" d-flex>
@@ -257,6 +257,21 @@
         </v-layout>
       </v-card>
     </v-dialog>
+    <v-dialog v-model="isSoldSuccess" max-width="360" persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+      <v-card flat class="pa-4 radius-12">
+        <v-layout row wrap align-center justify-center class="py-5">
+          <v-flex xs12 text-xs-center>
+            <v-icon color="greengit" size="130px">fas fa-check-circle</v-icon>
+          </v-flex>
+          <v-flex xs12 text-xs-center py-2>
+            <span class="title grey--tex">Compra exitosa</span>
+          </v-flex>
+          <v-flex xs12 class="text-xs-center" px-3>
+            <v-btn large style="height:56px;" @click="goToTickets" block color="primary white--text mt-3 btn-pri">Imprimir Boletos</v-btn>
+          </v-flex>
+        </v-layout>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 <script>
@@ -293,7 +308,9 @@ export default {
       rules: {
         required: value => !!value || 'Acepta los términos y políticas',
       },
-      affiliate:{},
+      idBooking: '',
+      affiliate: {},
+      isSoldSuccess: false,
       methodFee: 0,
       ownFee: 0,
       taxes: 0,
@@ -376,6 +393,9 @@ export default {
     }
   },
   methods: {
+    goToTickets() {
+      this.$router.replace("/booking/find?id=" + this.idBooking);
+    },
     handlerChangeMethod(val) {
       this.selectMethod = val;
     },
@@ -664,7 +684,7 @@ export default {
 
 
 
-      console.log("affiliate///////////////" )
+      console.log("affiliate///////////////")
       console.log(this.payments)
 
       const payer = passangers[0];
@@ -672,7 +692,7 @@ export default {
         subTotal: this.subTotal,
         ownFee: this.ownFee,
         methodFee: this.methodFee,
-        taxes: this.taxes, 
+        taxes: this.taxes,
         total: this.subTotal,
         ownTotal: this.totalToPay,
         payer: payer,
@@ -712,9 +732,10 @@ export default {
           console.log(res)
           this.$Progress.finish();
           this.isCompleted = false;
-          const idBooking = res.data.data[0].id_booking;
+          this.idBooking = res.data.data[0].id_booking;
           this.passangersAfterPaid = res.data.data;
-          this.$router.replace("/booking/find?id="+idBooking);
+          this.isSoldSuccess = true;
+          // this.$router.replace("/booking/find?id="+idBooking);
           //console.log(this.passangersAfterPaid)          
         })
         .catch(e => {
@@ -797,7 +818,7 @@ export default {
       //se recupera los aientos, borrando todo lo que no este guardado por este agente
       console.log("código a borrar " + data.code);
       // alert("apaga y vamos")
-      axios.get(this.serviceTour.url_service + `admin/tour/seats/${data.idTour}/${data.idTrack}/${data.idUser}/${data.code}`, this.config)
+      axios.get(this.serviceTour.url_service + `admin/tour/seats/${data.idTour}/${data.idTrack}/${data.idUser}/${data.code}/true`, this.config)
         .then(response => {
           //luego de que se han borrado los aientos no comprados por este agente se avisa a los otros agentes o usuario
           //avisar a los otros clientes que he abandonado la página enviando en blaco los datos
@@ -939,7 +960,7 @@ export default {
       const idUser = this.serviceTour.user_id;
 
       //console.log("Code view booking" + this.codeView);
-      axios.get(this.serviceTour.url_service + `admin/tour/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}`, this.config)
+      axios.get(this.serviceTour.url_service + `admin/tour/seats/${idTour}/${idTrack}/${idUser}/${this.codeView}/true`, this.config)
         .then(response => {
           console.log(response.data)
           this.asientos = response.data.seats;
