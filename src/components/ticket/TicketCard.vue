@@ -282,7 +282,7 @@ export default {
 
       var img = new Image();
       img.src = urlLogo;
-      doc.addImage(img, 'JPEG', 160, 19, 42, 0)
+      doc.addImage(img, 'JPEG', 120, 19, 0, 7)
 
 
       doc.save(ticket.code_ticket)
