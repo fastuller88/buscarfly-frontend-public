@@ -41,9 +41,9 @@
           <ul class="mt-4">
             <li><a href="mailto:smtp-user@example.invalid">smtp-user@example.invalid</a></li>
             <li>
-              <facebookIco class="icon" />
+<!--               <facebookIco class="icon" />
               <instagramIco class="icon" />
-              <twitterIco class="icon" />
+              <twitterIco class="icon" /> -->
             </li>
           </ul>
         </v-flex>
@@ -108,16 +108,11 @@ li {
 
 </style>
 <script>
-import facebookIco from 'vue-material-design-icons/facebook-box.vue'
-import instagramIco from 'vue-material-design-icons/instagram.vue'
-import twitterIco from 'vue-material-design-icons/twitter.vue'
+
 import Logo from "../../static/img/icons/buscarfly.vue"
 require('../../static/css/style.css')
 export default {
   components: {
-    facebookIco,
-    instagramIco,
-    twitterIco,
     Logo
   },
 

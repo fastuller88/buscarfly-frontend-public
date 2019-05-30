@@ -174,7 +174,7 @@
           <SummaryTrip :method="selectMethod" modal="debit" :currency="currency" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset"></SummaryTrip>
           <SummaryPricesTrip :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip" v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset"></SummaryPricesTrip>
           <!--           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block @click.native="next" class="white--text button-primary hidden-md-and-down">CONTINUAR</v-btn> -->
-          <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:56px;" class="btn-pri hidden-md-and-down mt-3 v-sheet--offset">Revisar detalles</v-btn>
+          <v-btn v-if="paso == 1 && showButtonDetails" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:56px;" class="btn-pri hidden-md-and-down mt-3 v-sheet--offset">Revisar detalles</v-btn>
           <v-layout row wrap v-if="paso != 1 && paso != 3">
             <v-flex xs12 class="v-sheet--offset" d-flex my-1>
               <div>
@@ -204,7 +204,7 @@
         <!-- /////////////////////////////VERSION PHONE/////////////////////////////////////// -->
         <v-flex xs12 sm12 md12 lg4 xl4 order-xs5 class="mt-4 pt-3" v-if="!$vuetify.breakpoint.lgAndUp">
           <SummaryPricesTrip :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip" v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset-phone"></SummaryPricesTrip>
-          <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:56px;" class="btn-pri mt-3 v-sheet--offset-phone">Revisar detalles</v-btn>
+          <v-btn v-if="paso == 1 && showButtonDetails" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:56px;" class="btn-pri mt-3 v-sheet--offset-phone">Revisar detalles</v-btn>
           <v-layout row wrap v-if="paso != 1 && paso != 3">
             <v-flex xs12 class="v-sheet--offset" d-flex>
               <div>
@@ -280,11 +280,36 @@ import io from 'socket.io-client';
 import { URLWEB, HTTP, SERVER_TURURUTA, SERVICE_TOURS, TOKEN_BCF } from "../../app.config";
 import axios from "axios";
 import LoadingCard from "../cards/Loading";
+
 import BusType1 from "../bus_types/BusType1";
-import Payment from "../payment/Payment";
-import SummaryTrip from "./SummaryTrip";
-import SummaryPricesTrip from "./SummaryPricesTrip";
-import Passang from "./Passang";
+
+const Payment = () => import(
+  /* webpackChunkName: "Payment" */
+  '../payment/Payment'
+);
+
+const SummaryTrip = () => import(
+  /* webpackChunkName: "Payment" */
+  './SummaryTrip'
+);
+
+// import SummaryTrip from "./SummaryTrip";
+
+const SummaryPricesTrip = () => import(
+  /* webpackChunkName: "SummaryPricesTrip" */
+  './SummaryPricesTrip'
+);
+
+// import SummaryPricesTrip from "./SummaryPricesTrip";
+
+const Passang = () => import(
+  /* webpackChunkName: "Passang" */
+  './Passang'
+);
+
+// import Passang from "./Passang";
+
+
 import VueTimers from "vue-timers/mixin";
 import Menu from '../Menu'
 const uuidv4 = require('uuid/v4');
@@ -305,6 +330,7 @@ export default {
   },
   data() {
     return {
+      showButtonDetails: false,
       rules: {
         required: value => !!value || 'Acepta los términos y políticas',
       },
@@ -984,6 +1010,7 @@ export default {
           this.getPaymentMethods();
           this.showSummary = true;
           this.isVisbleBus = true;
+          // this.showButtonDetails = true;
           this.$Progress.finish();
           //console.log(this.horario)
 

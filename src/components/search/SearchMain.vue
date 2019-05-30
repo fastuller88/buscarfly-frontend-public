@@ -228,19 +228,12 @@ require('../../../static/css/style.css')
 import axios from 'axios';
 import { HTTP, APIENDPOINT, SERVER_TURURUTA, SERVICE_TOURS, TOKEN_BCF } from '../../app.config';
 import Logo from "../../../static/img/icons/buscarfly.vue"
-import BusIcon from 'vue-material-design-icons/bus-school.vue';
-import AmanecerIcon from '../../../static/img/icons/weather-sunset-up.vue';
-import SunIcon from '../../../static/img/icons/weather-sunny.vue';
-import NocheIcon from '../../../static/img/icons/weather-night.vue';
 import SelectForPhones from '../myComponents/SelectForPhones'
 import CalendarForPhones from '../myComponents/CalendarForPhones'
 import moment from 'moment';
 
 export default {
   components: {
-    AmanecerIcon,
-    SunIcon,
-    NocheIcon,
     SelectForPhones,
     CalendarForPhones,
     Logo

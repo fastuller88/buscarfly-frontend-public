@@ -80,7 +80,6 @@ import axios from 'axios';
 import { URLWEB } from '../../app.config';
 import jsPDF from 'jspdf';
 import moment from 'moment'
-import html2canvas from 'html2canvas';
 
 export default {
   components: {
@@ -95,57 +94,6 @@ export default {
     }
   },
   methods: {
-    getTicket3() {
-      var data = document.getElementById('logo');
-      html2canvas(data).then(canvas => {
-        var imgWidth = 208;
-        var pageHeight = 295;
-        var imgHeight = canvas.height * imgWidth / canvas.width;
-        var heightLeft = imgHeight;
-
-        const contentDataURL = canvas.toDataURL('image/png')
-        // console.log(contentDataURL)
-        let pdf = new jsPDF('p', 'mm', 'a4'); // A4 size page of PDF  
-        var position = 0;
-        pdf.addImage(contentDataURL, 'JPEG', 0, position, imgWidth, imgHeight)
-        //save file with specific name
-        pdf.save("Wallet.pdf");
-      });
-    },
-    getTicket2() {
-      var getImageFromUrl = function(url, callback) {
-        var img = new Image();
-        img.crossorigin = "anonymous";
-        img.onError = function() {
-          alert('Cannot load image: "' + url + '"');
-        };
-        img.onload = function() {
-          callback(img);
-        };
-        img.src = url;
-      }
-      var createPDF = function(imgData) {
-        var doc = new jsPDF('p', 'pt', 'a4');
-        var width = doc.internal.pageSize.width;
-        var height = doc.internal.pageSize.height;
-        var options = {
-          pagesplit: true
-        };
-        doc.text(10, 20, 'Crazy Monkey');
-        var h1 = 50;
-        var aspectwidth1 = (height - h1) * (9 / 16);
-        doc.addImage(imgData, 'JPEG', 10, h1, aspectwidth1, (height - h1), 'monkey');
-        doc.addPage();
-        doc.text(10, 20, 'Hello World');
-        var h2 = 30;
-        var aspectwidth2 = (height - h2) * (9 / 16);
-        doc.addImage(imgData, 'JPEG', 10, h2, aspectwidth2, (height - h2), 'monkey');
-        doc.output('datauri');
-      }
-      //getImageFromUrl(this.ticket.company_affiliate.url_logo, createPDF);
-      getImageFromUrl('/static/img/background/image2-min.jpg', createPDF);
-
-    },
     toDataUrl(url, callback) {
       var xhr = new XMLHttpRequest();
       xhr.onload = function() {

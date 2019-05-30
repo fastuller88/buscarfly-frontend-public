@@ -270,13 +270,23 @@ import axios from 'axios';
 import SelectForPhones from '../../myComponents/SelectForPhones'
 import CalendarForPhones from '../../myComponents/CalendarForPhones'
 import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS, TOKEN_BCF } from '../../../app.config';
-import ScheduleGroup from './ScheduleGroup'
-import ScheduleCard from './ScheduleCard'
+
+
+const ScheduleGroup = () => import(
+  /* webpackChunkName: "ScheduleGroup" */
+  './ScheduleGroup'
+);
+
+const ScheduleCard = () => import(
+  /* webpackChunkName: "ScheduleCard" */
+  './ScheduleCard'
+);
+
+
+
+
 import Menu from '../../Menu'
-import BusIcon from "vue-material-design-icons/bus-school.vue"
-import AmanecerIcon from "../../../../static/img/icons/weather-sunset-up.vue"
-import SunIcon from "../../../../static/img/icons/weather-sunny.vue"
-import NocheIcon from "../../../../static/img/icons/weather-night.vue"
+
 import moment from 'moment'
 import Vue from 'vue'
 import VueTimers from 'vue-timers/mixin'
@@ -288,10 +298,6 @@ export default {
   components: {
     // 'horarios': Horarios,
     ScheduleGroup,
-    BusIcon,
-    AmanecerIcon,
-    SunIcon,
-    NocheIcon,
     ScheduleCard,
     mixins: [VueTimers],
     Menu,

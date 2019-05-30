@@ -27,8 +27,11 @@
 <script>
 import Seat from './Seat'
 import { _ } from 'underscore';
-const math = require('mathjs')
-
+// const math = require('mathjs')
+const core = require('mathjs/core')
+const math = core.create()
+math.import(require('mathjs/lib/type/fraction'))
+math.import(require('mathjs/lib/function/arithmetic/floor'))
 
 export default {
   components: {
