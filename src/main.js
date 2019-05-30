@@ -6,7 +6,7 @@ import App from './App'
 import router from './router'
 import store from './store'
 // import i18n from 'voo-i18n'
-
+import '@fortawesome/fontawesome-free/css/all.css'
 
 //////vuetify////////////
 // import Vuetify from 'vuetify'
@@ -56,6 +56,7 @@ import Vuetify, {
 import { Ripple } from 'vuetify/lib/directives'
 
 Vue.use(Vuetify, {
+  iconfont: 'fa',
   theme: {
     primaryold: '#431195',
     primary: '#304dc6',
@@ -231,7 +232,7 @@ import VueI18n from 'vue-i18n'
 // Vue.use(VueHtml2Canvas);
 
 
-import 'vuetify/dist/vuetify.min.css' // Ensure you are using css-loader
+// import 'vuetify/dist/vuetify.min.css' // Ensure you are using css-loader
 import './stylus/main.styl'
 
 import '../static/theme-primary/index.css'

@@ -11,6 +11,8 @@ const ExtractTextPlugin = require('extract-text-webpack-plugin')
 const OptimizeCSSPlugin = require('optimize-css-assets-webpack-plugin')
 const UglifyJsPlugin = require('uglifyjs-webpack-plugin')
 const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin
+const HtmlCriticalPlugin = require("html-critical-webpack-plugin");
+
 
 const env = require('../config/prod.env')
 
@@ -23,7 +25,13 @@ const webpackConfig = merge(baseWebpackConfig, {
     }, {
       test: /\.styl$/,
       loader: ['style-loader', 'css-loader', 'stylus-loader']
-    }, )
+    }, {
+      test: /\.scss$/,
+      use: ExtractTextPlugin.extract({
+        fallback: 'style-loader',
+        use: ['css-loader', 'sass-loader']
+      })
+    })
   },
   devtool: config.build.productionSourceMap ? config.build.devtool : false,
   output: {
@@ -33,6 +41,7 @@ const webpackConfig = merge(baseWebpackConfig, {
   },
   plugins: [
     // http://vuejs.github.io/vue-loader/en/workflow/production.html
+    // new ExtractTextPlugin({ filename: 'style.css' }),
     new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/),
     new BundleAnalyzerPlugin(),
     new webpack.DefinePlugin({
@@ -117,7 +126,20 @@ const webpackConfig = merge(baseWebpackConfig, {
       from: path.resolve(__dirname, '../static'),
       to: config.build.assetsSubDirectory,
       ignore: ['.*']
-    }])
+    }]),
+    // new HtmlCriticalPlugin({
+    //   base: path.join(path.resolve(__dirname), '../dist/'),
+    //   src: 'index.html',
+    //   dest: 'index.html',
+    //   inline: true,
+    //   minify: true,
+    //   extract: true,
+    //   width: 1300,
+    //   height: 900,
+    //   penthouse: {
+    //     blockJSRequests: false,
+    //   }
+    // })
   ]
 })
 
