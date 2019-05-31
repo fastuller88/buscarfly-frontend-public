@@ -418,4 +418,12 @@
     -webkit-font-smoothing: antialiased;
   }
 
-   
+  .v-text-field input {
+    color: #3a416f ! important;
+    font-size: 17px ! important;
+  }
+
+  .el-input--suffix .el-input__inner {
+    color: #3a416f ! important;
+    font-size: 17px ! important;
+  }

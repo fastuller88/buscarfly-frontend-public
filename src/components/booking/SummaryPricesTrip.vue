@@ -223,12 +223,13 @@ export default {
   },
   mounted: function() {
     this.reviewPrices()
+    this.$emit("isCharged",true);
 
   },
   created: function() {
     this.loadSettings();
     moment.locale(this.lenguaje);
-  }
+  },
 };
 
 </script>

@@ -67,17 +67,17 @@
                     <!-- <span class="caption mr-1">Precio por {{adultos}} adulto</span> -->
                     <!-- <v-icon size="20px">person</v-icon> -->
                     <!-- <span class="body-1 ml-2 mr-1">$</span> -->
-                    <span class="headline font-weight-black textpres--text">{{currency}} {{horario.prices.types[0].types.adult * adultos}}</span>
+                    <span class="title font-weight-black textpres--text">{{currency}} {{horario.prices.types[0].types.adult * adultos}}</span>
                   </v-flex>
                 </v-layout>
               </v-flex>
               <!-- ********************** version phone ******************** -->
               <v-flex xs12 class="text-xs-left mt-3" style="margin-bottom:-10px;" hidden-lg-and-up>
                 <v-layout row wrap>
-                  <v-flex xs6 mt>
+                  <v-flex xs8 mt>
                     <span class="caption textpres--text text-capitalize">Ruta: {{horario.tramo_corto}}</span>
                   </v-flex>
-                  <v-flex xs6 text-xs-right>
+                  <v-flex xs4 text-xs-right>
                     <span class="textpres--text"><span class="strong font-weight-black">{{horario. amount_seats_unity - horario.amount_seats_booking}}</span> asientos <br />disponibles</span>
                   </v-flex>
                   <v-flex xs12 v-if="String(horario.prices.types[1].active) == String('false')">

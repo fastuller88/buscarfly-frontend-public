@@ -18,11 +18,11 @@
         </v-layout>
       </v-container>
     </v-layout>
-    <v-layout row wrap class="steps-booking-phone menu-phones" align-center v-else pb-5>
+    <v-layout row wrap class="steps-booking-phone menu-phones" align-center justify-center v-else pb-5>
       <v-toolbar height="55px" class="elevation-0 " color="transparent">
         <v-icon color="grey lighten-1" @click="$router.go(-1)">arrow_back_ios</v-icon>
         <v-flex xs12 text-xs-center>
-          <span class="font-weight-black headline white--text pr-5">{{paso==1 ? 'Asientos y pasajeros' : 'Revisión y pago'}}</span><br />
+          <span class="font-weight-black headline white--text pr-3">{{paso==1 ? 'Asientos y pasajeros' : 'Revisión y pago'}}</span>
         </v-flex>
       </v-toolbar>
       <v-container grid-list-xs>
@@ -172,7 +172,7 @@
         </v-flex>
         <v-flex xs12 sm12 md12 lg4 xl4 order-xs1 order-lg2 class="mt-4 pt-3" v-if="$vuetify.breakpoint.lgAndUp">
           <SummaryTrip :method="selectMethod" modal="debit" :currency="currency" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset"></SummaryTrip>
-          <SummaryPricesTrip :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip" v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset"></SummaryPricesTrip>
+          <SummaryPricesTrip @isCharged="isCharged($event)" :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip" v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset"></SummaryPricesTrip>
           <!--           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block @click.native="next" class="white--text button-primary hidden-md-and-down">CONTINUAR</v-btn> -->
           <v-btn v-if="paso == 1 && showButtonDetails" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:56px;" class="btn-pri hidden-md-and-down mt-3 v-sheet--offset">Revisar detalles</v-btn>
           <v-layout row wrap v-if="paso != 1 && paso != 3">
@@ -202,11 +202,11 @@
           <SummaryTrip :method="selectMethod" modal="debit" :currency="currency" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset-phone"></SummaryTrip>
         </v-flex>
         <!-- /////////////////////////////VERSION PHONE/////////////////////////////////////// -->
-        <v-flex xs12 sm12 md12 lg4 xl4 order-xs5 class="mt-4 pt-3" v-if="!$vuetify.breakpoint.lgAndUp">
-          <SummaryPricesTrip :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip" v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset-phone"></SummaryPricesTrip>
-          <v-btn v-if="paso == 1 && showButtonDetails" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:56px;" class="btn-pri mt-3 v-sheet--offset-phone">Revisar detalles</v-btn>
+        <v-flex xs12 sm12 md12 lg4 xl4 order-xs5 class="mt-4 pt-3 v-sheet--offset-phone" v-if="!$vuetify.breakpoint.lgAndUp">
+          <SummaryPricesTrip @isCharged="isCharged($event)" :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip" v-if="showSummary" :horario="horario" :passangers="pasajeros"></SummaryPricesTrip>
+          <v-btn v-if="paso == 1 && showButtonDetails" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:56px;" class="btn-pri mt-3 ">Revisar detalles</v-btn>
           <v-layout row wrap v-if="paso != 1 && paso != 3">
-            <v-flex xs12 class="v-sheet--offset" d-flex>
+            <v-flex xs12 d-flex my-3 px-2>
               <div>
                 <v-form ref="formTerms" v-model="validFormTerms" lazy-validation>
                   <v-checkbox :rules="[rules.required]" v-model="doIAgree" color="primary" single-line hide-details class="ma-0 pa-0"></v-checkbox>
@@ -220,7 +220,7 @@
               <br />
             </v-flex>
             <v-flex xs12 mt-1>
-              <v-btn :loading="isCompleted" large block @click.native="preSubmit" style="height:56px;" dark class="btn-pri v-sheet--offset">
+              <v-btn :loading="isCompleted" large block @click.native="preSubmit" style="height:56px;" dark class="btn-pri">
                 <v-icon small class="mr-2">{{ doIAgree ? 'fas fa-unlock' : 'fas fa-lock'}}</v-icon>
                 Pagar ahora {{currency}}{{totalToPay}}
               </v-btn>
@@ -281,17 +281,25 @@ import { URLWEB, HTTP, SERVER_TURURUTA, SERVICE_TOURS, TOKEN_BCF } from "../../a
 import axios from "axios";
 import LoadingCard from "../cards/Loading";
 
-import BusType1 from "../bus_types/BusType1";
+import SummaryTrip from "./SummaryTrip";
+
+// import BusType1 from "../bus_types/BusType1";
+
+const BusType1 = () => import(
+  /* webpackChunkName: "BusType1" */
+  '../bus_types/BusType1'
+);
+
 
 const Payment = () => import(
   /* webpackChunkName: "Payment" */
   '../payment/Payment'
 );
 
-const SummaryTrip = () => import(
-  /* webpackChunkName: "Payment" */
-  './SummaryTrip'
-);
+// const SummaryTrip = () => import(
+//    webpackChunkName: "Payment" 
+//   './SummaryTrip'
+// );
 
 // import SummaryTrip from "./SummaryTrip";
 
@@ -419,6 +427,13 @@ export default {
     }
   },
   methods: {
+    isCharged(val) {
+      console.log("is isCharged " + val)
+      if (val) {
+        this.showButtonDetails = true;
+      }
+
+    },
     goToTickets() {
       this.$router.replace("/booking/find?id=" + this.idBooking);
     },
@@ -1010,7 +1025,7 @@ export default {
           this.getPaymentMethods();
           this.showSummary = true;
           this.isVisbleBus = true;
-          // this.showButtonDetails = true;
+
           this.$Progress.finish();
           //console.log(this.horario)
 

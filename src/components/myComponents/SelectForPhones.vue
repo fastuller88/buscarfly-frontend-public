@@ -1,10 +1,10 @@
 <template>
   <div>
     <div v-if="$vuetify.breakpoint.mdAndDown">
-      <v-text-field @focus="openSelectPhone" @click:append="hanlderAppend"  :append-icon="append" v-model="name" :placeholder="placeholder" :prepend-inner-icon="prepend" outline single-line hide-details ></v-text-field>
+      <v-text-field @focus="openSelectPhone" @click:append="hanlderAppend" :append-icon="append" v-model="name" :placeholder="placeholder" :prepend-inner-icon="prepend" outline single-line hide-details></v-text-field>
     </div>
     <div v-else>
-      <v-select full-width @click:append="hanlderAppend"   return-object outline single-line hide-details item-value="name" item-text="name" :items="data" v-model="newValue" :placeholder="placeholder" autocomplete no-data-text="Sin resultados" :append-icon="append" dense>
+      <v-select full-width @click:append="hanlderAppend" return-object outline single-line hide-details item-value="name" item-text="name" :items="data" v-model="newValue" :placeholder="placeholder" autocomplete no-data-text="Sin resultados" :append-icon="append" dense>
         <template slot="no-data">
           <v-list-tile>
             <v-list-tile-title>
@@ -28,7 +28,7 @@
     <v-dialog v-model="dialogSelect" v-if="$vuetify.breakpoint.mdAndDown" fullscreen hide-overlay transition="slide-x-reverse-transition">
       <v-card>
         <div class="elevation-2">
-          <v-text-field ref="phoneFlied" @click:prepend-inner="dialogSelect = !dialogSelect" prepend-inner-icon="arrow_back_ios" class="textbox-phone" v-model="searchInput" block outline single-line hide-details></v-text-field>
+          <v-text-field ref="phoneFlied" @click:prepend-inner="closeDialog" prepend-inner-icon="arrow_back_ios" class="textbox-phone" v-model="searchInput" block outline single-line hide-details></v-text-field>
         </div>
         <v-list one-line>
           <template v-for="(item, index) in dataFlex">
@@ -37,7 +37,7 @@
                 <v-icon height="30" color="textpres2">{{item.type == 'city' ? 'fas fa-map-marker-alt' : item.type == 'Terminal Terrestre' ? 'fas fa-bus' : item.type == 'Aeropuerto' ? 'fas fa-plane' : item.type == 'Estacion' ?' fas fa-train' : item.type == 'Oficina' ? 'fas fa-store-alt' : item.type = 'Parada' ? 'fas fa-street-view' : ''}}</v-icon>
               </v-flex>
               <div class="ml-3">
-                <span class="subheading textpres2--text">{{item.name}}</span>
+                <span class="subheading font-weight-bold textpres2--text">{{item.name}}</span>
               </div>
             </v-list-tile>
             <v-divider class="mx-4"></v-divider>
@@ -81,7 +81,11 @@ export default {
     },
   },
   methods: {
-    hanlderAppend(){
+    closeDialog() {
+      this.dialogSelect = !this.dialogSelect;
+      this.$router.go(-1)
+    },
+    hanlderAppend() {
       console.log("inicio cambios")
       this.$emit("appendEvent", false);
     },
@@ -89,13 +93,15 @@ export default {
     handlerSelectedItem(item) {
       this.newValue = item;
       this.name = item.name;
-      this.dialogSelect = false;      
+      this.closeDialog();
+
     },
     openSelectPhone() {
-      console.log(this.value)
+      // console.log(this.value)
+      this.$router.push("?dialog=true");
       this.searchInput = this.value ? this.value.name : '';
       this.$refs.phoneFlied.focus()
-      this.dialogSelect = true;      
+      this.dialogSelect = true;
     },
     applyFilters(val) {
       if (!_.isObject(val)) {

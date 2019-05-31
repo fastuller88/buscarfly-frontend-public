@@ -13,14 +13,16 @@
     <v-dialog v-model="dialog" v-if="$vuetify.breakpoint.mdAndDown" fullscreen hide-overlay transition="slide-x-reverse-transition">
       <v-card>
         <v-toolbar height="55px" class="elevation-1 textpres--text" color="white">
-          <v-icon color="grey lighten-1" @click="dialog = !dialog""">arrow_back_ios</v-icon>
+          <v-btn flat icon>
+            <v-icon color="grey lighten-1" @click="closeDialog">arrow_back_ios</v-icon>
+          </v-btn>
           <v-flex xs12 text-xs-center>
             <span class="font-weight-black subheading">Fecha de partida</span><br />
           </v-flex>
           <v-spacer></v-spacer>
         </v-toolbar>
         <v-layout row wrap>
-          <v-date-picker full-width  v-model="date" :min="minDate" locale="es"  @input="dialog=!dialog" color="primary" header-color="primary"></v-date-picker>
+          <v-date-picker full-width v-model="date" :min="minDate" locale="es" @input="closeDialog" color="primary" header-color="primary"></v-date-picker>
         </v-layout>
       </v-card>
     </v-dialog>
@@ -60,7 +62,12 @@ export default {
     },
   },
   methods: {
+    closeDialog(){
+      this.dialog = !this.dialog;      
+      this.$router.go(-1)
+    },
     openSelectPhone() {
+      this.$router.push("?dialog=true");
       this.dialog = true;
     },
     formatDate(date) {
@@ -71,7 +78,7 @@ export default {
   },
   created: function() {
     // console.log("iniciando con el valor" + this.value)
-    this.date = this.value ||  moment().format('YYYY-MM-DD');
+    this.date = this.value || moment().format('YYYY-MM-DD');
     this.minDate = moment().format('YYYY-MM-DD');
     // this.dateFormatted = this.formatDate(this.date);
   },
