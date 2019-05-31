@@ -28,7 +28,9 @@
     </v-layout>
     <v-layout row wrap class="steps-booking-phone menu-phones" align-center v-else pb-5>
       <v-toolbar height="55px" class="elevation-0 " color="transparent">
-        <v-icon color="grey lighten-1" @click="$router.push('/')">arrow_back_ios</v-icon>
+        <v-btn large flat icon>
+          <v-icon large color="grey lighten-1" @click="$router.replace('/')">arrow_back_ios</v-icon>
+        </v-btn>
         <v-flex xs12 text-xs-center>
           <span class="font-weight-black headline white--text pr-5">Mis reservas</span><br />
         </v-flex>
@@ -92,12 +94,12 @@
           </v-flex>
           <v-flex xs12 md7 order-xs2 order-sm2 order-md1 order-lg1>
             <v-layout row wrap>
-              <v-flex xs12 md10 v-if="tickets.length > 0" :class="$vuetify.breakpoint.lgAndUp ? '' : 'v-sheet--offset-phone'">
+              <v-flex xs12 md10 v-if="tickets.length > 0" :class="$vuetify.breakpoint.lgAndUp ? '' : 'v-sheet--offset-phone-tickets'">
                 <TicketCard class="mb-1" v-for="ticket in tickets" :ticket="ticket"></TicketCard>
               </v-flex>
             </v-layout>
           </v-flex>
-          <v-flex xs12 md5 order-xs1 order-sm1 order-md2 order-lg2 :class="$vuetify.breakpoint.lgAndUp ? '' : 'v-sheet--offset-phone'">
+          <v-flex xs12 md5 order-xs1 order-sm1 order-md2 order-lg2 :class="$vuetify.breakpoint.lgAndUp ? '' : 'v-sheet--offset-phone-tickets'">
             <v-layout row wrap>
               <v-flex xs12>
                 <v-card class="radius-12 textpres2--text">
@@ -204,7 +206,7 @@ export default {
   },
   watch: {
     '$route'(to, from) {
-      // console.log("cambiar")
+      console.log("-------------cambiar-------------------------")
       this.pathWithValue = true;
       this.idBooking = to.query.id
       this.findBooking();
@@ -309,7 +311,8 @@ theme--light.v-text-field--outline>.v-input__control>.v-input__slot:hover {
 .v-icon {
   -webkit-transition: none ! important;
 }
-.v-sheet--offset-phone {
+
+.v-sheet--offset-phone-tickets {
   top: -90px;
   position: relative;
   /*border-radius: 12px ! important;*/

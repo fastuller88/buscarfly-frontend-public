@@ -24,7 +24,7 @@
           <v-icon large color="grey lighten-1" @click="$router.go(-1)">arrow_back_ios</v-icon>
         </v-btn>
         <v-flex xs12 text-xs-center>
-          <span class="font-weight-black headline white--text pr-3">{{paso==1 ? 'Asientos y pasajeros' : 'Revisión y pago'}}</span>
+          <span class="font-weight-black headline white--text pr-4">{{paso==1 ? 'Asientos y pasajeros' : 'Revisión y pago'}}</span>
         </v-flex>
       </v-toolbar>
       <v-container grid-list-xs>
@@ -1058,6 +1058,8 @@ export default {
 
   },
   created() {
+    console.log("------route--------")
+    console.log(this.$router)
     moment.locale(this.lenguaje);
     // It looks OK for the first look
     // But imagine that you have more than one timer
