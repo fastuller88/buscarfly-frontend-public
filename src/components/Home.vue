@@ -19,16 +19,16 @@
           <v-flex xs12 lg1></v-flex>
         </v-layout>
       </div>
-      <div class="hidden-md-and-up pt-3 primary color-search-phone" v-bind:style="[styleSearchPhone]">
+      <div class="hidden-md-and-up pl-3 primary color-search-phone" v-bind:style="[styleSearchPhone]">
         <v-layout justify-center row wrap>
           <v-flex xs12 px-2 mt-5 pt-5>
-            <div class="headline  white--text text-xs-left font-weight-bold">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</div>
+            <div class="headline  white--text text-xs-left font-weight-black">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</div>
           </v-flex>
         </v-layout>
       </div>
-      <div class="hidden-md-and-up v-sheet--offset">
+      <div class="hidden-md-and-up gris5">
         <v-layout justify-center row wrap>
-          <v-flex px-3>
+          <v-flex px-3 class="v-sheet--offset">
             <SearchMain key="searchPhone" :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
           </v-flex>
         </v-layout>
@@ -302,7 +302,7 @@ a {
   background-color: #f8f8f8;
   background-image: linear-gradient(#fff, #f7f7f7);
   border: 1px solid #d3d3d3;
-  box-shadow: 0 -85px 50px rgba(0, 0, 0, 0.025);
+  /*box-shadow: 0 -85px 50px rgba(0, 0, 0, 0.025);*/
   width: 101%
 }
 
@@ -314,7 +314,7 @@ a {
   margin-top: -1px;
   padding-top: 0px;
   background-color: #f1f2f6;
-  box-shadow: 0 -85px 50px rgba(0, 0, 0, 0.05);
+  /*box-shadow: 0 -85px 50px rgba(0, 0, 0, 0.05);*/
   /*border-top: 1px solid #d3d3d3;*/
   /*border-bottom: 1px solid #d3d3d3;*/
 }

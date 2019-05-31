@@ -20,7 +20,9 @@
     </v-layout>
     <v-layout row wrap class="steps-booking-phone menu-phones" align-center justify-center v-else pb-5>
       <v-toolbar height="55px" class="elevation-0 " color="transparent">
-        <v-icon color="grey lighten-1" @click="$router.go(-1)">arrow_back_ios</v-icon>
+        <v-btn flat large icon>
+          <v-icon large color="grey lighten-1" @click="$router.go(-1)">arrow_back_ios</v-icon>
+        </v-btn>
         <v-flex xs12 text-xs-center>
           <span class="font-weight-black headline white--text pr-3">{{paso==1 ? 'Asientos y pasajeros' : 'Revisión y pago'}}</span>
         </v-flex>

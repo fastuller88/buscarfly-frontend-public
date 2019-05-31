@@ -4,11 +4,13 @@
       <v-navigation-drawer :ref="idMenu" right fixed v-model="drawer" app class="color-fondo" :style="[styleNaigation]">
         <v-layout wrap justify-space-between align-center pa-3>
           <v-flex text-xs-left my-auto>
-            <Logo size="28px" fillColor="#fff"></Logo>
+            <Logo size="36px" fillColor="#fff"></Logo>
             <!-- <span class="logo-app white--text">{{APP_NAME}}</span> -->
           </v-flex>
           <v-spacer></v-spacer>
-          <v-icon color="white" @click="changeView">close</v-icon>
+          <v-btn flat icon large>
+            <v-icon large color="white" @click="changeView">close</v-icon>
+          </v-btn>
           <v-flex xs12 text-xs-center mt-5>
             <v-list-tile @click="$router.push('/')">
               <v-list-tile-content class="text-xs-center">
@@ -35,7 +37,7 @@
             <v-flex style="margin:auto" pr-3>
               <router-link to="/">
                 <v-layout row wrap>
-                  <Logo size="28px" v-if="$vuetify.breakpoint.mdAndDown" :fillColor="color=='primary--text' ? '#132968' : color"></Logo>
+                  <Logo size="36px" v-if="$vuetify.breakpoint.mdAndDown" :fillColor="color=='primary--text' ? '#132968' : color"></Logo>
                   <Logo size="40px" v-else :fillColor="color=='primary--text' ? '#132968' : color"></Logo>
                   <!--                   <span :class="'logonegativo font-weight-black ' +color">{{APP_NAME}}</span> -->
                 </v-layout>
@@ -48,7 +50,9 @@
         </v-toolbar-title>
         <v-spacer></v-spacer>
         <v-flex hidden-md-and-up class="text-xs-right">
-          <v-icon @click.stop="changeView" color="primary">menu</v-icon>
+          <v-btn flat icon large>
+            <v-icon  @click.stop="changeView" color="#132968">fas fa-bars</v-icon>
+          </v-btn>
         </v-flex>
         <div hidden-xs-only class="text-xs-right" style="max-width='250px">
           <v-spacer></v-spacer>
@@ -61,7 +65,7 @@
             </v-flex>
           </v-layout>
         </div>
-        <div class="menu hidden-sm-and-down" v-show="!logoPartner || logoPartner=='none'" >
+        <div class="menu hidden-sm-and-down" v-show="!logoPartner || logoPartner=='none'">
           <router-link to="/booking/find" class="ml-3">
             <span class="el-dropdown-link subheading font-weight-bold textpres--text">
               Imprimir boletos

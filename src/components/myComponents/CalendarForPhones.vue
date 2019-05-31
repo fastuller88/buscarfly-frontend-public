@@ -6,23 +6,23 @@
     <div v-else>
       <v-menu lazy :close-on-content-click="true" v-model="menuDate" transition="scale-transition" offset-y full-width :nudge-right="40" max-width="290px" min-width="290px">
         <v-text-field outline single-line hide-details readonly slot="activator" class="elevation-0" v-model="dateFormatted" :prepend-inner-icon="prepend"></v-text-field>
-        <v-date-picker color="primary" :min="minDate" v-model="date" locale="es" no-title scrollable actions>
+        <v-date-picker color="textpre2" :min="minDate" v-model="date" locale="es" no-title scrollable actions>
         </v-date-picker>
       </v-menu>
     </div>
     <v-dialog v-model="dialog" v-if="$vuetify.breakpoint.mdAndDown" fullscreen hide-overlay transition="slide-x-reverse-transition">
       <v-card>
         <v-toolbar height="55px" class="elevation-1 textpres--text" color="white">
-          <v-btn flat icon>
-            <v-icon color="grey lighten-1" @click="closeDialog">arrow_back_ios</v-icon>
+          <v-btn flat icon large>
+            <v-icon large color="grey lighten-1" @click="closeDialog">arrow_back_ios</v-icon>
           </v-btn>
-          <v-flex xs12 text-xs-center>
+          <v-flex xs12 text-xs-center mr-5>
             <span class="font-weight-black subheading">Fecha de partida</span><br />
           </v-flex>
           <v-spacer></v-spacer>
         </v-toolbar>
         <v-layout row wrap>
-          <v-date-picker full-width v-model="date" :min="minDate" locale="es" @input="closeDialog" color="primary" header-color="primary"></v-date-picker>
+          <v-date-picker class="elevation-0" full-width v-model="date" :min="minDate" locale="es" @input="closeDialog" color="textpres2" header-color="textpres2"></v-date-picker>
         </v-layout>
       </v-card>
     </v-dialog>
@@ -44,6 +44,12 @@ export default {
     }
   },
   watch: {
+    '$route'(to, from) {
+      console.log(to)
+      let isOpen = to.query.dialog;
+      if (isOpen !== "true")
+        this.closeDialog(false);
+    },    
 
   },
   computed: {
@@ -62,9 +68,10 @@ export default {
     },
   },
   methods: {
-    closeDialog(){
-      this.dialog = !this.dialog;      
-      this.$router.go(-1)
+    closeDialog(back = true) {
+      this.dialog = false;
+      if(back)      
+        this.$router.go(-1)
     },
     openSelectPhone() {
       this.$router.push("?dialog=true");

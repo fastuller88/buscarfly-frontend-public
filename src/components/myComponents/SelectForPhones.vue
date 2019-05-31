@@ -1,7 +1,7 @@
 <template>
   <div>
     <div v-if="$vuetify.breakpoint.mdAndDown">
-      <v-text-field @focus="openSelectPhone" @click:append="hanlderAppend" :append-icon="append" v-model="name" :placeholder="placeholder" :prepend-inner-icon="prepend" outline single-line hide-details></v-text-field>
+      <v-text-field @focus="openSelectPhone" @click:append="hanlderAppend" :append-icon="append" v-model="name" :placeholder="placeholder" :prepend-inner-icon="prepend" color="primary" outline single-line hide-details></v-text-field>
     </div>
     <div v-else>
       <v-select full-width @click:append="hanlderAppend" return-object outline single-line hide-details item-value="name" item-text="name" :items="data" v-model="newValue" :placeholder="placeholder" autocomplete no-data-text="Sin resultados" :append-icon="append" dense>
@@ -28,7 +28,15 @@
     <v-dialog v-model="dialogSelect" v-if="$vuetify.breakpoint.mdAndDown" fullscreen hide-overlay transition="slide-x-reverse-transition">
       <v-card>
         <div class="elevation-2">
-          <v-text-field ref="phoneFlied" @click:prepend-inner="closeDialog" prepend-inner-icon="arrow_back_ios" class="textbox-phone" v-model="searchInput" block outline single-line hide-details></v-text-field>
+          <v-text-field ref="phoneFlied" @click:prepend-inner="closeDialog" class="textbox-phone" v-model="searchInput" block outline single-line hide-details>
+            <template v-slot:prepend-inner class="mt-1">
+              <v-layout style="margin-top:-9px" row wrap align-center justfi-center>
+                <v-btn large flat icon class="ma-0">
+                  <v-icon large color="grey lighten-1" @click="closeDialog">arrow_back_ios</v-icon>
+                </v-btn>
+              </v-layout>
+            </template>
+          </v-text-field>
         </div>
         <v-list one-line>
           <template v-for="(item, index) in dataFlex">
@@ -60,6 +68,12 @@ export default {
     }
   },
   watch: {
+    '$route'(to, from) {
+      console.log(to)
+      let isOpen = to.query.dialog;
+      if (isOpen !== "true")
+        this.closeDialog(false);
+    },
     searchInput(val) {
       this.applyFilters(val)
     },
@@ -81,9 +95,10 @@ export default {
     },
   },
   methods: {
-    closeDialog() {
-      this.dialogSelect = !this.dialogSelect;
-      this.$router.go(-1)
+    closeDialog(back = true) {
+      this.dialogSelect = false;
+      if (back)
+        this.$router.go(-1)
     },
     hanlderAppend() {
       console.log("inicio cambios")
@@ -130,7 +145,7 @@ export default {
 }
 
 /*.theme--light.v-icon {
-  color: rgba(0, 0, 0, .34) ! important;
+  color: #a1a9c3 ! important;
 }
 */
 .v-menu__content {
@@ -150,4 +165,7 @@ export default {
   border-bottom: 1px solid rgba(0, 0, 0, .1) ! important
 }
 
+.v-input__prepend-inner{
+  margin-top: 12px ! important;
+}
 </style>
