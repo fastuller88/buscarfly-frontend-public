@@ -6,7 +6,7 @@ import App from './App'
 import router from './router'
 import store from './store'
 // import i18n from 'voo-i18n'
-import '@fortawesome/fontawesome-free/css/all.css'
+// import '@fortawesome/fontawesome-free/css/all.css'
 
 //////vuetify////////////
 // import Vuetify from 'vuetify'
@@ -56,7 +56,7 @@ import Vuetify, {
 import { Ripple } from 'vuetify/lib/directives'
 
 Vue.use(Vuetify, {
-  iconfont: 'fa',
+    // iconfont: 'fa',
   theme: {
     primaryold: '#431195',
     primary: '#304dc6',
