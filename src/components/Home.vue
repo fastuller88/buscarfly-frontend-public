@@ -77,6 +77,7 @@ require('../../static/css/style.css')
 
 
 var list_background = ['1062-min.jpg', '1063-min.jpg', '1083-min.jpg', '925-min.jpg', '729-min.jpg','1086-min.jpg']
+var list_background_phone = ['1062-min-phone.jpg', '1063-min-phone.jpg', '1083-min-phone.jpg', '925-min-phone.jpg', '729-min-phone.jpg','1086-min-phone.jpg']
 
 
 export default {
@@ -156,7 +157,10 @@ export default {
       return Math.floor(Math.random() * (max - min + 1)) + min
     },
     getRandom() {
-      this.randomBackground = list_background[this.getRandomInt(0, list_background.length - 1)]
+      if(this.$vuetify.breakpoint.mdAndDown)
+        this.randomBackground = list_background_phone[this.getRandomInt(0, list_background_phone.length - 1)]
+      else
+        this.randomBackground = list_background[this.getRandomInt(0, list_background.length - 1)]
     },
     // obtenerDireccion(lat, lon) {
     //   L.Control.Geocoder.nominatim().reverse(L.latLng(lat, lon), 18, (street) => {
