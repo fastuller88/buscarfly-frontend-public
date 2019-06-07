@@ -3,7 +3,7 @@
     <v-card class="card-resumen-summary" transition="slide-y-transition">
       <v-card-title primary-title class="py-3">
         <div>
-          <div class="subheading mb-2" v-if="$vuetify.breakpoint.lgAndUp">Detalles del Viaje</div>
+          <div class="subheading mb-2" v-if="$vuetify.breakpoint.lgAndUp">{{ $t('detail-trip-title')}}</div>
           <v-flex xs12>
             <span class="title font-weight-black mr-3">{{fechaSalidaConvert}} </span><span class="title font-weight-black"> {{horario.departure}} - </span><span class="title font-weight-black">{{arrivalTime}}</span>
           </v-flex>
@@ -20,7 +20,7 @@
               <span class="subheading font-weight-bold">{{horario.company.name}}</span>
             </v-flex> -->
             <v-flex xs6 text-xs-right>
-              <span v-if="horario.unity.number" class="subheading textpres3--text">Unidad N° {{horario.unity.number}}</span>
+              <span v-if="horario.unity.number" class="subheading textpres3--text">{{ $t('unity') }} N° {{horario.unity.number}}</span>
               <el-alert :closable="false" v-else title="Transporte no asignado" type="error">
               </el-alert>
             </v-flex>
@@ -58,8 +58,8 @@ export default {
       textTypesPassanger: '',
       typesPassenger: [{
         value: 'adult',
-        label: 'Adulto',
-        labelp: 'Adultos'
+        label: this.$t('adult'),
+        labelp: this.$t('adultes')
       }, {
         value: 'child',
         label: 'Niño',

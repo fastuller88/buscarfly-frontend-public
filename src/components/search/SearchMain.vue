@@ -39,10 +39,10 @@
               </template>
             </v-select>
  -->
-              <SelectForPhones :data="resultado_lugares" @appendEvent="handlerAppendEvent($event)" :loading="isLoadingPlaces" v-model="seleccionado_lugar_desde" prepend="trip_origin" append="swap_vert" placeholder=" Desde: Ciudad, lugar ó terminal"></SelectForPhones>
+              <SelectForPhones :data="resultado_lugares" @appendEvent="handlerAppendEvent($event)" :loading="isLoadingPlaces" v-model="seleccionado_lugar_desde" prepend="trip_origin" append="swap_vert" :placeholder="$t('from')"></SelectForPhones>
             </v-flex>
             <v-flex xs12 sm12 md12 lg12 class="mt-2">
-              <SelectForPhones :data="resultado_lugares" :loading="isLoadingPlaces" v-model="seleccionado_lugar_hasta" prepend="fas fa-map-marker-alt" placeholder=" Hasta: Ciudad, lugar ó terminal" append=""></SelectForPhones>
+              <SelectForPhones :data="resultado_lugares" :loading="isLoadingPlaces" v-model="seleccionado_lugar_hasta" prepend="fas fa-map-marker-alt" :placeholder="$t('to')" append=""></SelectForPhones>
               <!--             <v-select prepend-inner-icon="fas fa-map-marker-alt" :loading="isLoadingPlaces"  return-object outline single-line hide-details item-value="name" item-text="name" :items="resultado_lugares" v-model="seleccionado_lugar_hasta" placeholder=" Hasta: Ciudad, lugar ó terminal" autocomplete no-data-text="Sin resultados" append-icon="" dense>
               <template slot="no-data">
                 <v-list-tile>
@@ -72,21 +72,21 @@
                 <v-flex xs12 sm6 pr-1>
                   <v-menu lazy :close-on-content-click="true" v-model="menuDateSalida" transition="scale-transition" offset-y full-width :nudge-right="40" max-width="290px" min-width="290px">
                     <v-text-field outline single-line hide-details readonly slot="activator" class="elevation-0" v-model="dateSalidaFormatted" append-icon="event"></v-text-field>
-                    <v-date-picker color="primary" :min="minDate" v-model="dateSalida" locale="es" @input="dateSalidaFormatted = formatDate($event)" no-title scrollable actions>
+                    <v-date-picker color="primary" :min="minDate" v-model="dateSalida" :locale="$i18n.locale" @input="dateSalidaFormatted = formatDate($event)" no-title scrollable actions>
                     </v-date-picker>
                   </v-menu>
                 </v-flex>
                 <v-flex xs12 sm6 pl-1 mt-2>
                   <v-menu lazy :close-on-content-click="true" v-model="menuDateVuelta" transition="scale-transition" offset-y full-width :nudge-right="40" max-width="290px" min-width="290px">
                     <v-text-field outline hide-details readonly slot="activator" label="Vuelta" class="elevation-0" v-model="dateVueltaFormatted" append-icon="event"></v-text-field>
-                    <v-date-picker color="primary" :min="minDateVuelta" v-model="dateVuelta" locale="es" @input="dateVueltaFormatted = formatDate($event)" no-title scrollable :show-current="minDateVuelta" :events="functionEvents" event-color="primary" actions>
+                    <v-date-picker color="primary" :min="minDateVuelta" v-model="dateVuelta" :locale="$i18n.locale" @input="dateVueltaFormatted = formatDate($event)" no-title scrollable :show-current="minDateVuelta" :events="functionEvents" event-color="primary" actions>
                     </v-date-picker>
                   </v-menu>
                 </v-flex>
               </v-layout>
             </v-flex>
             <v-flex xs12 sm12 md12 lg12 v-if="!isVuelta" mt-2>
-              <CalendarForPhones prepend="event" placeholder="Salida" v-model="dateSalida"></CalendarForPhones>
+              <CalendarForPhones prepend="event" :placeholder="$t('departure')" v-model="dateSalida"></CalendarForPhones>
               <!--             <v-menu lazy :close-on-content-click="true" v-model="menuDateSalida" transition="scale-transition" offset-y full-width :nudge-right="40" max-width="290px" min-width="290px">
               <v-text-field outline single-line hide-details readonly slot="activator" label=" Salida" class="elevation-0" v-model="dateSalidaFormatted" prepend-inner-icon="event"></v-text-field>
               <v-date-picker color="primary" :min="minDate" v-model="dateSalida" locale="es" @input="dateSalidaFormatted = formatDate($event)" no-title scrollable actions>
@@ -215,7 +215,7 @@
               <!--             <v-btn large block color="buscar" height=30 dark @click="buscarViajes" class="round">
               Buscar
             </v-btn> -->
-              <v-btn large @click="buscarViajes" block dark style="height:50px;" class="btn-pri">Buscar</v-btn>
+              <v-btn large @click="buscarViajes" block dark style="height:50px;" class="btn-pri">{{ $t('search') }}</v-btn>
             </v-flex>
           </v-layout>
         </v-container>
@@ -262,7 +262,7 @@ export default {
       isVuelta: false,
       minDate: '2018-02-20',
       minDateVuelta: '',
-      lenguaje: 'es',
+      lenguaje: this.$i18n.locale,
       diasRangoInicial: 7,
       numeroPasajeros: 1,
       isManana: true,
@@ -294,7 +294,7 @@ export default {
   watch: {
     seleccionado_lugar_desde(val) {
       "cambia en el padre"
-      console.log(val)
+      // console.log(val)
     },
     origen(val) {
       //this.seleccionado_lugar_desde = val;
@@ -327,7 +327,7 @@ export default {
     },      
     querySelectionsDesde(v) {
 
-      console.log(v)
+      // console.log(v)
       // this.lugares_desde = this.resultado_lugares.filter(e => {
       //   return (e || '').toLowerCase().indexOf((v.county || '').toLowerCase()) > -1;
       // });
@@ -400,9 +400,9 @@ export default {
     },
     loadPlaces() {
       this.isLoadingPlaces = true;
-      console.log("places");
-      console.log(this.serviceTour.url_service + 'places')
-      console.log(this.config)
+      // console.log("places");
+      // console.log(this.serviceTour.url_service + 'places')
+      // console.log(this.config)
 
       axios.get(this.serviceTour.url_service + 'places', this.config)
         .then(response => {
@@ -425,7 +425,7 @@ export default {
   },
   mounted: function() {
     this.getServiceTours();
-    moment.locale(this.lenguaje);
+    moment.locale(this.$i18n.locale);
     this.dateSalida = this.minDate = moment().format('YYYY-MM-DD');
     this.dateVuelta = moment()
       .add(this.diasRangoInicial, 'days')

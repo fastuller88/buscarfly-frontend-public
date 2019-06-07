@@ -6,28 +6,28 @@
           <v-icon color="textpres">event_seat</v-icon><span class="title"> {{data.seat}}</span>
           <br />
           <span class="body-2 textpres2--text" v-if="!isMain">
-            <v-icon small color="textpres2">person</v-icon> Pasajero
+            <v-icon small color="textpres2">person</v-icon> {{$t('pasanger-other')}}
           </span>
           <span class="body-2 textpres2--text" v-if="isMain">
-            <v-icon small color="textpres2">person</v-icon> Pasajero Principal
+            <v-icon small color="textpres2">person</v-icon> {{$t('pasanger-main')}}
           </span>
         </v-flex>
         <v-flex xs12 md6 pr-3>
-          <span class="body-1 textpres2--text">Nombres</span>
+          <span class="body-1 textpres2--text">{{$t('pasanger-name')}}</span>
           <el-form-item prop="nombre">
             <el-input v-model="data.nombre" clearable>
             </el-input>
           </el-form-item>
         </v-flex>
         <v-flex xs12 md6 pr-3>
-          <span class="body-1 textpres2--text">Apellidos</span>
+          <span class="body-1 textpres2--text">{{$t('pasanger-last-name')}}</span>
           <el-form-item prop="apellido">
             <el-input v-model="data.apellido" clearable>
             </el-input>
           </el-form-item>
         </v-flex>
         <v-flex xs12 md6 pr-3>
-          <span class="body-1 textpres2--text">Tipo identificación</span>
+          <span class="body-1 textpres2--text">{{$t('pasanger-indetity-type')}}</span>
           <el-form-item prop="tipo_identificacion">
             <el-select v-model="data.tipo_identificacion" placeholder="" style="width:100%; margin-top:2px">
               <el-option v-for="item in options" :key="item.alpha3Code" :label="item.label" :value="item.value">
@@ -36,14 +36,14 @@
           </el-form-item>
         </v-flex>
         <v-flex xs12 md6 pr-3>
-          <v-flex xs12><span class="body-1 textpres2--text">Número identificación</span></v-flex>
+          <v-flex xs12><span class="body-1 textpres2--text">{{$t('pasanger-indetity-number')}}</span></v-flex>
           <el-form-item prop="identifiacion">
             <el-input v-model="data.identifiacion" clearable>
             </el-input>
           </el-form-item>
         </v-flex>
         <v-flex xs12 md6 pr-3>
-          <v-flex xs12><span class="body-1 textpres2--text">Email</span></v-flex>
+          <v-flex xs12><span class="body-1 textpres2--text">{{$t('pasanger-email')}}</span></v-flex>
           <el-form-item prop="email">
             <el-input v-model="data.email" clearable>
             </el-input>
@@ -66,28 +66,28 @@
           <v-icon color="textpres">event_seat</v-icon><span class="title"> {{data.seat}}</span>
           <br />
           <span class="body-2 textpres2--text" v-if="!isMain">
-            <v-icon small color="textpres2">person</v-icon> Pasajero
+            <v-icon small color="textpres2">person</v-icon> {{$t('pasanger-other')}}
           </span>
           <span class="body-2 textpres2--text" v-if="isMain">
-            <v-icon small color="textpres2">person</v-icon> Pasajero Principal
+            <v-icon small color="textpres2">person</v-icon> {{$t('pasanger-main')}}
           </span>
         </v-flex>
         <v-flex xs12 md6 pr-3>
-          <span class="body-1 textpres2--text">Nombres</span>
+          <span class="body-1 textpres2--text">{{$t('pasanger-name')}}</span>
           <el-form-item prop="nombre">
             <el-input v-model="data.nombre" clearable>
             </el-input>
           </el-form-item>
         </v-flex>
         <v-flex xs12 md6 pr-3>
-          <span class="body-1 textpres2--text">Apellidos</span>
+          <span class="body-1 textpres2--text">{{$t('pasanger-last-name')}}</span>
           <el-form-item prop="apellido">
             <el-input v-model="data.apellido" clearable>
             </el-input>
           </el-form-item>
         </v-flex>
         <v-flex xs12 md6 pr-3>
-          <span class="body-1 textpres2--text">Tipo identificación</span>
+          <span class="body-1 textpres2--text">{{$t('pasanger-indetity-type')}}</span>
           <el-form-item prop="tipo_identificacion">
             <el-select v-model="data.tipo_identificacion" placeholder="" style="width:100%; margin-top:2px">
               <el-option v-for="item in options" :key="item.alpha3Code" :label="item.label" :value="item.value">
@@ -96,7 +96,7 @@
           </el-form-item>
         </v-flex>
         <v-flex xs12 md6 pr-3>
-          <v-flex xs12><span class="body-1 textpres2--text">Número identificación</span></v-flex>
+          <v-flex xs12><span class="body-1 textpres2--text">{{$t('pasanger-indetity-number')}}</span></v-flex>
           <el-form-item prop="identifiacion">
             <el-input v-model="data.identifiacion" clearable>
             </el-input>
@@ -128,65 +128,65 @@ export default {
       isComponentValid: false,
       nombre: '',
       rules2: {
-        required: value => !!value || "Requerido",
+        required: value => !!value ||  this.$t('required'),
         listRequired: value => {
-          return value.name ? true : "Requerido";
+          return value.name ? true :  this.$t('required');
         }
       },
 
       rulesMain: {
         nombre: [
-          { required: true, message: 'Requerido', trigger: ['blur', 'change'] },
-          { min: 3, max: 50, message: 'Tamaño máximo 50 caracteres', trigger: ['blur', 'change'] }
+          { required: true, message: this.$t('required'), trigger: ['blur', 'change'] },
+          { max: 50, message: this.$t('max-50'), trigger: ['blur', 'change'] }
         ],
         apellido: [
-          { required: true, message: 'Requerido', trigger: ['blur', 'change'] },
-          { min: 3, max: 50, message: 'Tamaño máximo 50 caracteres', trigger: ['blur', 'change'] }
+          { required: true, message: this.$t('required'), trigger: ['blur', 'change'] },
+          { max: 50, message: this.$t('max-50'), trigger: ['blur', 'change'] }
         ],
         email: [
-          { required: true, message: 'Requerido', trigger: ['blur', 'change'] },
-          { type: 'email', message: 'Formato incorrecto', trigger: ['blur', 'change'] }
+          { required: true, message: this.$t('required'), trigger: ['blur', 'change'] },
+          { type: 'email', message: this.$t('error-email'), trigger: ['blur', 'change'] }
         ],
         pais: [
-          // { required: true, message: 'Requerido', trigger: 'blur, change' }
+          // { required: true, message: this.$t('required'), trigger: 'blur, change' }
         ],
         identifiacion: [
-          { required: true, message: 'Requerido', trigger: ['blur', 'change'] }
+          { required: true, message: this.$t('required'), trigger: ['blur', 'change'] }
         ],
         tipo_identificacion: [
-          { required: true, message: 'Requerido', trigger: ['blur, change'] }
+          { required: true, message: this.$t('required'), trigger: ['blur, change'] }
         ],
 
       },
       rulesOther: {
         nombre: [
-          { required: true, message: 'Requerido', trigger: ['blur', 'change'] },
-          { min: 3, max: 50, message: 'Tamaño máximo 50 caracteres', trigger: ['blur', 'change'] }
+          { required: true, message:  this.$t('required'), trigger: ['blur', 'change'] },
+          { max: 50, message:  this.$t('max-50'), trigger: ['blur', 'change'] }
         ],
         apellido: [
-          { required: true, message: 'Requerido', trigger: ['blur', 'change'] },
-          { min: 3, max: 50, message: 'Tamaño máximo 50 caracteres', trigger: ['blur', 'change'] }
+          { required: true, message:  this.$t('required'), trigger: ['blur', 'change'] },
+          { max: 50, message:  this.$t('max-50'), trigger: ['blur', 'change'] }
         ],
         pais: [
           // { required: true, message: 'Requerido', trigger: 'blur, change' }
         ],
         identifiacion: [
-          { required: true, message: 'Requerido', trigger: ['blur', 'change'] }
+          { required: true, message:  this.$t('required'), trigger: ['blur', 'change'] }
         ],
         tipo_identificacion: [
-          { required: true, message: 'Requerido', trigger: ['blur, change'] }
+          { required: true, message:  this.$t('required'), trigger: ['blur, change'] }
         ],
 
       },
       options: [{
         value: 'CI',
-        label: 'CI'
+        label:  this.$t('identity-card')
       }, {
         value: 'Pasaporte',
-        label: 'Pasaporte'
+        label: this.$t('passport')
       }, {
         value: 'Otros',
-        label: 'Otros'
+        label: this.$t('others')
       }],
       types_passenger: [{
         value: 'adult',

@@ -426,6 +426,7 @@
     color: #3a416f ! important;
     font-size: 17px ! important;
     font-weight: 600;
+    border: 1px solid transparent ! important;
   }
 
   .el-input {
@@ -438,4 +439,11 @@
     color: #3a416f ! important;
     font-size: 17px ! important;
     font-weight: 600;
+  }
+
+  .el-form-item__error {
+    color: #DF1B0A ! important;
+    font-size: 12px ! important;
+    /*font-weight: bold ! important;*/
+   font-family: 'Dosis', sans-serif;
   }

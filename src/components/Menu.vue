@@ -1,3 +1,16 @@
+<!-- <i18n>
+{
+  "es": {
+    "home": "INICIO"
+  },
+  "en": {
+    "home": "HOME"
+  },
+  "fr": {
+    "home": "XXxxxxxxxx"
+  }  
+}
+</i18n> -->
 <template>
   <div id="menu">
     <div class="head">
@@ -14,12 +27,12 @@
           <v-flex xs12 text-xs-center mt-5>
             <v-list-tile @click="$router.push('/')">
               <v-list-tile-content class="text-xs-center">
-                <v-list-tile-title class="title white--text text-xs-center">INICIO</v-list-tile-title>
+                <v-list-tile-title class="title white--text text-xs-center">{{ $t('menu-home') }}</v-list-tile-title>
               </v-list-tile-content>
             </v-list-tile>
             <v-list-tile @click="$router.push('/booking/find')">
               <v-list-tile-content class="text-xs-center">
-                <v-list-tile-title class="title white--text text-xs-center">IMPRIMIR BOLETOS</v-list-tile-title>
+                <v-list-tile-title class="title white--text text-xs-center text-uppercase">{{ $t('menu-print') }}</v-list-tile-title>
               </v-list-tile-content>
             </v-list-tile>
           </v-flex>
@@ -51,14 +64,14 @@
         <v-spacer></v-spacer>
         <v-flex hidden-md-and-up class="text-xs-right">
           <v-btn flat icon large>
-            <v-icon  @click.stop="changeView" color="#132968">fas fa-bars</v-icon>
+            <v-icon @click.stop="changeView" color="#132968">fas fa-bars</v-icon>
           </v-btn>
         </v-flex>
         <div hidden-xs-only class="text-xs-right" style="max-width='250px">
           <v-spacer></v-spacer>
           <v-layout column wrap v-show="logoPartner && logoPartner!='none'" align-center justify-center>
             <v-flex xs12>
-              <small class="gris--text">Asociado con</small>
+              <small class="gris--text"> {{ $t('menu-partner') }}</small>
             </v-flex>
             <v-flex xs12>
               <img height="28px" :src="logoPartner"></img>
@@ -68,7 +81,7 @@
         <div class="menu hidden-sm-and-down" v-show="!logoPartner || logoPartner=='none'">
           <router-link to="/booking/find" class="ml-3">
             <span class="el-dropdown-link subheading font-weight-bold textpres--text">
-              Imprimir boletos
+             {{ $t('menu-print') }}
             </span>
           </router-link>
           <el-dropdown class="ml-3 mr-3" @command="cambiarIdioma" v-if="$route.path != '/admin'
@@ -93,6 +106,7 @@ require('../../static/css/style.css')
 import Logo from "../../static/img/icons/buscarfly.vue"
 import { URLWEB, APP_NAME } from '../app.config';
 import store from '../store'
+import _ from 'underscore'
 
 export default {
   props: {
@@ -118,8 +132,8 @@ export default {
       session: false,
       idioma: [
         { nombre: "Español", valor: "es" },
-        { nombre: "Inglés", valor: "en" },
-        { nombre: "Francés", valoro: "fr" },
+        { nombre: "English", valor: "en" },
+        { nombre: "Français", valor: "fr" },
       ]
     }
   },
@@ -132,25 +146,43 @@ export default {
         this.styleNaigation["transform"] = `translateX(${this.wid})`
     },
     cambiarIdioma(command) {
+      // console.log(command)
       this.idiomaSeleccionado = command
+      const locale = _.filter(this.idioma, idioma => {
+        return idioma.nombre == command
+      })
+
+      this.$i18n.locale = locale[0].valor;
+      localStorage.setItem('locale', this.$i18n.locale );
+      console.log(this.$i18n.locale)
     },
+    cambiarIdiomaDecrip(command) {
+      this.idiomaSeleccionado = command
+      const locale = _.filter(this.idioma, idioma => {
+        return idioma.valor == command
+      })
+      this.idiomaSeleccionado = locale[0].nombre
+    },    
     logout() {
       this.$store.dispatch('logout')
       this.session = this.$store.getters.isAuthenticated
-      console.log("Salir")
+      // console.log("Salir")
     }
   },
 
   created() {
-    console.log(this.$store.getters.isAuthenticated)
+    // console.log(this.$store.getters.isAuthenticated)
     this.session = this.$store.getters.isAuthenticated
+    this.$i18n.locale = localStorage.getItem('locale') || 'es';
+    this.cambiarIdiomaDecrip(this.$i18n.locale);
+
 
   },
   mounted() {
     this.wid = window.innerWidth + 'px';
     this.styleNaigation["width"] = this.wid;
     this.styleNaigation["transform"] = `translateX(${this.wid})`
-    console.log(this.styleNaigation)
+    // console.log(this.styleNaigation)
 
   }
 };

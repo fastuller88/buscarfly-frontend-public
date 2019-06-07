@@ -14,7 +14,7 @@
 
  -->
         <v-flex xs8 mt-1>
-          <span class="title">Boletos: {{textTypesPassanger}}
+          <span class="title">{{ $t('tickets') }}: {{textTypesPassanger}}
             <!-- <span class="caption">(incluido impuestos)</span> -->
           </span>
         </v-flex>
@@ -22,7 +22,7 @@
           <span class="title">{{currency}} {{valorTotal}}</span>
         </v-flex>
         <v-flex xs8 mt-1>
-          <span class="title ">Impuestos:
+          <span class="title ">{{ $t('taxes') }}:
             <!-- <span class="caption">(incluido impuestos)</span> -->
           </span>
         </v-flex>
@@ -30,7 +30,7 @@
           <span class="title ">{{currency}} {{fee}}</span>
         </v-flex>
         <v-flex xs8 mt-1>
-          <span class="title font-weight-black">Total:
+          <span class="title font-weight-black">{{ $t('total') }}:
             <!-- <span class="caption">(incluido impuestos)</span> -->
           </span>
         </v-flex>
@@ -67,8 +67,8 @@ export default {
       textTypesPassanger: '',
       typesPassenger: [{
         value: 'adult',
-        label: 'Adulto',
-        labelp: 'Adultos'
+        label: this.$t('adult'),
+        labelp: this.$t('adultes')
       }, {
         value: 'child',
         label: 'Niño',

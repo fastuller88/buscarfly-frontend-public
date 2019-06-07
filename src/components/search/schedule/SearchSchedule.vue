@@ -61,7 +61,7 @@
                       <v-flex>
                         <v-layout align-start justify-center row fill-height px-2>
                           <!-- <v-btn block @click="buscarToGo" class="button-primary" color="white--text">Buscar</v-btn> -->
-                          <v-btn large @click="buscarToGo" block dark style="height:52px;" class="btn-pri radius">Buscar</v-btn>
+                          <v-btn large @click="buscarToGo" block dark style="height:52px;" class="btn-pri radius">{{ $t('search') }}</v-btn>
                         </v-layout>
                         <!-- <el-button @click="buscarToGo" style='width:100%; height:38px' type="danger" class='body-2 pa-2'>Buscar</el-button> -->
                       </v-flex>
@@ -92,7 +92,7 @@
                     <v-divider class='mt-2 mb-2'></v-divider>
                   </v-flex>
                   <v-flex xs12>
-                    <span class="texto-titulos-filtros body-2">TERMINALES</span>
+                    <span class="texto-titulos-filtros body-2">{{ $t('stations-filter')}}</span>
                   </v-flex>
                   <v-flex xs12>
                     <span class="texto-titulos-filtros body-2 text-capitalize">{{placeOriginSelected !=null ? placeOriginSelected.county : ''}}</span>
@@ -114,10 +114,10 @@
                     <v-divider class='mt-2 mb-2'></v-divider>
                   </v-flex>
                   <v-flex xs12>
-                    <span class="texto-titulos-filtros body-2">TIEMPOS</span>
+                    <span class="texto-titulos-filtros body-2">{{ $t('timers-filter')}}</span>
                   </v-flex>
                   <v-flex xs12>
-                    <span class="texto-titulos-filtros body-2">Hora de Salida</span>
+                    <span class="texto-titulos-filtros body-2">{{ $t('time-departure-filter')}}</span>
                   </v-flex>
                   <v-flex xs6 my-0 py-0>
                     <span class="caption">{{tiempoInicioSalida}}</span>
@@ -170,16 +170,16 @@
                   <v-icon color="gray" size="140px">access_time</v-icon>
                 </v-flex>
                 <v-flex xs12 sm9 class="text-xs-center px-5 mt-2">
-                  <span class="title-dialog">Tiempo de espera agotado</span><br /><br />
-                  <span class="subheading negrita grey--text">Lo sentimos, el tiempo de espera ha terminado. Es posible que algunos horarios de los resultados ya no estén disponibles.</span>
+                  <span class="title-dialog">{{ $t('mssg-time-finish-title') }}</span><br /><br />
+                  <span class="subheading negrita grey--text">{{ $t('mssg-time-finish-description') }}</span>
                 </v-flex>
                 <v-flex hidden-xs-only xs12 sm3 class="text-xs-center">
                 </v-flex>
                 <v-flex xs12 sm4 text-xs-center mt-2>
-                  <a href="/" class="body-2">Ir al inicio</a>
+                  <a href="/" class="body-2">{{ $t('goto-home') }}</a>
                 </v-flex>
                 <v-flex xs12 sm5 text-xs-center px-5>
-                  <v-btn block @click="$router.go()" color="buscar white--text mt-3">Volver a buscar</v-btn>
+                  <v-btn block @click="$router.go()" color="buscar white--text mt-3">{{ $t('search-again') }}</v-btn>
                 </v-flex>
               </v-layout>
             </v-card>
@@ -193,13 +193,13 @@
                   <v-icon color="gray" size="140px">access_time</v-icon>
                 </v-flex>
                 <v-flex xs12 sm9 class="text-xs-center px-5 mt-2">
-                  <span class="title-dialog">Búsqueda caducada</span><br /><br />
-                  <span class="subheading negrita grey--text">Lo sentimos, esta búsqueda ha caducado. A click en Volver al inicio y realice una nueva búsqueda.</span>
+                  <span class="title-dialog">{{ $t('results-expire-title') }}</span><br /><br />
+                  <span class="subheading negrita grey--text">{{ $t('results-expire-descrption') }}</span>
                 </v-flex>
                 <v-flex hidden-xs-only xs12 sm3 class="text-xs-center">
                 </v-flex>
                 <v-flex xs12 sm5 text-xs-center px-5>
-                  <v-btn block @click="$router.replace('/')" color="buscar white--text mt-3">Volver al inicio</v-btn>
+                  <v-btn block @click="$router.replace('/')" color="buscar white--text mt-3">{{ $t('goto-home') }}</v-btn>
                 </v-flex>
               </v-layout>
             </v-card>
@@ -251,7 +251,7 @@
                         <v-flex>
                           <v-layout align-start justify-center row fill-height px-2>
                             <!-- <v-btn block @click="buscarToGo" class="button-primary" color="white--text">Buscar</v-btn> -->
-                            <v-btn large @click="buscarToGo" block dark style="height:52px;" class="btn-pri radius">Buscar</v-btn>
+                            <v-btn large @click="buscarToGo" block dark style="height:52px;" class="btn-pri radius">{{ $t('search') }}</v-btn>
                           </v-layout>
                           <!-- <el-button @click="buscarToGo" style='width:100%; height:38px' type="danger" class='body-2 pa-2'>Buscar</el-button> -->
                         </v-flex>

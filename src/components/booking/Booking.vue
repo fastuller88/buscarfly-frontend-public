@@ -5,7 +5,7 @@
       <v-container grid-list-xs style="max-width:85%;">
         <v-layout row wrap align-center>
           <v-flex xs12 sm2>
-            <span :class="paso>=1 ? 'title white--text font-weight-black' : 'title gris--text font-weight-thin'">Asientos y pasajeros</span>
+            <span :class="paso>=1 ? 'title white--text font-weight-black' : 'title gris--text font-weight-thin'">{{ $t('booking-step-1') }}</span>
           </v-flex>
           <v-flex xs1 text-xs-center>
             <v-layout row wrap align-center text-xs-center justify-center>
@@ -13,7 +13,7 @@
             </v-layout>
           </v-flex>
           <v-flex xs12 sm2>
-            <span :class="paso>=2 ? 'title white--text font-weight-black' : 'title gris--text font-weight-thin'">Revisión y pago</span>
+            <span :class="paso>=2 ? 'title white--text font-weight-black' : 'title gris--text font-weight-thin'">{{ $t('booking-step-2') }}</span>
           </v-flex>
         </v-layout>
       </v-container>
@@ -24,13 +24,13 @@
           <v-icon large color="grey lighten-1" @click="$router.go(-1)">arrow_back_ios</v-icon>
         </v-btn>
         <v-flex xs12 text-xs-center>
-          <span class="font-weight-black headline white--text pr-4">{{paso==1 ? 'Asientos y pasajeros' : 'Revisión y pago'}}</span>
+          <span class="font-weight-black headline white--text pr-4">{{paso==1 ? $t('booking-step-1') : $t('booking-step-2')}}</span>
         </v-flex>
       </v-toolbar>
       <v-container grid-list-xs>
         <v-layout row wrap align-center pb-5 mt-3 pl-2>
           <v-flex xs12 sm2>
-            <span :class="paso>=1 ? 'title white--text font-weight-black' : 'title gris--text font-weight-thin'">Detalles del Viaje</span>
+            <span :class="paso>=1 ? 'title white--text font-weight-black' : 'title gris--text font-weight-thin'">{{ $t('detail-trip-title') }}</span>
           </v-flex>
           <!--           <v-flex xs1 text-xs-center>
             <v-layout row wrap align-center text-xs-center justify-center>
@@ -111,7 +111,7 @@
                   <v-card flat v-show="paso == 2" class="transparent">
                     <v-layout row wrap>
                       <v-flex xs10>
-                        <span class="subheading negrita textpres2--text">1. ASIENTOS Y PASAJEROS</span>
+                        <span class="subheading negrita textpres2--text text-uppercase">1. {{ $t('booking-step-1') }}</span>
                       </v-flex>
                       <v-flex xs2 text-xs-center>
                         <!--                             <v-btn block flat color="transparent" style="padding:0px; margin:0" @click.stop="$router.go(-1)">
@@ -127,7 +127,7 @@
                             <v-layout row wrap>
                               <v-flex xs12 sm12 md12 lg6 mt-2 v-for="pasajero, index in pasajeros" class="mb-2">
                                 <v-icon small color="textpres2">person</v-icon>
-                                <span class="body-1">Pasajero {{ index + 1 }}</span><br />
+                                <span class="body-1">{{$t('pasanger-other')}} {{ index + 1 }}</span><br />
                                 <span style="margin-left:20px" class="body-2 textpres2--text">{{ pasajero.nombre }}
                                   {{ pasajero.apellido }}</span>
                               </v-flex>
@@ -139,16 +139,16 @@
                             </v-layout>
                           </v-flex>
                           <v-flex xs12 sm4 md4 lg4 xl4 mt-2>
-                            <span class="body-1 textpres2--text">Asientos seleccionados:</span>
+                            <span class="body-1 textpres2--text">{{ $t('select-seats') }}:</span>
                             <div class="mt-2">
                               <div v-for="pasajero in pasajeros" class="mb-1">
                                 <v-icon color="textpres2">event_seat</v-icon>
-                                <span class="body-2 textpres2--text"> asiento {{ pasajero.seat }}</span>
+                                <span class="body-2 textpres2--text"> {{ $t('seat') }} {{ pasajero.seat }}</span>
                               </div>
                             </div>
                           </v-flex>
                           <v-flex xs12 xs12 sm4 md11 class="font-weight-regular subheading">
-                            <el-alert :title="'Tus boletos serán enviados a: '+pasajeros[0].email" type="info" :closable="false">
+                            <el-alert :title="$t('mssg-send-email') + ': '+pasajeros[0].email" type="info" :closable="false">
                             </el-alert>
                           </v-flex>
                         </v-layout>
@@ -157,7 +157,7 @@
                   </v-card>
                 </v-flex>
                 <v-flex xs12 mt-4 mb-3>
-                  <span class="subheading negrita textpres2--text">2. SELECCIONE LA FORMA DE PAGO</span>
+                  <span class="subheading negrita textpres2--text">2. {{ $t('mssg-method-pay') }}</span>
                 </v-flex>
                 <v-flex xs12>
                   <v-card flat class="transparent">
@@ -176,7 +176,7 @@
           <SummaryTrip :method="selectMethod" modal="debit" :currency="currency" @updateTotalToPay="updateTotalToPay($event)" v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset"></SummaryTrip>
           <SummaryPricesTrip @isCharged="isCharged($event)" :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip" v-if="showSummary" :horario="horario" :passangers="pasajeros" class="v-sheet--offset"></SummaryPricesTrip>
           <!--           <v-btn v-if="paso == 1" :disabled="!transporteAsigado" large block @click.native="next" class="white--text button-primary hidden-md-and-down">CONTINUAR</v-btn> -->
-          <v-btn v-if="paso == 1 && showButtonDetails" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:56px;" class="btn-pri hidden-md-and-down mt-3 v-sheet--offset">Revisar detalles</v-btn>
+          <v-btn v-if="paso == 1 && showButtonDetails" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:56px;" class="btn-pri hidden-md-and-down mt-3 v-sheet--offset">{{ $t('review-details') }}</v-btn>
           <v-layout row wrap v-if="paso != 1 && paso != 3">
             <v-flex xs12 class="v-sheet--offset" d-flex my-1>
               <div>
@@ -186,7 +186,7 @@
               </div>
               <div>
                 <span class="grey--text">
-                  Acepto los <a @click="open('terms')">términos y condiciones</a> y estoy de acuerdo con las <a @click="open('privacy')">políticas de privacidad</a> de Buscarfly
+                  {{ $t('accept') }} <a @click="open('terms')">{{ $t('terms') }}</a> {{ $t('agree') }} <a @click="open('privacy')">{{ $t('politics') }}</a> {{ $t('of') }} Buscarfly
                 </span>
               </div>
               <br />
@@ -194,7 +194,7 @@
             <v-flex xs12 mt-1>
               <v-btn :loading="isCompleted" large block @click.native="preSubmit" style="height:56px;" dark class="btn-pri hidden-md-and-down v-sheet--offset">
                 <v-icon small class="mr-2">{{ doIAgree ? 'fas fa-unlock' : 'fas fa-lock'}}</v-icon>
-                Pagar ahora {{currency}}{{totalToPay}}
+                {{ $t('pay-now') }} {{currency}}{{totalToPay}}
               </v-btn>
             </v-flex>
           </v-layout>
@@ -206,7 +206,7 @@
         <!-- /////////////////////////////VERSION PHONE/////////////////////////////////////// -->
         <v-flex xs12 sm12 md12 lg4 xl4 order-xs5 class="mt-4 pt-3 v-sheet--offset-phone" v-if="!$vuetify.breakpoint.lgAndUp">
           <SummaryPricesTrip @isCharged="isCharged($event)" :method="selectMethod" modal="debit" :currency="currency" :key="idSummaryTrip" v-if="showSummary" :horario="horario" :passangers="pasajeros"></SummaryPricesTrip>
-          <v-btn v-if="paso == 1 && showButtonDetails" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:56px;" class="btn-pri mt-3 ">Revisar detalles</v-btn>
+          <v-btn v-if="paso == 1 && showButtonDetails" :disabled="!transporteAsigado" large v-show="paso == 1" @click.native="next" block dark style="height:56px;" class="btn-pri mt-3 ">{{ $t('review-details') }}</v-btn>
           <v-layout row wrap v-if="paso != 1 && paso != 3">
             <v-flex xs12 d-flex my-3 px-2>
               <div>
@@ -216,7 +216,7 @@
               </div>
               <div>
                 <span class="grey--text">
-                  Acepto los <a @click="open('terms')">términos y condiciones</a> y estoy de acuerdo con las <a @click="open('privacy')">políticas de privacidad</a> de Buscarfly
+                  {{ $t('accept') }} <a @click="open('terms')">{{ $t('terms') }}</a> {{ $t('agree') }} <a @click="open('privacy')">{{ $t('politics') }}</a> {{ $t('of') }} Buscarfly
                 </span>
               </div>
               <br />
@@ -224,7 +224,7 @@
             <v-flex xs12 mt-1>
               <v-btn :loading="isCompleted" large block @click.native="preSubmit" style="height:56px;" dark class="btn-pri">
                 <v-icon small class="mr-2">{{ doIAgree ? 'fas fa-unlock' : 'fas fa-lock'}}</v-icon>
-                Pagar ahora {{currency}}{{totalToPay}}
+                {{ $t('pay-now') }} {{currency}}{{totalToPay}}
               </v-btn>
             </v-flex>
           </v-layout>
@@ -238,9 +238,9 @@
             <v-icon color="gray" size="130px">access_time</v-icon>
           </v-flex>
           <v-flex xs12 ml-2 class="text-xs-center px-5">
-            <span class="title grey--tex">El tiempo de espera ha terminado o es posible que este horario ya no este diponible</span>
-            <v-btn large @click="afterPayment" block color="primary white--text mt-3">Refrescar</v-btn>
-            <v-btn mt-2 large flat @click="$router.replace('/')" block color="primary white--text mt-3">Regresar</v-btn>
+            <span class="title grey--tex">{{ $t('mssg-time-finish-no-tour')}}</span>
+            <v-btn large @click="afterPayment" block color="primary white--text mt-3">{{ $t('refresh') }}</v-btn>
+            <v-btn mt-2 large flat @click="$router.replace('/')" block color="primary white--text mt-3">{{ $t('back') }}</v-btn>
           </v-flex>
         </v-layout>
       </v-card>
@@ -252,9 +252,9 @@
             <v-icon color="gray" size="130px">access_time</v-icon>
           </v-flex>
           <v-flex xs12 ml-2 class="text-xs-center px-5">
-            <span class="title grey--tex">Tiempo de espera terminado. Es posible que los asientos ya no estén disponibles</span>
-            <v-btn large @click="afterPayment" block color="primary white--text mt-3">Refrescar</v-btn>
-            <v-btn mt-2 large flat @click="$router.replace('/')" block color="primary white--text mt-3">Regresar</v-btn>
+            <span class="title grey--tex">{{ $t('mssg-time-finish') }}</span>
+            <v-btn large @click="afterPayment" block color="primary white--text mt-3">{{ $t('back') }}</v-btn>
+            <v-btn mt-2 large flat @click="$router.replace('/')" block color="primary white--text mt-3">{{ $t('refresh') }}</v-btn>
           </v-flex>
         </v-layout>
       </v-card>
@@ -266,10 +266,10 @@
             <v-icon color="greengit" size="130px">fas fa-check-circle</v-icon>
           </v-flex>
           <v-flex xs12 text-xs-center py-2>
-            <span class="title grey--tex">Compra exitosa</span>
+            <span class="title grey--tex">{{ $t('mssg-success-buy') }}</span>
           </v-flex>
           <v-flex xs12 class="text-xs-center" px-3>
-            <v-btn large style="height:56px;" @click="goToTickets" block color="primary white--text mt-3 btn-pri">Imprimir Boletos</v-btn>
+            <v-btn large style="height:56px;" @click="goToTickets" block color="primary white--text mt-3 btn-pri">{{ $t('menu-print') }}</v-btn>
           </v-flex>
         </v-layout>
       </v-card>
@@ -727,8 +727,8 @@ export default {
 
 
 
-      console.log("affiliate///////////////")
-      console.log(this.payments)
+
+      //console.log(this.payments)
 
       const payer = passangers[0];
       const payment = {
@@ -739,10 +739,11 @@ export default {
         total: this.subTotal,
         ownTotal: this.totalToPay,
         payer: payer,
-        agent: this.serviceTour.id,
+        agent: this.serviceTour.user_id,
         channel: 'internet'
       };
 
+      console.log("payment///////////////")
       console.log(payment)
 
       const formData = {

@@ -1,3 +1,16 @@
+<!-- <i18n>
+{
+  "es": {
+    "title": "Compra tus boletos de transporte"
+  },
+  "en": {
+    "title": "Buy your tickets transport"
+  },
+  "fr": {
+    "title": "XXxxxxxxxx"
+  }  
+}
+</i18n> -->
 <template>
   <div id="home">
     <app_menu color="primary--text"></app_menu>
@@ -5,16 +18,16 @@
       <div id="fondo" v-bind:style="[styleSearch]" class="hidden-sm-and-down lazy">
         <v-layout justify-center row wrap class="pt-5">
           <v-flex xs12 hidden-sm-and-up style="margin-top:-10px; margin-bottom:-95px">
-            <div class="white--text text-xs-center font-weight-black mt-5 pt-1 pb-0 pl-2 pr-2">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</div>
+            <div class="white--text text-xs-center font-weight-black mt-5 pt-1 pb-0 pl-2 pr-2">{{ $t('title') }}</div>
           </v-flex>
           <v-flex xs12 sm6 lg4 md5 xl4 mt-5 pa-3 pl-4 pr-4>
             <SearchMain key="searchWeb" class="mt-5 ml-4" :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
           </v-flex>
           <v-flex xs12 sm6 lg8 md7 xl8 hidden-xs-only mt-5 pt-5 pl-2 pr-3 text-xs-center>
             <div class="mt-5 pt-5 radius">
-              <span class="display-3 white--text  text-xs-center font-weight-bold text-tit">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</span>
+              <span class="display-3 white--text  text-xs-center font-weight-bold text-tit">{{ $t('title') }}</span>
             </div>
-            <span class="display-1 dosis white--text text-xs-center font-weight-thin">Recorre <strong>Ecuador</strong> de punta a punta</span>
+            <span class="display-1 dosis white--text text-xs-center font-weight-thin">{{ $t('sub-title-p1') }} <strong>{{ $t('sub-title-country') }}</strong> {{ $t('sub-title-p2') }}</span>
           </v-flex>
           <v-flex xs12 lg1></v-flex>
         </v-layout>
@@ -22,7 +35,7 @@
       <div class="hidden-md-and-up pl-3 primary color-search-phone" v-bind:style="[styleSearchPhone]">
         <v-layout justify-center row wrap>
           <v-flex xs12 px-2 mt-5 pt-5>
-            <div class="headline  white--text text-xs-left font-weight-black">{{ $t('Compra tus boletos de transporte', { locale: 'en' }) }}</div>
+            <div class="headline  white--text text-xs-left font-weight-black">{{ $t('title') }}</div>
           </v-flex>
         </v-layout>
       </div>

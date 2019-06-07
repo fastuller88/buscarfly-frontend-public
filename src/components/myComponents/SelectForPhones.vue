@@ -69,7 +69,7 @@ export default {
   },
   watch: {
     '$route'(to, from) {
-      console.log(to)
+      // console.log(to)
       let isOpen = to.query.dialog;
       if (isOpen !== "true")
         this.closeDialog(false);
@@ -88,7 +88,7 @@ export default {
       },
       set(newValue) {
         this.name = this.value ? this.value.name : '';
-        console.log("vamos a sert " + newValue)
+        // console.log("vamos a sert " + newValue)
         this.$emit('input', newValue)
 
       }
@@ -101,7 +101,7 @@ export default {
         this.$router.go(-1)
     },
     hanlderAppend() {
-      console.log("inicio cambios")
+      // console.log("inicio cambios")
       this.$emit("appendEvent", false);
     },
 
@@ -127,7 +127,7 @@ export default {
     }
   },
   created: function() {
-    console.log("iniciando mi cimpon")
+    // console.log("iniciando mi cimpon")
     this.dataFlex = this.data;
     //console.log(this.selected)
     //console.log(this.val)

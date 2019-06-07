@@ -8,11 +8,11 @@
               <v-card-title primary-title class="pt-0 layout justify-center">
                 <div class="text-ico-head title text-xs-center">
                   <v-icon large class="textpres3--text" color="primary">fas fa-couch</v-icon>
-                  <span class="textpres3--text font-weight-black">Cómodo</span>
+                  <span class="textpres3--text font-weight-black">{{ $t('subheading-item1') }}</span>
                 </div>
               </v-card-title>
               <v-card-text class="pt-0 textpres3--text text-xs-center subheading">
-                Planifica tu viaje desde cualquier lugar que te encuentres
+                {{ $t('subheading-item1-text') }}
               </v-card-text>
             </v-card>
           </v-flex>
@@ -21,11 +21,11 @@
               <v-card-title primary-title class="pt-0 layout justify-center ">
                 <div class="title textpres3--text text-xs-center">
                   <v-icon large class="textpres3--text">fas fa-smile</v-icon>
-                  <span class="textpres3--text font-weight-black">Fácil</span>
+                  <span class="textpres3--text font-weight-black">{{ $t('subheading-item2') }}</span>
                 </div>
               </v-card-title>
               <v-card-text class="pt-0 textpres3--text text-xs-center subheading">
-                Todos los tipos de transporte, horarios y ciudades en un mismo sitio
+                {{ $t('subheading-item2-text') }}
               </v-card-text>
             </v-card>
           </v-flex>
@@ -34,11 +34,11 @@
               <v-card-title primary-title class="pt-0 layout justify-center">
                 <div class="title textpres3--text text-xs-center ">
                   <v-icon left large class="textpres3--text">fas fa-tachometer-alt</v-icon>
-                  <span class="textpres3--text font-weight-black">Rápido</span>
+                  <span class="textpres3--text font-weight-black">{{ $t('subheading-item3') }}</span>
                 </div>
               </v-card-title>
               <v-card-text class="pt-0 textpres3--text text-xs-center subheading">
-                Compara y llega a tu destino con la mejor opción para ti
+                {{ $t('subheading-item3-text') }}
               </v-card-text>
             </v-card>
           </v-flex>
@@ -49,7 +49,7 @@
       <div class="container-xl mx-auto ">
         <v-layout row wrap justify-left align-center>
           <v-flex xs12 md4 pb-3>
-            <p class="text-xs-left mb-3 textpres2--text title highlighted font-weight-black">Empresas que confían en nosotros</p>
+            <p class="text-xs-left mb-3 textpres2--text title highlighted font-weight-black">{{ $t('section-companies-title') }}</p>
           </v-flex>
           <v-flex xs12 v-if="isLoadingAffiliates">
             <v-layout row wrap>
@@ -77,7 +77,7 @@
         <div class="container-xl mx-auto py-3">
           <v-layout row wrap justify-left align-center>
             <v-flex xs12 pb-3>
-              <p class="text-xs-left mb-3 textpres2--text title font-weight-black">Siguientes salidas</p>
+              <p class="text-xs-left mb-3 textpres2--text title font-weight-black">{{ $t('section-next-departures-title') }}</p>
             </v-flex>
             <v-flex xs12 v-if="isLoadingNextTours">
               <v-layout row wrap>
@@ -102,16 +102,16 @@
                       </v-img>
                       <v-card-text class="detail-tour" style="position: relative;">
                         <v-btn absolute @click="goToTour(item)" color="gris5" class="textpres3--text" fab right top>
-                          HOY
+                          {{ $t('section-companies-today') }}
                         </v-btn>
                         <div>
                           <span :class="item.isActiveSaleInternet && !item.hasUnity ? 'buscar--text' : !item.isActiveSaleInternet ? 'fly--text' : 'greengit--text'">
-                            {{item.isActiveSaleInternet && !item.hasUnity ? 'Aún no disponible' : !item.isActiveSaleInternet ? 'Venta solo en ventanilla' : 'Disponible'}}
+                            {{item.isActiveSaleInternet && !item.hasUnity ? $t('section-companies-card-noaviable') : !item.isActiveSaleInternet ? $t('section-companies-card-office') : $t('section-companies-card-aviable') }}
                           </span>
                         </div>
                         <div class="font-weight-light textpres2--text subheading mb-2 mt-0 pt-0">{{item.departure}}<v-icon small color="textpres2">directions_bus</v-icon> {{ getTimeArrived(item.arrival_time) }}</div>
                         <h3 class="title font-weight-light textpres2--text mb-2">{{item.tramo}}</h3>
-                        <el-button small class="my-0 py-0" @click="goToSearchCompany(item)" type="text">Ver más</el-button>
+                        <el-button small class="my-0 py-0" @click="goToSearchCompany(item)" type="text">{{ $t('section-companies-more') }}</el-button>
                       </v-card-text>
                     </v-card>
                   </v-hover>
@@ -132,7 +132,7 @@
               </p>
               <!-- <p class="text-xs-center mt-4 white--text display-1 highlighted">¿Por qué Buscarfly?</p> -->
               <p class="white--text text-xs-center blockquote headline">
-                Hoy en día es posible recorrer Ecuador de punta a punta, pero no siempre es fácil y accesible. Desde Buscarfly queremos hacer que puedas viajar por Ecuador de la manera más cómoda, fácil y rápida.
+                {{ $t('what-is-bcf') }}
               </p>
             </v-layout>
           </v-flex>

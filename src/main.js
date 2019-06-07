@@ -5,7 +5,6 @@ import VueResource from 'vue-resource'
 import App from './App'
 import router from './router'
 import store from './store'
-// import i18n from 'voo-i18n'
 import '@fortawesome/fontawesome-free/css/all.css'
 
 //////vuetify////////////
@@ -166,6 +165,7 @@ Vue.use(Vuetify, {
 ///element////////
 // import ElementUI from 'element-ui'
 // Vue.use(ElementUI, { locale })
+
 import locale from 'element-ui/lib/locale/lang/es'
 import {
   Button,
@@ -267,9 +267,6 @@ Vue.directive('mask', {
 //Vue.use(abilitiesPlugin, ability)
 
 
-Vue.use(VueI18n)
-
-
 // require('vue-tour/dist/vue-tour.css')
 
 //Vue.use(VueTour)
@@ -279,17 +276,6 @@ axios.create({
 Vue.prototype.$http = axios
 Vue.prototype.$http.defaults.baseURL = APIENDPOINT
 
-const translations = {
-  'en': {
-    'Horarios de Buses y Busetas': 'Locaso'
-  },
-  'fr': {
-    'Horarios de Buses y Busetas': "Horaires d'autobus et de shuffles"
-  },
-  'pirate': {
-    'Hello world': 'Land ho!'
-  }
-}
 
 Vue.use(VueProgressBar, {
   color: '#007eff',
@@ -313,16 +299,22 @@ const numberFormats = {
   }
 }
 
-// Vue.use(i18n, translations)
+Vue.config.productionTip = false
+Vue.use(VueI18n)
+
 
 const i18n = new VueI18n({
   locale: 'es', // set locale
-  translations, // set locale messages
+  messages: {
+    'es': require('./locales/es.json'),
+    'en': require('./locales/en.json'),
+    'fr': require('./locales/fr.json'),
+  },
   numberFormats
 })
 
 
-Vue.config.productionTip = false
+
 
 router.beforeEach(function(to, from, next) {
   let path = to.path
@@ -334,6 +326,8 @@ router.beforeEach(function(to, from, next) {
 
 })
 
+
+
 /* eslint-disable no-new */
 new Vue({
   el: '#app',
@@ -343,3 +337,16 @@ new Vue({
   components: { App },
   template: '<App/>'
 })
+
+
+// Hot updates
+if (module.hot) {
+  module.hot.accept(['./locales/es.json','./locales/en.json', './locales/fr.json'], function () {
+    i18n.setLocaleMessage('es', require('./locales/es.json'))
+    i18n.setLocaleMessage('en', require('./locales/en.json'))
+    i18n.setLocaleMessage('fr', require('./locales/fr.json'))
+
+  })
+}
+
+

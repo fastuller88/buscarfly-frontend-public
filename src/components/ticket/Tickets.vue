@@ -8,16 +8,17 @@
             <v-container grid-list-md class="mb-0 pb-1 mt-0 pt-0">
               <v-layout row wrap class="mb-2">
                 <v-flex xs12 lg7>
+                  <span class="textpres2--text title">{{ $t('info-ticket') }}</span>
                 </v-flex>
                 <v-flex xs12 lg2>
                   <v-form ref="form" v-model="valid" lazy-validation>
-                    <v-text-field clearable v-model="idBooking" :rules="[rules.required]" outline label="# reserva" id="id"></v-text-field>
+                    <v-text-field clearable v-model="idBooking" :rules="[rules.required]" outline :label="'#' + $t('booking')" id="id"></v-text-field>
                   </v-form>
                 </v-flex>
                 <v-flex xs12 lg3>
                   <v-layout align-start justify-center row fill-height px-2>
                     <!-- <v-btn block @click="buscarToGo" class="button-primary" color="white--text">Buscar</v-btn> -->
-                    <v-btn large @click="findBooking" block dark style="height:52px;" class="btn-pri radius">Buscar</v-btn>
+                    <v-btn large @click="findBooking" :disabled="!valid" block dark style="height:52px;" class="btn-pri radius">{{ $t('search') }}</v-btn>
                   </v-layout>
                 </v-flex>
               </v-layout>
@@ -32,13 +33,13 @@
           <v-icon large color="grey lighten-1" @click="$router.replace('/')">arrow_back_ios</v-icon>
         </v-btn>
         <v-flex xs12 text-xs-center>
-          <span class="font-weight-black headline white--text pr-5">Mis reservas</span><br />
+          <span class="font-weight-black headline white--text pr-5">{{ $t('my-booking') }}</span><br />
         </v-flex>
       </v-toolbar>
       <v-container grid-list-xs>
         <v-layout row wrap align-center pb-5 mt-3 pl-2>
           <v-flex xs12 sm2>
-            <span class="title white--text font-weight-black">Número de reserva</span>
+            <span class="title white--text font-weight-black">{{ $t('number-booking') }}</span>
           </v-flex>
           <v-flex xs12 lg7>
           </v-flex>
@@ -49,7 +50,7 @@
           </v-flex>
           <v-flex xs12 lg3>
             <v-layout align-start justify-center row fill-height>
-              <v-btn large @click="findBooking" block dark style="height:62px;" class="btn-pri radius">Buscar</v-btn>
+              <v-btn large @click="findBooking" block dark style="height:62px;" class="btn-pri radius">{{ $t('search') }}</v-btn>
             </v-layout>
           </v-flex>
         </v-layout>
@@ -67,13 +68,26 @@
                 <v-icon size='40'> sentiment_very_dissatisfied</v-icon>
               </v-flex>
               <v-flex xs6 text-xs-center>
-                <span class="title gris--text">Lo sentimos, no se han encontrado reservas para los datos ingresados</span>
+                <span class="title gris--text">{{ $t('mssg-no-resullt-tickets') }}</span>
               </v-flex>
             </v-layout>
           </v-flex>
         </v-layout>
       </v-container>
     </div>
+    <div v-if="tickets.length == 0 && !isLoading && !pathWithValue" class="container-xl">
+      <v-container fluid grid-list-md>
+        <v-layout justify-center align-center row wrap>
+          <v-flex xs12 v-if="$vuetify.breakpoint.lgAndUp">
+            <span class="display-1 textpres2--text font-weight-black">{{ $t('my-booking') }}</span>
+          </v-flex>
+          <v-flex xs12 text-xs-center mt-4>
+            <img height="200px" src="../../../static/img/ilustraciones/undraw_folder_39kl.svg"></img>
+          </v-flex>
+        </v-layout>
+      </v-container>
+    </div>
+
     <div class="container-xl" v-if="isLoading">
       <v-container fluid grid-list-md>
         <v-layout v-if="isLoading" justify-center align-center row wrap>
@@ -83,11 +97,12 @@
         </v-layout>
       </v-container>
     </div>
-    <div class="container-xl" v-if="show" ref="content">
+
+    <div class="container-xl" v-if="show && tickets.length > 0" ref="content">
       <v-container fluid grid-list-md>
         <v-layout row wrap>
           <v-flex xs12 v-if="$vuetify.breakpoint.lgAndUp">
-            <span class="headline textpres2--text font-weight-black">Mi reserva</span>
+            <span class="display-1 textpres2--text font-weight-black">{{ $t('my-booking') }}</span>
           </v-flex>
           <v-flex xs12 pb-3 v-if="$vuetify.breakpoint.lgAndUp">
             <v-divider></v-divider>
@@ -104,7 +119,7 @@
               <v-flex xs12>
                 <v-card class="radius-12 textpres2--text">
                   <v-card-title primary-title>
-                    <span class="title text-uppercase font-weight-bold">RESERVA {{booking.id_booking}}</span>
+                    <span class="title text-uppercase font-weight-bold">{{ $t('booking') }} {{booking.id_booking}}</span>
                   </v-card-title>
                   <v-card-text class="title">
                     <v-layout row wrap>
@@ -118,7 +133,7 @@
               <v-flex xs12>
                 <v-card class="radius-12 transition slide-y-transition textpres2--text">
                   <v-card-title primary-title class="py-3">
-                    <div class="subheading mb-2" v-if="$vuetify.breakpoint.lgAndUp">Detalles del Viaje</div>
+                    <div class="subheading mb-2" v-if="$vuetify.breakpoint.lgAndUp">{{ $t('detail-trip-title')}}</div>
                     <v-flex xs12>
                       <span class="title font-weight-black mr-3">{{convertDate(tour.date_departure)}}</span><span class="title font-weight-black"> {{tour.time_departure}} - </span><span class="title font-weight-black">{{arrivalTime(tour.arrival_time)}}</span>
                     </v-flex>
@@ -134,7 +149,7 @@
                         <span class="subheading font-weight-bold">{{company.name}}</span>
                       </v-flex>
                       <v-flex xs12 text-xs-right>
-                        <span class="subheading textpres3--text">Unidad N° {{tour.transport ? tour.transport.number : ''}}</span>
+                        <span class="subheading textpres3--text">{{ $t('unity') }} N° {{tour.transport ? tour.transport.number : ''}}</span>
                       </v-flex>
                     </v-layout>
                   </v-card-title>
@@ -144,19 +159,19 @@
                 <v-card class="radius-12 textpres2--text">
                   <v-card-title primary-title>
                     <v-flex xs8 mt-1>
-                      <span class="title">Boletos: {{tickets.length}}</span>
+                      <span class="title">{{ $t('tickets') }}: {{tickets.length}}</span>
                     </v-flex>
                     <v-flex xs4 class="text-xs-right caja-valores">
                       <span class="title">{{currency}} {{booking.subtotal}}</span>
                     </v-flex>
                     <v-flex xs8 mt-1>
-                      <span class="title ">Impuestos:</span>
+                      <span class="title ">{{ $t('taxes') }}:</span>
                     </v-flex>
                     <v-flex xs4 class="text-xs-right caja-valores">
                       <span class="title ">{{currency}} {{booking.taxes}}</span>
                     </v-flex>
                     <v-flex xs8 mt-1>
-                      <span class="title font-weight-black">Total:</span>
+                      <span class="title font-weight-black">{{ $t('total') }}:</span>
                     </v-flex>
                     <v-flex xs4 class="text-xs-right caja-valores">
                       <span class="title font-weight-black">{{currency}} {{booking.total}}</span>
@@ -200,7 +215,7 @@ export default {
       tour: {},
       company: {},
       rules: {
-        required: value => !!value || 'Requerido'
+        required: value => !!value || this.$t('required')
       },
     }
   },
@@ -255,6 +270,9 @@ export default {
           })
       } else {
         this.tickets = [];
+        this.client = {};
+        this.company = {};
+        this.tour = {};
         this.isLoading = false;
       }
     },

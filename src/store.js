@@ -16,6 +16,7 @@ export default new Vuex.Store({
 		domain: null,
 		role: null,
 		codeView: null,
+		locale: null,
 	},
 	mutations: {
 		codeView(state, codeView){
@@ -57,7 +58,10 @@ export default new Vuex.Store({
 		},
 		domain (state) {
 			return state.domain
-		}
+		},
+		locale (state) {
+			return state.locale
+		}		
 	},	
 	actions: {
 		generateCodeView({ commit, dispatch }){
@@ -70,7 +74,7 @@ export default new Vuex.Store({
 				// alert("expiro " + expirationTime)
 				commit('clearAuthData')
 			}, expirationTime * 1000)
-		},
+		},		
 		signup ({ commit, dispatch }, authData) {
 			HTTP.post('user', authData)
 				.then(res => {

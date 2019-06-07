@@ -23,7 +23,7 @@
           <v-card-actions>
             <v-btn large @click="getTicket" dark style="height:40px;" class="btn-pri radius">
               <v-icon left dark>cloud_download</v-icon>
-              Descargar boleto
+              {{ $t('download-ticket') }}
             </v-btn>
             <v-spacer></v-spacer>
             <v-btn icon @click="show = !show">
@@ -40,7 +40,7 @@
                   <v-layout justify-center align-center row wrap>
                     <v-flex xs3 text-xs-center>
                       <img id="logo" height="28px" :src="ticket.company_affiliate.url_logo"></img><br />
-                      <span class="textpres--text font-weight-black ">Unidad No. {{ ticket.company_affiliate.tour.transport.number}}</span>
+                      <span class="textpres--text font-weight-black ">{{ $t('unity') }} No. {{ ticket.company_affiliate.tour.transport.number}}</span>
                     </v-flex>
                     <v-flex xs9 class="text-xs-left" style="margin-bottom:-20px;">
                       <v-layout row wrap class="pb-2">

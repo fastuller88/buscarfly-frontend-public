@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-flex xs12 sm12 md12 lg11 xl11>
-      <el-alert v-if="!choosePayment" :closable="false" title="Selecciona la forma de pago" type="error">
+      <el-alert v-if="!choosePayment" :closable="false" :title="$t('no-payment-method')" type="error">
       </el-alert>
       <v-expansion-panel class="elevation-0" v-model="mehtodsPayment.active">
         <v-expansion-panel-content v-if="showIfExistMethod('paymentezbcopacifico')">
@@ -27,28 +27,28 @@
               <el-form :model="data" :rules="rulesDefault" :ref="mehtodsPayment[getIndexMehtod('paymentezbcopacifico')].value">
                 <v-layout row wrap>
                   <v-flex xs12 sm6 md6 lg6 pr-3 xl6>
-                    <span class="body-1 textpres2--text">Nombres</span>
+                    <span class="body-1 textpres2--text">{{ $t('card-name') }}</span>
                     <el-form-item prop="nombre">
                       <el-input v-model="data.nombre" style="width=100%" clearable>
                       </el-input>
                     </el-form-item>
                   </v-flex>
                   <v-flex xs12 sm6 md6 lg6 pr-3>
-                    <span class="body-1 textpres2--text">Apellidos</span>
+                    <span class="body-1 textpres2--text">{{ $t('card-last-name') }}</span>
                     <el-form-item prop="apellido">
                       <el-input v-model="data.apellido" clearable>
                       </el-input>
                     </el-form-item>
                   </v-flex>
                   <v-flex xs12 sm6 md6 lg6 pr-3 xl6>
-                    <span class="body-1 textpres2--text">Número de tarjeta</span>
+                    <span class="body-1 textpres2--text">{{ $t('card-number') }}</span>
                     <el-form-item prop="numeroTarjeta">
                       <el-input v-model.number="data.numeroTarjeta" clearable>
                       </el-input>
                     </el-form-item>
                   </v-flex>
                   <v-flex md2>
-                    <span class="body-1 textpres2--text">Expiración</span>
+                    <span class="body-1 textpres2--text">{{ $t('card-expire') }}</span>
                     <el-form-item prop="date">
                       <el-input placeholder="12/24" v-mask="'##/##'" v-model.number="data.date">
                       </el-input>
@@ -89,14 +89,14 @@
               <el-form :model="dataCacpeg" :rules="rulesCacpeg" :ref="mehtodsPayment[getIndexMehtod('cacpeg')].value">
                 <v-layout row wrap>
                   <v-flex xs12 sm6 md6 lg6 pr-3 xl6>
-                    <span class="body-1 textpres2--text">Nombre</span>
+                    <span class="body-1 textpres2--text">{{ $t('card-name') }}</span>
                     <el-form-item prop="name">
                       <el-input v-model="dataCacpeg.name" clearable>
                       </el-input>
                     </el-form-item>
                   </v-flex>
                   <v-flex md3>
-                    <span class="body-1 textpres2--text">Código</span>
+                    <span class="body-1 textpres2--text">{{ $t('code') }}</span>
                     <v-layout row wrap>
                       <v-flex xs6 pr-2>
                         <el-form-item prop="code">
@@ -133,7 +133,7 @@
               <el-form :model="dataJAzuay" :rules="rulesJAzuay" :ref="mehtodsPayment[getIndexMehtod('jazuay')].value">
                 <v-layout row wrap>
                   <v-flex md3>
-                    <span class="body-1 textpres2--text">Código</span>
+                    <span class="body-1 textpres2--text">{{ $t('code') }}</span>
                     <v-layout row wrap>
                       <v-flex xs6 pr-2>
                         <el-form-item prop="code">

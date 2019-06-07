@@ -75,10 +75,10 @@
               <v-flex xs12 class="text-xs-left mt-3" style="margin-bottom:-10px;" hidden-lg-and-up>
                 <v-layout row wrap>
                   <v-flex xs8 mt>
-                    <span class="caption textpres--text text-capitalize">Ruta: {{horario.tramo_corto}}</span>
+                    <span class="caption textpres--text text-capitalize">{{ $t('card-schedule-route') }}: {{horario.tramo_corto}}</span>
                   </v-flex>
                   <v-flex xs4 text-xs-right>
-                    <span class="textpres--text"><span class="strong font-weight-black">{{horario. amount_seats_unity - horario.amount_seats_booking}}</span> asientos <br />disponibles</span>
+                    <span class="textpres--text"><span class="strong font-weight-black">{{horario. amount_seats_unity - horario.amount_seats_booking}}</span> {{ $t('card-schedule-seats')}} <br />{{ $t('card-schedule-aviables')}}</span>
                   </v-flex>
                   <v-flex xs12 v-if="String(horario.prices.types[1].active) == String('false')">
                     <v-layout row wrap>
@@ -96,10 +96,10 @@
               <v-flex xs12 class="text-xs-left mt-3" style="margin-bottom:-10px;" hidden-md-and-down>
                 <v-layout row wrap>
                   <v-flex xs10 mt>
-                    <span class="caption textpres--text text-capitalize">Ruta: {{horario.tramo_corto}}</span>
+                    <span class="caption textpres--text text-capitalize">{{ $t('card-schedule-route') }}: {{horario.tramo_corto}}</span>
                   </v-flex>
                   <v-flex xs2 text-xs-right>
-                    <span class="subheading textpres--text"><span class="strong font-weight-black">{{horario. amount_seats_unity - horario.amount_seats_booking}}</span> asientos <br />disponibles</span>
+                    <span class="subheading textpres--text"><span class="strong font-weight-black">{{horario. amount_seats_unity - horario.amount_seats_booking}}</span> {{ $t('card-schedule-seats')}} <br />{{ $t('card-schedule-aviables')}}</span>
                   </v-flex>
                   <v-flex xs12 v-if="String(horario.prices.types[1].active) == String('false')">
                     <v-layout row wrap>
