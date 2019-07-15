@@ -1,5 +1,4 @@
 {
-    
     "menu-home": "PAGE PRINCIPALE",
     "menu-print" : "Imprimer les billets",
     "menu-partner" : "En partenariat avec",
@@ -49,7 +48,7 @@
     "review-details" : "Revoir les détails",
     "seat" : "siège",
     "select-seats" : "Sièges séleccionés",
-    "mssg-method-pay" : "SELECTIONEZ VOTRE FORME DE PAYEMENT",
+    "mssg-method-pay" : "SELECTIONEZ VOTRE MÉTHODE DE PAYEMENT",
     "mssg-send-email" : "Tes billets seront envoyés à",
     "pay-now" : "Payer maintenant",
     "terms" : "conditions d'utilisation et mentions légales",
@@ -83,7 +82,14 @@
     "passport":"Passeport",
     "identity-card":"Carte d'identité",
     "others":"Autres",
-    "no-payment-method":"Sélectionez une forme de payement"
+    "no-payment-method":"Sélectionez une forme de payement",
+
+    "required" : "Requis",
+    "max-50" : "Grandeur maximum 50 caractères",
+    "min-3" : "Grandeur maximum 50 caractères",
+    "error-email" : "e-mail invalide",
+    "info-ticket" : "Introduit ton numéro de réservation pour accéder à ton billet. Tu trouveras ton numéro de reservation dans l'e-mail de confirmation."
+
 
 
 }

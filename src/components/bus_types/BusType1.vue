@@ -76,7 +76,7 @@ export default {
   },
   methods: {
     hanlderReload(val) {
-      this.$emit("reload");
+      this.$emit("error");
     },
     updateViewTransport(value) {
       this.loading = value;

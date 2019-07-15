@@ -48,7 +48,7 @@
           </v-flex>
           <v-flex xs12>
             <blockquote class="blockquote mx-0 px-0 mb-5">
-              Buscarfly es la única plataforma de este ámbito que esté de libre uso para las compañías de transporte y que es totalmente gratuita. Es también el único sitio web de transporte que para que no te pierdas ninguna oportunidad de vivir algo nuevo, proponiéndote las próximas fiestas y eventos que hay a tu alrededor. Por fin, Buscarfly es el único en Latino América que te permite comparar todos los modos de transporte y precios en una sola búsqueda.
+              Buscarfly es la única plataforma de este ámbito que esté de libre uso para las compañías de transporte y que es totalmente gratuita. Es también el único sitio web de transporte que para que no te pierdas ninguna oportunidad de vivir algo nuevo, proponiéndote las próximas fiestas y eventos que hay a tu alrededor. 
             </blockquote>
           </v-flex>
         </v-layout>

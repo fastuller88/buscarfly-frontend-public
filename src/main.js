@@ -177,7 +177,7 @@ import {
   CheckboxButton,
   CheckboxGroup,
   Alert,
-  // Notification,
+  Notification,
   // MessageBox,
   Dropdown,
   DropdownMenu,
@@ -211,7 +211,7 @@ Vue.use(OptionGroup);
 
 // Vue.use(Loading.directive);
 // Vue.prototype.$alert = MessageBox.alert;
-// Vue.prototype.$notify = Notification;
+Vue.prototype.$notify = Notification;
 
 
 ////////

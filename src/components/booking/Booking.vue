@@ -749,6 +749,7 @@ export default {
       const formData = {
         tourId: this.idTour,
         track: this.tramo,
+        idTrack: this.idTrack,
         code: this.codeView,
         companyId: localStorage.getItem('companyId'),
         trackCities: this.tramoCities,
