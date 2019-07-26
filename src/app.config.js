@@ -6,18 +6,21 @@ var endpoint
 let url
 let server
 let serverTururuta
+let tokenBcf
 
 if (process.env.NODE_ENV === 'production') {
 	endpoint = 'https://buscarfly.com/api/'
 	url = 'https://buscarfly.com/'
 	server = 'https://buscarfly.com/'
 	serverTururuta = 'https://tururuta.com/'
+	tokenBcf = 'EXAMPLE_BCF_TOKEN_NOT_VALID'		
 } else {
 	endpoint = 'http://localhost:3001/lomodeboa/'
 	url = 'http://localhost:8081/'
 	server = 'http://localhost:3001'
 	//serverTururuta = 'https://tururuta.com'
 	serverTururuta = 'http://localhost:3001'
+	tokenBcf = 'EXAMPLE_BCF_TOKEN_NOT_VALID'	
 }
 
 export const URLWEB = url
@@ -59,4 +62,6 @@ export const KEY_TIMEZONEDB = 'EXAMPLE_VALUE_NOT_VALID'
 export const URL_TIMEZINEDB = 'https://api.timezonedb.com/'
 
 
-export const TOKEN_BCF = 'EXAMPLE_BCF_TOKEN_NOT_VALID'
+
+export const TOKEN_BCF = tokenBcf
+
