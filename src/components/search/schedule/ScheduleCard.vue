@@ -77,7 +77,7 @@
                   <v-flex xs8 mt>
                     <span class="caption textpres--text text-capitalize">{{ $t('card-schedule-route') }}: {{horario.tramo_corto}}</span>
                   </v-flex>
-                  <v-flex xs4 text-xs-right>
+                  <v-flex xs4 text-xs-right v-if="horario.unity">
                     <span class="textpres--text"><span class="strong font-weight-black">{{horario. amount_seats_unity - horario.amount_seats_booking}}</span> {{ $t('card-schedule-seats')}} <br />{{ $t('card-schedule-aviables')}}</span>
                   </v-flex>
                   <v-flex xs12 v-if="String(horario.prices.types[1].active) == String('false')">
@@ -98,8 +98,8 @@
                   <v-flex xs10 mt>
                     <span class="caption textpres--text text-capitalize">{{ $t('card-schedule-route') }}: {{horario.tramo_corto}}</span>
                   </v-flex>
-                  <v-flex xs2 text-xs-right>
-                    <span class="subheading textpres--text"><span class="strong font-weight-black">{{horario. amount_seats_unity - horario.amount_seats_booking}}</span> {{ $t('card-schedule-seats')}} <br />{{ $t('card-schedule-aviables')}}</span>
+                  <v-flex xs2 text-xs-right v-if="horario.unity">
+                    <span class="subheading textpres--text"><span class="strong font-weight-black">{{horario.amount_seats_unity - horario.amount_seats_booking}}</span> {{ $t('card-schedule-seats')}} <br />{{ $t('card-schedule-aviables')}}</span>
                   </v-flex>
                   <v-flex xs12 v-if="String(horario.prices.types[1].active) == String('false')">
                     <v-layout row wrap>

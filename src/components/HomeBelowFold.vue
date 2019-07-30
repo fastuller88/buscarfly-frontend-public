@@ -53,7 +53,7 @@
           </v-flex>
           <v-flex xs12 v-if="isLoadingAffiliates">
             <v-layout row wrap>
-              <v-flex xs3 v-for="(item, index) in 4" px-2>
+              <v-flex xs12 md3 v-for="(item, index) in 4" px-2>
                 <LoadingCard class="mx-auto"></LoadingCard>
               </v-flex>
             </v-layout>
@@ -61,8 +61,8 @@
             </v-flex>
           </v-flex>
           <v-flex xs12 md7 v-else>
-            <v-layout row wrap d-flex>
-              <v-flex xs6 md3 v-for="(item, index) in listValidCompanies" text-xs-center py-3>
+            <v-layout row wrap>
+              <v-flex xs6 md4 v-for="(item, index) in listValidCompanies" text-xs-center py-3>
                 <a>
                   <img height="34px" max-width="90px" :src="item.logo"  @click="gotoCompanySearch(item)"></img>
                 </a>
@@ -81,7 +81,7 @@
             </v-flex>
             <v-flex xs12 v-if="isLoadingNextTours">
               <v-layout row wrap>
-                <v-flex xs3 v-for="(item, index) in 4" px-2>
+                <v-flex md3 xs12 v-for="(item, index) in 4" px-2>
                   <LoadingCard class="mx-auto"></LoadingCard>
                 </v-flex>
               </v-layout>
