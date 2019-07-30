@@ -17,7 +17,7 @@
     "subheading-item2-text" : "Todos los tipos de transporte, horarios y ciudades en un mismo sitio",    
     "subheading-item3" : "Rápido",
     "subheading-item3-text" : "Compara y llega a tu destino con la mejor opción para ti",  
-    "section-companies-title" : "Empresas que confían en nosotros", 
+    "section-companies-title" : "Horarios por empresa", 
     "section-next-departures-title" : "Siguientes salidas",
     "section-companies-more" : "Ver más",
     "section-companies-today" : "HOY",
@@ -88,8 +88,9 @@
     "max-50" : "Tamaño máximo 50 caracteres",
     "min-3" : "Tamaño máximo 50 caracteres",
     "error-email" : "Formato incorrecto",
-    "info-ticket" : "Introduce tu número de reserva para acceder a tu boleto. Encontrarás tu número de reserva en el email de confirmación."
+    "info-ticket" : "Introduce tu número de reserva para acceder a tu boleto. Encontrarás tu número de reserva en el email de confirmación.",
 
 
+    "section-trips-title" : "Principales rutas de buses que te puede interesar"
 
 }

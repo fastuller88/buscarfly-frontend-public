@@ -4,12 +4,19 @@ import store from '../store'
 
 Vue.use(Router)
 
-const routerOptions = [{
+const routerOptions = [
+  {
     path: '/',
     meta: 'public',
     component: 'Home'
 
   },
+  {
+    path: '/bus/:departure/:arrival',
+    meta: 'public',
+    component: 'SearchTrips'
+
+  },  
   {
     path: '/company/features',
     meta: 'public',

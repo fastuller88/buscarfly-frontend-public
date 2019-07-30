@@ -49,7 +49,7 @@
       <div class="container-xl mx-auto ">
         <v-layout row wrap justify-left align-center>
           <v-flex xs12 md4 pb-3>
-            <p class="text-xs-left mb-3 textpres2--text title highlighted font-weight-black">{{ $t('section-companies-title') }}</p>
+            <p class="text-xs-left mb-3 textpres2--text headline highlighted font-weight-black">{{ $t('section-companies-title') }}</p>
           </v-flex>
           <v-flex xs12 v-if="isLoadingAffiliates">
             <v-layout row wrap>
@@ -61,10 +61,10 @@
             </v-flex>
           </v-flex>
           <v-flex xs12 md7 v-else>
-            <v-layout row wrap>
-              <v-flex xs6 md3 v-for="(item, index) in listValidCompanies" text-xs-center px-4>
+            <v-layout row wrap d-flex>
+              <v-flex xs6 md3 v-for="(item, index) in listValidCompanies" text-xs-center py-3>
                 <a>
-                  <img height="34px" max-width="90px" :src="item.logo" :lazy-src="`https://picsum.photos/10/6?image=5`" @click="gotoCompanySearch(item)"></img>
+                  <img height="34px" max-width="90px" :src="item.logo"  @click="gotoCompanySearch(item)"></img>
                 </a>
               </v-flex>
             </v-layout>
@@ -77,7 +77,7 @@
         <div class="container-xl mx-auto py-3">
           <v-layout row wrap justify-left align-center>
             <v-flex xs12 pb-3>
-              <p class="text-xs-left mb-3 textpres2--text title font-weight-black">{{ $t('section-next-departures-title') }}</p>
+              <p class="text-xs-left mb-3 textpres2--text headline font-weight-black">{{ $t('section-next-departures-title') }}</p>
             </v-flex>
             <v-flex xs12 v-if="isLoadingNextTours">
               <v-layout row wrap>
@@ -96,7 +96,7 @@
                       <v-img aspect-ratio="2" contain height="120" :src="item.company.logo+'?lazy'">
                         <v-expand-transition>
                           <div v-if="hover" class="d-flex transition-fast-in-fast-out textpres2 darken-3 v-card--reveal display-2 white--text" style="height: 100%;">
-                            {{item.prices.currency.symbol}} {{item.prices.types[0].types.adult}}
+                            {{item.prices.currency.symbol}} {{item.prices.types[0].types.adult.value}}
                           </div>
                         </v-expand-transition>
                       </v-img>
@@ -122,6 +122,23 @@
         </div>
       </v-container>
     </section>
+    <section class="affiliates py-5">
+      <div class="container-xl mx-auto ">
+        <v-layout row wrap justify-left align-center>
+          <v-flex xs12 md12 pb-3>
+            <p class="text-xs-left mb-3 textpres2--text headline highlighted font-weight-black">{{ $t('section-trips-title') }}</p>
+          </v-flex>
+
+          <v-flex xs12 md4 v-for="trip in trips">
+            <p class="text-xs-left textpres2--text title font-weight-bold">
+              <router-link :to="getLinkTrip(trip)">
+              De {{trip.departure.city}} a {{trip.arrival.city}} 
+              </router-link>
+            </p>
+          </v-flex>          
+        </v-layout>
+      </div>
+    </section>    
     <section class="start color-caja-infocom-public">
       <v-container fluid>
         <v-layout row wrap align-center justify-center fill-heigh>
@@ -304,6 +321,7 @@ export default {
       urlFiestas: './static/img/img_fiestas/',
       ciudad: '',
       canton: '',
+      trips: [],
       popularCities: [
         // { nombre: "Cuenca", img: 'cuenca2.jpg', ciudad: "Cuenca, Ecuador" },
         { nombre: "Quito", img: 'quito4.jpg', ciudad: "Quito, Ecuador" },
@@ -318,6 +336,9 @@ export default {
     }
   },
   methods: {
+    getLinkTrip(trip){
+      return trip.type + '/' + trip.departure.city + '/'+ trip.arrival.city 
+    },
     gotoCompanySearch(item) {
       let link = item.domain;
       this.$router.push(link);
@@ -362,6 +383,22 @@ export default {
         });
       }
     },
+    getTrips() {
+      HTTP.get('buscarfly/trips', {
+          headers: {
+            Authorization: 'Bearer ' + TOKEN_BCF
+          }
+        })
+        .then(res => {
+          console.log(res.data)
+          this.trips = res.data;
+         
+        })
+        .catch(e => {
+          console.log(e)
+        })
+
+    },    
     getCompanies() {
       this.isLoadingAffiliates = true;
       axios.get(this.serviceTour.url_service + 'global/list/companies', this.config)
@@ -432,6 +469,7 @@ export default {
           }
           this.getCompanies();
           this.getNextTours();
+         
         })
         .catch(e => {
           console.log(e)
@@ -441,6 +479,7 @@ export default {
   },
   created() {
     this.getServiceTours();
+    this.getTrips();
 
 
 
