@@ -28,7 +28,7 @@
                     <!-- <span class="caption mr-1">Precio por {{adultos}} adulto</span> -->
                     <!-- <v-icon size="20px">person</v-icon> -->
                     <!-- <span class="body-1 ml-2 mr-1">$</span> -->
-                    <span class="headline font-weight-black textpres--text">{{currency}} {{horario.prices.types[0].types.adult * adultos}}</span>
+                    <span class="headline font-weight-black textpres--text">{{currency}} {{horario.prices.types[0].types.adult.value * adultos}}</span>
                   </v-flex>                  
                   <v-flex xs6 py-0 align-center>
                      <span class="subheading font-weight-thin textpres--text">{{horario.lugar_origen.county }}</span>
@@ -67,7 +67,7 @@
                     <!-- <span class="caption mr-1">Precio por {{adultos}} adulto</span> -->
                     <!-- <v-icon size="20px">person</v-icon> -->
                     <!-- <span class="body-1 ml-2 mr-1">$</span> -->
-                    <span class="title font-weight-black textpres--text">{{currency}} {{horario.prices.types[0].types.adult * adultos}}</span>
+                    <span class="title font-weight-black textpres--text">{{currency}} {{horario.prices.types[0].types.adult.value * adultos}}</span>
                   </v-flex>
                 </v-layout>
               </v-flex>
