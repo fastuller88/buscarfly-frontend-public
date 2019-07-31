@@ -111,7 +111,7 @@
                         </div>
                         <div class="font-weight-light textpres2--text subheading mb-2 mt-0 pt-0">{{item.departure}}<v-icon small color="textpres2">directions_bus</v-icon> {{ getTimeArrived(item.arrival_time) }}</div>
                         <h3 class="title font-weight-light textpres2--text mb-2">{{item.tramo}}</h3>
-                        <el-button small class="my-0 py-0" @click="goToSearchCompany(item)" type="text">{{ $t('section-companies-more') }}</el-button>
+                        <el-button small class="my-0 py-0" @click="gotoCompanySearch(item.company)" type="text">{{ $t('section-companies-more') }}</el-button>
                       </v-card-text>
                     </v-card>
                   </v-hover>
@@ -340,6 +340,7 @@ export default {
       return trip.type + '/' + trip.departure.city + '/'+ trip.arrival.city 
     },
     gotoCompanySearch(item) {
+      console.log(item)
       let link = item.domain;
       this.$router.push(link);
 
