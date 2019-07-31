@@ -7,34 +7,23 @@ Vue.use(Router)
 const routerOptions = [
   {
     path: '/',
-    meta: 'public',
+    meta: {scoped: 'public', title: 'Boletos de bus y buseta online', build: false},
     component: 'Home'
 
   },
   {
     path: '/bus/:departure/:arrival',
-    meta: 'public',
-    component: 'SearchTrips'
+    meta: {scoped: 'public', title: 'Buses de', build: true, type: 'trip'},
+    component: 'SearchTrips',
 
   },  
   {
-    path: '/company/features',
-    meta: 'public',
-    component: 'Features'
-
-  },
-  {
-    path: '/company/infocom',
-    meta: 'public',
-    component: 'InfoCompanies'
-  },
-  {
     path: '/:domain',
-    meta: 'public',
+    meta: {scoped: 'public', title: 'Boletos de bus online', build: true, type: 'domain'},
     component: 'search/schedule/SearchSchedule',
     name: 'search'
 
-  },
+  }, 
   {
     path: '/:company/booking/tour/:idTour/track/:idTrack',
     component: 'booking/Booking',
@@ -47,7 +36,7 @@ const routerOptions = [
   },
   {
     path: '/company/about-us',
-    meta: 'both',
+    meta: {scoped: 'both', title: 'Acerca de nosotros', build: false},
     component: 'we/AboutUs2'
   },
   {
@@ -59,11 +48,12 @@ const routerOptions = [
     meta: 'both',
     component: 'we/Politics'
   },
-  {
-    path: '/search/origen/:lugar_desde/destino/:lugar_destino/fsalida/:fecha_salida/' +
-      'isvuelta/:isvuelta/fvuelta/:fecha_vuelta/adultos/:adultos/manana/:ismanana/tarde/:istarde/noche/:isnoche',
-    component: 'search/schedule/SearchSchedule'
-  },
+  // {
+  //   path: '/search/origen/:lugar_desde/destino/:lugar_destino/fsalida/:fecha_salida/' +
+  //     'isvuelta/:isvuelta/fvuelta/:fecha_vuelta/adultos/:adultos/manana/:ismanana/tarde/:istarde/noche/:isnoche',
+  //   component: 'search/schedule/SearchSchedule',
+  //   meta: {scoped: 'public', title: 'Viajes', build: false},
+  // },
   {
     path: '/booking/find',
     component: 'ticket/Tickets',

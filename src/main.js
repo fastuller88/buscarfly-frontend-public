@@ -55,7 +55,7 @@ import Vuetify, {
 import { Ripple } from 'vuetify/lib/directives'
 
 Vue.use(Vuetify, {
-    iconfont: 'fa',
+  iconfont: 'fa',
   theme: {
     primaryold: '#431195',
     primary: '#304dc6',
@@ -318,11 +318,30 @@ const i18n = new VueI18n({
 
 router.beforeEach(function(to, from, next) {
   let path = to.path
+  let params = to.params
+  let title = ''
+  const brand = ' | Buscarfly'
+
+
   let resolved = router.resolve(path)
-  document.title = path.slice(1, path.length)
+  if (to.meta.build) {
+    if (to.meta.type == 'trip') {
+      const departure = params.departure
+      const arrival = params.arrival
+      title = to.meta.title + ' ' + departure + ' a ' + arrival
+    }else{
+      const domain = params.domain
+      title = domain == 'results' ? 'Viajes' : capitalizeFirstLetter(domain) + ': ' + to.meta.title
+    }
+
+  } else {
+    title = to.meta.title || path.slice(1, path.length)
+  }
+
+  document.title = title + brand
+
   window.scrollTo(0, 0)
   next()
-
 
 })
 
@@ -341,7 +360,7 @@ new Vue({
 
 // Hot updates
 if (module.hot) {
-  module.hot.accept(['./locales/es.json','./locales/en.json', './locales/fr.json'], function () {
+  module.hot.accept(['./locales/es.json', './locales/en.json', './locales/fr.json'], function() {
     i18n.setLocaleMessage('es', require('./locales/es.json'))
     i18n.setLocaleMessage('en', require('./locales/en.json'))
     i18n.setLocaleMessage('fr', require('./locales/fr.json'))
@@ -349,4 +368,6 @@ if (module.hot) {
   })
 }
 
-
+function capitalizeFirstLetter(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+}

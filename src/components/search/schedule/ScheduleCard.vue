@@ -15,9 +15,9 @@
                     <span class="headline textpres--text  font-weight-black">{{ horario.departure }}</span>
                     <span class="duration">
                       <span class="separator-duration"></span>
-                        {{horario.duracion_horas}}h{{horario.duracion_minutos}}
-                        <span class="separator-duration"></span>
-                      </span>
+                      {{horario.duracion_horas}}h{{horario.duracion_minutos}}
+                      <span class="separator-duration"></span>
+                    </span>
                     </span>
                   </v-flex>
                   <v-flex xs4 align-center py-0 align-center>
@@ -29,15 +29,13 @@
                     <!-- <v-icon size="20px">person</v-icon> -->
                     <!-- <span class="body-1 ml-2 mr-1">$</span> -->
                     <span class="headline font-weight-black textpres--text">{{currency}} {{horario.prices.types[0].types.adult.value * adultos}}</span>
-                  </v-flex>                  
+                  </v-flex>
                   <v-flex xs6 py-0 align-center>
-                     <span class="subheading font-weight-thin textpres--text">{{horario.lugar_origen.county }}</span>
+                    <span class="subheading font-weight-thin textpres--text">{{horario.lugar_origen.county }}</span>
                   </v-flex>
                   <v-flex xs4 py-0 align-center>
                     <span class="subheading font-weight-thin textpres--text">{{horario.lugar_destino.county }}</span>
-                  </v-flex>                  
-
-
+                  </v-flex>
                 </v-layout>
               </v-flex>
               <!-- ********************** version phone ******************** -->
@@ -47,9 +45,9 @@
                     <span class="title textpres--text  font-weight-black">{{ horario.departure }}</span>
                     <span class="duration">
                       <span class="separator-duration"></span>
-                        {{horario.duracion_horas}}h{{horario.duracion_minutos}}
-                        <span class="separator-duration"></span>
-                      </span>
+                      {{horario.duracion_horas}}h{{horario.duracion_minutos}}
+                      <span class="separator-duration"></span>
+                    </span>
                     </span>
                   </v-flex>
                   <v-flex xs6 align-center py-0 align-center>
@@ -57,12 +55,11 @@
                     <!-- <span class="subheading font-weight-thin textpres--text">{{horario.lugar_destino.county }}</span><br /> -->
                   </v-flex>
                   <v-flex xs6 py-0 align-center>
-                     <span class="subheading font-weight-thin textpres--text">{{horario.lugar_origen.county }}</span>
+                    <span class="subheading font-weight-thin textpres--text">{{horario.lugar_origen.county }}</span>
                   </v-flex>
                   <v-flex xs4 py-0 align-center>
                     <span class="subheading font-weight-thin textpres--text">{{horario.lugar_destino.county }}</span>
-                  </v-flex>                  
-
+                  </v-flex>
                   <v-flex xs2 class="text-xs-right" py-0 align-center>
                     <!-- <span class="caption mr-1">Precio por {{adultos}} adulto</span> -->
                     <!-- <v-icon size="20px">person</v-icon> -->
@@ -91,7 +88,7 @@
                     </v-layout>
                   </v-flex>
                 </v-layout>
-              </v-flex>              
+              </v-flex>
               <!-- ********************** version web ******************** -->
               <v-flex xs12 class="text-xs-left mt-3" style="margin-bottom:-10px;" hidden-md-and-down>
                 <v-layout row wrap>
@@ -157,16 +154,22 @@ export default {
     },
     goToBooking() {
       if (String(this.horario.prices.types[1].active) == String("true")) {
-        const idTour = this.horario.idTour;
-        const idTrack = this.horario.id;
-        console.log(this.horario)
-        const domain = this.company ? this.company.domain : this.horario.company.domain;
-        this.$router.push(domain + `/booking/tour/${idTour}/track/${idTrack}`);
+        if (this.horario.company.web_shop == '') {
+          const idTour = this.horario.idTour;
+          const idTrack = this.horario.id;
+          console.log(this.horario)
+          const domain = this.company ? this.company.domain : this.horario.company.domain;
+          this.$router.push(domain + `/booking/tour/${idTour}/track/${idTrack}`);
+        }else{
+          // this.$router.go(this.horario.company.web_shop)
+          window.location = this.horario.company.web_shop
+        }
+
       }
     }
   },
   mounted() {
-    console.log(this.company)
+    console.log(this.horario)
     this.currency = this.horario.prices.currency.symbol;
     this.companyId = localStorage.getItem('companyId');
   },
