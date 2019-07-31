@@ -316,6 +316,7 @@ export default {
   props: ["lugar_salida", "lugar_llegada"],
   data() {
     return {
+      keyAll: 0,
       showSearch: false,
       isLoadingPlaces: false,
       listServiceTours: [],
@@ -412,10 +413,13 @@ export default {
   },
   watch: {
     $route(to, from) {
-      if (to.query.departure)
+      if (to.query.departure && from.fullPath != '/results?dialog=true')
         this.buscar();
       else
         this.clear();
+    },
+    seleccionado_lugar_desde(val){
+      console.log(val)
     },
     search_desde(val) {
       val && this.querySelectionsDesde(val)
@@ -550,7 +554,7 @@ export default {
       }
     },
     buscarForCompany() {
-      //console.log("buscando lugares de una company")
+      console.log("buscando lugares de una company")
       clearInterval(this.$options.interval)
       this.$options.interval = setInterval(this.log, 60000)
       this.isLoading = true;
@@ -618,7 +622,7 @@ export default {
 
     },
     buscarAll() {
-      //console.log("Buscar en todas las companies")
+      console.log("Buscar en todas las companies")
       clearInterval(this.$options.interval)
       this.$options.interval = setInterval(this.log, 60000)
       this.isLoading = true;
@@ -710,9 +714,11 @@ export default {
 
     },
     handleSelectOrigin(item) {
+      console.log(item)
       this.placeOriginSelected = item
     },
     handleSelectFinish(item) {
+      console.log(item)
       this.placeFinishSelected = item
     },
     createFilter(queryString) {
@@ -822,6 +828,7 @@ export default {
       }
     },
     loadData() {
+      console.log("load data")
       axios.get(this.serviceTour.url_service + 'company/places/domain/' + this.domain, this.config)
         .then(response => {
           //console.log(response)
