@@ -128,11 +128,11 @@ const webpackConfig = merge(baseWebpackConfig, {
       to: config.build.assetsSubDirectory,
       ignore: ['.*']
     }]),
-    new PrerenderSpaPlugin(
+    new PrerenderSpaPlugin({
       // Path to compiled app
-      path.join(__dirname, '../../dist'),
+      staticDir: path.join(__dirname, '../../dist'),
       // List of endpoints you wish to prerender
-      [ '/', 
+      routes: [ '/', 
         '/company/about-us',
         '/bus/Cuenca/Quito',
         '/bus/Quito/Cuenca',
@@ -145,8 +145,9 @@ const webpackConfig = merge(baseWebpackConfig, {
         '/bus/Guayaquil/Olon',
         '/bus/Baños/Cuenca',
         '/bus/Cuenca/Baños'
-      ]
-    ),       
+      ],
+      headless: true
+    }),       
     // new HtmlCriticalPlugin({
     //   base: path.join(path.resolve(__dirname), '../dist/'),
     //   src: 'index.html',
