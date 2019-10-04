@@ -48,7 +48,7 @@
     <section class="affiliates py-5">
       <div class="container-xl mx-auto ">
         <v-layout row wrap justify-left align-center>
-          <v-flex xs12 md4 pb-3>
+          <v-flex xs12 md3 pb-3>
             <p class="text-xs-left mb-3 textpres2--text headline highlighted font-weight-black">{{ $t('section-companies-title') }}</p>
           </v-flex>
           <v-flex xs12 v-if="isLoadingAffiliates">
@@ -60,7 +60,7 @@
             <v-flex xs3 v-for="item in 4" px-2>
             </v-flex>
           </v-flex>
-          <v-flex xs12 md7 v-else>
+          <v-flex xs12 md9 v-else>
             <v-layout row wrap>
               <v-flex xs6 md4 v-for="(item, index) in listValidCompanies" text-xs-center py-3>
                 <a>
@@ -130,7 +130,7 @@
           </v-flex>
 
           <v-flex xs12 md4 v-for="trip in trips">
-            <p class="text-xs-left textpres2--text title font-weight-bold">
+            <p class="text-xs-left textpres2--text title">
               <router-link :to="getLinkTrip(trip)">
               De {{trip.departure.city}} a {{trip.arrival.city}} 
               </router-link>

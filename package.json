@@ -78,6 +78,7 @@
     "portfinder": "^1.0.13",
     "postcss-import": "^11.1.0",
     "postcss-loader": "^2.1.4",
+    "prerender-spa-plugin": "^3.4.0",
     "prettier-eslint": "^8.8.2",
     "rimraf": "^2.6.0",
     "sass-loader": "^7.1.0",

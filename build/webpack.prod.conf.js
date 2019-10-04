@@ -12,6 +12,7 @@ const OptimizeCSSPlugin = require('optimize-css-assets-webpack-plugin')
 const UglifyJsPlugin = require('uglifyjs-webpack-plugin')
 const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin
 const HtmlCriticalPlugin = require("html-critical-webpack-plugin");
+const PrerenderSpaPlugin = require('prerender-spa-plugin')
 
 
 const env = require('../config/prod.env')
@@ -42,7 +43,7 @@ const webpackConfig = merge(baseWebpackConfig, {
   plugins: [
     // http://vuejs.github.io/vue-loader/en/workflow/production.html
     // new ExtractTextPlugin({ filename: 'style.css' }),
-    // new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/),
+    // new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/),  
     new BundleAnalyzerPlugin(),
     new webpack.DefinePlugin({
       'process.env': env
@@ -127,6 +128,25 @@ const webpackConfig = merge(baseWebpackConfig, {
       to: config.build.assetsSubDirectory,
       ignore: ['.*']
     }]),
+    new PrerenderSpaPlugin(
+      // Path to compiled app
+      path.join(__dirname, '../../dist'),
+      // List of endpoints you wish to prerender
+      [ '/', 
+        '/company/about-us',
+        '/bus/Cuenca/Quito',
+        '/bus/Quito/Cuenca',
+        '/bus/Cuenca/Guayaquil',
+        '/bus/Guaquil/Cuenca',
+        '/bus/Quito/Mindo',
+        '/bus/Mindo/Quito',
+        '/bus/Guayaquil/Montañita',
+        '/bus/Montañita/Guayaquil',
+        '/bus/Guayaquil/Olon',
+        '/bus/Baños/Cuenca',
+        '/bus/Cuenca/Baños'
+      ]
+    ),       
     // new HtmlCriticalPlugin({
     //   base: path.join(path.resolve(__dirname), '../dist/'),
     //   src: 'index.html',
