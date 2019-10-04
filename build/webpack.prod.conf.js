@@ -145,8 +145,7 @@ const webpackConfig = merge(baseWebpackConfig, {
         '/bus/Guayaquil/Olon',
         '/bus/Baños/Cuenca',
         '/bus/Cuenca/Baños'
-      ],
-      headless: true
+      ]
     }),       
     // new HtmlCriticalPlugin({
     //   base: path.join(path.resolve(__dirname), '../dist/'),
