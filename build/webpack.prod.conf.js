@@ -68,13 +68,11 @@ const webpackConfig = merge(baseWebpackConfig, {
       allChunks: true,
     }),   
     new PurgecssPlugin({
-      paths = glob.sync(
-        [
-          path.join(__dirname, '../src/**/*.vue'),
-          path.join(__dirname, '../index.html'),
-          path.join(__dirname, '../node_modules/vuetify/src/**/*.js'),
-        ]
-      ).filter(function(f) { return !/\/$/.test(f); })
+      paths: glob.sync([
+        path.join(__dirname, '../src/**/*.vue'),
+        path.join(__dirname, '../index.html'),
+        path.join(__dirname, '../node_modules/vuetify/src/**/*.js'),
+      ]).filter(function(f) { return !/\/$/.test(f); })       
     }),           
     // Compress extracted CSS. We are using this plugin so that possible
     // duplicated CSS from different components can be deduped.
