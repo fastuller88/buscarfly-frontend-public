@@ -14,7 +14,7 @@ const routerOptions = [
   },
   {
     path: '/bus/:departure/:arrival',
-    meta: {scoped: 'public', title: 'Buses de', build: true, type: 'trip'},
+    meta: {scoped: 'public', title: 'Bus de', build: true, type: 'trip'},
     component: 'SearchTrips',
 
   },  
@@ -43,11 +43,11 @@ const routerOptions = [
   },
   {
     path: '/company/terms',
-    meta: 'both',
+    meta: {scoped: 'both', title: 'Términos y condiciones', build: false},
     component: 'we/Terms'
   }, {
     path: '/company/privacy',
-    meta: 'both',
+    meta: {scoped: 'both', title: 'Polítcas de privacidad', build: false},
     component: 'we/Politics'
   },
   // {
