@@ -5,6 +5,7 @@ import VueResource from 'vue-resource'
 import App from './App'
 import router from './router'
 import store from './store'
+// import VueMeta from 'vue-meta'
 import '@fortawesome/fontawesome-free/css/all.css'
 
 //////vuetify////////////
@@ -320,7 +321,7 @@ router.beforeEach(function(to, from, next) {
   let path = to.path
   let params = to.params
   let title = ''
-  const brand = ' | Buscarfly'
+  const brand = ' - Pasajes en bus, precios y horarios | Buscarfly'
 
 
   let resolved = router.resolve(path)
@@ -356,6 +357,12 @@ new Vue({
   components: { App },
   template: '<App/>'
 })
+
+
+// Vue.use(VueMeta, {
+//   // optional pluginOptions
+//   refreshOnceOnNavigation: true
+// })
 
 
 // Hot updates

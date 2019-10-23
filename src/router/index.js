@@ -7,7 +7,8 @@ Vue.use(Router)
 const routerOptions = [
   {
     path: '/',
-    meta: {scoped: 'public', title: 'Boletos de bus y buseta online', build: false},
+    // meta: {scoped: 'public', title: 'Boletos de bus y buseta online', build: false},
+    meta: {scoped: 'public', title: 'Pasajes en bus, precios y horarios online', build: false},
     component: 'Home'
 
   },
@@ -19,7 +20,8 @@ const routerOptions = [
   },  
   {
     path: '/:domain',
-    meta: {scoped: 'public', title: 'Boletos de bus online', build: true, type: 'domain'},
+    // meta: {scoped: 'public', title: 'Boletos de bus online', build: true, type: 'domain'},
+    meta: {scoped: 'public', title: 'Pasajes en bus, precios y horarios online', build: true, type: 'domain'},
     component: 'search/schedule/SearchSchedule',
     name: 'search'
 

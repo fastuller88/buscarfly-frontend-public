@@ -12,7 +12,7 @@
           </v-flex>
           <v-flex xs12 sm6 lg8 md7 xl8 hidden-xs-only mt-5 pt-5 pl-2 pr-3 text-xs-center>
             <div class="mt-5 pt-5 radius">
-              <span class="display-3 white--text  text-xs-center font-weight-bold text-tit">{{ $t('title') }} de  Cuenca a Quito</span>
+              <span class="display-3 white--text  text-xs-center font-weight-bold text-tit">{{ $t('title') }} de  {{$route.params.departure}} a {{this.$route.params.arrival}}</span>
             </div>
 
           </v-flex>

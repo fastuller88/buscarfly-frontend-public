@@ -162,7 +162,7 @@ export default {
           this.$router.push(domain + `/booking/tour/${idTour}/track/${idTrack}`);
         }else{
           // this.$router.go(this.horario.company.web_shop)
-          window.location = this.horario.company.web_shop
+          window.open(this.horario.company.web_shop, '_blank')
         }
 
       }

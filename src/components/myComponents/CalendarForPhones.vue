@@ -6,7 +6,7 @@
     <div v-else>
       <v-menu lazy :close-on-content-click="true" v-model="menuDate" transition="scale-transition" offset-y full-width :nudge-right="40" max-width="290px" min-width="290px">
         <v-text-field outline single-line hide-details readonly slot="activator" class="elevation-0" v-model="dateFormatted" :prepend-inner-icon="prepend"></v-text-field>
-        <v-date-picker color="textpre2" :min="minDate" v-model="date" :locale="$i18n.locale" no-title scrollable actions>
+        <v-date-picker color="textpres2" :min="minDate" v-model="date" :locale="$i18n.locale" no-title scrollable actions>
         </v-date-picker>
       </v-menu>
     </div>

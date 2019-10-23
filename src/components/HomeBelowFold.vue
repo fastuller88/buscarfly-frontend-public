@@ -48,7 +48,7 @@
     <section class="affiliates py-5">
       <div class="container-xl mx-auto ">
         <v-layout row wrap justify-left align-center>
-          <v-flex xs12 md3 pb-3>
+          <v-flex xs12 md12 pb-3>
             <p class="text-xs-left mb-3 textpres2--text headline highlighted font-weight-black">{{ $t('section-companies-title') }}</p>
           </v-flex>
           <v-flex xs12 v-if="isLoadingAffiliates">
@@ -60,9 +60,9 @@
             <v-flex xs3 v-for="item in 4" px-2>
             </v-flex>
           </v-flex>
-          <v-flex xs12 md9 v-else>
+          <v-flex xs12 md12 v-else>
             <v-layout row wrap>
-              <v-flex xs6 md4 v-for="(item, index) in listValidCompanies" text-xs-center py-3>
+              <v-flex xs6 md3 v-for="(item, index) in listValidCompanies" text-xs-center py-3>
                 <a>
                   <img height="34px" max-width="90px" :src="item.logo"  @click="gotoCompanySearch(item)"></img>
                 </a>
@@ -72,7 +72,7 @@
         </v-layout>
       </div>
     </section>
-    <section class="py-5 gris5">
+<!--     <section class="py-5 gris5">
       <v-container grid-list-lg>
         <div class="container-xl mx-auto py-3">
           <v-layout row wrap justify-left align-center>
@@ -121,8 +121,8 @@
           </v-layout>
         </div>
       </v-container>
-    </section>
-    <section class="affiliates py-5">
+    </section> -->
+    <section class="affiliates py-5" >
       <div class="container-xl mx-auto ">
         <v-layout row wrap justify-left align-center>
           <v-flex xs12 md12 pb-3>
@@ -469,7 +469,7 @@ export default {
             }
           }
           this.getCompanies();
-          this.getNextTours();
+          // this.getNextTours();
          
         })
         .catch(e => {
