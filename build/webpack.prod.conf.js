@@ -16,8 +16,6 @@ const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPl
 const HtmlCriticalPlugin = require("html-critical-webpack-plugin");
 const PrerenderSpaPlugin = require('prerender-spa-plugin')
 
-
-
 const env = require('../config/prod.env')
 
 const webpackConfig = merge(baseWebpackConfig, {
@@ -69,6 +67,13 @@ const webpackConfig = merge(baseWebpackConfig, {
       // increasing file size: https://github.com/vuejs-templates/webpack/issues/1110
       allChunks: true,
     }),   
+    new PurgecssPlugin({
+      paths: glob.sync([
+        path.join(__dirname, '../index.html'),
+        path.join(__dirname, '../**/*.vue'),
+        path.join(__dirname, '../src/**/*.js')
+      ])
+    }),           
     // Compress extracted CSS. We are using this plugin so that possible
     // duplicated CSS from different components can be deduped.
     new OptimizeCSSPlugin({
@@ -150,13 +155,7 @@ const webpackConfig = merge(baseWebpackConfig, {
         '/bus/Cuenca/Baños'
       ]
     }),    
-    new PurgecssPlugin({
-      paths: glob.sync([
-        path.join(__dirname, './../src/index.html'),
-        path.join(__dirname, './../**/*.vue'),
-        path.join(__dirname, './../src/**/*.js')
-      ])
-    }),           
+
     // new HtmlCriticalPlugin({
     //   base: path.join(path.resolve(__dirname), '../dist/'),
     //   src: 'index.html',
