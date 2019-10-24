@@ -231,6 +231,7 @@ import Logo from "../../../static/img/icons/buscarfly.vue"
 import SelectForPhones from '../myComponents/SelectForPhones'
 import CalendarForPhones from '../myComponents/CalendarForPhones'
 import moment from 'moment';
+import { _ } from 'underscore';
 
 export default {
   components: {
@@ -324,7 +325,7 @@ export default {
       let aux = this.seleccionado_lugar_desde;
       this.seleccionado_lugar_desde = this.seleccionado_lugar_hasta;
       this.seleccionado_lugar_hasta = aux;
-    },      
+    },
     querySelectionsDesde(v) {
 
       // console.log(v)
@@ -398,6 +399,40 @@ export default {
           console.log(e)
         })
     },
+    getSiteMapCompost(link) {
+      return `<url><loc>https://www.buscarfly.com/${link}</loc><lastmod>2019-10-24T17:00:00+00:00</lastmod></url>`
+
+    },
+    createLinks() {
+      return new Promise((resolve, reject) => {
+        let combination = []
+        let siteMap = []
+        _.each(this.resultado_lugares, departure => {
+          _.each(this.resultado_lugares, arrival => {
+            if (departure.name !== arrival.name) {
+              let ori = departure.name
+              let dest = arrival.name
+              ori = ori.split(' ').join('%20')
+              dest = dest.split(' ').join('%20')
+              let link = "'/bus/" + ori + "/" + dest+ "'"
+              combination.push(link)
+              siteMap.push(this.getSiteMapCompost(link))
+              if (this.resultado_lugares.indexOf(arrival) + 1 == this.resultado_lugares.length) {
+                resolve({link:combination, siteMap: siteMap})
+              }
+            }
+          })
+        })
+      });
+    },
+    async processCreateLinks(){
+      let result = await this.createLinks();
+      // result = JSON.parse(result.link)
+      console.log(result)
+      var FileSaver = require('file-saver');
+      var blob = new Blob([result.link], {type: "text/plain;charset=utf-8"});
+      FileSaver.saveAs(blob, "hello world.txt");      
+    },
     loadPlaces() {
       this.isLoadingPlaces = true;
       // console.log("places");
@@ -417,6 +452,8 @@ export default {
           if (localStorage.getItem('seleccionado_lugar_hasta')) {
             this.seleccionado_lugar_hasta = JSON.parse(localStorage.getItem('seleccionado_lugar_hasta'));
           }
+          this.processCreateLinks()
+          
         })
         .catch(e => {
           console.log(e);
@@ -475,4 +512,5 @@ export default {
 .v-icon {
   -webkit-transition: none ! important;
 }
+
 </style>

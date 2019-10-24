@@ -62,17 +62,21 @@
           </v-flex>
           <v-flex xs12 md12 v-else>
             <v-layout row wrap>
-              <v-flex xs6 md3 v-for="(item, index) in listValidCompanies" text-xs-center py-3>
-                <a>
+              <v-flex xs6 md4 v-for="(item, index) in listValidCompanies" text-xs-center>
+                <!--                 <a>
                   <img height="34px" max-width="90px" :src="item.logo"  @click="gotoCompanySearch(item)"></img>
-                </a>
+                </a> -->
+                <p class="text-xs-left textpres2--text title">
+                  <!-- <router-link :to="getLinkTrip(trip)"> -->
+                  <router-link :to="item.domain">{{item.name}}</router-link>
+                </p>
               </v-flex>
             </v-layout>
           </v-flex>
         </v-layout>
       </div>
     </section>
-<!--     <section class="py-5 gris5">
+    <!--     <section class="py-5 gris5">
       <v-container grid-list-lg>
         <div class="container-xl mx-auto py-3">
           <v-layout row wrap justify-left align-center>
@@ -122,23 +126,22 @@
         </div>
       </v-container>
     </section> -->
-    <section class="affiliates py-5" >
+    <section class="affiliates py-5">
       <div class="container-xl mx-auto ">
         <v-layout row wrap justify-left align-center>
           <v-flex xs12 md12 pb-3>
             <p class="text-xs-left mb-3 textpres2--text headline highlighted font-weight-black">{{ $t('section-trips-title') }}</p>
           </v-flex>
-
           <v-flex xs12 md4 v-for="trip in trips">
             <p class="text-xs-left textpres2--text title">
               <router-link :to="getLinkTrip(trip)">
-              De {{trip.departure.city}} a {{trip.arrival.city}} 
+                Bus de {{trip.departure.city}} a {{trip.arrival.city}}
               </router-link>
             </p>
-          </v-flex>          
+          </v-flex>
         </v-layout>
       </div>
-    </section>    
+    </section>
     <section class="start color-caja-infocom-public">
       <v-container fluid>
         <v-layout row wrap align-center justify-center fill-heigh>
@@ -336,9 +339,9 @@ export default {
     }
   },
   methods: {
-    getLinkTrip(trip){
-      return trip.type + '/' + trip.departure.city + '/'+ trip.arrival.city 
-    },
+    getLinkTrip(trip) {
+      return trip.type + '/' + trip.departure.city + '/' + trip.arrival.city
+    },  
     gotoCompanySearch(item) {
       console.log(item)
       let link = item.domain;
@@ -393,13 +396,13 @@ export default {
         .then(res => {
           console.log(res.data)
           this.trips = res.data;
-         
+
         })
         .catch(e => {
           console.log(e)
         })
 
-    },    
+    },
     getCompanies() {
       this.isLoadingAffiliates = true;
       axios.get(this.serviceTour.url_service + 'global/list/companies', this.config)
@@ -470,7 +473,7 @@ export default {
           }
           this.getCompanies();
           // this.getNextTours();
-         
+
         })
         .catch(e => {
           console.log(e)
@@ -480,7 +483,7 @@ export default {
   },
   created() {
     this.getServiceTours();
-    this.getTrips();
+    // this.getTrips();
 
 
 

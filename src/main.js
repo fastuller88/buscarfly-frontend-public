@@ -332,7 +332,7 @@ router.beforeEach(function(to, from, next) {
       title = to.meta.title + ' ' + departure + ' a ' + arrival
     }else{
       const domain = params.domain
-      title = domain == 'results' ? 'Viajes' : capitalizeFirstLetter(domain) + ': ' + to.meta.title
+      title = domain == 'results' ? 'Viajes' :  to.meta.title
     }
 
   } else {

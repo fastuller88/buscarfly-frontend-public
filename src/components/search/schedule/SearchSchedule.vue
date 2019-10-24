@@ -835,6 +835,8 @@ export default {
           this.isLoadingPlaces = false;
           this.resultado_lugares = response.data.places;
           this.companyData = response.data.company;
+          document.title = this.companyData.name + document.title ;
+          console.log(this.companyData)
           //console.log(this.companyData.private);
           if (String(this.companyData.private) == String('false')) {
             if (localStorage.getItem('seleccionado_lugar_desde')) {

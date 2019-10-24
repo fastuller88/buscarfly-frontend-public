@@ -15,6 +15,7 @@ const UglifyJsPlugin = require('uglifyjs-webpack-plugin')
 const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin
 const HtmlCriticalPlugin = require("html-critical-webpack-plugin");
 const PrerenderSpaPlugin = require('prerender-spa-plugin')
+const configPreRoutes = require('./preRoutes')
 
 const env = require('../config/prod.env')
 
@@ -140,20 +141,7 @@ const webpackConfig = merge(baseWebpackConfig, {
       // Path to compiled app
       staticDir: path.join(__dirname, '../../dist'),
       // List of endpoints you wish to prerender
-      routes: [ '/', 
-        '/company/about-us',
-        '/bus/Cuenca/Quito',
-        '/bus/Quito/Cuenca',
-        '/bus/Cuenca/Guayaquil',
-        '/bus/Guaquil/Cuenca',
-        '/bus/Quito/Mindo',
-        '/bus/Mindo/Quito',
-        '/bus/Guayaquil/Montañita',
-        '/bus/Montañita/Guayaquil',
-        '/bus/Guayaquil/Olon',
-        '/bus/Baños/Cuenca',
-        '/bus/Cuenca/Baños'
-      ]
+      routes: configPreRoutes.PREROUTES
     }),    
 
     // new HtmlCriticalPlugin({

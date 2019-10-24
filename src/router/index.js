@@ -21,7 +21,7 @@ const routerOptions = [
   {
     path: '/:domain',
     // meta: {scoped: 'public', title: 'Boletos de bus online', build: true, type: 'domain'},
-    meta: {scoped: 'public', title: 'Pasajes en bus, precios y horarios online', build: true, type: 'domain'},
+    meta: {scoped: 'public', title: '', build: true, type: 'domain'},
     component: 'search/schedule/SearchSchedule',
     name: 'search'
 
