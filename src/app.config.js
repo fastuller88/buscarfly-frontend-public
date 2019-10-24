@@ -15,17 +15,17 @@ if (process.env.NODE_ENV === 'production') {
 	serverTururuta = 'https://tururuta.com/'
 	tokenBcf = 'EXAMPLE_BCF_TOKEN_NOT_VALID'		
 } else {
-	// endpoint = 'http://localhost:3001/lomodeboa/'
-	// url = 'http://localhost:8081/'
-	// server = 'http://localhost:3001'
-	// serverTururuta = 'http://localhost:3001'
-	// tokenBcf = 'EXAMPLE_BCF_TOKEN_NOT_VALID'	
+	endpoint = 'http://localhost:3001/lomodeboa/'
+	url = 'http://localhost:8081/'
+	server = 'http://localhost:3001'
+	serverTururuta = 'http://localhost:3001'
+	tokenBcf = 'EXAMPLE_BCF_TOKEN_NOT_VALID'	
 
-	endpoint = 'https://buscarfly.com/api/'
-	url = 'https://buscarfly.com/'
-	server = 'https://buscarfly.com/'
-	serverTururuta = 'https://tururuta.com/'
-	tokenBcf = 'EXAMPLE_BCF_TOKEN_NOT_VALID'		
+	// endpoint = 'https://buscarfly.com/api/'
+	// url = 'https://buscarfly.com/'
+	// server = 'https://buscarfly.com/'
+	// serverTururuta = 'https://tururuta.com/'
+	// tokenBcf = 'EXAMPLE_BCF_TOKEN_NOT_VALID'		
 }
 
 export const URLWEB = url
