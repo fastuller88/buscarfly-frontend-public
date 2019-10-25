@@ -87,6 +87,16 @@
                       </v-flex>
                     </v-layout>
                   </v-flex>
+                  <v-flex xs12 v-else>
+                    <v-layout row wrap>
+                      <v-flex xs12 md6>
+                      </v-flex>
+                      <v-flex xs12 md6>
+                        <el-alert title="Venta en línea disponible" type="success" :closable="false">
+                        </el-alert>
+                      </v-flex>
+                    </v-layout>
+                  </v-flex>                  
                 </v-layout>
               </v-flex>
               <!-- ********************** version web ******************** -->
@@ -108,6 +118,16 @@
                       </v-flex>
                     </v-layout>
                   </v-flex>
+                  <v-flex xs12 v-else>
+                    <v-layout row wrap>
+                      <v-flex xs12 md6>
+                      </v-flex>
+                      <v-flex xs12 md6>
+                        <el-alert title="Venta en línea disponible" type="success" :closable="false">
+                        </el-alert>
+                      </v-flex>
+                    </v-layout>
+                  </v-flex>                   
                 </v-layout>
               </v-flex>
             </v-layout>

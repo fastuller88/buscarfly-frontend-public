@@ -8,10 +8,10 @@
               <v-card-title primary-title class="pt-0 layout justify-center">
                 <div class="text-ico-head title text-xs-center">
                   <v-icon large class="textpres3--text" color="primary">fas fa-couch</v-icon>
-                  <span class="textpres3--text font-weight-black">{{ $t('subheading-item1') }}</span>
+                  <h3 class="textpres3--text font-weight-black">{{ $t('subheading-item1') }}</h3>
                 </div>
               </v-card-title>
-              <v-card-text class="pt-0 textpres3--text text-xs-center subheading">
+              <v-card-text class="pt-0 textpres3--text text-xs-center subheading font-weight-bold">
                 {{ $t('subheading-item1-text') }}
               </v-card-text>
             </v-card>
@@ -21,10 +21,10 @@
               <v-card-title primary-title class="pt-0 layout justify-center ">
                 <div class="title textpres3--text text-xs-center">
                   <v-icon large class="textpres3--text">fas fa-smile</v-icon>
-                  <span class="textpres3--text font-weight-black">{{ $t('subheading-item2') }}</span>
+                  <h3 class="textpres3--text font-weight-black">{{ $t('subheading-item2') }}</h3>
                 </div>
               </v-card-title>
-              <v-card-text class="pt-0 textpres3--text text-xs-center subheading">
+              <v-card-text class="pt-0 textpres3--text text-xs-center subheading font-weight-bold">
                 {{ $t('subheading-item2-text') }}
               </v-card-text>
             </v-card>
@@ -34,10 +34,10 @@
               <v-card-title primary-title class="pt-0 layout justify-center">
                 <div class="title textpres3--text text-xs-center ">
                   <v-icon left large class="textpres3--text">fas fa-tachometer-alt</v-icon>
-                  <span class="textpres3--text font-weight-black">{{ $t('subheading-item3') }}</span>
+                  <h3 class="textpres3--text font-weight-black">{{ $t('subheading-item3') }}</h3>
                 </div>
               </v-card-title>
-              <v-card-text class="pt-0 textpres3--text text-xs-center subheading">
+              <v-card-text class="pt-0 textpres3--text text-xs-center subheading font-weight-bold">
                 {{ $t('subheading-item3-text') }}
               </v-card-text>
             </v-card>
@@ -45,6 +45,52 @@
         </v-layout>
       </div>
     </section>
+    <section >
+      <div class="container-sm mx-auto ">
+        <v-layout row wrap justify-left align-center>
+          <v-flex xs12 md12 pb-2>
+            <h2 class="text-xs-left mb-3 textpres2--text display-2 font-weight-black">¡Horarios de Buses y busetas en una sola búsqueda!</h2>
+          </v-flex>
+        </v-layout>
+      </div>
+    </section>    
+    <section>
+      <div class="container-sm mx-auto ">
+        <v-layout row wrap justify-left align-center>
+          <v-flex xs12 md12 pb-2>
+            <p class="text-xs-left mb-3 textpres2--text headline highlighted font-weight-black">{{ $t('section-about-us-title') }}</p>
+          </v-flex>
+          <span class="textpres2--text title">
+            Nuestra misión en Buscarfy es hacer que viajar sea más fácil. Ya sea que necesites coger el <a href="/bus/Cuenca/Quito">bus Quito Cuenca por trabajo</a>, o una <a href="/bus">buseta</a> barata a la costa del pacífico para tus vacaciones, nuestro buscador de transporte te ayuda a encontrar las opciones más rápidas y baratas de bus o buseta. Si piensas viajar por Ecuador, ¡no te vayas sin nosotros! Te acompañaremos en tus viajes, los extranjero pueden buscar pasajes de bus barato en Inglés y Francés.
+          </span>
+        </v-layout>
+      </div>
+    </section>     
+    <section >
+      <div class="container-sm mx-auto ">
+        <v-layout row wrap justify-left align-center>
+          <v-flex xs12 md12 pb-2>
+            <p class="text-xs-left mb-3 textpres2--text headline highlighted font-weight-black">Cómo funciona</p>
+          </v-flex>
+          <span class="textpres2--text title">
+            Ofrecemos rutas a más 300 en todo Ecuador y Perú. Si vienes de un pueblo y no tienes un aeropuerto cercano, te podemos ayudar a encontrar un medio de transporte alternativo para que llegues a tu destino. Queremos guiarte en cada paso del viaje.
+          </span>
+        </v-layout>
+      </div>
+    </section>    
+    <section >
+      <div class="container-sm mx-auto ">
+        <v-layout row wrap justify-left align-center>
+          <v-flex xs12 md12 pb-2>
+            <p class="text-xs-left mb-3 textpres2--text headline highlighted font-weight-black">¿Por qué elegir Buscarfly?</p>
+          </v-flex>
+          <span class="textpres2--text title">
+            Hoy en día es posible recorrer en bus un Ecuador Turístico desde la Amazonía hasta la Costa, pero no siempre es fácil y accesible. Desde Buscarfly queremos hacer que puedas viajar por Ecuador de la manera más cómoda, fácil y rápida. Nosotros nos ocupamos de las complicaciones de planear el viaje ¡para que tú te quedes con la parte divertida! Nuestra tecnología filtra toda la información disponible sobre las mejores opciones de viaje en solo unos segundos. 
+          </span>
+        </v-layout>
+      </div>
+    </section> 
+
     <section class="affiliates py-5">
       <div class="container-xl mx-auto ">
         <v-layout row wrap justify-left align-center>
@@ -62,6 +108,9 @@
           </v-flex>
           <v-flex xs12 md12 v-else>
             <v-layout row wrap>
+              <v-flex xs12 mb-4>
+                <span class="textpres2--text title">Tenemos horarios y destinos de más de 60 empresas, entre ellas algunas de las principales compañías de transporte en Ecuador. Ofrecemos información sobre pasajes en busetas con OperAzuay y otras compañías de bueses. Encuentra tu mejor ruta tanto en el oriente, la sierra o en la costa con nosotros.</span>
+              </v-flex>
               <v-flex xs6 md4 v-for="(item, index) in listValidCompanies" text-xs-center>
                 <!--                 <a>
                   <img height="34px" max-width="90px" :src="item.logo"  @click="gotoCompanySearch(item)"></img>
@@ -341,7 +390,7 @@ export default {
   methods: {
     getLinkTrip(trip) {
       return trip.type + '/' + trip.departure.city + '/' + trip.arrival.city
-    },  
+    },
     gotoCompanySearch(item) {
       console.log(item)
       let link = item.domain;
@@ -410,6 +459,11 @@ export default {
           //console.log(res)
           this.isLoadingAffiliates = false;
           this.listValidCompanies = res.data;
+          // let r = _.map(this.listValidCompanies, company=>{
+          //     return "/"+company.domain
+          // })
+          //  console.log(r)
+
         }).catch(err => {
           console.log(err);
         })

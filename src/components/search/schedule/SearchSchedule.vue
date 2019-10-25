@@ -25,6 +25,9 @@
           <div class="container-xl mx-auto">
             <v-container grid-list-md class="mb-0 pb-1 mt-0 pt-0">
               <v-layout align-center justify-end row fill-height v-if="isSearchForCompany" class="pr-3">
+                <v-flex>
+                <h1 class="headline textpres2--text">Horarios y precios de pasajes de <strong>{{companyData.name}}</strong></h1>
+                </v-flex>
                 <div class="my-1">
                   <img height="30px" :src="companyData.logo"></img>
                 </div>

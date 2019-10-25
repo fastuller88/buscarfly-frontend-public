@@ -18,16 +18,16 @@
       <div id="fondo" v-bind:style="[styleSearch]" class="hidden-sm-and-down lazy">
         <v-layout justify-center row wrap class="pt-5">
           <v-flex xs12 hidden-sm-and-up style="margin-top:-10px; margin-bottom:-95px">
-            <div class="white--text text-xs-center font-weight-black mt-5 pt-1 pb-0 pl-2 pr-2">{{ $t('title') }}</div>
+            <h1 class="white--text text-xs-center font-weight-black mt-5 pt-1 pb-0 pl-2 pr-2">{{ $t('title') }}</h1>
           </v-flex>
           <v-flex xs12 sm6 lg4 md5 xl4 mt-5 pa-3 pl-4 pr-4>
             <SearchMain key="searchWeb" class="mt-5 ml-4" :origen="origen" :destino="destino" :fechaSalida="fechaSalida"></SearchMain>
           </v-flex>
           <v-flex xs12 sm6 lg8 md7 xl8 hidden-xs-only mt-5 pt-5 pl-2 pr-3 text-xs-center>
             <div class="mt-5 pt-5 radius">
-              <span class="display-3 white--text  text-xs-center font-weight-bold text-tit">{{ $t('title') }}</span>
+              <h1 class="display-3 white--text  text-xs-center font-weight-bold text-tit">{{ $t('title') }}</h1>
             </div>
-            <span class="display-1 dosis white--text text-xs-center font-weight-thin">{{ $t('sub-title-p1') }} <strong>{{ $t('sub-title-country') }}</strong> {{ $t('sub-title-p2') }}</span>
+            <h1 class="display-1 dosis white--text text-xs-center font-weight-thin">{{ $t('sub-title-p1') }} <strong>{{ $t('sub-title-country') }}</strong> {{ $t('sub-title-p2') }}</h1>
           </v-flex>
           <v-flex xs12 lg1></v-flex>
         </v-layout>
@@ -35,7 +35,7 @@
       <div class="hidden-md-and-up pl-3 primary color-search-phone" v-bind:style="[styleSearchPhone]">
         <v-layout justify-center row wrap>
           <v-flex xs12 px-2 mt-5 pt-5>
-            <div class="headline  white--text text-xs-left font-weight-black">{{ $t('title') }}</div>
+            <h1 class="headline  white--text text-xs-left font-weight-black">{{ $t('title') }}</h1>
           </v-flex>
         </v-layout>
       </div>
