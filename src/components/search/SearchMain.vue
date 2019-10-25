@@ -378,6 +378,20 @@ export default {
     functionEvents(date) {
       return date > this.dateSalida && date < this.dateVuelta;
     },
+    builtSitemap(){
+      HTTP.get('buscarfly/createsitemapxmlbcf', {
+          headers: {
+            Authorization: 'Bearer ' + TOKEN_BCF
+          }
+        })
+        .then(res => {
+
+        })
+        .catch(e => {
+          console.log(e)
+        })      
+
+    },
     getServiceTours() {
       //obtiene todos los services tours. Tururuta es el primero
       HTTP.get('buscarfly/services', {
@@ -399,47 +413,6 @@ export default {
         .catch(e => {
           console.log(e)
         })
-    },
-    getSiteMapCompost(link) {
-      return `<url><loc>https://www.buscarfly.com/${link}</loc><lastmod>2019-10-24T17:00:00+00:00</lastmod></url>`
-
-    },
-    createLinks() {
-      return new Promise((resolve, reject) => {
-        let combination = []
-        let xml = []
-        this.siteMap = "<?xml version='1.0' encoding='UTF-8'?><urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd'>"
-        let originPlaces = JSON.parse(JSON.stringify(this.resultado_lugares));
-        let arrivalPlaces = JSON.parse(JSON.stringify(this.resultado_lugares));
-        console.log(originPlaces)
-        _.each(originPlaces, departure => {
-          _.each(arrivalPlaces, arrival => {
-            if (departure.name !== arrival.name) {
-              let ori = departure.name
-              let dest = arrival.name
-              ori = ori.split(' ').join('%20')
-              dest = dest.split(' ').join('%20')
-              let link = "'/bus/" + ori + "/" + dest+ "'"
-              let link2 = "bus/" + ori + "/" + dest
-              combination.push(link)
-              xml.push(this.getSiteMapCompost(link2))
-              // this.siteMap += this.getSiteMapCompost(link2)
-              if (arrivalPlaces.indexOf(arrival) + 1 == arrivalPlaces.length) {
-                this.siteMap += "</urlset>"
-                resolve({link:combination, siteMap: xml})
-              }
-            }
-          })
-        })
-      });
-    },
-    async processCreateLinks(){
-      let result = await this.createLinks();
-      // result = JSON.parse(result.link)
-      console.log(result)
-      var FileSaver = require('file-saver');
-      var blob = new Blob([result.siteMap], {type: "text/plain;charset=utf-8"});
-      FileSaver.saveAs(blob, "sitemap.xml");      
     },
     loadPlaces() {
       this.isLoadingPlaces = true;
@@ -479,7 +452,7 @@ export default {
     this.dateVueltaFormatted = moment()
       .add(this.diasRangoInicial, 'days')
       .format('ddd D MMM');
-
+    // this.builtSitemap()
 
   }
 };

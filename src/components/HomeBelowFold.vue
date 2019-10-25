@@ -483,7 +483,7 @@ export default {
   },
   created() {
     this.getServiceTours();
-    // this.getTrips();
+    this.getTrips();
 
 
 
