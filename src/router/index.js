@@ -8,7 +8,7 @@ const routerOptions = [
   {
     path: '/',
     // meta: {scoped: 'public', title: 'Boletos de bus y buseta online', build: false},
-    meta: {scoped: 'public', title: 'Pasajes en bus, precios y horarios online', build: false},
+    meta: {scoped: 'public', title: 'Bus Ecuador', build: false},
     component: 'Home'
 
   },
