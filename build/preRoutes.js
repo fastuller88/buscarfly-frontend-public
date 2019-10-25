@@ -10,16 +10,6 @@ module.exports = {
     "/turismooriental",
     "/libertadpeninsular",
     "/tourissanfrancisco",
-    "/rutasorenses",
-    "/loja",
-    "/banos",
-    "/viajerosinternacional",
-    "/alianza",
-    "/flotaimbabura",
-    "/tac",
-    "/pullmansucre",
-    "/reinadelcamino",
-    "/supertaxicuenca",
-    "/operazuay"
+    "/rutasorenses"
 	]
 }
