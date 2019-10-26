@@ -61,7 +61,7 @@
             <p class="text-xs-left mb-3 textpres2--text headline highlighted font-weight-black">{{ $t('section-about-us-title') }}</p>
           </v-flex>
           <span class="textpres2--text title">
-            Nuestra misión en Buscarfy es hacer que viajar sea más fácil. Ya sea que necesites coger el <a href="/bus/Cuenca/Quito">bus Quito Cuenca por trabajo</a>, o una <a href="/bus">buseta</a> barata a la costa del pacífico para tus vacaciones, nuestro buscador de transporte te ayuda a encontrar las opciones más rápidas y baratas de bus o buseta. Si piensas viajar por Ecuador, ¡no te vayas sin nosotros! Te acompañaremos en tus viajes, los extranjero pueden buscar pasajes de bus barato en Inglés y Francés.
+            Nuestra misión en Buscarfly es hacer que viajar sea más fácil. Ya sea que necesites coger el <a href="/bus/Cuenca/Quito">bus Quito Cuenca por trabajo</a>, o una <a href="/bus">buseta</a> barata a la costa del pacífico para tus vacaciones, nuestro buscador de transporte te ayuda a encontrar las opciones más rápidas y baratas de bus o buseta. Si piensas viajar por Ecuador, ¡no te vayas sin nosotros! Te acompañaremos en tus viajes, los extranjero pueden buscar pasajes de bus barato en Inglés y Francés.
           </span>
         </v-layout>
       </div>
@@ -73,7 +73,7 @@
             <p class="text-xs-left mb-3 textpres2--text headline highlighted font-weight-black">Cómo funciona</p>
           </v-flex>
           <span class="textpres2--text title">
-            Ofrecemos rutas a más 300 en todo Ecuador y Perú. Si vienes de un pueblo y no tienes un aeropuerto cercano, te podemos ayudar a encontrar un medio de transporte alternativo para que llegues a tu destino. Queremos guiarte en cada paso del viaje.
+            Ofrecemos rutas a más de 300 lugares en todo Ecuador y Perú. Si vienes de un pueblo y no tienes un aeropuerto cercano, te podemos ayudar a encontrar un medio de transporte alternativo para que llegues a tu destino. Queremos guiarte en cada paso del viaje.
           </span>
         </v-layout>
       </div>
@@ -85,7 +85,7 @@
             <p class="text-xs-left mb-3 textpres2--text headline highlighted font-weight-black">¿Por qué elegir Buscarfly?</p>
           </v-flex>
           <span class="textpres2--text title">
-            Hoy en día es posible recorrer en bus un Ecuador Turístico desde la Amazonía hasta la Costa, pero no siempre es fácil y accesible. Desde Buscarfly queremos hacer que puedas viajar por Ecuador de la manera más cómoda, fácil y rápida. Nosotros nos ocupamos de las complicaciones de planear el viaje ¡para que tú te quedes con la parte divertida! Nuestra tecnología filtra toda la información disponible sobre las mejores opciones de viaje en solo unos segundos. 
+            Hoy en día es posible recorrer en bus un Ecuador turístico desde la Amazonía hasta la Costa, pero no siempre es fácil y accesible. Desde Buscarfly queremos hacer que puedas viajar por Ecuador de la manera más cómoda, fácil y rápida. Nosotros nos ocupamos de las complicaciones de planear el viaje ¡para que tú te quedes con la parte divertida! Nuestra tecnología filtra toda la información disponible sobre las mejores opciones de viaje en solo unos segundos. 
           </span>
         </v-layout>
       </div>
@@ -109,7 +109,7 @@
           <v-flex xs12 md12 v-else>
             <v-layout row wrap>
               <v-flex xs12 mb-4>
-                <span class="textpres2--text title">Tenemos horarios y destinos de más de 60 empresas, entre ellas algunas de las principales compañías de transporte en Ecuador. Ofrecemos información sobre pasajes en busetas con OperAzuay y otras compañías de bueses. Encuentra tu mejor ruta tanto en el oriente, la sierra o en la costa con nosotros.</span>
+                <span class="textpres2--text title">Tenemos horarios y destinos de más de 60 empresas, entre ellas algunas de las principales compañías de transporte en Ecuador. Ofrecemos información sobre pasajes en busetas con <a href="operazuay">OperAzuay</a> y otras compañías de buses. Encuentra tu mejor ruta tanto en el oriente, la sierra o en la costa con nosotros.</span>
               </v-flex>
               <v-flex xs6 md4 v-for="(item, index) in listValidCompanies" text-xs-center>
                 <!--                 <a>
@@ -392,7 +392,7 @@ export default {
       return trip.type + '/' + trip.departure.city + '/' + trip.arrival.city
     },
     gotoCompanySearch(item) {
-      console.log(item)
+      // console.log(item)
       let link = item.domain;
       this.$router.push(link);
 
@@ -400,7 +400,7 @@ export default {
     goToTour(tour) {
       if (tour.isActiveSaleInternet && tour.hasUnity) {
         let link = tour.company.domain + `/booking/tour/${tour.idTour}/track/${tour.id}`;
-        console.log(link);
+        // console.log(link);
         this.$router.push(link);
       }
 
@@ -443,7 +443,7 @@ export default {
           }
         })
         .then(res => {
-          console.log(res.data)
+          // console.log(res.data)
           this.trips = res.data;
 
         })
@@ -476,8 +476,8 @@ export default {
         departure: moment().format('DD-MM-YYYY')
       };
 
-      console.log(data);
-      console.log(this.config);
+      // console.log(data);
+      // console.log(this.config);
 
       axios.post(this.serviceTour.url_service + 'global/all/tours', data, this.config)
         .then(res => {
