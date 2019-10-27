@@ -1,17 +1,22 @@
 <template>
   <v-app class="white">
-      <router-view style="min-height:950px"/>
-      <vue-progress-bar></vue-progress-bar>
-      <app_footer v-if="isVisible"></app_footer>
+    <router-view style="min-height:950px" />
+    <vue-progress-bar></vue-progress-bar>
+    <app_footer v-if="isVisible"></app_footer>
   </v-app>
-
 </template>
 <script>
 import app_menu from './components/Menu';
 import app_footer from './components/FooterBCF';
 export default {
-  components: {app_footer, app_menu},
+  components: { app_footer, app_menu },
   name: 'app',
+  metaInfo: {
+    // if no subcomponents specify a metaInfo.title, this title will be used
+    title: 'Pasajes de bus, precios y horarios',
+    // all titles will be injected into this template
+    titleTemplate: '%s | Buscarfly'
+  },
   data() {
     return {
       isVisible: true,
@@ -19,8 +24,8 @@ export default {
     }
   },
   watch: {
-    "$route": function(val){
-      this.isVisible = val.name == 'booking' || val.name == 'search' || val.name == 'ticket' ? false : true; 
+    "$route": function(val) {
+      this.isVisible = val.name == 'booking' || val.name == 'search' || val.name == 'ticket' ? false : true;
     }
 
   },
@@ -32,10 +37,11 @@ export default {
 
 
   },
-  mounted(){
+  mounted() {
     //setTimeout(function(){this.stopWait = true }, 500);
   }
 };
+
 </script>
 <style>
 /*[v-cloak] { display: none; }*/
@@ -49,9 +55,8 @@ export default {
   /*font-family: "Questrial";*/
   /*font-family: 'Hind', sans-serif;*/
   /*font-family: 'Rubik', sans-serif ! important;*/
-   /*esta chevere para la parte informativa*/
-   /*color: blue ! important;*/
+  /*esta chevere para la parte informativa*/
+  /*color: blue ! important;*/
 }
-
 
 </style>

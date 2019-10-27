@@ -12,9 +12,8 @@
           </v-flex>
           <v-flex xs12 sm6 lg8 md7 xl8 hidden-xs-only mt-5 pt-5 pl-2 pr-3 text-xs-center>
             <div class="mt-5 pt-5 radius">
-              <span class="display-3 white--text  text-xs-center font-weight-bold text-tit">{{ $t('title') }} de  {{$route.params.departure}} a {{this.$route.params.arrival}}</span>
+              <span class="display-3 white--text  text-xs-center font-weight-bold text-tit">{{ $t('title') }} de {{$route.params.departure}} a {{this.$route.params.arrival}}</span>
             </div>
-
           </v-flex>
           <v-flex xs12 lg1></v-flex>
         </v-layout>
@@ -78,7 +77,7 @@
           </v-flex>
         </v-layout>
       </div>
-    </section>    
+    </section>
   </div>
 </template>
 <script>
@@ -88,23 +87,27 @@ import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS, TOKEN_BCF } from '../app.config';
 import { APIENDPOINT } from '../app.config';
 import moment from 'moment'
 
-  const SearchMain = () => import(
-    /* webpackChunkName: "SearchMain" */ './search/SearchMain'
-  );
-  const LoadingCard = () => import(
-    /* webpackChunkName: "LoadingCard" */ './cards/Loading'
-  );
+const SearchMain = () => import(
+  /* webpackChunkName: "SearchMain" */
+  './search/SearchMain'
+);
+const LoadingCard = () => import(
+  /* webpackChunkName: "LoadingCard" */
+  './cards/Loading'
+);
 
-  const Logo = () => import(
-    /* webpackChunkName: "Logo" */ '../../static/img/icons/buscarfly'
-  );
+const Logo = () => import(
+  /* webpackChunkName: "Logo" */
+  '../../static/img/icons/buscarfly'
+);
 
-  const app_menu = () => import(
-    /* webpackChunkName: "Logo" */ './Menu'
-  );
+const app_menu = () => import(
+  /* webpackChunkName: "Logo" */
+  './Menu'
+);
 
 
-  
+
 // import SearchMain from './search/SearchMain'
 // import LoadingCard from './cards/Loading'
 // import Logo from "../../static/img/icons/buscarfly.vue"
@@ -117,8 +120,8 @@ require('../../static/css/style.css')
 // ]
 
 
-var list_background = ['1062-min.jpg', '1063-min.jpg', '1083-min.jpg', '925-min.jpg', '729-min.jpg','1086-min.jpg']
-var list_background_phone = ['1062-min-phone.jpg', '1063-min-phone.jpg', '1083-min-phone.jpg', '925-min-phone.jpg', '729-min-phone.jpg','1086-min-phone.jpg']
+var list_background = ['1062-min.jpg', '1063-min.jpg', '1083-min.jpg', '925-min.jpg', '729-min.jpg', '1086-min.jpg']
+var list_background_phone = ['1062-min-phone.jpg', '1063-min-phone.jpg', '1083-min-phone.jpg', '925-min-phone.jpg', '729-min-phone.jpg', '1086-min-phone.jpg']
 
 
 export default {
@@ -130,7 +133,7 @@ export default {
   },
   data() {
     return {
-
+      departure: '',
       isLoadingAffiliates: false,
       isLoadingNextTours: false,
       listServiceTours: [],
@@ -197,7 +200,7 @@ export default {
       return Math.floor(Math.random() * (max - min + 1)) + min
     },
     getRandom() {
-      if(this.$vuetify.breakpoint.mdAndDown)
+      if (this.$vuetify.breakpoint.mdAndDown)
         this.randomBackground = list_background_phone[this.getRandomInt(0, list_background_phone.length - 1)]
       else
         this.randomBackground = list_background[this.getRandomInt(0, list_background.length - 1)]
@@ -222,6 +225,16 @@ export default {
     },
 
   },
+  metaInfo(){
+    return {
+      title: `Bus de ${this.$route.params.departure} a ${this.$route.params.arrival}`,
+      meta:[
+        {
+          name: `Pasajes de bus ${this.$route.params.departure} a ${this.$route.params.arrival}`
+        }
+      ]
+    }
+  },
   created() {
     this.getRandom()
     this.styleSearch["background-image"] = `url("/static/img/background/${this.randomBackground}")`
@@ -231,9 +244,9 @@ export default {
 
 
 
+
   },
   mounted: function() {
-
 
     // if ('geolocation' in navigator) {
     //   var gl = navigator.geolocation

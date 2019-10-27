@@ -444,6 +444,7 @@ export default {
   },
   methods: {
     filterTypes(){
+      console.log(this.horarios)
        this.toursBus = _.filter(this.horarios, tour=> {return tour.company.type == "bus" } )
        this.toursBuseta = _.filter(this.horarios, tour=> {return tour.company.type == "buseta" } )
        let pricesBus = _.map(this.toursBus, tour=>{ return tour.prices.types[0].types.adult.value})
@@ -658,7 +659,7 @@ export default {
 
     },
     buscarAll() {
-      console.log("Buscar en todas las companies")
+      // console.log("Buscar en todas las companies")
       clearInterval(this.$options.interval)
       this.$options.interval = setInterval(this.log, 60000)
       this.isLoading = true;
@@ -879,7 +880,6 @@ export default {
           this.isLoadingPlaces = false;
           this.resultado_lugares = response.data.places;
           this.companyData = response.data.company;
-          document.title = this.companyData.name + document.title ;
           console.log(this.companyData)
           //console.log(this.companyData.private);
           if (String(this.companyData.private) == String('false')) {
@@ -954,6 +954,22 @@ export default {
 
     }
   },
+  metaInfo(){
+    let company = ''
+    if(this.companyData && this.companyData.name !== undefined){
+      company = this.companyData.name
+    }else{
+      company = 'Viajes'
+    }
+    return {
+      title: `${company}`,
+      meta:[
+        {
+          name: `Horarios y precios de bus de la empresas ${company}`
+        }
+      ]
+    }
+  },  
   mounted() {
     mapSimple = L.mapbox.map('map_search', 'mapbox.streets').setView([0, 0], 1);
     mapSimple.scrollWheelZoom.disable();

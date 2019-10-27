@@ -5,8 +5,11 @@ import VueResource from 'vue-resource'
 import App from './App'
 import router from './router'
 import store from './store'
-// import VueMeta from 'vue-meta'
 import '@fortawesome/fontawesome-free/css/all.css'
+
+import VueMeta from 'vue-meta'
+
+Vue.use(VueMeta);
 
 //////vuetify////////////
 // import Vuetify from 'vuetify'
@@ -323,28 +326,28 @@ const i18n = new VueI18n({
 
 
 router.beforeEach(function(to, from, next) {
-  let path = to.path
-  let params = to.params
-  let title = ''
-  const brand = ' - Pasajes en bus, precios y horarios | Buscarfly'
+  // let path = to.path
+  // let params = to.params
+  // let title = ''
+  // const brand = ' - Pasajes en bus, precios y horarios | Buscarfly'
 
 
-  let resolved = router.resolve(path)
-  if (to.meta.build) {
-    if (to.meta.type == 'trip') {
-      const departure = params.departure
-      const arrival = params.arrival
-      title = to.meta.title + ' ' + departure + ' a ' + arrival
-    } else {
-      const domain = params.domain
-      title = domain == 'results' ? 'Viajes' : to.meta.title
-    }
+  // let resolved = router.resolve(path)
+  // if (to.meta.build) {
+  //   if (to.meta.type == 'trip') {
+  //     const departure = params.departure
+  //     const arrival = params.arrival
+  //     title = to.meta.title + ' ' + departure + ' a ' + arrival
+  //   } else {
+  //     const domain = params.domain
+  //     title = domain == 'results' ? 'Viajes' : to.meta.title
+  //   }
 
-  } else {
-    title = to.meta.title || path.slice(1, path.length)
-  }
+  // } else {
+  //   title = to.meta.title || path.slice(1, path.length)
+  // }
 
-  document.title = title + brand
+  // document.title = title + brand
 
   window.scrollTo(0, 0)
   next()
