@@ -237,9 +237,9 @@ export default {
   },
   created() {
     this.getRandom()
-    this.styleSearch["background-image"] = `url("/static/img/background/${this.randomBackground}")`
+    this.styleSearch["background-image"] = `url("../../static/img/background/${this.randomBackground}")`
     this.styleSearch["height"] = window.innerHeight + 'px';
-    this.styleSearchPhone["background-image"] = `url("/static/img/background/${this.randomBackground}")`
+    this.styleSearchPhone["background-image"] = `url("../../static/img/background/${this.randomBackground}")`
     this.styleSearchPhone["height"] = 216 + 'px';
 
 
@@ -265,37 +265,6 @@ export default {
 
 </script>
 <style scoped>
-.text-turi {
-  line-height: 10px ! important;
-  letter-spacing: -0.8px !important;
-}
-
-.section-tururuta {
-  color: #484848 !important;
-  padding-top: 100px;
-  padding-bottom: 100px;
-  min-height: 450px;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-position: center;
-  line-height: 42px !important;
-  /*background-image: url(/static/img/ilustraciones/hero-bc63908f.svg);*/
-  /*background-image: url(/static/img/ilustraciones/banner_tr-min.jpg);*/
-  /*background-image:url(/static/img/ilustraciones/hero-4dce6e5e.svg);*/
-  background-image: url(/static/img/ilustraciones/swoosh-background.svg);
-}
-
-.start {
-  /*background-image:url(/static/img/ilustraciones/hero-4dce6e5e.svg);*/
-  background-image: url(/static/img/ilustraciones/hero-circles-a5159d5b.svg);
-  /*background-image: url(/static/img/ilustraciones/bg_shape.png);*/
-  width: 100%;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: right top;
-  /*min-height: 500px*/
-}
 
 .text-tit {
   line-height: 58px ! important;
@@ -303,10 +272,6 @@ export default {
 
 a {
   text-decoration-line: none;
-}
-
-.color-header-bcf-primary {
-  /*background-color: linear-gradient(302deg, #060f2c, #3e3a6b) ! important;*/
 }
 
 
@@ -381,46 +346,9 @@ a {
   color: rgba(72, 72, 72, .72) !important;
 }
 
-.color-caja-infocom {
-  background: linear-gradient(to right, rgba(0, 66, 74, 1) 5%, rgba(0, 125, 131, 1) 25%) !important;
-  /*background-color: #3a5395;*/
-}
 
 .color-texto-titulos {
   color: #484848;
-}
-
-.ico-gray {
-  color: 666666;
-}
-
-.color-caja-infocom-public {
-  background-color: #5151c9 !important;
-
-}
-
-.el-notification__title {
-  font-family: 'Roboto', sans-serif !important;
-  font-size: 16px !important;
-  font-weight: 700 ! important;
-}
-
-.el-notification__content {
-  font-family: 'Roboto', sans-serif !important;
-  font-size: 14px;
-  line-height: 21px;
-  margin: 6px 0 0;
-  color: #606266;
-  text-align: justify;
-}
-
-.v-card--reveal {
-  align-items: center;
-  bottom: 0;
-  justify-content: center;
-  opacity: .5;
-  position: absolute;
-  width: 100%;
 }
 
 
@@ -430,34 +358,7 @@ a {
   /*border-radius: 12px ! important;*/
 }
 
-.color-search-phone {
-  background-color: #f1f2f6 ! important
-}
 
-.dosis {
-  font-family: 'Dosis', Arial, sans-serif ! important;
-}
 
-.affiliates {
-  /*min-height: 400px ! important;*/
-  /*background-image:url(/static/img/ilustraciones/swoosh-background.svg);*/
-  width: 100%;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: left top;
-}
-
-.card-tour {
-  /*padding: 5px;*/
-  border-style: solid ! important;
-  border-width: 1px ! important;
-  border-color: rgba(0, 0, 0, .2) ! important;
-  border-radius: 12px ! important;
-}
-
-.detail-tour {
-  /*background:  linear-gradient(top to right bottom,#5468ff,#aeb7ff); */
-  /*box-shadow: 0 7px 13px -3px rgba(45, 35, 66, 0.3), 0 2px 4px 0 rgba(45, 35, 66, 0.4), inset 0 -2px 0 0 #4b58ba;  */
-}
 
 </style>
