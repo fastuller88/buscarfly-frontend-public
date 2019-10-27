@@ -83,7 +83,7 @@
 <script>
 // import LeafletGeocoder from 'leaflet-control-geocoder';
 import axios from 'axios';
-import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS, TOKEN_BCF } from '../app.config';
+import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS, TOKEN_BCF, URLWEB } from '../app.config';
 import { APIENDPOINT } from '../app.config';
 import moment from 'moment'
 
@@ -237,9 +237,10 @@ export default {
   },
   created() {
     this.getRandom()
-    this.styleSearch["background-image"] = `url("../../static/img/background/${this.randomBackground}")`
+    this.styleSearch["background-image"] = `url("${URLWEB}static/img/background/${this.randomBackground}")`
+    // alert(this.styleSearch["background-image"])
     this.styleSearch["height"] = window.innerHeight + 'px';
-    this.styleSearchPhone["background-image"] = `url("../../static/img/background/${this.randomBackground}")`
+    this.styleSearchPhone["background-image"] = `url("${URLWEB}static/img/background/${this.randomBackground}")`
     this.styleSearchPhone["height"] = 216 + 'px';
 
 
