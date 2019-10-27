@@ -50,6 +50,8 @@ import Vuetify, {
   VExpansionPanelContent,
   VExpansionPanel,
   VCardActions,
+  VTab,
+  VTabs,  
 
 
 } from 'vuetify/lib'
@@ -64,7 +66,8 @@ Vue.use(Vuetify, {
     // primary: '#007eff',
     //primary: '#5151c9',
     secondary: '#565db6',
-    accent: '#e36209',
+    accent: '#304dc6',
+    // accent: '#e36209',
     // error: '#ff595e',
     error: '#e04f69',
     // error: '#ff595e',
@@ -151,7 +154,9 @@ Vue.use(Vuetify, {
     VCheckbox,
     VExpansionPanelContent,
     VExpansionPanel,
-    VCardActions
+    VCardActions,
+    VTab,
+    VTabs
 
 
   },
@@ -330,9 +335,9 @@ router.beforeEach(function(to, from, next) {
       const departure = params.departure
       const arrival = params.arrival
       title = to.meta.title + ' ' + departure + ' a ' + arrival
-    }else{
+    } else {
       const domain = params.domain
-      title = domain == 'results' ? 'Viajes' :  to.meta.title
+      title = domain == 'results' ? 'Viajes' : to.meta.title
     }
 
   } else {
@@ -376,5 +381,5 @@ if (module.hot) {
 }
 
 function capitalizeFirstLetter(string) {
-    return string.charAt(0).toUpperCase() + string.slice(1);
+  return string.charAt(0).toUpperCase() + string.slice(1);
 }

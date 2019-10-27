@@ -140,7 +140,8 @@
             </v-card>
           </v-flex>
           <v-flex xs12 sm12 md8>
-            <ScheduleGroup :company="companyData" :adultos="numeroPasajeros" :horarios="horarios" :fechaSalida="$route.params.fecha_salida" :isOneCompany="isSearchForCompany">
+            <MenuTabs @change="handlerChangeValue" :data="summary" class="my-1" :active="0"></MenuTabs>
+            <ScheduleGroup :key="keyTours" :company="companyData" :adultos="numeroPasajeros" :horarios="horarios" :fechaSalida="$route.params.fecha_salida" :isOneCompany="isSearchForCompany">
             </ScheduleGroup>
             <v-layout v-if="horarios.length==0 && isBuscar && !isLoading" my-3 justify-center align-center row wrap class="box-no-result">
               <v-flex xs12 text-xs-center>
@@ -279,7 +280,7 @@ import axios from 'axios';
 import SelectForPhones from '../../myComponents/SelectForPhones'
 import CalendarForPhones from '../../myComponents/CalendarForPhones'
 import { HTTP, MBOX_ACC_TOKEN, SERVICE_TOURS, TOKEN_BCF } from '../../../app.config';
-
+import MenuTabs from "./MenuTabs";
 
 const ScheduleGroup = () => import(
   /* webpackChunkName: "ScheduleGroup" */
@@ -313,13 +314,16 @@ export default {
     LoadingCard,
     SelectForPhones,
     CalendarForPhones,
-    Logo
+    Logo,
+    MenuTabs
 
   },
   props: ["lugar_salida", "lugar_llegada"],
   data() {
     return {
       keyAll: 0,
+      keyTours: 0,
+      summary: [],
       showSearch: false,
       isLoadingPlaces: false,
       listServiceTours: [],
@@ -385,12 +389,15 @@ export default {
       seleccionado_pais_hasta_enviar: null,
       lugares_desde: [],
       lugares_hasta: [],
+      toursBuseta: [],
+      toursBus: [],
       search_desde: null,
       search_hasta: null,
       numeroPasajeros: 1,
       serviceTour: '',
       companyData: {},
       config: '',
+      idexType: 'bus',
       styleContainerSearch: { 'max-width': '1012px' },
       pickerOptionsSalida: {
         disabledDate(time) {
@@ -436,6 +443,31 @@ export default {
     },
   },
   methods: {
+    filterTypes(){
+       this.toursBus = _.filter(this.horarios, tour=> {return tour.company.type == "bus" } )
+       this.toursBuseta = _.filter(this.horarios, tour=> {return tour.company.type == "buseta" } )
+       let pricesBus = _.map(this.toursBus, tour=>{ return tour.prices.types[0].types.adult.value})
+       let pricesBuseta = _.map(this.toursBuseta, tour=>{ return tour.prices.types[0].types.adult.value})
+       let minPriceBus = pricesBus.length > 0 ? _.min(pricesBus) : 0.00;
+       let minPriceBuseta = pricesBuseta> 0 ? _.min(pricesBuseta) : 0.00;
+       let currency = this.horarios[0].prices.currency.symbol;
+       this.summary = [{amount: this.toursBus.length, price: currency + ' ' + minPriceBus}, 
+                       {amount: this.toursBuseta.length, price: currency + ' '+ minPriceBuseta}];
+       this.handlerChangeValue(this.idexType);
+
+
+    },    
+    handlerChangeValue(index){
+      this.idexType = index
+      if(index == 'bus'){
+        this.horarios = this.toursBus;
+      }else{
+        this.horarios = this.toursBuseta;
+      }
+
+      this.keyTours++
+
+    },
     handlerAppendEvent() {
       this.invertPlaces();
     },
@@ -528,6 +560,7 @@ export default {
       this.horarios = _.filter(this.horarioOriginal, function(h) {
         return h.departure >= inicio && h.departure <= fin;
       })
+      this.filterTypes()      
     },
     formatTooltipTime(val) {
       return val == "24" ? "23:59" : (val + ":00")
@@ -595,7 +628,7 @@ export default {
         axios.post(this.serviceTour.url_service + 'schedule/find/', data, this.config)
           .then(response => {
             this.horarios = response.data
-            //console.log(this.horarios)
+            // console.log(this.horarios)
             this.horarioOriginal = this.horarios
             this.agregarGeoemtriasMapa()
             this.getPlacesForFilter()
@@ -662,9 +695,17 @@ export default {
 
         axios.post(this.serviceTour.url_service + 'schedule/find/', data, this.config)
           .then(response => {
-            this.horarios = response.data
+            let tours = response.data
+            // this.toursBus = _.filter(tours, tour=> {return tour.company.type == "bus" } )
+            // this.toursBuseta = _.filter(tours, tour=> {return tour.company.type == "buseta" } )
+
+
+            this.horarios = tours;
+
+            this.filterTypes()
+
             //console.log(this.horarios)
-            this.horarioOriginal = this.horarios
+            this.horarioOriginal = tours
             this.agregarGeoemtriasMapa()
             this.getPlacesForFilter()
             this.isLoading = false;
@@ -920,6 +961,7 @@ export default {
   },
   created() {
     this.getServiceTours();
+    this.summary = [{amount: 0, low: 0}, {amount: 0, low: 0}];
     this.$options.interval = setInterval(this.log, 60000)
     L.mapbox.accessToken = MBOX_ACC_TOKEN;
     window.scrollTo(0, 0);
