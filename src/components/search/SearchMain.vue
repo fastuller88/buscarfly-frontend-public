@@ -379,6 +379,7 @@ export default {
       return date > this.dateSalida && date < this.dateVuelta;
     },
     builtSitemap(){
+      console.log("*************** Creando SITEMAP ************************")
       HTTP.get('buscarfly/createsitemapxmlbcf', {
           headers: {
             Authorization: 'Bearer ' + TOKEN_BCF
@@ -452,7 +453,7 @@ export default {
     this.dateVueltaFormatted = moment()
       .add(this.diasRangoInicial, 'days')
       .format('ddd D MMM');
-    // this.builtSitemap()
+    this.builtSitemap()
 
   }
 };

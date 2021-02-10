@@ -25,7 +25,10 @@ if (process.env.NODE_ENV === 'production') {
 	// url = 'https://buscarfly.com/'
 	// server = 'https://buscarfly.com/'
 	// serverTururuta = 'https://tururuta.com/'
-	// tokenBcf = 'EXAMPLE_BCF_TOKEN_NOT_VALID'		
+	// tokenBcf = 'EXAMPLE_BCF_TOKEN_NOT_VALID'	
+
+
+
 }
 
 export const URLWEB = url

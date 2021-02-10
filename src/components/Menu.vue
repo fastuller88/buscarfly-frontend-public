@@ -1,16 +1,3 @@
-<!-- <i18n>
-{
-  "es": {
-    "home": "INICIO"
-  },
-  "en": {
-    "home": "HOME"
-  },
-  "fr": {
-    "home": "XXxxxxxxxx"
-  }  
-}
-</i18n> -->
 <template>
   <div id="menu">
     <div class="head">
