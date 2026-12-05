@@ -1,21 +1,57 @@
-# lomodeboa
+<p align="center">
+  <img src="docs/assets/buscarfly-logo.svg" width="300" alt="BuscarFly" />
+</p>
 
-> Aplicacion para horarios de transporte
+# BuscarFly Frontend
 
-## Build Setup
+**The passenger journey, connected to transport operations.**
 
-``` bash
-# install dependencies
-npm install
+BuscarFly brings company discovery, journey search, seat selection and booking lookup into a public web interface. It connects passengers to the routes and scheduled departures managed in Tururuta.
 
-# serve with hot reload at localhost:8080
-npm run dev
+[Passenger journey](docs/passenger-journey.md) · [Architecture](docs/architecture.md) · [API connections](docs/api-consumption.md) · [Transport Platform](https://github.com/fastuller88/transport-platform)
 
-# build for production with minification
-npm run build
+## Explore the experience
 
-# build for production and view the bundle analyzer report
-npm run build --report
+| Discover | Choose | Review | Retrieve |
+| --- | --- | --- | --- |
+| Browse companies and journey information | Search departures and select seats for a segment | Enter passenger details and review prices | Open booking details with a reservation reference |
+
+```mermaid
+flowchart LR
+    Discover["Companies and places"] --> Search["Departure search"]
+    Search --> Seats["Seats and passengers"]
+    Seats --> Review["Price summary and booking request"]
+    Review --> Lookup["Booking reference and ticket lookup"]
 ```
 
-For a detailed explanation on how things work, check out the [guide](http://vuejs-templates.github.io/webpack/) and [docs for vue-loader](http://vuejs.github.io/vue-loader).
+This is the product journey. The [screen guide](docs/passenger-journey.md) maps its stages to the routes and components in the repository.
+
+## How the components work together
+
+```mermaid
+flowchart TB
+    UI["BuscarFly Frontend"] -->|"Services, affiliates, settings and bookings"| BCF["BuscarFly Backend"]
+    UI -->|"Places, schedules and seat reservations"| TR["Tururuta Backend"]
+    UI <-->|"Seat-selection events by departure"| RT["Tururuta Socket.IO"]
+    Local["Filters, passenger forms, fare summary and view state"] --> UI
+    BCF -.->|"Booking coordination"| TR
+```
+
+The frontend orchestrates calls to both backends. It filters results, manages the selected seats and passenger forms, and calculates the displayed fare breakdown. Tururuta supplies transport inventory and seat operations; BuscarFly Backend supplies commercial configuration and booking-record services.
+
+## Documentation
+
+- [Passenger journey and screen guide](docs/passenger-journey.md)
+- [Architecture and responsibility map](docs/architecture.md)
+- [API consumption and source references](docs/api-consumption.md)
+- [Real-time seat selection](docs/realtime.md)
+- [BuscarFly Backend documentation](https://github.com/fastuller88/buscarfly-backend/blob/docs/domain-documentation/README.md)
+- [Tururuta operator manual](https://github.com/fastuller88/tururuta-frontend/blob/docs/domain-documentation/docs/user-manual.md)
+
+## Technology
+
+Vue 2, Vue Router, Vuex, Axios, Vuetify, Socket.IO Client and Moment support the interface. Locale dictionaries are provided in Spanish, English and French. The original Webpack scaffold declares `npm run dev` and `npm run build`; these are repository commands, not a verified setup procedure.
+
+## Documentation sources
+
+This documentation follows source revision `799dd932a49eaebcfebe7563385d630f19ce251e`. It describes source-defined responsibilities and response-driven flows, rather than reporting a runtime test. The logo is exported from the existing `static/img/icons/buscarfly.vue` component. The reviewed tree does not include a dedicated user manual or screenshot gallery comparable to Tururuta's; the diagrams and screen guide document the interface without substituting Tururuta screenshots for BuscarFly screens.
