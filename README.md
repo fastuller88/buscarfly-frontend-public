@@ -56,6 +56,10 @@ Vue 2, Vue Router, Vuex, Axios, Vuetify, Socket.IO Client and Moment support the
 
 This documentation follows source revision `799dd932a49eaebcfebe7563385d630f19ce251e`. It describes source-defined responsibilities and response-driven flows, rather than reporting a runtime test. The logo is exported from the existing `static/img/icons/buscarfly.vue` component. The reviewed tree does not include a dedicated user manual or screenshot gallery comparable to Tururuta's; the diagrams and screen guide document the interface without substituting Tururuta screenshots for BuscarFly screens.
 
+## Configuration
+
+See the [configuration reference](docs/configuration.md) before preparing an isolated demonstration.
+
 ## License
 
 Project-authored code and documentation are available under the [ISC License](LICENSE). Third-party dependencies and assets retain their respective licenses and notices; the project license does not relicense them.
