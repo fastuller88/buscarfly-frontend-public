@@ -57,6 +57,6 @@ These entries are kept outside the mapped passenger contract. Store actions and 
 
 ## Reading the contracts
 
-- [BuscarFly API reference](https://github.com/fastuller88/buscarfly-backend/blob/docs/domain-documentation/docs/api-reference.md) covers service discovery, affiliates, settings and bookings.
-- [Tururuta API reference](https://github.com/fastuller88/tururuta-backend/blob/docs/domain-documentation/docs/api-reference.md) covers transport inventory and seat operations.
+- [BuscarFly API reference](https://github.com/fastuller88/buscarfly-backend/blob/master/docs/api-reference.md) covers service discovery, affiliates, settings and bookings.
+- [Tururuta API reference](https://github.com/fastuller88/tururuta-backend/blob/master/docs/api-reference.md) covers transport inventory and seat operations.
 - [Real-time events](realtime.md) supplement HTTP updates; they do not replace the reservation requests.

@@ -40,7 +40,7 @@ The booking template supplies `modal="debit"` to its summary components. These a
 
 The frontend validates the payment component and acceptance form, then submits passenger, seat, segment, provider, affiliate and payment-summary context to BuscarFly Backend. Its response handlers either display the returned reservation information or show the error state. The success handler reads the booking reference from the first returned passenger record.
 
-[Backend workflow and request contract](https://github.com/fastuller88/buscarfly-backend/blob/docs/domain-documentation/docs/booking-workflow.md).
+[Backend workflow and request contract](https://github.com/fastuller88/buscarfly-backend/blob/master/docs/booking-workflow.md).
 
 ## 6. Retrieve booking details
 
