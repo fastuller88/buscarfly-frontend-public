@@ -45,8 +45,8 @@ The frontend orchestrates calls to both backends. It filters results, manages th
 - [Architecture and responsibility map](docs/architecture.md)
 - [API consumption and source references](docs/api-consumption.md)
 - [Real-time seat selection](docs/realtime.md)
-- [BuscarFly Backend documentation](https://github.com/fastuller88/buscarfly-backend/blob/master/README.md)
-- [Tururuta operator manual](https://github.com/fastuller88/tururuta-frontend/blob/master/docs/user-manual.md)
+- [BuscarFly Backend documentation](https://github.com/fastuller88/buscarfly-backend-public/blob/master/README.md)
+- [Tururuta operator manual](https://github.com/fastuller88/tururuta-frontend-public/blob/master/docs/user-manual.md)
 
 ## Technology
 

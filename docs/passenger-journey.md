@@ -40,7 +40,7 @@ The booking template supplies `modal="debit"` to its summary components. These a
 
 The frontend validates the payment component and acceptance form, then submits passenger, seat, segment, provider, affiliate and payment-summary context to BuscarFly Backend. Its response handlers either display the returned reservation information or show the error state. The success handler reads the booking reference from the first returned passenger record.
 
-[Backend workflow and request contract](https://github.com/fastuller88/buscarfly-backend/blob/master/docs/booking-workflow.md).
+[Backend workflow and request contract](https://github.com/fastuller88/buscarfly-backend-public/blob/master/docs/booking-workflow.md).
 
 ## 6. Retrieve booking details
 
@@ -50,23 +50,23 @@ The frontend validates the payment component and acceptance form, then submits p
 
 | Declared route | Component |
 | --- | --- |
-| `/` | [src/components/Home.vue](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/Home.vue) |
-| `/bus/:departure/:arrival` | [src/components/SearchTrips.vue](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/SearchTrips.vue) |
-| `/:domain` | [src/components/search/schedule/SearchSchedule.vue](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/search/schedule/SearchSchedule.vue) |
-| `/:company/booking/tour/:idTour/track/:idTrack` | [src/components/booking/Booking.vue](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/booking/Booking.vue) |
-| `/company/faq` | [src/components/Faq.vue](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/Faq.vue) |
-| `/company/about-us` | [src/components/we/AboutUs2.vue](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/we/AboutUs2.vue) |
-| `/company/terms` | [src/components/we/Terms.vue](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/we/Terms.vue) |
-| `/company/privacy` | [src/components/we/Politics.vue](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/we/Politics.vue) |
-| `/booking/find` | [src/components/ticket/Tickets.vue](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/ticket/Tickets.vue) |
-| `*` | [src/components/NotFound.vue](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/NotFound.vue) |
+| `/` | [src/components/Home.vue](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/Home.vue) |
+| `/bus/:departure/:arrival` | [src/components/SearchTrips.vue](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/SearchTrips.vue) |
+| `/:domain` | [src/components/search/schedule/SearchSchedule.vue](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/search/schedule/SearchSchedule.vue) |
+| `/:company/booking/tour/:idTour/track/:idTrack` | [src/components/booking/Booking.vue](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/booking/Booking.vue) |
+| `/company/faq` | [src/components/Faq.vue](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/Faq.vue) |
+| `/company/about-us` | [src/components/we/AboutUs2.vue](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/we/AboutUs2.vue) |
+| `/company/terms` | [src/components/we/Terms.vue](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/we/Terms.vue) |
+| `/company/privacy` | [src/components/we/Politics.vue](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/we/Politics.vue) |
+| `/booking/find` | [src/components/ticket/Tickets.vue](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/ticket/Tickets.vue) |
+| `*` | [src/components/NotFound.vue](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/NotFound.vue) |
 
 ## Source references
 
-- [src/components/search/SearchMain.vue:355](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/search/SearchMain.vue#L355)
-- [src/components/search/schedule/SearchSchedule.vue:610](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/search/schedule/SearchSchedule.vue#L610)
-- [src/components/bus_types/Seat.vue:87](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/bus_types/Seat.vue#L87)
-- [src/components/booking/Booking.vue:514](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/booking/Booking.vue#L514)
-- [src/components/booking/SummaryTrip.vue:121](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/booking/SummaryTrip.vue#L121)
-- [src/components/booking/Booking.vue:682](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/booking/Booking.vue#L682)
-- [src/components/ticket/Tickets.vue:234](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/ticket/Tickets.vue#L234)
+- [src/components/search/SearchMain.vue:355](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/search/SearchMain.vue#L355)
+- [src/components/search/schedule/SearchSchedule.vue:610](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/search/schedule/SearchSchedule.vue#L610)
+- [src/components/bus_types/Seat.vue:87](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/bus_types/Seat.vue#L87)
+- [src/components/booking/Booking.vue:514](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/booking/Booking.vue#L514)
+- [src/components/booking/SummaryTrip.vue:121](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/booking/SummaryTrip.vue#L121)
+- [src/components/booking/Booking.vue:682](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/booking/Booking.vue#L682)
+- [src/components/ticket/Tickets.vue:234](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/ticket/Tickets.vue#L234)

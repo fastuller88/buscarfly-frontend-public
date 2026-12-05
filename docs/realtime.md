@@ -42,6 +42,6 @@ The view also has a 15-minute timer branch that requests seat cleanup through `a
 
 ## Source references
 
-[src/components/booking/Booking.vue:544](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/booking/Booking.vue#L544) · [src/components/bus_types/Seat.vue:68](https://github.com/fastuller88/buscarfly-frontend/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/bus_types/Seat.vue#L68)
+[src/components/booking/Booking.vue:544](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/booking/Booking.vue#L544) · [src/components/bus_types/Seat.vue:68](https://github.com/fastuller88/buscarfly-frontend-public/blob/13eab4d2eda30c75e65b60efff5b85b668d244ef/src/components/bus_types/Seat.vue#L68)
 
-[Tururuta event documentation](https://github.com/fastuller88/tururuta-backend/blob/master/docs/realtime.md).
+[Tururuta event documentation](https://github.com/fastuller88/tururuta-backend-public/blob/master/docs/realtime.md).
